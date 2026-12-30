@@ -17,10 +17,12 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - name: Recompute published metrics and run negative tests
-        run: |
-          python3 -B -S audit.py
-          python3 -B -S test_x288.py
+      - name: Recompute published metrics and verify the dashboard
+        run: python3 -B -S audit.py
+      - name: Test the local server, evidence checks and probes
+        run: python3 -B -S -m unittest -v test_serve test_evidence test_probes
+      - name: Verify the ExLlamaV3 measurements
+        run: python3 -B -S peers/exllama/verify.py
       - name: Verify the release manifest
         if: startsWith(github.ref, 'refs/tags/v')
         run: python3 -B -S audit.py --manifest

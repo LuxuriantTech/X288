@@ -82,14 +82,14 @@ extern "C" __global__ void suffix(int* ctl,int B,int max_match) {
 extern "C" __global__ void check_prefix_6(const uint2* q,const u8* cache,float4* num,float2* meta,
                            const int* ctl,int pitch,int splits,const float4* scales) {
     int t=blockIdx.y;
-    partial<6,2>(q+t*512, cache, num+t*16*splits*32, meta+t*16*splits,
-                8,2,ctl[0]+t+1,pitch,splits,(const float4*)0);
+    partial<6,2>(q+t*QH*32, cache, num+t*QH*splits*32, meta+t*QH*splits,
+                8,QH/8,ctl[0]+t+1,pitch,splits,(const float4*)0);
 }
 extern "C" __global__ void check_prefix_3(const uint2* q,const u8* cache,float4* num,float2* meta,
                            const int* ctl,int pitch,int splits,const float4* scales) {
     int t=blockIdx.y;
-    partial<3,2>(q+t*512, cache, num+t*16*splits*32, meta+t*16*splits,
-                8,2,ctl[0]+t+1,pitch,splits,scales);
+    partial<3,2>(q+t*QH*32, cache, num+t*QH*splits*32, meta+t*QH*splits,
+                8,QH/8,ctl[0]+t+1,pitch,splits,scales);
 }
 extern "C" __global__ void batch_pairs(const uint4* k,const uint4* v,uint4* dst,int rows) {
     int i=blockIdx.x*blockDim.x+threadIdx.x;
@@ -98,7 +98,7 @@ extern "C" __global__ void batch_pairs(const uint4* k,const uint4* v,uint4* dst,
 #define STREAMS(L) \
 extern "C" __global__ void streams_##L(const uint2* q,const u8* cache,float4* num,float2* meta, \
                            const int* ctl,int pitch,int splits,int rows,const float4* scales) { \
-    partial<L,2>(q,cache,num,meta,8*rows,2,ctl[4],pitch,splits,scales); \
+    partial<L,2>(q,cache,num,meta,8*rows,QH/8,ctl[4],pitch,splits,scales); \
 }
 STREAMS(3) STREAMS(6)
 
@@ -142,7 +142,7 @@ extern "C" __global__ void commit(int* ctl,const int* predictions,int B) {
         ++p;
         bool ok=(i+1==B || ids[p]==v);
         ids[p]=v;
-        if(!ok) break;
+        if(!ok || (ctl[11] && (v==151643 || v==151645))) break;
     }
     ctl[0]=p;ctl[4]=p+1;ctl[3]=ids[p];ctl[6]=p-cur;
 }

@@ -1,11 +1,20 @@
-# Contributing to X288
+# Contributing to X288 v2.0.0
 
-Start with the [reproduction guide](REPRODUCE.md). Small changes should contain the problem, the affected code, the test that catches the issue and the observed result. Keep implementation and performance claims separate.
+Describe the problem, your change, the test that catches the original failure and the observed result. Run these checks from the repository root with standard Python. Use `python` on Windows if needed.
 
-1. Run **python -B -S test_x288.py**. Use **python -B -S audit.py --manifest** on the unmodified release to verify the baseline. A changed checkout will naturally differ from the release manifest.
-2. For a CUDA change, compare complete token streams with the matching scalar path. Include one rejection, one repeated span and a generation ending inside a block. For a new format, include rounding, range and overflow tests.
-3. For throughput, supply the GPU, driver, runtime, precision, model revision, input and output lengths, load, number of processes and timing boundary. Publish failures as well as improvements. Distinguish single-stream latency from concurrent throughput.
-4. Test logic changes with the supplied simulation or elaboration procedure. Do not treat generic cell counts or simulation as silicon results.
-5. Keep weights, credentials, private prompts, host paths and generated dependency trees out of the repository. Use synthetic, redistributable fixtures. Avoid modifying existing evidence in place.
+```sh
+python3 -B -S audit.py
+python3 -B -S -m unittest -v test_serve test_evidence test_probes
+python3 -B -S peers/exllama/verify.py
+```
 
-The fixed passages are public now. A proposal tuned on them needs a new, independently frozen evaluation. Do not submit confidential material, proprietary foundry data or content you do not have permission to publish.
+These checks use saved measurements and a simulated server backend. On an untouched release, also run `python3 -B -S audit.py --manifest` before editing. The manifest covers the entire release, including documentation.
+
+## Evidence for a change
+
+- For decoding changes, compare complete token sequences with the matching scalar implementation. Include a rejected proposal, a repeated span, an early stop inside a block and a final single token.
+- For performance claims, include the GPU, driver, runtime, model revision, precision, workload, generation limits, concurrency, warmup, trial order and timing boundaries. Separate decode speed from end-to-end throughput and GPU energy from whole-system energy.
+- Preserve the original records. Save new runs separately and report failures, regressions and exclusions alongside successful trials. If public cases guided tuning, freeze a fresh evaluation set before measuring generalization.
+- Use redistributable fixtures. Exclude weights, credentials, private prompts, machine-specific paths and dependency caches. Inspect the staged diff and file list before submitting.
+
+**Hardware warning.** The [reproduction guide](REPRODUCE.md) describes the tested Windows and NVIDIA setup. Inference can occupy most of the available GPU memory and interfere with other workloads. Check compatibility and free memory first. Run one benchmark at a time on an idle GPU.

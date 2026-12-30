@@ -1,400 +1,630 @@
-"""Reconstruct the public metrics and independently validate each commit trace. Standard library only."""
+"""Recompute the evidence using CPython only. No driver, model, network or GPU is required."""
 
-import argparse
-from hashlib import sha256
-import json, math
+import argparse, collections, hashlib, json, math, random, re
 from pathlib import Path
-from statistics import median, mean
-from replay import check, digest, trials, ids_ok
+from statistics import median
+from adaptive import LiveWidth, Adaptive
+from workloads import cases, transfer, instruction_cases
+from retrieval import fixtures
 
 ROOT = Path(__file__).resolve().parent
-SEEDS = (10101, 10102, 10103)
-METHODS = ("w12", "v1", "w4", "w4reuse")
-SIZES = (128, 1024, 4096, 16384)
+MODES = ("scalar", "v1", "live")
+FIXED = ("scalar", "v1", "v2")
+SIZES = ("0.6B", "1.7B", "4B", "8B")
+EOS = {151643, 151645}
 
 
-def hashed(path):
-    return sha256((ROOT / path).read_bytes()).hexdigest()
+def read(name):
+    return json.loads((ROOT / name).read_bytes())
 
 
-def load(path):
-    def invalid(_):
-        raise ValueError("Nonfinite JSON")
-
-    return json.loads((ROOT / path).read_bytes(), parse_constant=invalid)
+def valid(ok, why):
+    if not ok:
+        raise ValueError(why)
 
 
-def positive(v):
-    return type(v) in (float, int) and math.isfinite(v) and v > 0
+def digest(p):
+    return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
-def check_time(x):
-    check(
-        all(positive(x[k]) for k in ("prefill_us", "decode_us", "wall_us"))
-        and x["wall_us"] >= x["prefill_us"] + x["decode_us"] - 0.01,
-        "Timing scope",
+def positive(x):
+    return type(x) in (float, int) and math.isfinite(x) and x > 0
+
+
+def check_ids(ids, count):
+    valid(len(ids) == count and all(type(i) is int and 0 <= i < 151936 for i in ids), "Token IDs")
+
+
+def check_step(row, n, mode, live, horizon=48):
+    t, p, d = row["wall_us"], row["prefill_us"], row["decode_us"]
+    valid(all(positive(x) for x in (t, p, d)) and t >= p + d - 0.01, "Timing boundary")
+    seq = row["trace"]
+    if not live and mode == "scalar":
+        valid(not seq, "Unexpected scalar trace")
+        return
+    left = n - 1
+    recent = False
+    pilot = Adaptive()
+    online = LiveWidth()
+    for b, c, h in seq:
+        allowed = left + horizon - n if live else left
+        valid(
+            type(b) is int
+            and type(c) is int
+            and type(h) is int
+            and 0 <= h <= 24
+            and (b != 1 or h == 0)
+            and 1 <= c <= left,
+            "Invalid trace",
+        )
+        if mode == "v2":
+            width, burst = pilot.choose(left)
+            valid(width == b and (b != 1 or c == burst), "Pilot width")
+            pilot.observe(b, c)
+        else:
+            width = (
+                online.choose(allowed)
+                if mode == "live"
+                else 1
+                if mode == "scalar"
+                else min(8 if recent else 4, 8 if allowed > 4 else 4 if allowed > 2 else 2)
+            )
+            valid(b == width and c <= width, "Unexpected live width")
+            if mode == "live":
+                online.observe(b, c)
+        recent = c == b
+        left -= c
+    valid(left == 0, "Trace length")
+
+
+def concentration(times):
+    ordered = sorted(((a - b, k, a, b) for k, (a, b) in times.items()), reverse=True)
+    total = sum(x[0] for x in ordered)
+    top = sum(x[0] for x in ordered[:3])
+    return dict(
+        order=[x[1] for x in ordered],
+        top_us=top,
+        saved_us=total,
+        share=top / total,
+        wins=sum(x[0] > 0 for x in ordered),
+        ratio=sum(x[2] for x in ordered) / sum(x[3] for x in ordered),
+        tail_ratio=sum(x[2] for x in ordered[3:]) / sum(x[3] for x in ordered[3:]),
+        minimum=min(x[2] / x[3] for x in ordered),
+        maximum=max(x[2] / x[3] for x in ordered),
+        top_quarter=sum(x[0] for x in ordered[: len(ordered) // 4]) / total,
+        tail_quarter_ratio=sum(x[2] for x in ordered[len(ordered) // 4 :])
+        / sum(x[3] for x in ordered[len(ordered) // 4 :]),
+        by_case={x[1]: x[0] for x in ordered},
+    )
+
+
+def history(prompts):
+    raw = read("results/v1-times.json")
+    valid(set(raw) == {"10101", "10102", "10103"}, "Seeds")
+    for run in raw.values():
+        valid(set(run["decode_us"]) == set(prompts), "v1 population")
+        for r in run["decode_us"].values():
+            valid(
+                all(len(r[k]) == 3 and all(map(positive, r[k])) for k in ("w12", "v1")), "v1 timing"
+            )
+    return concentration(
+        {
+            k: [median(median(r["decode_us"][k][m]) for r in raw.values()) for m in ("w12", "v1")]
+            for k in prompts
+        }
+    )
+
+
+def scale(prompts, ref):
+    table = {}
+    for size, bits, trials in [
+        ("0.6B", 12, 3),
+        ("0.6B", 4, 3),
+        ("1.7B", 12, 3),
+        ("4B", 12, 2),
+        ("8B", 4, 1),
+    ]:
+        key = f"{size}-w{bits}"
+        data = read("results/" + key + ".json")
+        rows = data["rows"]
+        valid(
+            set(rows) == set(prompts) and data["bits"] == bits and data["checkpoint"] == size,
+            "Scale profile",
+        )
+        valid(
+            len(data["order"]) == trials
+            and all(
+                sorted(map(tuple, order)) == sorted((k, m) for k in prompts for m in FIXED)
+                for order in data["order"]
+            ),
+            "Incomplete trial order",
+        )
+        for i, order in enumerate(data["order"]):
+            plan = [(k, m) for k in prompts for m in FIXED]
+            random.Random(2101 + i).shuffle(plan)
+            valid(list(map(tuple, order)) == plan, "Unmatched fixed schedule")
+        for row in rows.values():
+            check_ids(row["ids"], 32)
+            for m in FIXED:
+                valid(len(row[m]) == trials, "Incomplete scale trial")
+                for step in row[m]:
+                    check_step(step, 32, m, False)
+
+        def aggregate(name, m):
+            return sum(median(v[name] for v in x[m]) for x in rows.values())
+
+        methods = {
+            m: dict(
+                decode_tps=31e6 * len(rows) / aggregate("decode_us", m),
+                request_tps=32e6 * len(rows) / aggregate("wall_us", m),
+            )
+            for m in FIXED
+        }
+        exact = (
+            sum(v["ids"] == ref[k]["greedy"] for k, v in rows.items()) if size == "0.6B" else None
+        )
+        table[key] = dict(
+            bits=bits,
+            trials=trials,
+            allocated=data["allocated"],
+            methods=methods,
+            cpu_matches=exact,
+            revision=data["revision"],
+        )
+    return table
+
+
+def peers(ref):
+    table = {}
+    for engine, file in [
+        ("llama.cpp", "peers/llama.json"),
+        ("ExLlamaV3", "peers/exllama/results.json"),
+    ]:
+        d = read(file)
+        trials = d["trials"]
+        sha = d["input_sha256"] if engine == "llama.cpp" else d["metadata"]["inputs_sha256"]
+        valid(sha == digest(ROOT / "holdout/inputs.json") and len(trials) == 3, "Peer inputs")
+        if engine == "llama.cpp":
+            valid(any("offloaded 29/29" in v for v in d["offload"]), "GPU offload")
+        for trial in trials:
+            valid(set(trial) == set(ref), "Peer cases")
+            for key, entry in trial.items():
+                ids = entry["ids"]
+                check_ids(ids, 32)
+                valid(ids == trials[0][key]["ids"], "Trial divergence")
+                if engine == "llama.cpp":
+                    t = entry["server"]
+                    valid(
+                        (t["cache_n"], t["prompt_n"], t["predicted_n"]) == (0, 256, 32),
+                        "Cache reuse",
+                    )
+                    wall = entry["request_ms"]
+                    valid(wall >= t["predicted_ms"] > 0, "HTTP time")
+                else:
+                    valid(entry["total_ms"] >= entry["decode_ms"] > 0, "ExLlama time")
+        wall_ms = sum(
+            median(t[k].get("request_ms", t[k].get("total_ms")) for t in trials) for k in ref
+        )
+        exact = sum(t["ids"] == ref[k]["greedy"] for k, t in trials[0].items())
+        table[engine] = dict(
+            cpu_matches=exact, request_tps=32e3 * len(ref) / wall_ms, wall_ms=wall_ms
+        )
+        if engine == "llama.cpp":
+            internal = sum(
+                median(t[k]["server"]["prompt_ms"] + t[k]["server"]["predicted_ms"] for t in trials)
+                for k in ref
+            )
+            table[engine]["internal_tps"] = 32e3 * len(ref) / internal
+    return table
+
+
+def bootstrap(rows):
+    # Resample the programming and math template families, keeping their variants together.
+    groups = collections.defaultdict(lambda: collections.defaultdict(list))
+    for row in rows:
+        category = row["category"]
+        idx = int(row["id"].split("-")[1])
+        if category == "Coding" and idx >= 60:
+            category = "Open coding"
+        groups[category][idx % 20 if category in ("Coding", "Math") else idx].append(row)
+    blocks = []
+    for category, units in groups.items():
+        blocks.append(
+            [tuple(sum(r[m]["decode_us"] for r in unit) for m in MODES) for unit in units.values()]
+        )
+    rng = random.Random(631)
+    summary = []
+    for _ in range(2000):
+        sampled = [rng.choice(g) for g in blocks for _ in range(len(g))]
+        a, b, c = map(sum, zip(*sampled))
+        summary.append((a / c, b / c))
+    return {
+        name: [sorted(s)[i] for i in [49, 1949]]
+        for name, s in zip(("vs_scalar", "vs_v1"), zip(*summary))
+    }
+
+
+def interactive(rows, queries):
+    valid(len(rows) == len(queries) and {r["id"] for r in rows} == set(queries), "Request set")
+    recorded = {r["id"]: r for r in rows}
+    by_length = collections.defaultdict(list)
+    for k in queries:
+        prefix = recorded[k]["prefix"]
+        check_ids(prefix, len(prefix))
+        valid(4 <= len(prefix) <= 512, "Prompt shape")
+        by_length[len(prefix)].append(k)
+    lengths = sorted(by_length)
+    rng = random.Random(2206)
+    rng.shuffle(lengths)
+    expected = [k for n in lengths for k in by_length[n]]
+    valid(expected == [r["id"] for r in rows], "Request schedule")
+    for r in rows:
+        order = list(MODES)
+        rng.shuffle(order)
+        valid(order == r["order"], "Wrong order")
+        q = queries[r["id"]]
+        valid(
+            r["category"] == q["category"]
+            and set(r["order"]) == set(MODES)
+            and len(r["order"]) == 3,
+            "Method set",
+        )
+        ids = r["ids"]
+        check_ids(ids, len(ids))
+        valid(
+            1 <= len(ids) <= 48
+            and not EOS.intersection(ids[:-1])
+            and (len(ids) == 48 or ids[-1] in EOS),
+            "Stop rule",
+        )
+        for m in MODES:
+            valid(r[m]["ids"] == ids, "Live token divergence")
+            check_step(r[m], len(ids), m, True)
+        exact = None if q["expected"] is None else r["text"] == q["expected"]
+        valid(exact is r["correct"], "Answer key")
+    categories = {}
+    for category in ("All", "Coding", "Math", "Conversation"):
+        qs = [r for r in rows if category == "All" or r["category"] == category]
+        tokens = sum(len(r["ids"]) for r in qs)
+        methods = {}
+        for m in MODES:
+            total = sum(r[m]["wall_us"] for r in qs)
+            methods[m] = dict(
+                tps=1e6 * (tokens - len(qs)) / sum(r[m]["decode_us"] for r in qs),
+                request_tps=1e6 * tokens / total,
+                total_s=total / 1e6,
+                p50_ms=median(r[m]["wall_us"] for r in qs) / 1e3,
+                p95_ms=sorted(r[m]["wall_us"] for r in qs)[math.ceil(len(qs) * 0.95) - 1] / 1e3,
+            )
+        categories[category] = dict(
+            cases=len(qs),
+            tokens=tokens,
+            scored=sum(x["correct"] != None for x in qs),
+            correct=sum(x["correct"] is True for x in qs),
+            ended=sum(r["ids"][-1] in EOS for r in qs),
+            methods=methods,
+        )
+    return dict(
+        categories=categories,
+        bootstrap=bootstrap(rows),
+        widths=dict(
+            sorted(
+                collections.Counter(str(b) for r in rows for b, _, _ in r["live"]["trace"]).items()
+            )
+        ),
+        concentration={
+            m: concentration({r["id"]: (r["scalar"]["decode_us"], r[m]["decode_us"]) for r in rows})
+            for m in ["live", "v1"]
+        },
+    )
+
+
+def energy(windows):
+    valid(
+        len(windows) == 9
+        and {(x["round"], x["method"]) for x in windows}
+        == {(i, m) for i in range(3) for m in MODES},
+        "Windows",
+    )
+    scheduled = [(i, m) for i in range(3) for m in MODES[i:] + MODES[:i]]
+    valid([(w["round"], w["method"]) for w in windows] == scheduled, "Energy order")
+    valid(
+        all(b["start_mj"] >= a["end_mj"] for a, b in zip(windows, windows[1:])), "Counter ordering"
+    )
+    result = {}
+    for method in MODES:
+        group = [w for w in windows if w["method"] == method]
+        valid(
+            all(
+                all(type(w[k]) is int for k in ("start_mj", "end_mj", "tokens"))
+                and w["end_mj"] > w["start_mj"] > 0
+                and w["tokens"] == 384
+                and positive(w["seconds"])
+                for w in group
+            ),
+            "Energy boundary",
+        )
+        values = [(w["end_mj"] - w["start_mj"]) / 1000 for w in group]
+        result[method] = dict(
+            jpt=median(values) / 384,
+            power=median(v / w["seconds"] for v, w in zip(values, group)),
+            minimum=min(values) / 384,
+            maximum=max(values) / 384,
+        )
+    return result
+
+
+def lookup():
+    result = {}
+    for s in SIZES:
+        bits = 4 if s == "8B" else 12
+        data = read(f"results/find-{s}-w{bits}.json")
+        rows = data["rows"]
+        valid(len(rows) == 16 and data["size"] == s and data["bits"] == bits, "Retrieval profile")
+        for r, q in zip(rows, fixtures()):
+            valid(all(r[k] == v for k, v in q.items()), "Retrieval inputs")
+            valid(r["live"]["ids"] == r["scalar"]["ids"], "Retrieval divergence")
+            ids = r["live"]["ids"]
+            check_ids(ids, len(ids))
+            valid(
+                1 <= len(ids) <= 8
+                and not EOS.intersection(ids[:-1])
+                and (len(ids) == 8 or ids[-1] in EOS),
+                "Retrieval stop",
+            )
+            for m in ["scalar", "live"]:
+                check_step(r[m], len(ids), m, True, 8)
+            valid(r["correct"] is (r["expected"] == r["output"]), "Retrieval grading")
+            valid(
+                r["restricted"] in list("ABCDEFGH")
+                and r["restricted_ids"] == [ord(r["restricted"]) - 33],
+                "Grammar mismatch",
+            )
+        result[s] = dict(
+            exact=sum(r["correct"] for r in rows),
+            short=sum(r["correct"] for r in rows[:8]),
+            long=sum(r["correct"] for r in rows[8:]),
+            restricted=sum(r["restricted"] == r["expected"] for r in rows),
+        )
+    return result
+
+
+def integers(questions):
+    d = read("results/integers.json")
+    valid(d["digits"] == list(range(15, 25)) and d["max_chars"] == 5, "Integer alphabet")
+    rows = d["rows"]
+    valid(
+        set(rows) == {k for k, q in questions.items() if q["expected"] is not None}, "Integer cases"
+    )
+    for r in rows.values():
+        valid(
+            0 < len(r["ids"]) <= 5
+            and all(15 <= i <= 24 for i in r["ids"])
+            and r["text"] == "".join(str(i - 15) for i in r["ids"]),
+            "Integer grammar",
+        )
+    return {
+        c: sum(
+            r["text"] == questions[k]["expected"]
+            for k, r in rows.items()
+            if questions[k]["category"] == c
+        )
+        for c in ("Math", "Coding")
+    }
+
+
+def followups():
+    queries = cases() + transfer()
+    selected = {q["id"]: q for q in queries if q["expected"] is not None}
+    fresh = instruction_cases()
+    transfer_table = {}
+    instruction_table = {}
+    for size in SIZES[:3]:
+        data = read(f"results/transfer-{size}.json")
+        rows = data["rows"]
+        valid(set(rows) == set(selected) and data["size"] == size, "Transfer population")
+        for key, row in rows.items():
+            raw, ids = row["raw"], row["ids"]
+            check_ids(raw, len(ids) + 1)
+            valid(
+                1 <= len(ids) <= 5 and all(15 <= i <= 24 for i in ids) and raw[1:-1] == ids[1:],
+                "Integer termination",
+            )
+            valid(len(ids) == 5 or raw[-1] not in range(15, 25), "Unexpected cutoff")
+            valid("".join(str(i - 15) for i in ids) == row["text"], "Integer rendering")
+            if key.startswith("T"):
+                valid(re.fullmatch("[0-9]{1,5}", row["grammar"]), "Transfer grammar")
+
+        def exact(method, new):
+            return sum(
+                rows[k][method] == q["expected"]
+                for k, q in selected.items()
+                if k.startswith("T") == new
+            )
+
+        transfer_table[size] = dict(
+            original=exact("text", False), grammar=exact("grammar", True), stop=exact("text", True)
+        )
+        d = read(f"results/instruction-{size}.json")
+        valid(
+            len(d["demo"]) == 7
+            and d["size"] == size
+            and set(d["rows"]) == {q["id"] for q in fresh},
+            "Instruction population",
+        )
+        for pair in d["rows"].values():
+            valid(len(pair["examples"]["prefix"]) > len(pair["plain"]["prefix"]), "Demonstrations")
+            for mode in ("plain", "examples"):
+                seq = pair[mode]["ids"]
+                check_ids(seq, len(seq))
+                valid(
+                    0 < len(seq) <= 16
+                    and not EOS.intersection(seq[:-1])
+                    and (seq[-1] in EOS or len(seq) == 16),
+                    "Instruction stop",
+                )
+        instruction_table[size] = {
+            m: sum(d["rows"][q["id"]][m]["text"] == q["expected"] for q in fresh)
+            for m in ["plain", "examples"]
+        }
+    return dict(transfer=transfer_table, instruction=instruction_table)
+
+
+def api_checks():
+    data = read("results/http.json")
+    valid(set(data) == set(SIZES[:3]), "Model set")
+    for size, result in data.items():
+        valid(result["model"] == "x288-qwen3-" + size.lower(), "API model")
+        rows = result["calls"]
+        valid(
+            len(rows) == 4
+            and rows[0] == rows[-1]
+            and "Brussels" in rows[0]["text"]
+            and rows[0]["reason"] == "stop"
+            and rows[1]["reason"] == "length",
+            "HTTP result",
+        )
+        for r in rows:
+            u = r["usage"]
+            valid(
+                0 < u["completion_tokens"] <= r["limit"]
+                and u["prompt_tokens"] + u["completion_tokens"] == u["total_tokens"],
+                "HTTP usage",
+            )
+    return sum(len(x["calls"]) for x in data.values())
+
+
+def build():
+    prompts = read("holdout/inputs.json")
+    reference = read("holdout/records.json")
+    valid(len(prompts) == 12 and set(reference) == set(prompts), "Frozen inputs")
+    for k, v in prompts.items():
+        check_ids(v["prefix"], 256)
+        valid(v["prefix"] == reference[k]["prefix"], "Reference prompt")
+        check_ids(reference[k]["greedy"], 32)
+    live = read("results/live.json")
+    source = cases()
+    valid(live["seed"] == 2206 and live["max_tokens"] == 48, "Schedule parameters")
+    valid(
+        live["cases_sha256"]
+        == hashlib.sha256(json.dumps(source, sort_keys=True).encode()).hexdigest(),
+        "Prompt change",
+    )
+    queries = {q["id"]: q for q in source}
+    return dict(
+        device=live["device"],
+        driver=live["driver"],
+        history=history(prompts),
+        scale=scale(prompts, reference),
+        peers=peers(reference),
+        retrieval=lookup(),
+        live=interactive(live["rows"], queries),
+        energy=energy(live["energy"]),
+        integers=integers(queries),
+        http=api_checks(),
+        **followups(),
+    )
+
+
+def dashboard(data):
+    names = ["W12 scalar", "W12 v1", "W12 adaptive"]
+    categories = []
+    for k, entry in data["live"]["categories"].items():
+        note = (
+            "Stop-aware decode, up to 48 IDs. All methods use the same end markers. Matches compare the entire "
+            "sequence with scalar W12. "
+        )
+        if entry["scored"]:
+            note += f"The model gave the exact required integer on {entry['correct']} of {entry['scored']} scored requests. "
+        note += "Choose the energy study to see the independent GPU measurement."
+        categories.append(
+            dict(
+                name=k + " · chat",
+                note=note,
+                methods=[
+                    dict(
+                        name=label,
+                        tps=entry["methods"][m]["tps"],
+                        cases=entry["cases"],
+                        matches=entry["cases"],
+                        joules=None,
+                    )
+                    for m, label in zip(MODES, names)
+                ],
+            )
+        )
+    base = data["scale"]["0.6B-w12"]
+    comparison = [
+        dict(
+            name="X288 W12 v1",
+            tps=base["methods"]["v1"]["request_tps"],
+            matches=base["cpu_matches"],
+            cases=12,
+            joules=None,
+        )
+    ]
+    for name, d in data["peers"].items():
+        comparison.append(
+            dict(
+                name=name + (" Q8_0" if name == "llama.cpp" else " FP16"),
+                tps=d["request_tps"],
+                matches=d["cpu_matches"],
+                cases=12,
+                joules=None,
+            )
+        )
+    categories.append(
+        dict(
+            name="Engine comparison",
+            methods=comparison,
+            note="Request throughput includes prompt processing. Matches use the independent 0.6B CPU output for 12 fixed prompts. llama.cpp includes local HTTP. Precision and runtime costs differ.",
+        )
+    )
+    energy = data["energy"]
+    categories.append(
+        dict(
+            name="GPU energy study",
+            methods=[
+                dict(name=label, tps=None, matches=None, cases=0, joules=energy[m]["jpt"])
+                for m, label in zip(MODES, names)
+            ],
+            note="Separate sample of 12 fixed passages, 384 output tokens per window. Median of three GPU energy windows per method. No whole-system power measurement.",
+        )
+    )
+    return dict(
+        device=f"Measured on one {data['device']} with Qwen3-0.6B.",
+        categories=categories,
+        lookup=data["retrieval"],
     )
 
 
 def manifest():
     entries = {}
-    for line in (ROOT / "SHA256SUMS").read_text(encoding="utf-8").splitlines():
-        h, f = line.split("  ", 1)
-        check(
-            f not in entries and not Path(f).is_absolute() and ".." not in Path(f).parts,
-            "Manifest path",
-        )
-        entries[f] = h
-    disk = {
-        p.relative_to(ROOT).as_posix()
-        for p in ROOT.rglob("*")
-        if p.is_file()
-        and p != ROOT / "SHA256SUMS"
-        and not {".git", "__pycache__", ".ruff_cache", ".pytest_cache"}.intersection(p.parts)
-    }
-    check(disk == set(entries), "Release file set changed")
-    for f, h in entries.items():
-        check(hashed(f) == h, "Hash mismatch " + f)
-    print("Verified", len(entries), "files")
-
-
-def case(row, n, count, rounds, methods):
-    check(
-        row["length"] == n
-        and row["count"] == count
-        and row["rounds"] == rounds
-        and ids_ok(row["prefix"], n)
-        and set(row["paths"]) == set(methods),
-        "Protocol shape",
-    )
-    check(
-        len(row["order"]) == rounds and all(sorted(t) == sorted(methods) for t in row["order"]),
-        "Draw order",
-    )
-    for name, p in row["paths"].items():
-        ids = p["ids"]
-        check(ids_ok(ids, count) and len(p["samples"]) == rounds, "Timing or ID length")
-        for r in p["samples"]:
-            check_time(r)
-            check(r["ids_sha256"] == digest(ids), "Timing replay")
-        if name in ("v1", "w4reuse"):
-            check(ids == row["paths"]["w12" if name == "v1" else "w4"]["ids"], "Verified IDs")
-            list(trials(row["prefix"], ids, p["trace"]))
-        else:
-            check(not p["trace"], "Unexpected proposals")
-        if n == 1024:
-            e = p["energy"]
-            check(
-                e["requests"] == 12
-                and e["ids_sha256"] == digest(ids)
-                and e["stop_mj"] > e["start_mj"] >= 0
-                and positive(e["seconds"]),
-                "Energy boundary",
-            )
-
-
-def summarize_time(entries, count):
-    d = dict(outputs=count)
-    for k in ("wall_us", "prefill_us", "decode_us"):
-        totals = [median(s[k] for s in e["samples"]) for e in entries]
-        d[k] = median(totals)
-        if k == "decode_us":
-            d["rates"] = [1e6 * (count - 1) / v for v in totals]
-    d["decode_tps"] = 1e6 * (count - 1) / d["decode_us"]
-    d["wall_tps"] = 1e6 * count / d["wall_us"]
-    d["calls"] = sum(j if b == 1 else 1 for b, j, _ in entries[0]["trace"]) or count - 1
-    d["tokens_per_call"] = (count - 1) / d["calls"]
-    if "energy" in entries[0]:
-        windows = [e["energy"] for e in entries]
-        joules = [(e["stop_mj"] - e["start_mj"]) / 1000 for e in windows]
-        d["j_per_token"] = [v / (e["requests"] * count) for e, v in zip(windows, joules)]
-        d["watts"] = [v / e["seconds"] for e, v in zip(windows, joules)]
-    return d
-
-
-def holdout(table, runs, ref):
-    metrics = {}
-    for m in METHODS:
-        rows = [table[k][m] for k in ref]
-        sequences = [(runs[0][k]["paths"][m]["ids"], d["greedy"]) for k, d in ref.items()]
-        for _, v in sequences:
-            check(ids_ok(v, 32), "Holdout reference")
-        metrics[m] = dict(
-            decode_tps=31e6 * len(rows) / sum(x["decode_us"] for x in rows),
-            request_tps=32e6 * len(rows) / sum(x["wall_us"] for x in rows),
-            median_wall_ms=median(x["wall_us"] for x in rows) / 1000,
-            exact=sum(x == y for x, y in sequences),
-            common_prefix=sum(
-                next((j for j, (a, b) in enumerate(zip(x, y)) if a != b), 32) for x, y in sequences
-            ),
-            wins_vs_w4=sum(table[k][m]["decode_us"] < table[k]["w4"]["decode_us"] for k in ref),
-            calls=sum(x["calls"] for x in rows),
-        )
-    return metrics
-
-
-def timing_inputs(tune, target, ref):
-    runs = []
-    samples = 0
-    inputs = load("holdout/inputs.json")
-    summary = load("holdout/summary.json")
-    check(
-        len(ref) == 12
-        and set(inputs) == set(ref)
-        and summary["revision"] == target
-        and summary["records_sha256"] == hashed("holdout/records.json")
-        and all(hashed("holdout/" + p) == h for p, h in summary["frozen_sha256"].items()),
-        "Holdout digest",
-    )
-    for seed in SEEDS:
-        raw = load(f"results/run-{seed}.json")
-        check(
-            raw["seed"] == seed
-            and raw["device"] == tune["device"]
-            and raw["libraries"] == tune["libraries"]
-            and raw["revision"] == target
-            and raw["holdout_sha256"] == hashed("holdout/inputs.json")
-            and raw["tuning_sha256"] == hashed("results/tuning.json")
-            and raw["capacity"] == 16512,
-            "Platform or model",
-        )
-        rows = raw["cases"]
-        check(set(rows) == set(ref) | {"sky"} | {f"station_{n}" for n in SIZES}, "Case set")
-        for name, row in rows.items():
-            if name in ref:
-                check(
-                    row["prefix"] == ref[name]["prefix"] == inputs[name]["prefix"],
-                    "Held-out prefix",
-                )
-                case(row, 256, 32, 3, METHODS)
-            elif name == "sky":
-                case(row, 23, 128, 5, METHODS[:3])
-            else:
-                n = int(name.split("_")[1])
-                case(row, n, 65, 3 if n == 16384 else 5, METHODS)
-            for m, p in row["paths"].items():
-                samples += len(p["samples"])
-                if runs:
-                    v = runs[0][name]["paths"][m]
-                    check(
-                        v["ids"] == p["ids"]
-                        and v["trace"] == p["trace"]
-                        and runs[0][name]["prefix"] == row["prefix"],
-                        "Cross-process mismatch",
-                    )
-        runs.append(rows)
-    table = {
-        k: {m: summarize_time([x[k]["paths"][m] for x in runs], v["count"]) for m in v["paths"]}
-        for k, v in runs[0].items()
-    }
-    return table, runs, samples
-
-
-def fidelity(raw, device):
-    ref = load("oracle/records.json")
-    check(
-        raw["device"] == device
-        and raw["records_sha256"] == hashed("oracle/records.json")
-        and set(ref) == set(raw["cases"])
-        and len(ref) == 12,
-        "Teacher references",
-    )
-    metrics = {}
-    for m in ("w12kv8", "w4kv6"):
-        direct = identical = 0
-        scores = []
-        for name, c in ref.items():
-            row = raw["cases"][name][m]
-            check(
-                ids_ok(row["ids"], 64)
-                and len(row["scores"]) == 16
-                and row["ids"][0] == row["scores"][0]["token"],
-                "Quality sequence",
-            )
-            check(
-                set(row["trials"]) == {"2", "4", "8"}
-                and set(row["generations"]) == {"2", "4", "8", "auto"},
-                "Widths",
-            )
-            for x in row["trials"].values():
-                check(
-                    x["sha256"] == row["sha256"]
-                    and x["different_bits"] == x["different_top"] == x["max_abs"] == 0,
-                    "Logit identity",
-                )
-            for width, v in row["generations"].items():
-                check(v["ids"] == row["ids"], "Free generation drift")
-                list(
-                    trials(
-                        c["prefix"], v["ids"], v["trace"], width if width == "auto" else int(width)
-                    )
-                )
-                identical += 1
-            for expected, score in zip(c["top1"], row["scores"]):
-                check(
-                    ids_ok([score["token"]], 1)
-                    and 0 <= score["overlap"] <= 5
-                    and all(
-                        math.isfinite(score[f]) and score[f] >= -1e-10
-                        for f in ("rms", "max_abs", "kl", "nll", "reference_nll")
-                    ),
-                    "Nonfinite score",
-                )
-                direct += int(expected == score["token"])
-                scores.append(score)
-        metrics[m] = dict(
-            teacher_rows=len(scores),
-            top1=direct,
-            exact_free=identical,
-            logits=len(scores) * 151936,
-            mean_kl=mean(x["kl"] for x in scores),
-            max_kl=max(x["kl"] for x in scores),
-        )
-    return metrics
-
-
-def batch_metrics(raw, runs, held):
-    out = {}
-    check(
-        raw["names"] == list(held)[:8] and set(raw["results"]) == {"1", "2", "4", "8"},
-        "Batch coverage",
-    )
-    for size, paths in raw["results"].items():
-        b = int(size)
-        row = out[size] = {}
-        for m, source in (("w12kv8", "w12"), ("w4kv6", "w4")):
-            item = paths[m]
-            ids = [runs[0][k]["paths"][source]["ids"] for k in raw["names"]]
-            check(
-                ids == raw["ids"][m] and item["ids_sha256"] == [digest(v) for v in ids],
-                "Stream isolation",
-            )
-            check(
-                len(item["passes"]) == 5 and all(len(block) == 8 // b for block in item["passes"]),
-                "Batch trials",
-            )
-            for block in item["passes"]:
-                for s in block:
-                    check_time(s)
-
-            def value(k):
-                return median(sum(s[k] for s in block) for block in item["passes"])
-
-            row[m] = dict(
-                aggregate_tps=8 * 31e6 / value("decode_us"),
-                per_stream_tps=8 * 31e6 / value("decode_us") / b,
-                wall_tps=8 * 32e6 / value("wall_us"),
-            )
-    return out
-
-
-def tasks():
-    gpu = load("results/lookup.json")
-    cpu = load("results/lookup_cpu.json")
-    check(
-        cpu["lookup_sha256"] == hashed("results/lookup.json")
-        and len(gpu["cases"]) == len(cpu["cases"]) == 16
-        and cpu["revision"] == gpu["revision"],
-        "Task identity",
-    )
-    rows = gpu["cases"]
-    for i, (r, c) in enumerate(zip(rows, cpu["cases"])):
-        check(
-            c["index"] == i and len(r["ids"]) in (193, 765) and set(r["responses"]) == set(METHODS),
-            "Task format",
-        )
-        for v in [c, *r["responses"].values()]:
-            check(
-                ids_ok(v["ids"], 8) and v["correct"] == (r["expected"] == v["output"]),
-                "Exact answer",
-            )
-        for m, source in (("v1", "w12"), ("w4reuse", "w4")):
-            check(r["responses"][m] == r["responses"][source], "Task replay")
-    return dict(
-        cpu=sum(x["correct"] for x in cpu["cases"]),
-        same_visible=sum(
-            c["output"] == r["responses"]["v1"]["output"] for c, r in zip(cpu["cases"], rows)
-        ),
-        **{m: sum(r["responses"][m]["correct"] for r in rows) for m in METHODS},
-    )
-
-
-def hardware():
-    rtl = load("results/rtl.json")
-    commit = load("results/commit.json")
-    check(
-        rtl["codes"] == 4096
-        and rtl["faults"] == 9
-        and rtl["checkpoint"]["weights"] == 595984384
-        and rtl["checkpoint"]["max_abs"] <= 2**-22,
-        "Reader evidence",
-    )
-    check(
-        commit["masks"] == 7680
-        and commit["invalid"] == 196
-        and commit["replayed"] == 728
-        and commit["total"] == commit["masks"] + commit["invalid"] + commit["replayed"],
-        "Commit cases",
-    )
-    for x in (commit, rtl):
-        check(sum(x["cell_types"].values()) == x["generic_cells"], "Synthesis")
-    d = load("results/verify_gpu.json")
-    check(
-        d["w12_codes"] == 4096
-        and d["requests"]["boundary_rejections"] == 5
-        and len(d["projections"]) == 81
-        and len({(a["mode"], a["k"], a["threads"], a["vec"]) for a in d["projections"]}) == 81,
-        "GPU diagnostics",
-    )
-    edges = load("results/device_edges.json")
-    check(
-        edges["device"] == d["requests"]["device"]
-        and edges["tail_comparisons"] == 96
-        and edges["short"] == 1
-        and edges["rejections"] == 20
-        and edges["overlap"] == 4
-        and len(edges["trials"]) == 24,
-        "Device edge checks",
-    )
-    return dict(
-        reader=rtl, commit=commit, tail_checks=edges["tail_comparisons"], guards=edges["rejections"]
-    )
-
-
-def summary():
-    ref = load("holdout/records.json")
-    t = load("results/tuning.json")
-    rev = load("oracle/summary.json")["revision"]
-    timings, runs, samples = timing_inputs(t, rev, ref)
-    check(samples == 693, "Sample count")
-    return dict(
-        revision=rev,
-        device=t["device"],
-        libraries=t["libraries"],
-        samples=samples,
-        timings=timings,
-        holdout=holdout(timings, runs, ref),
-        batch=batch_metrics(load("results/batch.json"), runs, ref),
-        fidelity=fidelity(load("results/fidelity.json"), t["device"]),
-        lookup=tasks(),
-        hardware=hardware(),
-    )
+    for p in ROOT.rglob("*"):
+        rel = p.relative_to(ROOT)
+        if (
+            p.is_file()
+            and rel.as_posix() != "SHA256SUMS"
+            and not {".git", "__pycache__", ".pytest_cache", ".ruff_cache"}.intersection(rel.parts)
+        ):
+            entries[rel.as_posix()] = digest(p)
+    return "".join(f"{entries[k]}  {k}\n" for k in sorted(entries))
 
 
 if __name__ == "__main__":
-    p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--manifest", action="store_true")
-    p.add_argument("--write", type=Path)
-    args = p.parse_args()
+    a = argparse.ArgumentParser(description=__doc__)
+    a.add_argument("--manifest", action="store_true")
+    args = a.parse_args()
+    evidence = build()
+    valid(evidence == read("results/summary.json"), "Published summary")
+    html = (ROOT / "dashboard.html").read_text(encoding="utf-8")
+    payload = re.search(r'<script type="application/json" id="evidence">(.+?)</script>', html)
+    valid(payload and json.loads(payload[1]) == dashboard(evidence), "Dashboard payload")
     if args.manifest:
-        manifest()
-    s = summary()
-    if args.write:
-        args.write.write_text(
-            json.dumps(s, indent=2, allow_nan=False) + "\n", encoding="utf-8", newline="\n"
+        valid(
+            manifest() == (ROOT / "SHA256SUMS").read_text(encoding="utf-8"),
+            "Archive inventory or checksum",
         )
-    else:
-        check(s == load("results/summary.json"), "Reconstructed summary differs")
-    print("Verified", s["samples"], "timed single-stream requests")
-    print("Frozen suite", {m: round(v["decode_tps"], 1) for m, v in s["holdout"].items()})
-    print("Whole-stream matches to CPU", {m: v["exact"] for m, v in s["holdout"].items()})
+    print(
+        "Verified 4 model sizes, 240 stop-aware tasks, 64 retrieval trials, 140 integer probes and 2 peer engines."
+    )

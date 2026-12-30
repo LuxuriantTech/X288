@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X288 v2.0.0 · Local inference</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:0 5vw 60px;max-width:1250px;background:#f7f7f5;color:#111;font:16px/1.5 system-ui,sans-serif}
+header,section>div:first-child,footer,.controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+header{height:80px;border-bottom:1px solid}
+strong{font-size:21px;letter-spacing:-.05em}
+small,footer,th,output,button,select,input{font:13px/1.45 ui-monospace,Consolas,monospace}
+small,th,footer{text-transform:uppercase;letter-spacing:.065em}
+h1,h2,p{margin:0}
+h1{font-size:clamp(38px,6.8vw,92px);letter-spacing:-.065em;line-height:1.04;margin:56px 0 15px}
+h2{font-size:26px;letter-spacing:-.045em}
+p,footer,th,output{color:#535353}
+section{margin-top:42px}
+button,input,textarea,select{background:white;border:1px solid #999;color:#111;border-radius:4px;padding:10px}
+button,select{cursor:pointer}
+button{color:white;background:#151515;padding:11px 22px;border-color:#151515}
+button:hover{background:#444}
+button:disabled,textarea:disabled,input:disabled{opacity:.55;cursor:default}
+.scroll{overflow:auto;margin:18px 0 12px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap}
+th,td{text-align:right;border-bottom:1px solid #d1d1cf;padding:16px 10px}
+th{font-weight:500;border-top:1px solid #111}
+:is(td,th):first-child{text-align:left;padding-left:0}
+:is(td,th):last-child{padding-right:0}
+td:first-child{font-weight:600}
+td:nth-child(2){width:44%}
+.speed{display:flex;align-items:center;gap:16px}
+.track{height:11px;flex:1;background:#ddd;min-width:50px}
+.bar{height:100%;background:#151515}
+.value{min-width:7ch}
+.note{font-size:14px;max-width:80ch}
+form{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;border:1px solid #bbb;background:white}
+article{min-width:0;padding:24px;display:flex;flex-direction:column;gap:16px}
+article+article{background:#eaeae7}
+textarea,pre{font:16px/1.5 system-ui,sans-serif;width:100%;min-height:110px;margin:0;resize:vertical;flex:1}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow:auto}
+input{width:76px}
+footer{border-top:1px solid #111;padding-top:16px;margin-top:56px}
+body{background:#fafafa;max-width:1220px}
+header{height:68px}
+header strong{display:flex;align-items:center;gap:12px}
+.mark{width:26px;height:24px;transform:skew(-16deg);background:repeating-linear-gradient(90deg,#111 0 4px,transparent 4px 7px)}
+h1{font-size:clamp(38px,5vw,68px);margin:38px 0 10px}
+h2{display:flex;align-items:center;gap:14px}
+h2:before{content:counter(section,decimal-leading-zero);font:13px monospace;padding:4px 7px;background:#151515;color:white;letter-spacing:0;border-radius:3px}
+section{counter-increment:section;margin-top:38px}
+section+section{padding-top:28px;border-top:1px solid #222}
+select{min-width:215px;font-weight:600}
+.note{max-width:100%;line-height:1.55}
+#summary{font-size:16px;margin:17px 0 6px;font-weight:600;color:#111}
+#note{max-width:104ch}
+#rows td:nth-child(2){width:50%}
+.track{background:#e5e5e5;height:14px}
+.bar{background:#777;transform-origin:left}
+.best .bar{background:#111}
+.best .value{font-weight:700}
+@media(prefers-reduced-motion:no-preference){.bar{animation:grow .35s ease-out}}
+@keyframes grow{from{transform:scaleX(0)}}
+#scores{display:grid;grid-template-columns:repeat(4,1fr);margin:20px 0 12px;border:1px solid #ccc;background:white}
+.score{padding:18px}
+.score+.score{border-left:1px solid #ccc}
+.score b{display:block;font-size:21px;letter-spacing:-.04em}
+.score span{display:flex;justify-content:space-between;font-size:14px;gap:6px;margin:14px 0 5px}
+.score em{font:14px monospace;font-style:normal}
+.ticks{height:12px;background:linear-gradient(to right,#111 var(--fill),#e5e5e5 var(--fill));mask:repeating-linear-gradient(90deg,#000 0 calc(6.25% - 2px),transparent calc(6.25% - 2px) 6.25%)}
+.ticks:last-child{opacity:.63}
+#mode{overflow-wrap:anywhere}
+@media(max-width:880px){
+#scores{grid-template-columns:repeat(2,1fr)}
+.score:nth-child(odd){border-left:0}
+.score:nth-child(n+3){border-top:1px solid #ccc}
+#rows td:nth-child(2){width:40%}
+}
+@media(max-width:720px){
+form{grid-template-columns:1fr}article{padding:16px}
+header{height:62px}header strong{font-size:17px}
+small{font-size:11px}h2{font-size:23px}
+#category{width:100%;margin-top:5px}
+#recorded label{width:100%;font-size:14px}
+.score{padding:12px}.score span,.score em{font-size:12px}
+th,td{font-size:12px;padding:12px 4px;white-space:normal}
+td:first-child{width:32%;overflow-wrap:anywhere}
+#rows td:nth-child(2){width:36%}
+.speed{display:block}.track{min-width:0;height:7px;margin:4px 0}
+th{font-size:10px;letter-spacing:0}
+#summary{font-size:15px}
+}
+@media(max-width:380px){.score span{display:grid}header small{font-size:9px}.mark{width:18px}header strong{gap:7px}}
+</style>
+<header><strong><span class="mark"></span>X288 / v2.0.0</strong><small>Qwen3 · RTX 4070 Ti</small></header>
+<main>
+<h1>Local inference</h1>
+<p id="device"></p>
+<section id="recorded">
+<div><h2>Recorded results</h2><label>Category &nbsp;<select id="category"></select></label></div>
+<div class="scroll"><table aria-label="Recorded measurements">
+<thead><tr><th>Method</th><th id="metric">Tokens/s ↑</th><th id="comparison">Relative speed</th><th id="fidelity">Matches</th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+<p id="summary" aria-live="polite"></p>
+<p class="note" id="note"></p>
+</section>
+<section id="lookup" hidden>
+<div><h2>Lookup accuracy</h2><small>16 questions per model</small></div>
+<div id="scores"></div>
+<p class="note">Each bar counts correct answers out of 16. The 8B model alone uses W4. These scores measure a separate lookup task. Matching a reference sequence in the table above does not establish answer quality.</p>
+</section>
+<section>
+<div><h2>Try a prompt</h2><small id="mode"></small></div>
+<form id="chat">
+<article>
+<label for="prompt">User message</label>
+<textarea id="prompt" required maxlength="16000">Why does a metal spoon feel colder than wood?</textarea>
+<div class="controls"><label>Token limit &nbsp;<input id="limit" type="number" min="1" max="256" value="64" required></label>
+<button id="run" type="submit">Generate →</button></div>
+</article>
+<article><span>Assistant</span><pre id="answer" aria-live="polite"></pre><output id="usage"></output></article>
+</form>
+</section>
+</main>
+<footer><span>X288 / v2.0.0</span><span>Greedy decoding · Single request</span></footer>
+<script type="application/json" id="evidence">{"device":"Measured on one NVIDIA GeForce RTX 4070 Ti with Qwen3-0.6B.","categories":[{"name":"All \u00b7 chat","note":"Stop-aware decode, up to 48 IDs. All methods use the same end markers. Matches compare the entire sequence with scalar W12. The model gave the exact required integer on 0 of 140 scored requests. Choose the energy study to see the independent GPU measurement.","methods":[{"name":"W12 scalar","tps":390.771001353617,"cases":240,"matches":240,"joules":null},{"name":"W12 v1","tps":490.57357413222627,"cases":240,"matches":240,"joules":null},{"name":"W12 adaptive","tps":482.03196088463136,"cases":240,"matches":240,"joules":null}]},{"name":"Coding \u00b7 chat","note":"Stop-aware decode, up to 48 IDs. All methods use the same end markers. Matches compare the entire sequence with scalar W12. The model gave the exact required integer on 0 of 60 scored requests. Choose the energy study to see the independent GPU measurement.","methods":[{"name":"W12 scalar","tps":392.0438591967511,"cases":80,"matches":80,"joules":null},{"name":"W12 v1","tps":575.1229573219102,"cases":80,"matches":80,"joules":null},{"name":"W12 adaptive","tps":555.8237026464132,"cases":80,"matches":80,"joules":null}]},{"name":"Math \u00b7 chat","note":"Stop-aware decode, up to 48 IDs. All methods use the same end markers. Matches compare the entire sequence with scalar W12. The model gave the exact required integer on 0 of 80 scored requests. Choose the energy study to see the independent GPU measurement.","methods":[{"name":"W12 scalar","tps":393.31207132906883,"cases":80,"matches":80,"joules":null},{"name":"W12 v1","tps":480.0795522461448,"cases":80,"matches":80,"joules":null},{"name":"W12 adaptive","tps":469.5798258415848,"cases":80,"matches":80,"joules":null}]},{"name":"Conversation \u00b7 chat","note":"Stop-aware decode, up to 48 IDs. All methods use the same end markers. Matches compare the entire sequence with scalar W12. Choose the energy study to see the independent GPU measurement.","methods":[{"name":"W12 scalar","tps":386.34818127777106,"cases":80,"matches":80,"joules":null},{"name":"W12 v1","tps":427.7158126603128,"cases":80,"matches":80,"joules":null},{"name":"W12 adaptive","tps":428.5832179280224,"cases":80,"matches":80,"joules":null}]},{"name":"Engine comparison","methods":[{"name":"X288 W12 v1","tps":444.79482332958116,"matches":12,"cases":12,"joules":null},{"name":"llama.cpp Q8_0","tps":263.0795586155301,"matches":7,"cases":12,"joules":null},{"name":"ExLlamaV3 FP16","tps":99.36016709896101,"matches":11,"cases":12,"joules":null}],"note":"Request throughput includes prompt processing. Matches use the independent 0.6B CPU output for 12 fixed prompts. llama.cpp includes local HTTP. Precision and runtime costs differ."},{"name":"GPU energy study","methods":[{"name":"W12 scalar","tps":null,"matches":null,"cases":0,"joules":0.49611458333333336},{"name":"W12 v1","tps":null,"matches":null,"cases":0,"joules":0.39775781250000003},{"name":"W12 adaptive","tps":null,"matches":null,"cases":0,"joules":0.42524218750000004}],"note":"Separate sample of 12 fixed passages, 384 output tokens per window. Median of three GPU energy windows per method. No whole-system power measurement."}],"lookup":{"0.6B":{"exact":1,"short":0,"long":1,"restricted":4},"1.7B":{"exact":13,"short":7,"long":6,"restricted":15},"4B":{"exact":15,"short":8,"long":7,"restricted":15},"8B":{"exact":16,"short":8,"long":8,"restricted":16}}}</script>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const evidence = JSON.parse(byId("evidence").textContent);
+const categories = evidence.categories || [];
+const category = byId("category");
+byId("device").textContent = evidence.device || "No device data recorded.";
+categories.forEach((c,i) => category.add(new Option(c.name,i)));
+category.disabled = !categories.length;
+const fmt = (n,d) => Number.isFinite(n) ? n.toFixed(d) : "—";
+function render(){
+  const rows = byId("rows");
+  rows.replaceChildren();
+  const methods = categories[category.selectedIndex]?.methods || [];
+  byId("note").textContent = categories[category.selectedIndex]?.note || "No details available.";
+  const energy = methods.some(m => Number.isFinite(m.joules)) && !methods.some(m => Number.isFinite(m.tps));
+  const field = energy ? "joules" : "tps";
+  const values = methods.map(m => m[field]).filter(Number.isFinite);
+  const peak = Math.max(0,...values);
+  const best = energy ? Math.min(...values) : peak;
+  const baseline = methods[0]?.[field];
+  byId("metric").textContent = energy ? "GPU J/token ↓" : "Tokens/s ↑";
+  byId("comparison").textContent = energy ? "Relative energy" : "Relative speed";
+  byId("fidelity").hidden = energy;
+  byId("summary").textContent = values.length ?
+    (energy ? "Lower energy per output token is better." : "Higher throughput is better.") +
+    " Ratios use " + methods[0].name + " as the baseline." : "";
+  if(!methods.length){
+    const empty = rows.insertRow().insertCell();
+    empty.colSpan = 4;
+    empty.textContent = "No recorded results for this selection.";
+  }
+  for(const m of methods){
+    const row = rows.insertRow();
+    if(m[field] === best) row.className = "best";
+    row.insertCell().textContent = m.name;
+    const speed = document.createElement("div");
+    speed.className = "speed";
+    const track = document.createElement("div");
+    track.className = "track";
+    const bar = document.createElement("div");
+    bar.className = "bar";
+    bar.style.width = (peak ? 100 * (m[field] || 0) / peak : 0) + "%";
+    track.append(bar);
+    const value = document.createElement("span");
+    value.className = "value";
+    value.textContent = fmt(m[field],energy ? 4 : 2);
+    speed.append(track,value);
+    row.insertCell().append(speed);
+    row.insertCell().textContent = baseline > 0 && Number.isFinite(m[field]) ? fmt(m[field]/baseline,3) + "×" : "—";
+    if(!energy) row.insertCell().textContent = Number.isInteger(m.matches) && m.cases > 0 ? m.matches + " / " + m.cases : "—";
+  }
+}
+for(const [size,results] of Object.entries(evidence.lookup || {})){
+  byId("lookup").hidden = false;
+  const card = document.createElement("div");
+  card.className = "score";
+  const title = document.createElement("b");
+  title.textContent = size + (size === "8B" ? " · W4" : "");
+  card.append(title);
+  for(const key of ["exact","restricted"]){
+    const label = document.createElement("span");
+    label.textContent = key === "exact" ? "Exact" : "Restricted";
+    const count = document.createElement("em");
+    count.textContent = results[key] + " / 16";
+    label.append(count);
+    const ticks = document.createElement("div");
+    ticks.className = "ticks";
+    ticks.style.setProperty("--fill",100 * results[key]/16 + "%");
+    card.append(label,ticks);
+  }
+  byId("scores").append(card);
+}
+category.onchange = render;
+render();
+let liveModel = "";
+const live = location.protocol === "http:" && ["localhost","127.0.0.1"].includes(location.hostname);
+const run = byId("run"), answer = byId("answer"), usage = byId("usage");
+byId("mode").textContent = live ? "Local API · Single turn" : "Offline preview";
+answer.textContent = live ? "Your response will appear here." : "Start serve.py and open the local address it prints to generate a response.";
+for(const id of ["run","prompt","limit"]) byId(id).disabled = !live;
+byId("chat").onsubmit = async event => {
+  event.preventDefault();
+  if(!live || run.disabled) return;
+  run.disabled = true;
+  answer.textContent = "Generating…";
+  usage.textContent = "";
+  const start = performance.now();
+  try{
+    if(!liveModel){
+      const models = await fetch("/v1/models", {redirect:"error"});
+      if(!models.ok) throw new Error("Local model list unavailable.");
+      liveModel = (await models.json()).data[0].id;
+      byId("mode").textContent = liveModel;
+    }
+    const response = await fetch("/v1/chat/completions", {
+      method:"POST", headers:{"Content-Type":"application/json"}, redirect:"error",
+      body: JSON.stringify({model:liveModel,temperature:0,
+        messages:[{role:"user",content:byId("prompt").value}],max_completion_tokens:Number(byId("limit").value)})
+    });
+    const data = await response.json();
+    if(!response.ok) throw new Error(data.error?.message || "Request failed.");
+    const choice = data.choices[0];
+    answer.textContent = choice.message.content || "(No visible text)";
+    usage.textContent = data.usage.prompt_tokens + " prompt · " + data.usage.completion_tokens +
+      " generated · " + choice.finish_reason + " · " + fmt((performance.now()-start)/1000,2) + " s round trip";
+  }catch(error){
+    answer.textContent = error.message;
+  }finally{
+    run.disabled = false;
+  }
+};
+</script>
+</html>

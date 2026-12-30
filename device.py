@@ -174,7 +174,9 @@ class GPU:
             Path(__file__).with_name(f).read_bytes()
             for f in ("decode.cu", "resident.cu", "reuse.cu")
         )
-        ptx, compiler = compile_cuda(code, cc)
+        from shape import CUDA_DEFINES
+
+        ptx, compiler = compile_cuda(CUDA_DEFINES + code, cc)
         self.info = dict(
             device=name.value.decode(),
             capability=cc,

@@ -1,0 +1,21 @@
+# Release history
+
+## v2.0.0 · 30 December 2026
+
+This release replaces the single-checkpoint software study with a four-profile CUDA implementation and a local inference demonstration.
+
+- The GPU kernels now handle different residual widths, feed-forward widths and grouped-query attention shapes. The 8B profile also supports an untied output head.
+- Chat decoding stops at the first end marker even if later positions in a proposed block could have been accepted. The API defaults to the v1 controller because it won on the main workload.
+- Two adaptive experiments, a 240-request study, 160 additional numeric variations, matched retrieval cases, energy windows and two external engine baselines are included. [Read the methods and limitations](docs/METHODS.md).
+- [The interactive dashboard](dashboard.html) works offline. The optional [local API](docs/API.md) serves one W12 model at a time.
+- The [hardware study](hardware/README.md) retains the source schematics, PCB, RTL and simulation inputs. It has no production approval.
+
+### Where the previous files went
+
+The [complete v1.0.0 ZIP](https://github.com/LuxuriantTech/X288/releases/download/v2.0.0/X288-v1.0.0-Archive.zip) keeps all 183 original files together. Its SHA-256 is `f22722d8b9297cdfcf0f7adc0cf72f9645d8f704d615279492150c4ea2ebac4f`. It is byte-identical to the earlier distribution. Extract it separately to reproduce the historical benchmark with its own scripts, dependencies and checksums.
+
+The previous report generator, legacy command-line experiments, independent oracle, raw v1 timing logs and superseded tests are available there. The current branch retains the CPU controls, compact timing extracts and hardware inputs needed by v2. The source history remains reachable at [the original tag](https://github.com/LuxuriantTech/X288/tree/v1.0.0).
+
+## v1.0.0 · 30 December 2026
+
+[Original 0.6B release](https://github.com/LuxuriantTech/X288/releases/tag/v1.0.0) with the fixed-length CUDA verifier, CPU reference, hardware studies and earlier downloadable experiments.

@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import time
 from engine import Engine, require
-from model import qwen
+from model.profiles import load
 from native import Libraries
 from device import GPU
 from study import make_route, SPECS
@@ -33,8 +33,13 @@ def single(model, prompt, method, count, raw=False):
     require(
         0 < n <= 16384 and 1 <= count <= 512, "Use 1..16384 prefix tokens and 1..512 new tokens"
     )
-    wide = method in ("v1", "w4reuse")
-    r = make_route({"v1": "w12kv8", "w4reuse": "w4kv6"}.get(method, method), n)
+    wide = method in ("v1", "v2", "w4reuse", "w4adaptive")
+    r = make_route(
+        {"v1": "w12kv8", "v2": "w12kv8", "w4reuse": "w4kv6", "w4adaptive": "w4kv6"}.get(
+            method, method
+        ),
+        n,
+    )
     if r.kv != "cudnn" and n < r.splits:
         require(
             n >= 4,
@@ -53,7 +58,9 @@ def single(model, prompt, method, count, raw=False):
             from wide import Program
 
             with Program(e, r, n, (2, 4, 8)) as op:
-                result = op.execute([tokens], count, "auto")
+                result = op.execute(
+                    [tokens], count, "adaptive" if method in ("v2", "w4adaptive") else "auto"
+                )
                 ids = result["ids"][0]
                 answer = clipped(ids)
                 return dict(
@@ -96,11 +103,13 @@ def main():
     parser.add_argument("--model-dir", type=Path, required=True)
     parser.add_argument("--prompt", required=True)
     parser.add_argument("--tokens", type=int, default=64)
-    parser.add_argument("--route", choices=("v1", "w4reuse") + tuple(SPECS), default="v1")
+    parser.add_argument(
+        "--route", choices=("v1", "v2", "w4reuse", "w4adaptive") + tuple(SPECS), default="v2"
+    )
     parser.add_argument("--raw", action="store_true", help="Pass raw text without the chat format")
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
-    result = single(qwen.load(args.model_dir), args.prompt, args.route, args.tokens, args.raw)
+    result = single(load(args.model_dir), args.prompt, args.route, args.tokens, args.raw)
     print(result["text"])
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)

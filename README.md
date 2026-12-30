@@ -1,68 +1,79 @@
-# Ardoise X288
+# Ardoise X288 · v2.0.0
 
-**Faster greedy decoding with 12-bit weights on a single NVIDIA GPU**
+**An experimental CUDA decoder for Qwen3, with measured results from 0.6B through 8B.**
 
-[Engineering report · 11 pages](docs/X288-v1.0-EN.pdf) · [Run the experiments](REPRODUCE.md) · [Raw measurements](results/summary.json) · [Hardware studies](hardware/README.md) · [Versioned downloads](https://github.com/LuxuriantTech/X288/releases/tag/v1.0.0)
+[Engineering report](docs/X288-v2.0.0-EN.pdf) · [Interactive demo download](https://github.com/LuxuriantTech/X288/releases/download/v2.0.0/X288-v2.0.0-Demo.html) · [Reproduce the measurements](REPRODUCE.md) · [Local API](docs/API.md) · [Hardware studies](hardware/README.md)
 
-X288 v1.0 runs all 28 layers of Qwen3-0.6B on one GeForce RTX 4070 Ti. The decoder looks for a recent sequence in the prompt or generated text, proposes what followed it and checks several positions in one pass over the weights. At the first wrong guess it emits the model’s own prediction and discards the rest.
+X288 checks several possible next tokens in one pass over the weights. A repeated phrase in the visible history supplies a candidate sequence. The model accepts it only up to the first wrong guess, emits its own prediction there and discards later guesses. The software runs on an NVIDIA GPU. The separate circuit and board studies have no role in the performance numbers.
 
-On 12 new passages, this improved 12-bit decoding by **47.3%** while reproducing all 384 greedy tokens from an independent FP32 CPU run. It came within **13.5%** of ordinary four-bit speed. The result depends on how much the model repeats.
+## What changed in v2.0.0
 
-![The X288 verification path from prior tokens through a causal check to the accepted output](docs/verification.svg)
+The engine now supports four Qwen3 shapes, sharded checkpoints, independent input and output weights, two new width controllers and generation that stops at the first chat end marker. The release includes 240 chat requests, two sets of 80 numerical follow-ups, 16 retrieval questions per model and independent runs of llama.cpp and ExLlamaV3. Everything was measured on **one GeForce RTX 4070 Ti**. No vendor endorsed these results.
 
-## What the tests showed
+### The original controller still wins on the chat mix
 
-| Path | New passages, tokens/s | Repeated 1,024-token input, tokens/s | Whole streams matching CPU |
-|---|---:|---:|---:|
-| W12 | 323.5 | 305.1 | 12 / 12 |
-| **W12 with verification** | **476.4** | **778.0** | **12 / 12** |
-| W4 | 550.7 | 509.2 | 0 / 12 |
-| W4 with verification | 794.2 | 1,318.6 | 0 / 12 |
+| W12 policy on Qwen3-0.6B | Decode tokens/s | Median request | 95th percentile | Whole outputs matching scalar |
+|---|---:|---:|---:|---:|
+| One token at a time | 390.8 | 121.7 ms | 140.0 ms | 240/240 |
+| **v1 width rule, default** | **490.6** | **98.4 ms** | **121.7 ms** | **240/240** |
+| Adaptive width | 482.0 | 101.4 ms | 122.0 ms | 240/240 |
 
-These are single-stream decode rates after prompt processing. The first column divides 372 decoded tokens by the combined median decode time of the 12 passages. Complete-answer comparisons include the first token. The repeated prompt is a separate workload. It deliberately exposes how much prompt reuse can help.
+The default improves pooled decode throughput by **25.5%** over the scalar path. The adaptive controller is available for experiments. It lost to the default by 1.7% across this workload. Each method produced the same 10,924 output IDs. Only 22 requests reached an end marker before or at the 48-token cap. The timings exclude tokenization and HTTP.
 
-- **Speed.** Verified W12 beat ordinary W4 on 5 of 12 new passages and all four repeated prompts. Applying the same verification technique to W4 also accelerated that path. The fastest format changed the model’s responses.
-- **Fidelity.** At widths 2, 4 and 8, each set of 29,171,712 fixed-input logit values matched the corresponding scalar GPU format bit for bit. W12 matched 192 of 192 CPU top choices. W4 matched 141.
-- **Task accuracy.** The model returned the exact requested crate label on just 1 of 16 questions in every GPU mode and in CPU Transformers. Matching the reference can reproduce its mistakes. [Inspect every answer](results/lookup.json).
-- **Energy.** At 1,024 repeated input tokens, W12 verification reduced GPU energy from 0.646 to 0.404 J per output token. Window-average power rose from 178.6 to 229.6 W. These short measurements exclude the rest of the machine.
-- **Concurrent requests.** Eight independent streams achieved 2,125.1 W12 tokens/s in aggregate, or 265.6 per stream. This separate experiment runs without prompt lookup. [Batch evidence](results/batch.json)
+**Where the savings come from.** On the original 12 passages, *Number words*, *Paper folding* and *Lease queue* supplied 55.22% of saved decode time. On 240 new requests the top quarter supplied 51.29% of v1 savings. Removing those 60 cases leaves a 1.156× speedup. [Inspect the paired times](results/summary.json).
 
-## Audit the result in seconds
+### Scaling helps retrieval
 
-From the repository root, use Python 3.12 or later. These two commands need no GPU, packages, model download or network connection.
+| Qwen3 | Weights | v1 decode tokens/s on 12 fixed passages | Exact crate labels | Letter choices restricted to A–H |
+|---|---|---:|---:|---:|
+| 0.6B | W12 | 493.1 | 1/16 | 4/16 |
+| 1.7B | W12 | 180.3 | 13/16 | 15/16 |
+| 4B | W12 | 78.1 | 15/16 | 15/16 |
+| 8B | W4 | 98.7 | 16/16 | 16/16 |
+
+The speed and retrieval columns use separate tasks. The 8B run changes model size and precision together. It has one timing trial per passage and method. The remaining profiles have two or three. A perfect result on 16 questions is a narrow observation.
+
+**Fidelity and answer quality are separate checks.** The 0.6B model gave zero exact integer-only responses on the 140 scored chat prompts within 48 tokens, often starting an explanation. The other 100 prompts have no correctness score. On 80 new variants, a system instruction with three examples raised 4B exact answers from 0 to 36 within 16 tokens. [See the protocol](docs/METHODS.md) for the failed constraints and the limits of these tests.
+
+### Same GPU, different runtimes
+
+| 0.6B / 256 input IDs / 32 generated IDs | Request tokens/s | Whole CPU reference matches |
+|---|---:|---:|
+| X288 W12 with v1 verification | 444.8 | 12/12 |
+| llama.cpp b13368, Q8_0 | 263.1 | 7/12 |
+| ExLlamaV3 1.7.6, FP16 | 99.4 | 11/12 |
+
+These are measured configurations with different precisions and timing boundaries. The llama.cpp result includes local HTTP. Its internal timers yield 368.7 tokens/s. ExLlamaV3 uses a Python generation loop. All three include processing the prompt. No claim follows about which engine is fastest in general. [llama.cpp samples](peers/llama.json) · [ExLlamaV3 samples](peers/exllama/results.json)
+
+## Run the checks
+
+From the repository root, CPython 3.12 or newer can check the recorded evidence without a GPU, network or third-party packages.
 
 ~~~sh
 python -B -S audit.py --manifest
-python -B -S test_x288.py
+python -B -S -m unittest -v test_serve test_evidence test_probes
+python -B -S peers/exllama/verify.py
 ~~~
 
-For inference, follow the [isolated setup](REPRODUCE.md) and set the local checkpoint path. The tested platform is Windows x64, CPython 3.14.11 and NVIDIA driver 621.47.
+Open [dashboard.html](dashboard.html) locally to compare measured results offline. After setting up the [isolated GPU environment](REPRODUCE.md), run the local demo with the 0.6B model.
 
 ~~~powershell
-python -B -S generate.py --model-dir $model --route v1 --tokens 24 --prompt "What is the capital of Belgium? Reply with just the name of the city."
+$env:X288_SIZE = '0.6B'
+& $py serve.py --model-dir "$weights\0.6B" --port 8288
 ~~~
 
-The measured example returned **Brussels**. Use **w12kv8** for the scalar W12 control. The default **v1** path uses a bounded split-plane 12-bit encoding for matrices, FP16 keys and eight-bit values. The **w4kv6** and **w4reuse** paths use grouped four-bit weights, an eight-bit embedding and vocabulary head, eight-bit keys and six-bit values. They require at least 128 input tokens.
+Open the address printed by the server. It binds to 127.0.0.1 and implements a [greedy, non-streaming subset of the OpenAI chat format](docs/API.md). It serves one local W12 model at a time. Stop it with Ctrl+C. The source archive includes no weights or proprietary runtime binaries.
 
-## What this project is
+## Repository map
 
-The measurement target is a real NVIDIA GPU. X288 is the name of the inference implementation and an experimental accelerator design. CUDA kernels, cuBLAS and cuDNN execute the model. The digital design is tested separately in simulation. No manufactured X288 chip exists.
-
-The [independent B200 study](https://github.com/emmanuelalo52/Qwen3-0.6B-megakernel-on-Blackwell/blob/main/megakernel_dynamic/README.md) reports 825 microseconds per normalized step on a short request. Verified W12 took 2,361 microseconds on the same prompt and length convention here. Differences in hardware, precision and implementation prevent a controlled comparison. No matching Vera Rubin run or MLPerf 405B result is available.
-
-> **Hardware warning.** The [P06 KiCad project](hardware/p06/README.md) is a preliminary design. Do not manufacture, connect or energize the board. The connector, package, input protection, component clearance, cooling and PCIe channel still require qualification.
-
-## Explore the implementation
-
-| Area | Entry points |
+| Area | Start here |
 |---|---|
-| GPU execution | [Model engine](engine.py), [wide verifier](wide.py), [CUDA verification kernels](reuse.cu), [attention](decode.cu) |
-| Measured results | [Primary campaign](experiment.py), [per-request data](results/run-10101.json), [summary](results/summary.json) |
-| Reference and validation | [Frozen prompts](holdout/README.md), [fixed-input oracle](oracle/README.md), [trace reconstruction](replay.py) |
-| Hardware | [Commit controller](rtl/x288_commit.sv), [12-bit reader](rtl/x288_w12.sv), [exploratory blocks](hardware/blocks/README.md), [schematics](hardware/p06/X288-Engineering-Reference-EN.pdf) |
-| Development | [Architecture and limits](docs/ARCHITECTURE.md), [reproduction guide](REPRODUCE.md), [contribution guide](CONTRIBUTING.md) |
+| GPU engine | [Shape profiles](shape.py), [weight loader](model/profiles.py), [execution](engine.py), [CUDA kernels](reuse.cu) |
+| Policy and experiments | [Controllers](adaptive.py), [chat stop rule](live.py), [workloads](workloads.py), [recorded evidence](results/summary.json) |
+| Hardware | [SystemVerilog and KiCad index](hardware/README.md), [simulation inputs](rtl/), [P06 engineering reference](hardware/p06/X288-Engineering-Reference-EN.pdf) |
+| Earlier work | [Complete v1.0.0 archive, including retired files](https://github.com/LuxuriantTech/X288/releases/download/v2.0.0/X288-v1.0.0-Archive.zip), [original release](https://github.com/LuxuriantTech/X288/releases/tag/v1.0.0) |
+| Contributing | [Evidence requirements](CONTRIBUTING.md), [release notes](CHANGELOG.md) |
 
-## License and attribution
+> **Hardware warning.** The v1 logic was simulated separately. The P06 board remains unqualified. Do not fabricate, connect or energize it. There is no physical X288 processor, comparable Blackwell or Vera Rubin system test, MLPerf 405B result, measured rack budget or validated procurement saving.
 
-The original software and SystemVerilog RTL are available under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for scope, separate materials and acknowledgments. The design builds on [prompt lookup decoding](https://github.com/apoorvumang/prompt-lookup-decoding) and [speculative inference research](https://proceedings.mlr.press/v202/leviathan23a.html). This is an independent project. NVIDIA and the model authors have not endorsed the results.
-
+The original software and SystemVerilog RTL use [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for scope and exclusions. See the [method notes](docs/METHODS.md) for model and algorithm attribution.

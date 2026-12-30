@@ -5,7 +5,8 @@ from dataclasses import dataclass
 import numpy as np
 from native import at
 from policy import FORMATS, WIDTHS, persistent_bytes
-from model.qwen import VOCAB, LAYERS
+from model.qwen import VOCAB
+from shape import D, FF, HEADS, Q, LAYERS, PAIR, S, validate
 
 
 def require(ok, message):
@@ -87,7 +88,9 @@ class Weights:
                 return Weight(gpu.upload(a), gpu.upload(s), m, k, 4 if four else 1)
             return Weight(gpu.upload(matrix.astype("<f2")), Ptr(), m, k, False)
 
-        self.head = weight(model.embedding)
+        validate(model.config)
+        self.embedding = weight(model.embedding)
+        self.head = self.embedding if S.tied else weight(model.output)
         self.norm = gpu.upload(model.norm)
         self.layers = []
         for r in model.layers:
@@ -156,18 +159,18 @@ class Engine:
         self.pred = g.alloc(lanes * 4)
         self.results = g.alloc((cap + 1) * streams * 4)
         self.ctl = g.alloc((cap + 17) * 4)
-        self.res = g.alloc(cap * 1024 * 4)
-        self.u = g.alloc(cap * 1024 * 2)
-        self.temp = g.alloc(cap * 6144 * 2)
-        self.ff = g.alloc(cap * 3072 * 2)
-        self.q = g.alloc(cap * 2048 * 2)
-        self.ctx = g.alloc(cap * 2048 * 2)
+        self.res = g.alloc(cap * D * 4)
+        self.u = g.alloc(cap * D * 2)
+        self.temp = g.alloc(cap * PAIR * 2)
+        self.ff = g.alloc(cap * FF * 2)
+        self.q = g.alloc(cap * Q * 2)
+        self.ctx = g.alloc(cap * Q * 2)
         self.k = g.alloc(cap * 1024 * 2)
         self.v = g.alloc(cap * 1024 * 2)
         self.pairs = g.alloc(cap * 2048 * 2)
-        self.restored = g.alloc(6144 * 1024 * 2) if any(self.weights) else Ptr()
-        self.splits = g.alloc(lanes * 16 * 128 * 512)
-        self.meta = g.alloc(lanes * 16 * 128 * 8)
+        self.restored = g.alloc(PAIR * D * 2) if any(self.weights) else Ptr()
+        self.splits = g.alloc(lanes * HEADS * 128 * 512)
+        self.meta = g.alloc(lanes * HEADS * 128 * 8)
         self.logits = g.alloc(lanes * VOCAB * 4)
         self.maxima = g.alloc(lanes * 256 * 8)
         self.rope = g.alloc(cap * 64 * 8)
@@ -179,7 +182,7 @@ class Engine:
         self.allocated = sum(g.sizes.values())
         g.sync()
 
-    def init(self, prefix, targets=(), goal=0):
+    def init(self, prefix, targets=(), goal=0, stop=False):
         n = len(prefix)
         require(
             0 < n <= self.cap and n + max(0, len(targets) - 1) <= self.cap,
@@ -195,6 +198,7 @@ class Engine:
         data[4] = n
         data[5] = goal
         data[8] = 1
+        data[11] = int(stop)
         data[16 : 16 + len(tokens)] = tokens
         self.gpu.write(self.ctl, data)
 
@@ -215,7 +219,7 @@ class Engine:
             self.decoder = op
             # Calibration is independent of request data. Use the same mid-length for all routes.
             self.init([1] * (self.cap // 2))
-            for p, size in [(self.q, 4096), (self.k, self.cap * 2048), (self.v, self.cap * 2048)]:
+            for p, size in [(self.q, 2 * Q), (self.k, self.cap * 2048), (self.v, self.cap * 2048)]:
                 self.gpu.call("cuMemsetD8Async", p, 0, size, self.gpu.stream)
             op.tune(self.q, self.k, self.v, self.ctx, self.ctl, self.workspace)
         else:
@@ -243,7 +247,7 @@ class Engine:
         else:
             data = wt.w
             if wt.q:
-                require(m * k <= 6144 * 1024, "Unexpected unpack size")
+                require(m * k <= PAIR * D, "Unexpected unpack size")
                 data = self.restored
                 ops.append(
                     g.launch(
@@ -277,15 +281,15 @@ class Engine:
             "residual_norm",
             s,
             256,
-            w.head.w,
+            w.embedding.w,
             self.res,
             self.u,
             w.layers[0]["norm"],
             ctrl,
-            {0: 1, 1: 2, 12: 3}[w.head.q],
+            {0: 1, 1: 2, 12: 3}[w.embedding.q],
             int(step),
             0,
-            w.head.s,
+            w.embedding.s,
         )
         for i, r in enumerate(w.layers):
             vec = route.projection if step else 0
@@ -294,7 +298,7 @@ class Engine:
             k, v = (cache, at(cache, self.cap * 2048)) if native else (self.k, self.v)
             run(
                 "head_norm_rope",
-                24 * s,
+                (HEADS + 8) * s,
                 128,
                 self.temp,
                 self.q,
@@ -330,7 +334,7 @@ class Engine:
                 if step:
                     run(
                         f"active_{layout}_{route.shared}",
-                        4 * route.splits // route.shared,
+                        HEADS * route.splits // (4 * route.shared),
                         128,
                         self.q,
                         cache,
@@ -341,7 +345,7 @@ class Engine:
                         route.splits,
                         gain,
                     )
-                    run("half_merge", 16, 256, self.splits, self.meta, self.ctx, route.splits)
+                    run("half_merge", HEADS, 256, self.splits, self.meta, self.ctx, route.splits)
             self.linear(ops, r["attn"], self.ctx, self.temp, s, vec, route.threads)
             run(
                 "residual_norm",
@@ -358,7 +362,7 @@ class Engine:
                 Ptr(),
             )
             self.linear(ops, r["pair"], self.u, self.temp, s, vec, route.threads)
-            run("activate", 12 * s, 256, self.temp, self.ff, s)
+            run("activate", FF // 256 * s, 256, self.temp, self.ff, s)
             self.linear(ops, r["down"], self.ff, self.temp, s, vec, route.threads)
             last = i == LAYERS - 1
             gain = w.norm if last else w.layers[i + 1]["norm"]

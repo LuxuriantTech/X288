@@ -1,115 +1,113 @@
-# Reproduce the X288 v1.0 results
+# Reproduce X288 v2.0.0
 
-Start from the repository root. The release includes the raw results and reference records. All downloads, compilations and long GPU runs are optional. Keep new results in a sibling directory so the original release stays intact.
+## Verify the published evidence offline
 
-## 1. Audit without a GPU
+Start in the original release root in PowerShell 7.4 or newer with 64-bit CPython 3.14.11 on PATH. Use a fresh extraction with the original line endings. These checks use the standard library only. They validate saved evidence without running inference.
 
-Use CPython 3.12 or later. These commands need only the standard library.
-
-~~~sh
+```powershell
+$ErrorActionPreference = 'Stop'
+$PSNativeCommandUseErrorActionPreference = $true
 python -B -S audit.py --manifest
-python -B -S test_x288.py
-~~~
+python -B -S -m unittest -v test_serve test_evidence test_probes
+python -B -S peers/exllama/verify.py
+```
 
-The release check compares SHA-256 digests and file membership, reconstructs the suffix search and commit decisions, checks per-request ID hashes, verifies the CPU reference hashes, recomputes median times and rates and compares them with [the published summary](results/summary.json). The negative tests exercise altered timing, shapes, controls and outputs. A consistent record is evidence about the files. A numerical rerun is a separate check.
+## Prepare an isolated run
 
-The outer ZIP hash is on the [release page](https://github.com/LuxuriantTech/X288/releases/tag/v1.0.0). Use **Get-FileHash -Algorithm SHA256** in PowerShell to check the downloaded project ZIP against that list. GitHub also creates automatic source archives with different ZIP bytes.
+Keep the original tree intact. The commands below create a new sibling directory, stop if it already exists and overwrite result files **only in the copy**. Keep the same PowerShell session for all sections. The reference system used Windows x64, one NVIDIA GeForce RTX 4070 Ti (12 GB) and driver 621.47. NVML must report one GPU and support the cumulative energy counter. Close other GPU workloads and run each command sequentially.
 
-## 2. Prepare isolated dependencies
+```powershell
+$run = (New-Item -ItemType Directory -Path ..\X288-rerun).FullName
+Copy-Item -LiteralPath (Get-Location).Path -Destination "$run\source" -Recurse
+Set-Location "$run\source"
+python -B -S -c "import sys; assert sys.version_info[:3] == (3,14,11) and sys.maxsize > 2**32"
+python -m venv "$run\env"
+$py = "$run\env\Scripts\python.exe"
+& $py -m pip install --only-binary=:all: -r requirements.txt
+& $py -m pip check
+$weights = "$run\weights"
+```
 
-The measured configuration was 64-bit Windows, Python 3.14.11, NVIDIA driver 621.47 and one GeForce RTX 4070 Ti. The machine had 12 GB of device memory. The CUDA path uses GPU ordinal zero. The NVIDIA driver must already be installed. The code does not change clocks, fan settings or driver configuration. Linux and newer GPUs need independent verification.
+[requirements.txt](requirements.txt) pins the direct dependencies including NVRTC, CUDA runtime, cuBLAS and cuDNN. Start with X288_NVRTC unset so the wheel supplies NVRTC. For offline installation, on a connected machine with matching Windows and Python run `python -m pip download --only-binary=:all: -r requirements.txt -d ..\wheels`. Transfer that directory and replace the install line with `& $py -m pip install --no-index --find-links ..\wheels -r requirements.txt` using the transferred location.
 
-In PowerShell, define the paths in the current shell. Use a fresh empty target directory for the GPU dependencies.
+## Retrieve the four checkpoints
 
-~~~powershell
-$parent = Split-Path $PWD -Parent
-$out = Join-Path $parent "x288-rerun"
-$deps = Join-Path $parent "x288-gpu-deps"
-$model = Join-Path $parent "qwen3-0.6b"
-New-Item -ItemType Directory -Force -Path $out | Out-Null
-$env:PYTHONPATH = $deps
-$env:PYTHONUTF8 = "1"
-$env:CUDA_CACHE_PATH = Join-Path $out "cuda-cache"
-$env:OMP_NUM_THREADS = $env:OPENBLAS_NUM_THREADS = $env:MKL_NUM_THREADS = "1"
-$env:RAYON_NUM_THREADS = "1"
-$env:TOKENIZERS_PARALLELISM = "false"
-~~~
+Allow about 30.1 GB for model assets alone, plus room for packages, peer engines and caches. Use an NTFS destination for atomic hard-link creation. The first command also runs the 0.6B CPU self-check. [model/qwen.py](model/qwen.py) and [model/profiles.json](model/profiles.json) pin the official Qwen revisions, byte counts and SHA-256 values. No remote model code runs.
 
-The next two commands use the network. The first installs the pinned [GPU packages](requirements.txt) into one isolated directory. The second downloads missing assets from the pinned Qwen repository and runs a CPU self-check. Allow several GB of space. The checkpoint alone is 1,503,300,328 bytes.
-
-~~~powershell
-python -B -m pip --isolated install --only-binary=:all: --no-deps --no-compile --target $deps -r requirements.txt
-python -B -S -m model.qwen --model-dir $model --download
-~~~
-
-Offline alternative. Use existing dependency directories or add **--no-index --find-links** followed by a local wheelhouse path to pip. Obtain the four original files **config.json**, **LICENSE**, **model.safetensors** and **tokenizer.json** from [the exact checkpoint](https://huggingface.co/Qwen/Qwen3-0.6B/tree/c1899de289a04d12100db370d81485cdf75e47ca) and place them in the model directory. Omit **--download**. The loader verifies byte sizes and SHA-256 digests before loading. No model or binary library is included in this repository.
-
-## 3. Run a prompt and check the GPU
-
-~~~powershell
-python -B -S generate.py --model-dir $model --route v1 --tokens 24 --prompt "What is the capital of Belgium? Reply with just the name of the city." --out "$out/demo.json"
-python -B -S verify_gpu.py --model-dir $model --out "$out/verify_gpu.json"
-python -B -S verify_wide.py --model-dir $model --out "$out/device_edges.json"
-~~~
-
-The default path is **v1**. It supports 4 to 16,384 input tokens after formatting and 1 to 512 output positions. Use **--raw** to bypass chat formatting, **--route w12kv8** for its one-token control or **--route dense** for dense FP16. **w4kv6** and **w4reuse** need at least 128 input tokens. Generated IDs include the full fixed horizon. The visible text stops at the first chat end marker. The returned trace records width, number of emitted tokens and matched suffix length. A width-one entry can summarize several consecutive scalar calls.
-
-Device checks cover every W12 code, 81 projection configurations, range guards, 96 comparisons at partial output lengths, overlapping token histories, a four-token prompt, invalid IDs and expired cache ownership.
-
-## 4. Recreate the timings
-
-~~~powershell
-foreach ($s in 10101,10102,10103) {
-    python -B -S experiment.py --model-dir $model --seed $s --energy --out "$out/run-$s.json"
-    if ($LASTEXITCODE) { throw "Run $s failed" }
+```powershell
+& $py -m model.qwen --model-dir "$weights\0.6B" --download
+foreach ($size in '1.7B','4B','8B') {
+    & $py -B -S -m model.fetch --size $size --model-dir "$weights\$size"
 }
-python -B -S batch.py --model-dir $model --out "$out/batch.json"
-python -B -S lookup.py --model-dir $model --out "$out/lookup.json"
-~~~
+```
 
-Keep each seed in its own fresh process and run them sequentially. Energy attribution requires exactly one physical GPU visible to NVML and a working total energy counter. Omit **--energy** for timing-only reruns. This produces a partial set that the full energy audit will reject. The supplied launch geometry is fixed. The controls compute one token per step with the v0.9 W12/K16-V8 and W4/K8-V6 designs. At 23 input tokens the W4 control uses cuDNN attention because the K8 cache needs a longer calibration prefix.
+For pre-staged weights omit `--download` and append `--verify-only` to the fetch command. A mismatch stops the run. Preserve any suspect file for inspection and choose a clean destination. Rerunning the fetcher reuses verified files and restarts incomplete assets.
 
-| Test | Prompt / output tokens | Paths | Rounds per process | Timed requests over three processes |
-|---|---|---:|---:|---:|
-| 12 frozen passages | 256 / 32 | 4 | 3 | 432 |
-| Repeated text, three lengths | 128, 1,024 and 4,096 / 65 | 4 | 5 | 180 |
-| Repeated text, long | 16,384 / 65 | 4 | 3 | 36 |
-| Public short convention | 23 / 128 | 3 | 5 | 45 |
+## Measure X288
 
-Each trial starts with a prepared graph. The CPU clock covers prompt ID upload, prefill, decoding and the final control read. Explicit synchronization separates the phases. The verification path reads a 32-byte status record after each verified block. The scalar path queues steps without that per-block read. The decode clock includes these differences. Neither wall time nor decode time includes model loading, tokenization, first compilation, graph construction, text rendering or network queues.
+Each process reads X288_SIZE at import time. Change it with the checkpoint directory. Scale uses 12 fixed prefixes and a 32-token horizon. Retrieval has its own fixed cases and takes no trial count. The 8B run uses W4 because W12 exceeds the reference board budget.
 
-For each case, take the median within each process and then the median of those three values. Divide the number of generated tokens after the first by decode time in seconds. For the frozen suite, divide 372 by the sum of the twelve median decode times. The request-inclusive rate uses 384 outputs and the sum of the complete request times. Randomized method order reduces systematic effects. Shared desktop activity and clock state remain uncontrolled.
+```powershell
+$env:X288_SIZE = '0.6B'
+& $py scale.py --model-dir "$weights\0.6B" --bits 12 --trials 3 --out results/0.6B-w12.json
+& $py scale.py --model-dir "$weights\0.6B" --bits 4 --trials 3 --out results/0.6B-w4.json
+& $py retrieval.py --model-dir "$weights\0.6B" --bits 12 --out results/find-0.6B-w12.json
+& $py requests_bench.py --model-dir "$weights\0.6B" --out results/live.json
+& $py integer_probe.py --model-dir "$weights\0.6B" --out results/integers.json
+& $py transfer.py --model-dir "$weights\0.6B" --out results/transfer-0.6B.json
+& $py instruction.py --model-dir "$weights\0.6B" --out results/instruction-0.6B.json
 
-The [independent B200 study](https://github.com/emmanuelalo52/Qwen3-0.6B-megakernel-on-Blackwell/blob/main/megakernel_dynamic/README.md) uses 23 prompt tokens, 128 forced outputs and a divisor of 150 including prompt work. The corresponding local measure is the median **sky** wall time in microseconds divided by 150. It cannot be directly compared with a steady decode rate. The [original script](https://github.com/emmanuelalo52/Qwen3-0.6B-megakernel-on-Blackwell/blob/main/megakernel_dynamic/test_dps.py) documents the external convention.
+$env:X288_SIZE = '1.7B'
+& $py scale.py --model-dir "$weights\1.7B" --bits 12 --trials 3 --out results/1.7B-w12.json
+& $py retrieval.py --model-dir "$weights\1.7B" --bits 12 --out results/find-1.7B-w12.json
+& $py transfer.py --model-dir "$weights\1.7B" --out results/transfer-1.7B.json
+& $py instruction.py --model-dir "$weights\1.7B" --out results/instruction-1.7B.json
 
-At the repeated 1,024-token prompt, a separate energy window covers 12 complete requests per path after warmup. There are 780 output tokens per window. Subtract the starting NVML reading from the ending reading, then divide by 780,000 for joules per output. Divide the same change in millijoules by 1,000 and the window duration in seconds for mean GPU watts. Report medians across the three windows. Do not extrapolate to rack power.
+$env:X288_SIZE = '4B'
+& $py scale.py --model-dir "$weights\4B" --bits 12 --trials 2 --out results/4B-w12.json
+& $py retrieval.py --model-dir "$weights\4B" --bits 12 --out results/find-4B-w12.json
+& $py transfer.py --model-dir "$weights\4B" --out results/transfer-4B.json
+& $py instruction.py --model-dir "$weights\4B" --out results/instruction-4B.json
 
-The batch test uses the first eight frozen inputs in file order. It times all eight streams grouped by 1, 2, 4 and 8. Five passes per group size and precision use disjoint cache state. Divide 248 by the median of five summed decode times in seconds. This measures grouped throughput with sequential prefills and no prompt lookup.
+$env:X288_SIZE = '8B'
+& $py scale.py --model-dir "$weights\8B" --bits 4 --trials 1 --out results/8B-w4.json
+& $py retrieval.py --model-dir "$weights\8B" --bits 4 --out results/find-8B-w4.json
+Remove-Item Env:X288_SIZE
+```
 
-## 5. Verify the numerical work
+## Compare independent engines
 
-Use a separate shell for the CPU environments. The [original oracle](oracle/README.md) recreates the private FP32 arrays and repeats the retrieval task. The [new frozen suite](holdout/README.md) independently generates 32 greedy IDs for each input using CPU-only Transformers. Both use the same local model. Then return to the GPU shell.
+Use the [official llama.cpp b13368 Windows CUDA 12.4 archives](https://github.com/ggml-org/llama.cpp/releases/tag/b13368) and [Qwen Q8_0 GGUF](https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/tree/23749fefcc72300e3a2ad315e1317431b06b590a). The following block checks both archives and the model before extraction or execution. The benchmark starts a temporary server on loopback, checks full GPU offload and terminates the child. It measures local HTTP requests including prefill.
 
-~~~powershell
-$reference = Join-Path $parent "qwen-reference"
-$env:PYTHONPATH = $deps
-python -B -S fidelity.py --model-dir $model --oracle-dir $reference --out "$out/fidelity.json"
-~~~
+```powershell
+$bin = (New-Item -ItemType Directory -Path "$run\llama").FullName
+$release = 'https://github.com/ggml-org/llama.cpp/releases/download/b13368'
+$repo = 'https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/resolve/23749fefcc72300e3a2ad315e1317431b06b590a'
+$gguf = 'Qwen3-0.6B-Q8_0.gguf'
+$assets = @{
+    'cudart-llama-bin-win-cuda-12.4-x64.zip' = '8c79a9b226de4b3cacfd1f83d24f962d0773be79f1e7b75c6af4ded7e32ae1d6'
+    'llama-b13368-bin-win-cuda-12.4-x64.zip' = '3295675782a69300436556f588fc56c3bd09200c6c9a259aca1114c0bcd56654'
+    $gguf = '9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031'
+}
+foreach ($name in $assets.Keys) {
+    $base = if ($name -eq $gguf) { $repo } else { $release }
+    Invoke-WebRequest "$base/$name" -OutFile "$run\$name"
+    if ((Get-FileHash "$run\$name" -Algorithm SHA256).Hash -ne $assets[$name]) { throw "Invalid $name" }
+}
+foreach ($name in $assets.Keys) {
+    if ($name -like '*.zip') { Expand-Archive -LiteralPath "$run\$name" -DestinationPath $bin }
+}
+& $py -B -S peers/llama.py --exe "$bin\llama-server.exe" --gguf "$run\$gguf" --out peers/llama.json
+```
 
-The fixed-input verifier checks SHA-256 for each original NPY before scoring. It compares all 151,936 logits per row at widths 2, 4 and 8 against the matching scalar GPU path, then runs free generation separately. The independent CPU reference array can differ between library builds. Treat any hash mismatch as a new baseline requiring review.
+For ExLlamaV3 set `$env:QWEN3_MODEL = "$weights\0.6B"`, run `Push-Location peers/exllama` and follow the [separate Python 3.12.13 instructions](peers/exllama/README.md#reproduce). After verification run `Copy-Item exllama-rerun.json results.json` in the copy, then `Pop-Location`. The two peers use different weight formats and timing boundaries. Compare request rates with those differences in mind.
 
-To review a full rerun, use a separate copy of the release and replace the specific files under results with the new files there. Run **python -B -S audit.py --write results/summary.json** in that copy, without the manifest option. This strict audit expects complete coverage, energy windows and exact control agreement. It is intentionally specific to this release and device. An alternative device, changed token history or altered compiler may require fresh reference records. Preserve the original evidence.
+## Inspect the rerun
 
-## 6. Check the hardware studies and PDF
+From the copied source root run
 
-Use Icarus Verilog and vvp for simulation and Yosys or yowasp-yosys for generic synthesis. Recorded versions were Icarus 13.0 and Yosys 0.72. The two synthesized modules use **synth -noabc**. Drop the synthesis flag to run the functional comparisons alone.
+```powershell
+python -B -S -c "import audit; print(audit.build())"
+```
 
-~~~powershell
-python -B -S rtl/check_commit.py --synth --out "$out/commit.json"
-python -B -S rtl/verify.py --synth --model-dir $model --out "$out/rtl.json"
-python -B -S hardware/blocks/check.py
-~~~
-
-[Hardware scope](hardware/README.md) explains what these checks cover. The carrier is for study only. Do not fabricate or power it.
-
-The report was built with CPython 3.12.16 and ReportLab 4.4.10 using the bundled fonts. From a disposable copy, run **python -B docs/report.py** in an environment containing ReportLab. The script reads the published summary and checks page bounds. Inspect the rendered PDF after changes. Review all narrative text and external references before adapting the paper to another run.
+This recomputes metrics from the files currently present. Any skipped run still contributes its original data if that file is read. Keep the historical v1 timings, tuning data and holdout references unchanged. New measurements will normally differ from the published summary, dashboard and checksums. Reserve the manifest check for the untouched release. Record the GPU, driver, runtime versions and any skipped steps with each comparison.

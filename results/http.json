@@ -1,0 +1,149 @@
+{
+  "0.6B": {
+    "model": "x288-qwen3-0.6b",
+    "calls": [
+      {
+        "prompt": "What is the capital of Belgium? Reply with just the name of the city.",
+        "limit": 24,
+        "text": "Brussels",
+        "reason": "stop",
+        "usage": {
+          "prompt_tokens": 28,
+          "completion_tokens": 3,
+          "total_tokens": 31
+        }
+      },
+      {
+        "prompt": "Count from one to ten.",
+        "limit": 1,
+        "text": "Count",
+        "reason": "length",
+        "usage": {
+          "prompt_tokens": 18,
+          "completion_tokens": 1,
+          "total_tokens": 19
+        }
+      },
+      {
+        "prompt": "Return the number 7.",
+        "limit": 10,
+        "text": "7",
+        "reason": "stop",
+        "usage": {
+          "prompt_tokens": 18,
+          "completion_tokens": 2,
+          "total_tokens": 20
+        }
+      },
+      {
+        "prompt": "What is the capital of Belgium? Reply with just the name of the city.",
+        "limit": 24,
+        "text": "Brussels",
+        "reason": "stop",
+        "usage": {
+          "prompt_tokens": 28,
+          "completion_tokens": 3,
+          "total_tokens": 31
+        }
+      }
+    ]
+  },
+  "1.7B": {
+    "model": "x288-qwen3-1.7b",
+    "calls": [
+      {
+        "prompt": "What is the capital of Belgium? Reply with just the name of the city.",
+        "limit": 24,
+        "text": "Brussels",
+        "reason": "stop",
+        "usage": {
+          "prompt_tokens": 28,
+          "completion_tokens": 3,
+          "total_tokens": 31
+        }
+      },
+      {
+        "prompt": "Count from one to ten.",
+        "limit": 1,
+        "text": "Here",
+        "reason": "length",
+        "usage": {
+          "prompt_tokens": 18,
+          "completion_tokens": 1,
+          "total_tokens": 19
+        }
+      },
+      {
+        "prompt": "Return the number 7.",
+        "limit": 10,
+        "text": "The number 7 is already provided. If you",
+        "reason": "length",
+        "usage": {
+          "prompt_tokens": 18,
+          "completion_tokens": 10,
+          "total_tokens": 28
+        }
+      },
+      {
+        "prompt": "What is the capital of Belgium? Reply with just the name of the city.",
+        "limit": 24,
+        "text": "Brussels",
+        "reason": "stop",
+        "usage": {
+          "prompt_tokens": 28,
+          "completion_tokens": 3,
+          "total_tokens": 31
+        }
+      }
+    ]
+  },
+  "4B": {
+    "model": "x288-qwen3-4b",
+    "calls": [
+      {
+        "prompt": "What is the capital of Belgium? Reply with just the name of the city.",
+        "limit": 24,
+        "text": "Brussels",
+        "reason": "stop",
+        "usage": {
+          "prompt_tokens": 28,
+          "completion_tokens": 3,
+          "total_tokens": 31
+        }
+      },
+      {
+        "prompt": "Count from one to ten.",
+        "limit": 1,
+        "text": "1",
+        "reason": "length",
+        "usage": {
+          "prompt_tokens": 18,
+          "completion_tokens": 1,
+          "total_tokens": 19
+        }
+      },
+      {
+        "prompt": "Return the number 7.",
+        "limit": 10,
+        "text": "The number 7 is already provided. If you",
+        "reason": "length",
+        "usage": {
+          "prompt_tokens": 18,
+          "completion_tokens": 10,
+          "total_tokens": 28
+        }
+      },
+      {
+        "prompt": "What is the capital of Belgium? Reply with just the name of the city.",
+        "limit": 24,
+        "text": "Brussels",
+        "reason": "stop",
+        "usage": {
+          "prompt_tokens": 28,
+          "completion_tokens": 3,
+          "total_tokens": 31
+        }
+      }
+    ]
+  }
+}

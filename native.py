@@ -116,8 +116,10 @@ class Attention:
             handle=lib.handle,
         )
         n = capacity if decode else t
-        qdim = [1, 16, t, 128]
-        qs = [t * 2048, 128, 2048, 1]
+        from shape import HEADS, Q
+
+        qdim = [1, HEADS, t, 128]
+        qs = [t * Q, 128, Q, 1]
         self.q = graph.tensor(dim=qdim, stride=qs, name="q")
         self.k, self.v = [
             graph.tensor(dim=[1, 8, n, 128], stride=[1024 * n, 128, 1024, 1], name=k)

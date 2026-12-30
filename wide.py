@@ -4,6 +4,8 @@ from ctypes import c_void_p as Ptr
 from time import perf_counter_ns
 import numpy as np
 from native import at
+from shape import HEADS, FF, LAYERS
+from adaptive import Adaptive
 from engine import ceil, require, WIDTHS
 
 
@@ -16,7 +18,7 @@ def kernel_list(e, r, b, parallel):
         (r.packed, r.kv) in ((12, "k16v8"), (4, "k8v6")) and r.projection == 2 and r.shared == 2,
         "Unsupported path",
     )
-    require(r.cache_bytes(e.cap) <= 28 * e.kv_stride, "Insufficient storage")
+    require(r.cache_bytes(e.cap) <= LAYERS * e.kv_stride, "Insufficient storage")
     g = e.gpu
     ops = []
     ctrl = e.ctl
@@ -47,7 +49,7 @@ def kernel_list(e, r, b, parallel):
         "residual_norm",
         b,
         256,
-        w.head.w,
+        w.embedding.w,
         e.res,
         e.u,
         w.layers[0]["norm"],
@@ -55,13 +57,13 @@ def kernel_list(e, r, b, parallel):
         3 if r.packed == 12 else 2,
         1,
         0,
-        w.head.s,
+        w.embedding.s,
     )
     for i, layer in enumerate(w.layers):
         mv(layer["qkv"], e.u, e.temp)
         run(
             "head_norm_rope",
-            24 * b,
+            (HEADS + 8) * b,
             128,
             e.temp,
             e.q,
@@ -85,14 +87,14 @@ def kernel_list(e, r, b, parallel):
             run("store6", 2 * b, 128, e.pairs, cache, groups, e.cap, 0, count, 3, scales, 1, ctrl)
         args = (e.q, cache, e.splits, e.meta, ctrl, e.cap, r.splits)
         if parallel:
-            run(f"streams_{r.layout}", 2 * r.splits * b, 128, *args, b, scales)
+            run(f"streams_{r.layout}", HEADS // 8 * r.splits * b, 128, *args, b, scales)
         else:
-            run(f"check_prefix_{r.layout}", 2 * r.splits, 128, *args, scales, rows=b)
-        run("half_merge", 16 * b, 256, e.splits, e.meta, e.ctx, r.splits)
+            run(f"check_prefix_{r.layout}", HEADS // 8 * r.splits, 128, *args, scales, rows=b)
+        run("half_merge", HEADS * b, 256, e.splits, e.meta, e.ctx, r.splits)
         mv(layer["attn"], e.ctx, e.temp)
         run("residual_norm", b, 256, e.temp, e.res, e.u, layer["post"], ctrl, 0, 0, 0, Ptr())
         mv(layer["pair"], e.u, e.temp)
-        run("activate", 12 * b, 256, e.temp, e.ff, b)
+        run("activate", FF // 256 * b, 256, e.temp, e.ff, b)
         mv(layer["down"], e.ff, e.temp)
         gain = w.norm if i + 1 == len(w.layers) else w.layers[i + 1]["norm"]
         run("residual_norm", b, 256, e.temp, e.res, e.u, gain, ctrl, 0, 0, 0, Ptr())
@@ -125,7 +127,8 @@ class Program:
         e.owner = None
         require(4 <= n < e.cap and n >= r.splits and (r.layout != 3 or n >= 128), "Prefix shape")
         require(
-            r.kv in ("k16v8", "k8v6") and r.cache_bytes(e.cap) <= 28 * e.kv_stride, "Cache storage"
+            r.kv in ("k16v8", "k8v6") and r.cache_bytes(e.cap) <= LAYERS * e.kv_stride,
+            "Cache storage",
         )
         require(
             (parallel and e.streams > 1 and self.widths == (e.streams,))
@@ -172,7 +175,7 @@ class Program:
             e.cache = e.arenas
             e.prefill_slot = 0
 
-    def begin(self, prefixes, count):
+    def begin(self, prefixes, count, stop=False):
         e = self.e
         require(
             self.live
@@ -192,7 +195,7 @@ class Program:
         for j, (p, pre) in enumerate(zip(prefixes, self.prefills)):
             if j:
                 e.gpu.sync()
-            e.init(p, goal=goal)
+            e.init(p, goal=goal, stop=stop)
             pre()
         self.goal = goal
         e.owner = self
@@ -210,10 +213,12 @@ class Program:
                 op()
         else:
             require(
-                mode in self.widths or (mode == "auto" and {2, 4, 8}.issubset(self.widths)),
+                mode in self.widths
+                or (mode in ("auto", "adaptive") and {2, 4, 8}.issubset(self.widths)),
                 "Uncaptured width",
             )
             misses = 0
+            policy = Adaptive() if mode == "adaptive" else None
             hot = False
             while cur < goal:
                 b = (
@@ -224,6 +229,15 @@ class Program:
                         8 if goal - cur > 4 else (4 if goal - cur > 2 else 2),
                     )
                 )
+                if policy is not None:
+                    b, n = policy.choose(goal - cur)
+                    if b == 1:
+                        for _ in range(n):
+                            self.graphs[1]()
+                        trace.append([1, n, 0])
+                        policy.observe(1, n)
+                        cur += n
+                        continue
                 if mode == "auto" and misses >= 4 and self.n >= 4096:
                     # Back off for a short segment after consecutive unsuccessful proposals.
                     n = min(6, goal - cur)
@@ -243,6 +257,8 @@ class Program:
                 )
                 misses = misses + 1 if pos - cur == 1 else 0
                 hot = pos - cur == b
+                if policy is not None:
+                    policy.observe(b, pos - cur)
                 trace.append([b, pos - cur, int(header[7])])
                 cur = pos
         return trace

@@ -1,12 +1,13 @@
 """Exhaustive mask and horizon checks, plus independently recovered commit traces."""
 
-import sys, json, shutil, tempfile, argparse, subprocess, os
+from hashlib import sha256
+import json, shutil, tempfile, argparse, subprocess, os
 from pathlib import Path
 from random import Random
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
-from replay import check, trials, VOCAB
+VOCAB = 151936
+VECTORS_SHA256 = "553920f540020aeff2e992fe2b0b4c94ad57eb259a270d6f063e913cd4b399cf"
 
 
 def pack(ids):
@@ -14,7 +15,7 @@ def pack(ids):
 
 
 def vectors(f):
-    synthetic = real = 0
+    synthetic = 0
     rng = Random(1202)
 
     def write(b, left, guesses, pred, count, error=0):
@@ -45,17 +46,12 @@ def vectors(f):
             if b not in (1, 2, 4, 8) or left == 0:
                 write(b, left, [0] * 7, [1] * 8, 0, 1)
                 faults += 1
-    data = json.loads((ROOT / "results/run-10101.json").read_bytes())
-    for case in data["cases"].values():
-        for m in ("v1", "w4reuse"):
-            if m not in case["paths"]:
-                continue
-            item = case["paths"][m]
-            for b, left, guess, accepted in trials(case["prefix"], item["ids"], item["trace"]):
-                # Later target rows are intentionally unobservable. Poison these inputs.
-                pred = accepted + [VOCAB - 1] * (8 - len(accepted))
-                write(b, left, guess, pred, len(accepted))
-                real += 1
+    # Fixed-horizon reference rows reconstructed by the v1 trace verifier.
+    rows = (ROOT / "rtl/commit-v1.txt").read_bytes()
+    if sha256(rows).hexdigest() != VECTORS_SHA256 or len(rows.splitlines()) != 728:
+        raise ValueError("Invalid v1 replay fixture")
+    f.write(rows.decode("ascii"))
+    real = len(rows.splitlines())
     return dict(masks=synthetic, invalid=faults, replayed=real, total=synthetic + faults + real)
 
 
@@ -93,7 +89,8 @@ def main():
             d,
         )
         s = run(["vvp", "sim"], d).split()
-        check(s[0] == "PASS" and int(s[1]) == report["total"], "Commit simulation")
+        if len(s) < 2 or s[0] != "PASS" or int(s[1]) != report["total"]:
+            raise ValueError("Commit simulation")
         if a.synth:
             tool = shutil.which("yosys") or shutil.which("yowasp-yosys")
             if not tool:

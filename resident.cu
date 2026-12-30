@@ -1,7 +1,7 @@
-// Qwen3-0.6B inference, batch one. All control updates run in the same graph.
+// Qwen3 inference, batch one. All control updates run in the same graph.
 // ctl[0] input position, [1] teacher forcing flag, [2] sticky arithmetic flags,
 // [3] selected token, [4] live KV length, [8] number of queries, [16:] token IDs.
-constexpr int D=1024, FF=3072, VOCAB=151936;
+constexpr int D=WIDTH_D, FF=WIDTH_FF, VOCAB=151936, QH=QUERY_HEADS;
 extern "C" __global__ void init_request(int* ctl,int length) {
     ctl[0]=length-1; ctl[2]=0; ctl[3]=-1; ctl[4]=length; ctl[8]=1;
 }
@@ -41,9 +41,9 @@ extern "C" __global__ void residual_norm(const void* input,float* residual,u16* 
     int row=blockIdx.x;
     int dst=row*D+threadIdx.x;
     int src=mode?ctl[16+(single?ctl[0]+row:row)]*D+threadIdx.x:dst;
-    float x[4],sum=0;
+    float x[D/256],sum=0;
     #pragma unroll
-    for(int i=0;i<4;i++) {
+    for(int i=0;i<D/256;i++) {
         int j=src+i*256;
         float z;
         if(mode==3) z=f16(as_half12(((const u8*)input)[j],scales[j/4]>>(4*(j%4))));
@@ -54,10 +54,10 @@ extern "C" __global__ void residual_norm(const void* input,float* residual,u16* 
         residual[dst+i*256]=z;
     }
     if(last && row+1!=gridDim.x) return;
-    float inv=rsqrtf(block_sum(sum)/1024.f+1e-6f);
+    float inv=rsqrtf(block_sum(sum)/float(D)+1e-6f);
     if(!isfinite(inv) && !threadIdx.x) atomicOr(ctl+2,1);
     #pragma unroll
-    for(int i=0;i<4;i++) {
+    for(int i=0;i<D/256;i++) {
         int col=threadIdx.x+256*i;
         out[(last?0:row*D)+col]=bits16(x[i]*inv*gain[col]);
     }
@@ -68,17 +68,17 @@ extern "C" __global__ void residual_norm(const void* input,float* residual,u16* 
 extern "C" __global__ void head_norm_rope(const u16* in,u16* q,u16* k,u16* v,
                 const float* qnorm,const float* knorm,const float2* rope,
                 const int* ctl,int step,int native) {
-    int row=blockIdx.x/24, head=blockIdx.x%24, j=threadIdx.x;
+    int row=blockIdx.x/(QH+8), head=blockIdx.x%(QH+8), j=threadIdx.x;
     int pos=step?(ctl[0]+(step==2?row:0)):row;
-    const u16* z=in+row*4096+head*128;
-    int dst=(native?pos:row)*1024+(head-16)*128+j;
-    if(head>=16) v[dst]=z[1024+j];
+    const u16* z=in+row*((QH+16)*128)+head*128;
+    int dst=(native?pos:row)*1024+(head-QH)*128+j;
+    if(head>=QH) v[dst]=z[1024+j];
     float a=f16(z[j]), b=f16(z[j^64]);
     float inv=rsqrtf(block_sum(a*a)/128.f+1e-6f);
-    const float* norm=head<16?qnorm:knorm;
+    const float* norm=head<QH?qnorm:knorm;
     float2 rot=rope[pos*64+(j%64)];
     float value=(a*inv*norm[j])*rot.x+(j<64?-b:b)*inv*norm[j^64]*rot.y;
-    if(head<16) q[row*2048+head*128+j]=bits16(value);
+    if(head<QH) q[row*QH*128+head*128+j]=bits16(value);
     else k[dst]=bits16(value);
 }
 extern "C" __global__ void kv_pairs(const uint4* k,const uint4* v,uint4* src,int n) {
@@ -98,7 +98,7 @@ extern "C" __global__ void activate(const u16* in,u16* out,int n) {
 #define ACTIVE(L,H) \
 extern "C" __global__ void active_##L##_##H(const uint2* q,const u8* cache, \
     float4* num,float2* meta,const int* ctl,int pitch,int splits,const float4* scales) { \
-    partial<L,H>(q,cache,num,meta,8,2,ctl[4],pitch,splits,scales); \
+    partial<L,H>(q,cache,num,meta,8,QH/8,ctl[4],pitch,splits,scales); \
 }
 ACTIVE(0,1) ACTIVE(0,2) ACTIVE(3,1) ACTIVE(3,2)
 ACTIVE(4,1) ACTIVE(4,2) ACTIVE(5,1) ACTIVE(5,2) ACTIVE(6,1) ACTIVE(6,2)
