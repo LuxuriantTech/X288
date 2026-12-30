@@ -31,7 +31,7 @@ class Page:
         )
         c.setTitle(title)
         c.setAuthor("Ardoise | X288 project")
-        c.setSubject("Qwen3 adaptive verification, CUDA graph reuse and calculator-assisted arithmetic")
+        c.setSubject("Qwen3 verification, paired GPU energy measurements and calculator-assisted arithmetic")
         self.p = 0
         self.n = n
         self.errors = []
@@ -130,7 +130,7 @@ class Page:
         for k in range(3):
             self.line(L + 1 + 4 * k, 42, L + 7 + 4 * k, 29, 1.9)
         self.text(L + 23, 39, "ARDOISE   /   X288", 10, "h")
-        self.end(RGT, 39, self.cat + "     /     v2.1.0", 8.6, "c")
+        self.end(RGT, 39, self.cat + "     /     v2.2.0", 8.6, "c")
         self.line(L, 52, RGT, lw=1.15)
         self.text(L, 79, tag.upper(), 9.2, "c", M)
         self.text(L, 117, title, size, "h", M)

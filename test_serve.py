@@ -154,7 +154,7 @@ class TestLocal(unittest.TestCase):
         self.assertFalse(self.engine.calls)
 
     def test_startup_policies(self):
-        for policy in (None, "adaptive", "v1", "live", "scalar"):
+        for policy in (None, "vector", "prior", "width", "adaptive", "v1", "live", "scalar"):
             argv = ["serve.py"] + (["--policy", policy] if policy else [])
             backend = MagicMock()
             with (
@@ -165,7 +165,7 @@ class TestLocal(unittest.TestCase):
                 patch("builtins.print"),
             ):
                 main()
-                self.assertEqual(backend.Backend.call_args.args[1], policy or "adaptive")
+                self.assertEqual(backend.Backend.call_args.args[1], policy or "vector")
 
     def test_refused_chat_options(self):
         for changes in (

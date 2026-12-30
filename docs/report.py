@@ -1,43 +1,43 @@
-"""Generate the English monochrome engineering report from the audited release data."""
+"""Create the monochrome v2.2 engineering report from the release evidence."""
 
 import json
 from book import Page, E, R, L, RGT, M
 
-data = json.loads((E / "summary-2.1.json").read_bytes())
-group = data["categories"]["All requests"]
-metrics = group["methods"]
-setup = data["setup"]
-stream = data["serving"]["streams"]
-math = data["math"]
-energy = data["energy"]
-long = data["serving"]["energy"]
+s = json.loads((E / "summary-2.2.json").read_bytes())
+primary = s["perf"]["0.6B"]
+run = primary["methods"]
+cmp = primary["comparisons"]
+full = run["vector"]
+base = run["v1"]
+main = cmp["vector_vs_v1"]
+math = s["math"]
 repo = "https://github.com/LuxuriantTech/X288"
-tree = repo + "/blob/v2.1.0/"
+tree = repo + "/blob/v2.2.0/"
 names = {
-    "scalar": "Scalar",
-    "v1": "v1 default in 2.0",
-    "live": "LiveWidth",
-    "adaptive": "New rule only",
-    "bank": "X288 v2.1",
+    "v1": "v1",
+    "adaptive": "v2.1",
+    "width": "Width rule only",
+    "prior": "Width and prior",
+    "vector": "v2.2 full",
 }
 d = Page(
-    R / "X288-v2.1.0-EN.pdf",
-    "X288 v2.1.0 | Adaptive verification and arithmetic",
+    R / "X288-v2.2.0-EN.pdf",
+    "X288 v2.2.0 | Energy per token and verified decoding",
     8,
     "ENGINEERING REPORT",
 )
 
 
 def pct(item):
-    return f"{item['speed_pct']:+.2f}%"
+    return f"{item:+.2f}%".replace("-", "−")
 
 
-def change(a, b):
-    return 100 * (b / a - 1)
+def rate(x):
+    return f"{x:.2f}"
 
 
-def rate(a):
-    return f"{a:.2f}"
+def energy(x):
+    return f"{x:.4f}"
 
 
 def tag(y, t):
@@ -49,399 +49,412 @@ def rule(y):
 
 
 def metric(x, y, w, big, label):
-    d.text(x, y, big, 25, "h", w)
+    d.text(x, y, big, 24.5, "h", w)
     d.text(x, y + 21, label, 9.3, "m", w)
 
 
-def ms(name):
-    return stream[name]["pooled_ms"]
+def stamp(x, y, text, w):
+    d.box(x, y, w, 24, 0, 0)
+    d.mid(x + w / 2, y + 15, text, 9.2, "c", w - 8, True)
 
 
-saving = 100 * (1 - ms("expanded") / ms("original"))
-
-# 1 | Headline
+# 01
 d.top(
     "01    /    Findings                                     30 December 2026",
-    "X288   /   Adaptive inference",
-    "Reusing GPU work shortened repeat requests. A separate calculator option improved integer answers, with a higher generation cost.",
-    "Ardoise X288   /   Software experiments on one NVIDIA GeForce RTX 4070 Ti",
-    27,
+    "X288   /   Energy per token",
+    "A learned fallback and aligned CUDA loads increased decode throughput and reduced GPU energy per output token on the same set of requests.",
+    "Ardoise X288   /   Qwen3 inference on one NVIDIA GeForce RTX 4070 Ti",
+    28,
 )
-d.line(L, 195, RGT, lw=1.5)
-metric(L, 235, 154, rate(metrics["bank"]["tps"]), "Decode IDs/s   ·   0.6B")
-metric(220, 235, 150, f"{saving:.1f}%", "Less time per call   ·   0.6B")
-metric(402, 235, 150, f"{math[2]['assisted']} / 64", "Assisted answers   ·   4B")
+d.line(L, 195, RGT, lw=1.4)
+metric(L, 233, 152, pct(main["speed_pct"]), "Decode rate vs v1   ·   0.6B")
+metric(220, 233, 155, pct(main["energy_pct"]), "GPU J/token vs v1   ·   0.6B")
+metric(402, 233, 150, f"{math[2]['assisted']} / 64", "Math answers   ·   4B")
 rule(275)
 d.note(
-    308,
-    "The biggest speed gain came between requests",
-    f"The mean backend call fell from {ms('original'):.1f} to {ms('expanded'):.1f} ms across three runs of the same 128 requests. The engine now keeps eight prompt lengths and shares compatible decode graphs. This benefit depends on which lengths recur.",
+    307,
+    "The same 128 requests in five different orders",
+    f"The full path delivered {rate(full['tps'])} decode tokens/s against {rate(base['tps'])} for the v1 controller. Average board energy fell from {energy(base['jpt'])} to {energy(full['jpt'])} joules per output token. All 3,200 timed replies on this workload matched scalar W12, including the stop boundary.",
     bottom=386,
 )
 d.note(
-    411,
-    "The older default remains a competitive control",
-    f"Warm decode improved {pct(group['versus']['live'])} against LiveWidth. The difference from v1 was {pct(group['versus']['v1'])}, with a paired interval spanning zero. Every timed sequence matched scalar W12 on this device. These matches say nothing about whether an answer is true.",
-    bottom=493,
+    408,
+    "Where the gain came from",
+    "Changing the block width alone left the number of GPU dispatches unchanged. When a token had no earlier occurrence, the new controller proposed a continuation from 128 learned transitions. This reduced dispatches from 4,687 to 4,126 per pass.",
+    bottom=490,
 )
 d.note(
-    518,
-    "A model can choose the wrong calculation",
-    "Qwen3-4B answered 29 of 64 questions correctly with the earlier examples. Four expression demonstrations and a bounded evaluator raised this to 41. The new route corrected 20 answers and lost eight. It remains optional.",
+    515,
+    "A separate test of calculator assistance",
+    "On 64 new arithmetic questions, Qwen3-4B improved from 46 to 52 exact answers. The test compares two assisted routes on identical questions. It includes rejected replies in the denominator. The 1.7B model improved most, from 24 to 38.",
     bottom=595,
 )
 rule(619)
-d.text(L, 645, "Inside this report", 13.8, "b")
+d.text(L, 645, "Reading guide", 14, "b")
 for i, (a, b) in enumerate(
     [
-        ("02   Runtime and controller", "05   Arithmetic results"),
-        ("03   Warm decode and uncertainty", "06   Three model decisions"),
-        ("04   Serving and graph reuse", "07   Energy  /  08   Verification"),
+        ("02   Proposal and verification", "05   Transfer across model sizes"),
+        ("03   Controlled comparisons", "06   Arithmetic accuracy"),
+        ("04   Board energy and timing", "07   Error analysis  /  08   Audit"),
     ]
 ):
     d.text(L, 672 + 22 * i, a, 10.6, "m", 245)
     d.text(311, 672 + 22 * i, b, 10.6, "m", 240)
-d.link(L, 760, "Open the release and supporting measurements", repo + "/releases/tag/v2.1.0")
+d.link(L, 760, "Open the release and recorded evidence", repo + "/releases/tag/v2.2.0")
 
-# 2 | Architecture
+# 02
 d.top(
-    "02    /    Execution path",
-    "One decision per block",
-    "A CPU controller selects a CUDA graph. The GPU checks a candidate sequence and returns the first correction, the new cursor and the match length.",
-    "Source   /   controller.py, wide.py, live.py and reuse.cu   /   Trace C-07",
+    "02    /    Architecture",
+    "When the history has no match",
+    "The current token selects a draft. The W12 model checks that draft and always supplies the correction. The table cannot directly emit an answer.",
+    "Source   /   width22.py, verify22.cu, reuse.cu and recorded request C22-16",
+    25,
 )
-tag(201, "Single request   /   W12 weights   /   16-bit keys and 8-bit values")
-d.node(L, 222, 141, 49, "Chat input", "Token IDs")
-d.node(226, 222, 144, 49, "Prefill", "Per-length graph")
-d.node(412, 222, 140, 49, "First token", "Initialize cursor")
-d.arrow(184, 246, 226, 246)
-d.arrow(370, 246, 412, 246)
-d.arrow(482, 271, 482, 309)
-d.node(412, 309, 140, 54, "Width controller", "1, 2, 4 or 8 lanes", True)
-d.node(226, 309, 144, 54, "Decode bank", "Route and width")
-d.node(L, 309, 141, 54, "Suffix draft", "Up to 24 matched IDs")
-d.arrow(412, 336, 370, 336)
-d.arrow(226, 336, 184, 336)
-d.arrow(113, 363, 113, 402)
-d.node(L, 402, 141, 54, "W12 verifier", "Causal predictions")
-d.node(226, 402, 144, 54, "Commit", "Stop on mismatch")
-d.node(412, 402, 140, 54, "Pinned status", "32 bytes to host")
-d.arrow(184, 429, 226, 429)
-d.arrow(370, 429, 412, 429)
-d.arrow(482, 402, 482, 363)
-d.text(490, 387, "Next", 8.6, "m")
-d.line(298, 456, 298, 479, lw=1.05)
-d.arrow(298, 479, 370, 479)
-d.text(379, 483, "End marker or token limit", 9.6, "b", 171)
-d.sub(520, "Six consecutive decisions from coding request C-07")
-trace = json.loads((E / "speed-2.1.json").read_bytes())["rows"]["C-07"]["passes"][0]["bank"][
-    "trace"
-][:6]
-d.table(
-    540,
-    [137, 62, 62, 62, 62, 62, 62],
-    [
-        ["Decision", 1, 2, 3, 4, 5, 6],
-        ["Width"] + [x[0] for x in trace],
-        ["Suffix length"] + [x[2] for x in trace],
-        ["Committed IDs"] + [x[1] for x in trace],
-    ],
-    ht=25,
-    emph=(3,),
-)
+tag(200, "One decoding step   /   single CUDA stream")
+d.node(L, 222, 140, 48, "Committed IDs", "Visible history")
+d.node(224, 222, 147, 48, "Suffix search", "Longest match, up to 24")
+d.node(412, 222, 140, 48, "Width rule", "1, 2, 4 or 8 lanes")
+d.arrow(183, 246, 224, 246)
+d.arrow(412, 246, 371, 246)
+d.line(297, 270, 297, 290, lw=1.05)
+d.line(154, 290, 442, 290, lw=1.05)
+d.arrow(154, 290, 154, 320)
+d.arrow(442, 290, 442, 320)
+d.text(162, 306, "Prior match", 9.3, "m")
+d.end(434, 306, "No match", 9.3, "m")
+d.node(L, 320, 221, 51, "Copy the continuation", "Nearest tie, then periodic copy")
+d.node(331, 320, 221, 51, "Look up a continuation", "128 transitions and a default", True)
+d.line(154, 371, 154, 390, lw=1.05)
+d.line(442, 371, 442, 390, lw=1.05)
+d.line(154, 390, 442, 390, lw=1.05)
+d.arrow(298, 390, 298, 410)
+d.node(196, 410, 204, 49, "W12 verifier", "Causal predictions")
+d.arrow(400, 434, 427, 434)
+d.node(427, 410, 125, 49, "Commit", "First error or end")
+d.text(L, 428, "Scalar tail", 10.3, "b")
+d.text(L, 444, "Skip the draft", 9.2, "r")
+d.arrow(126, 434, 196, 434)
+d.sub(501, "A real correction on the first block")
 d.para(
-    665,
-    "A full first block opens eight lanes. The next proposal fails immediately, so the model commits its correction and returns to four lanes. The first six decisions advance 13 IDs. A long suffix can still predict the wrong continuation.",
-    s=11,
-    lead=15.3,
-)
-d.para(
-    733,
-    "A scalar tail skips the draft. Shared graphs read the live cursor. The host waits on the CUDA stream before consuming the status words.",
-    s=10.4,
-    lead=14.5,
-    f="m",
-)
-
-# 3 | Timings
-d.top(
-    "03    /    Performance",
-    "Warm decoding is close to v1",
-    "The comparison covers 128 single-user prompts, with 5,816 IDs after prefill per pass. The controller and the transfer change have separate controls.",
-    "Source   /   results/speed-2.1.json   /   0.6B W12, batch one, 48-ID limit",
-    26,
-)
-rows = [["Method", "IDs/s", "Calls", "Median ms", "p95 ms"]]
-for k, v in metrics.items():
-    rows.append(
-        [names[k], rate(v["tps"]), f"{v['dispatches']:,}", rate(v["median_ms"]), rate(v["p95_ms"])]
-    )
-d.table(197, [158, 75, 78, 100, 98], rows, ht=24.5, emph=(5,))
-d.para(
-    365,
-    "Calls count decode dispatches in one pass. Median and p95 cover complete warm requests. Decode rate excludes the first ID. Ten responses reached an end marker. The remainder used the entire generation budget.",
-    s=10.5,
-    lead=14.6,
-)
-d.sub(432, "Throughput change with the complete v2.1 path")
-d.text(L, 466, "Baseline", 9.4, "b")
-d.end(356, 466, "Change", 9.4, "b")
-d.end(RGT, 466, "95% paired interval", 9.4, "b")
-zero = 196
-d.line(zero, 479, zero, 588, 0.55, [2, 2])
-for i, k in enumerate(["scalar", "live", "v1", "adaptive"]):
-    item = group["versus"][k]
-    y = 495 + 28 * i
-    lo, hi = item["ci95"]
-    d.text(L, y, names[k], 10.3, "m", 131)
-    d.line(zero + 4.5 * lo, y - 3, zero + 4.5 * hi, y - 3, 1.05)
-    d.box(zero + 4.5 * item["speed_pct"] - 2.2, y - 5.2, 4.4, 4.4, 0, 0)
-    d.end(356, y, pct(item), 10, "c")
-    d.end(RGT, y, f"{lo:+.2f}%  to  {hi:+.2f}%", 10, "c")
-rule(600)
-d.para(
-    623,
-    "The rule alone reduced dispatches from 4,931 to 4,755 against LiveWidth. With the same transfer mechanism as v1, the new rule was 0.25% slower. Pinning the status copy added 0.45% relative to the rule alone.",
+    534,
+    "Request C22-16 asks how to read a text file in Java. Prefill emits “Here” (ID 8420). There is no earlier match. The table supplies three candidates for a block of four.",
     s=10.9,
     lead=15.3,
 )
-d.note(
-    696,
-    "How to interpret the interval",
-    "Each of 2,000 bootstrap draws resamples paired questions. Three rotated passes stay together. The scalar control ran once. This estimates variation across these prompts on one GPU. Timing changes on another system remain unknown.",
+d.table(
+    576,
+    [121, 111, 113, 164],
+    [
+        ["Position", "Proposal", "Verified ID", "Action"],
+        ["1", "594", "594", "Accept"],
+        ["2", "264", "264", "Accept"],
+        ["3", "22756", "4285", "Correct and stop"],
+    ],
+    formats="lmml",
+    ht=24,
+    emph=(3,),
 )
-
-
-# 4 | Service
-d.top(
-    "04    /    Serving",
-    "When prompt lengths recur",
-    "Each configuration processes the same 128 questions in file order. The model stays resident. A new run starts with empty caches and runs one request at a time.",
-    "Source   /   results/serving-2.1.json and results/speed-2.1.json   /   HTTP excluded",
-)
-tag(201, "Backend latency   /   milliseconds per request")
-labels = {
-    "original": "v1, two lengths",
-    "shared": "Shared, two lengths",
-    "expanded": "Shared, eight lengths",
-}
-for i, k in enumerate(labels):
-    y = 239 + i * 38
-    d.text(L, y, labels[k], 10.6, "m", 146)
-    span = 264 * ms(k) / max(ms(key) for key in labels)
-    d.box(201, y - 11, span, 13, 0 if i == 2 else 1, 0.85)
-    d.end(RGT, y, f"{ms(k):.2f}", 11.2, "c", 68)
 d.para(
-    349,
-    "The timed Python call includes tokenization, plan creation on misses, generation and text decoding. Timings exclude loading weights and HTTP. The bars show the mean over 384 calls for each configuration.",
+    700,
+    "The draft suggests “Here’s a rectangle”. The verifier returns “Here’s a simple” and ends the block. Two correct guesses and one correction advance three tokens in one dispatch. No later guesses survive this block.",
+    s=10.75,
+    lead=15,
+)
+d.text(L, 766, "The next step sees only the corrected history.", 10.2, "b", M)
+
+# 03
+d.top(
+    "03    /    Isolation tests",
+    "Which change mattered?",
+    "Five methods use the same pinned transfer, cache representation and W12 weights. Each row changes the decision rule, the draft or the projection code.",
+    "Source   /   results/traffic22-0.6B.json   /   128 requests per method and round",
+)
+rows = [["Method", "Dispatches", "Tokens/s", "J/token", "Wall tokens/s"]]
+for k, v in run.items():
+    rows.append(
+        [names[k], f"{v['dispatches']:,}", rate(v["tps"]), energy(v["jpt"]), rate(v["wall_tps"])]
+    )
+d.table(197, [138, 95, 86, 80, 110], rows, ht=25, emph=(5,))
+d.para(
+    372,
+    "Decode tokens/s excludes the first prediction. Wall tokens/s covers the full window, including prompt processing. Dispatches count calls after the first token in one pass. Each pass produced 5,877 output IDs.",
+    s=10.7,
+    lead=14.9,
+)
+d.sub(448, "Step-by-step comparisons")
+rows = [["Change", "Speed", "Energy", "95% speed interval"]]
+for label, k in [
+    ("Width rule over v1", "width_vs_v1"),
+    ("Add fallback", "prior_vs_width"),
+    ("Align weight reads", "vector_vs_prior"),
+    ("Full path over v1", "vector_vs_v1"),
+    ("Full path over v2.1", "vector_vs_adaptive"),
+]:
+    v = cmp[k]
+    rows.append(
+        [label, pct(v["speed_pct"]), pct(v["energy_pct"]), " to ".join(map(pct, v["ci95"]))]
+    )
+d.table(469, [160, 86, 85, 178], rows, ht=24, emph=(4,))
+d.para(
+    639,
+    "Each percentage compares two measured configurations. Successive percentages compound. The intervals resample complete prompts in pairs and describe speed variation across these prompts on this GPU.",
+    s=10.8,
+    lead=15.3,
+)
+d.note(
+    712,
+    "The learned fallback did most of the work",
+    "There were 2,495 fallback calls per pass. They advanced 604 tokens beyond the first guaranteed token of each call. Later block boundaries changed as well, so the net saving was 561 dispatches.",
+)
+
+
+# 04
+d.top(
+    "04    /    Energy",
+    "Joules for the same work",
+    "Each window includes prompt processing and 5,877 output tokens. The counter measures GPU board energy. Lower values are better.",
+    "Source   /   NVML cumulative energy counter   /   Qwen3-0.6B, batch one",
+)
+tag(201, "Joules per generated token   /   zero-based scale")
+for i, k in enumerate(["v1", "adaptive", "width", "prior", "vector"]):
+    y = 235 + 29 * i
+    v = run[k]["jpt"]
+    d.text(L, y, names[k], 10.6, "m", 122)
+    d.box(181, y - 10, 286 * v / 0.52, 12, 0 if k == "vector" else 1, 0.85)
+    d.end(RGT, y, energy(v), 10.7, "c", 68)
+d.sub(396, "Paired readings in all five rounds")
+rows = [["Round", "v1 J/token", "v2.2 J/token", "Energy change", "Speed change"]]
+for i in range(5):
+    rows.append(
+        [
+            i + 1,
+            energy(base["jpt_by_round"][i]),
+            energy(full["jpt_by_round"][i]),
+            pct(main["round_energy_pct"][i]),
+            pct(main["round_speed_pct"][i]),
+        ]
+    )
+d.table(419, [69, 97, 102, 122, 119], rows, ht=24)
+d.para(
+    592,
+    "The methods used the same shuffled prompt order within each round. Each method ran in each of the five positions once. The full path was faster and used less board energy than v1 in every round.",
+    s=11,
+    lead=15.3,
+)
+d.note(
+    674,
+    "Limits of the measurement",
+    "NVML counts other activity on the same board. The windows exclude new graph construction, tokenization and HTTP. They do not measure CPU power, whole-system energy or cooling. A window is a single energy observation regardless of how many tokens it contains.",
+)
+
+# 05
+d.top(
+    "05    /    Transfer checks",
+    "Model size and workload",
+    "Two larger checkpoints repeat the comparison on 48 of the same prompts. The selection takes the first 16 coding, 16 conversation and 16 math questions.",
+    "Source   /   results/traffic22-0.6B.json, traffic22-1.7B.json and traffic22-4B.json",
+    26,
+)
+tag(200, "Matched v1 and full v2.2   /   decode tokens per second")
+rows = [["Qwen3", "Prompts", "Rounds", "v1", "v2.2", "Change"]]
+for size, item in s["perf"].items():
+    arms = item["methods"]
+    rows.append(
+        [
+            size,
+            item["cases"],
+            arms["vector"]["windows"],
+            rate(arms["v1"]["tps"]),
+            rate(arms["vector"]["tps"]),
+            pct(item["comparisons"]["vector_vs_v1"]["speed_pct"]),
+        ]
+    )
+d.table(219, [85, 82, 73, 79, 80, 110], rows, ht=25)
+tag(353, "Matched v1 and full v2.2   /   board joules per output token")
+rows = [["Qwen3", "v1", "v2.2", "Change", "Faster prompts"]]
+for size, item in s["perf"].items():
+    arms = item["methods"]
+    v = item["comparisons"]["vector_vs_v1"]
+    rows.append(
+        [
+            size,
+            energy(arms["v1"]["jpt"]),
+            energy(arms["vector"]["jpt"]),
+            pct(v["energy_pct"]),
+            f"{v['faster']} of {v['total']}",
+        ]
+    )
+d.table(371, [86, 86, 86, 104, 147], rows, ht=25)
+d.para(
+    497,
+    "Faster prompts count cases with lower mean decode time. The larger-model runs reverse the method order once. They provide only two energy observations per method. None of these tests changes the GPU.",
     s=10.6,
     lead=14.9,
 )
-rows = [["Configuration", "Hits / 128", "Run 1 (s)", "Run 2 (s)", "Run 3 (s)"]]
-for k in labels:
-    v = stream[k]
-    rows.append([labels[k], v["hits"]] + [rate(x) for x in v["seconds"]])
-d.table(407, [156, 86, 89, 89, 89], rows, ht=25, emph=(3,))
+d.sub(566, "A smaller effect on older passages")
+old = primary["historical"]["methods"]
+d.para(
+    600,
+    f"The historical set uses twelve 256-token prefixes repeated eight times per window. On 0.6B the new path rose from {rate(old['v1']['tps'])} to {rate(old['vector']['tps'])} tokens/s, a 3.75% gain. GPU energy per token fell 6.33%. The earlier passages were already available during development.",
+    s=10.9,
+    lead=15.35,
+)
 d.note(
-    540,
-    "What a cache hit means",
-    "An input with a recently seen length can use an existing prompt program. It still processes every token. The code stores no previous response for retrieval. Expanding the cache from two lengths to eight raised hits from 26 to 78 per stream.",
-    bottom=609,
-)
-d.sub(644, "A separate test of 31 first-time lengths")
-d.para(
-    677,
-    "With the smaller benchmark allocation, median program construction time fell from 59.38 to 53.74 ms. Including generation, median time fell from 164.36 to 163.91 ms. The combined path was quicker on 25 of the 31 paired cases.",
-    s=11,
-    lead=15.2,
-)
-d.para(
-    739,
-    "The length order, cache hit rate and timing variation all matter. These are measurements of one request stream on one consumer GPU.",
-    s=10.4,
-    lead=14.5,
-    f="m",
+    697,
+    "Why the gap matters",
+    "The fallback only operates on previously unseen tokens in the current request. More repetition leaves fewer such opportunities. Dispatches fell from 1,912 to 1,872 on the older workload, a much smaller reduction than on the fresh questions.",
 )
 
-# 5 | Accuracy
+# 06
 d.top(
-    "05    /    Arithmetic",
-    "More exact integer answers",
-    "Each W12 model answered the same 64 English word problems in three ways. Only the assisted route evaluates a model-generated expression.",
-    "Source   /   results/math-0.6B.json, math-1.7B.json and math-4B.json   /   576 generations",
+    "06    /    Calculator assistance",
+    "More correct integer answers",
+    "Each model generated one reply per format on 64 new problems. The v2.1 decoder stayed fixed during scoring. A separate run checked the full v2.2 path.",
+    "Source   /   results/arith22-*.json and results/vector22-*.json   /   48-ID limit",
+    26,
 )
-rows = [["Qwen3", "Plain", "Examples", "Assisted", "Rejected", "Net gain"]]
+rows = [["Qwen3", "v2.1", "Parser only", "v2.2", "Gained", "Lost", "Rejected"]]
 for row in math:
     rows.append(
         [
-            row["model"],
-            row["plain"],
-            row["examples"],
-            row["assisted"],
-            row["invalid"],
-            f"+{row['assisted'] - row['examples']}",
+            row[k]
+            for k in ("model", "previous", "parser_only", "assisted", "gained", "lost", "invalid")
         ]
     )
-d.table(197, [85, 68, 95, 85, 91, 85], rows, ht=26, emph=(3,))
+d.table(196, [74, 56, 89, 61, 72, 65, 92], rows, ht=26, emph=(3,))
 d.para(
     325,
-    "The key must match the entire trimmed answer. Each rejected calculation counts as a miss. Net gain compares the assisted route with the earlier examples. The three model sizes share these questions, so their scores are related.",
-    s=10.6,
-    lead=14.8,
-)
-d.sub(393, "What changed for the 4B model")
-for y, x, caption, value in [
-    (431, L, "Newly correct", "20"),
-    (431, 221, "Previously correct, lost", "8"),
-    (431, 405, "Correct in both", "21"),
-]:
-    d.text(x, y + 12, value, 24, "h", 140)
-    d.text(x, y + 31, caption, 9.7, "m", 148)
-d.para(
-    500,
-    "The remaining 15 answers failed in both formats. On the assisted route, 17 expressions were rejected and six parsed successfully but returned a wrong number. The calculator guarantees exact arithmetic only for the expression it receives.",
-    s=11,
+    "Parser only applies the new parser to old replies. Gained and lost compare the two complete assisted formats. Rejected replies count as errors. Each score uses the same denominator of 64.",
+    s=10.8,
     lead=15,
 )
-d.sub(574, "Time spent generating all 64 replies")
-rows = [["Qwen3", "Plain (s)", "Examples (s)", "Assisted (s)", "Extra time (s)"]]
-for row in math:
-    times = [row["totals"][k]["wall_us"] / 1e6 for k in ("plain", "examples", "assisted")]
-    rows.append([row["model"]] + [rate(t) for t in times] + [rate(times[2] - times[1])])
-d.table(594, [83, 90, 111, 111, 114], rows, ht=23.5)
+d.sub(394, "Where the improvement came from")
 d.para(
-    716,
-    "Plain chat often explained the steps. Of 192 plain responses, 186 reached the 48-ID limit without an end marker. A zero strict score does not measure general math ability. These timings exclude the parser, tokenization and program construction.",
-    s=10.7,
+    426,
+    "The revised prompt demonstrates six calculations, including elapsed time, percentage discounts and inverse problems. The parser accepts bounded decimal literals and checked equalities. Exact fractions avoid rounding during evaluation.",
+    s=11,
+    lead=15.3,
+)
+d.para(
+    493,
+    "On 4B, the new parser alone raised the score from 46 to 48. With the new prompt, 52 matched. The remaining twelve included eight rejected expressions and four valid calculations with the wrong answer.",
+    s=11,
+    lead=15.3,
+)
+tag(572, "Generation time for 64 requests   /   seconds")
+rows = [["Qwen3", "v2.1", "v2.2", "Time change", "v2.2 ID matches"]]
+for row in math:
+    t = row["totals"]
+    a, b = t["previous"]["wall_us"], t["assisted"]["wall_us"]
+    rows.append(
+        [
+            row["model"],
+            rate(a / 1e6),
+            rate(b / 1e6),
+            pct(100 * (b / a - 1)),
+            f"{row['vector_matches']} of 64",
+        ]
+    )
+d.table(589, [82, 78, 78, 113, 158], rows, ht=24)
+d.para(
+    711,
+    "Times include prompt evaluation and generation, excluding tokenization, graph construction and the calculator. All 192 new assisted replies retained every output ID when rerun with the full v2.2 controller and aligned projections.",
+    s=10.8,
     lead=15,
 )
 
-# 6 | Examples
+# 07
 d.top(
-    "06    /    Error analysis",
-    "The number can hide a mistake",
-    "Three Qwen3-4B records show what an exact-match score captures. The model supplies the expression. A local parser evaluates bounded rational arithmetic.",
-    "Source   /   challenges.py, math_mode.py and results/math-4B.json   /   Original prompts abridged",
-    25,
+    "07    /    Error analysis",
+    "How to read a model reply",
+    "Three Qwen3-4B records illustrate the difference between selecting an expression, evaluating it and interpreting a question.",
+    "Source   /   holdout22.py and results/arith22-4B.json   /   Questions abridged",
+    26,
 )
 examples = [
     (
-        "M-29",
-        "A correct translation",
-        "A lake fell from 200 cm to 188 cm. What was the percentage decrease?",
-        "(200-188)/200*100",
-        "6",
-        "6",
-        "The model used the initial level as the denominator. The earlier examples produced 16. The assisted result matches the key.",
+        "M22-18",
+        "Elapsed time",
+        "A swimming lesson begins at 10:50 and lasts 40 minutes. How many minutes past eleven does it end?",
+        "(10*60+50+40)-11*60",
+        "30",
+        "30",
+        "The new reply uses a single time unit. The old reply mixed a time of day with words and could not be evaluated.",
     ),
     (
-        "M-31",
-        "The wrong quantity",
-        "A farmer sold three quarters of 60 melons. How many did the farmer keep?",
-        "60*(3/4)",
-        "45",
+        "M22-08",
+        "An extra subtraction",
+        "Two towers are 41 and 11 blocks tall. How many blocks must move from the taller tower to the shorter one to make them equal?",
+        "(41-11)/2 - 11",
+        "4",
         "15",
-        "The expression correctly counts melons sold. The question asks for the remainder. Both routes returned 45.",
+        "Moving a block decreases the gap by two. Half the difference was already correct. The new reply subtracts eleven again and loses a point the old reply earned.",
     ),
     (
-        "M-07",
-        "An accidental match",
-        "A bus has 50 seats and 28 riders. Six leave and nine board. How many riders remain?",
-        "50-28+9",
-        "31",
-        "31",
-        "The expression uses seat capacity and omits the passengers who left. It happens to equal 28 − 6 + 9. The reported 41 correct answers include this case.",
+        "M22-35",
+        "A rejected function",
+        "A machine makes complete 12 metre coils from 67 metres of wire. How many metres of wire remain?",
+        "67 - (12*floor(67/12))",
+        "Rejected",
+        "7",
+        "The model selected a useful calculation. The grammar excludes function calls, so the evaluator rejected it. The original expression, 67 − 12 × 5, succeeded.",
     ),
 ]
 for i, (key, title, q, expr, result, target, note) in enumerate(examples):
     y = 197 + 175 * i
     rule(y)
-    d.text(L, y + 24, key, 10, "c", 58)
-    d.text(106, y + 24, title, 13.4, "b", 446)
+    d.text(L, y + 24, key, 9.3, "c", 65)
+    d.text(118, y + 24, title, 13.4, "b", 429)
     d.para(y + 48, q, s=10.8, lead=14.7, bottom=y + 65)
     d.box(L, y + 78, M, 31, 0, 0)
-    d.text(L + 10, y + 98, expr, 10.6, "c", 199, white=True)
-    d.text(275, y + 98, "Returned  " + result, 10.3, "c", 132, white=True)
-    d.text(427, y + 98, "Key  " + target, 10.3, "c", 111, white=True)
+    d.text(L + 10, y + 98, expr, 10.6, "c", 208, white=True)
+    d.text(275, y + 98, "Result  " + result, 10.3, "c", 132, white=True)
+    d.text(439, y + 98, "Key  " + target, 10.3, "c", 100, white=True)
     d.para(y + 130, note, s=10.55, lead=14.4, bottom=y + 161)
 rule(722)
 d.para(
     746,
-    "The service rejects truncated output. The parser accepts integers, parentheses and four operators. It rejects invalid syntax, division by zero and noninteger or negative results.",
-    s=10.35,
+    "The calculator never executes generated code. An exact integer match measures the returned number and can still conceal a faulty interpretation.",
+    s=10.45,
     lead=14.4,
     f="m",
 )
 
 
-# 7 | Power
+# 08
 d.top(
-    "07    /    Energy",
-    "What the board counter saw",
-    "Each window runs the same 12 passages and generates 32 IDs per passage. A follow-up repeats the set eight times per window. Measurement includes prompt processing.",
-    "Source   /   NVML cumulative board energy   /   Three rotated windows per method",
-)
-tag(201, "Energy in joules per output ID   /   lower is better")
-rows = [["Window", "Policy", "Run 1", "Run 2", "Run 3", "Median"]]
-for label, source in [("384 IDs", energy), ("3,072 IDs", long)]:
-    for k in ("v1", "live", "bank"):
-        v = source[k]
-        rows.append([label, names[k]] + [f"{x:.4f}" for x in v["windows"]] + [f"{v['jpt']:.4f}"])
-d.table(225, [87, 126, 69, 69, 69, 89], rows, ht=26, emph=(3, 6))
-d.note(
-    445,
-    "The first reading was unfavorable",
-    f"The new path used {change(energy['v1']['jpt'], energy['bank']['jpt']):+.1f}% energy per output ID relative to v1 in the short test. Each window lasted less than a second. The three v1 readings varied from 0.3991 to 0.4551 J per ID. These values prompted a longer follow-up.",
-    bottom=525,
-)
-d.note(
-    551,
-    "The second setup changed two things",
-    f"The longer test measured a {change(long['v1']['jpt'], long['bank']['jpt']):+.1f}% difference relative to v1. The memory arena also grew from 512 to 2,320 positions to match the service. This limits what the two experiments can tell us about the source of the difference.",
-    bottom=623,
-)
-d.sub(656, "No general energy claim")
-d.para(
-    690,
-    "The counter covers the entire GPU, including any other work on the device. It excludes the CPU, system memory, storage, cooling and power conversion outside the board. Three windows per method on one PC cannot establish energy savings for a server or a rack.",
-    s=11.2,
-    lead=16,
-)
-
-# 8 | Reproduction
-d.top(
-    "08    /    Reproduction",
-    "How to verify the evidence",
-    "The release includes source code, raw timings, model replies, prompt IDs and verification traces. Model weights and proprietary runtimes must be obtained separately.",
-    "Source   /   LuxuriantTech/X288   /   v2.1.0   /   Original software and RTL under Apache 2.0",
+    "08    /    Evidence and limits",
+    "Reproducing the result",
+    "The release contains measurement records with checksums and code to reconstruct the reported comparisons. Model weights and proprietary runtimes are supplied separately.",
+    "Source   /   LuxuriantTech/X288   /   v2.2.0   /   Original software and RTL under Apache 2.0",
     26,
 )
-tag(200, "Test system   /   Windows x64   /   Driver " + str(data["driver"]))
+tag(201, f"Windows x64   /   {s['device']}   /   driver {s['driver']}")
 d.para(
-    229,
-    "One GeForce RTX 4070 Ti with 12 GB of memory ran the CUDA inference tests. The release pins Qwen3 checkpoints, the tokenizer and the runtime dependencies. The 8B W4 measurements remain available in the v2.0 archive.",
+    231,
+    "The transition table was fitted on public v2.0 responses. The v2.1 traces guided development. Fresh prompts were frozen before measurement. Future tuning requires a new test set for claims about unseen requests.",
     s=11,
     lead=15.4,
 )
 for i, (title, txt, link, url) in enumerate(
     [
         (
-            "01    Recompute the published numbers",
-            "From a clean source tree, run python -B -S audit.py --manifest. This checks the inventory and reconstructs scores, decisions, suffix matches, cache hits, and energy totals from local files.",
-            "Read the offline verification steps",
+            "01    Recalculate the measurements",
+            "Run python -B -S audit.py --manifest from a clean release tree. This verifies file checksums and replays the saved decisions, corrections, stop markers, order, energy counters and math scores. No GPU is required.",
+            "Open the verification guide",
             tree + "REPRODUCE.md",
         ),
         (
-            "02    Inspect the model inputs and outputs",
-            "Run tokens21.py with the pinned tokenizer. This re-encodes all 576 math prompts and 128 plain prompts and compares the recorded replies to their IDs. It requires no weights.",
-            "Inspect the arithmetic scoring rules",
-            tree + "docs/MATH.md",
+            "02    Check the execution path",
+            "Run tokens22.py with the pinned tokenizer. The script re-encodes input IDs, decodes the arithmetic replies and verifies the expanded transition table. CUDA tests also compare the first logit row for three block widths on one historical prompt.",
+            "Inspect the learned draft",
+            tree + "docs/WIDTH22.md",
         ),
         (
-            "03    Measure a new system",
-            "Run the GPU benchmarks sequentially in a separate copy. Preserve the original records and note the hardware, driver, runtime, precision and order. The questions are public now. Use a fresh set for future tuning.",
-            "Read the performance protocol",
-            tree + "docs/PERFORMANCE.md",
+            "03    Repeat the experiment",
+            "Rerun the models sequentially on an idle device in a separate copy. For the reported speed interval, 2,000 bootstrap draws resample whole prompts. Those intervals cannot establish variation across devices or days.",
+            "Review the measurement protocol",
+            tree + "docs/EXPERIMENT22.md",
         ),
     ]
 ):
@@ -452,7 +465,7 @@ rule(652)
 d.text(L, 682, "Hardware status", 13.3, "b")
 d.para(
     707,
-    "X288 here is experimental CUDA software running on NVIDIA hardware. Separate RTL and KiCad studies have no manufacturing qualification. No X288 silicon, MLPerf 405B result, Blackwell or Vera Rubin comparison, rack power figure or cost advantage has been established.",
+    "X288 is experimental CUDA inference software. Separate RTL and KiCad studies have no manufacturing qualification. These measurements do not establish a physical X288 processor, an MLPerf 405B result, an advantage over Blackwell or Vera Rubin, or a rack power or cost target.",
     s=10.8,
     lead=15.5,
 )

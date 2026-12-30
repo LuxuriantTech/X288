@@ -11,7 +11,7 @@ from native import Libraries
 from shape import SIZE
 from study import make_route
 from wide import Program, DecodeBank
-import math_mode
+import coach22
 from live import complete
 
 
@@ -30,8 +30,16 @@ SHAPE_LIMIT = 8
 
 
 class Backend:
-    def __init__(self, model_dir, method="adaptive"):
-        if SIZE not in ("0.6B", "1.7B", "4B") or method not in ("adaptive", "v1", "live", "scalar"):
+    def __init__(self, model_dir, method="vector"):
+        if SIZE not in ("0.6B", "1.7B", "4B") or method not in (
+            "vector",
+            "prior",
+            "width",
+            "adaptive",
+            "v1",
+            "live",
+            "scalar",
+        ):
             raise ValueError("Select a W12 checkpoint and a supported serving method")
         self.method = method
         self.shape_limit = SHAPE_LIMIT
@@ -47,7 +55,8 @@ class Backend:
             gpu = self.stack.enter_context(GPU())
             lib = self.stack.enter_context(Libraries(gpu))
             self.engine = Engine(lib, model, 2320, (12,), "k16v8", lanes=8)
-            self.bank = self.stack.enter_context(DecodeBank(self.engine))
+            variant = self.method if self.method in ("prior", "vector") else "base"
+            self.bank = self.stack.enter_context(DecodeBank(self.engine, variant=variant))
             return self
         except BaseException:
             self.stack.close()
@@ -64,7 +73,7 @@ class Backend:
                 or max_tokens < 48
             ):
                 raise ValueError("Expected one math question and at least 48 tokens")
-            messages = math_mode.messages(messages[0]["content"])
+            messages = coach22.messages(messages[0]["content"])
         ids = encode_chat(self.tok, messages)
         n = len(ids)
         if not (4 <= n <= 2048 and type(max_tokens) is int and 1 <= max_tokens <= 256):
@@ -84,7 +93,7 @@ class Backend:
         stop = len(words) < max_tokens
         text = self.tok.decode(words, skip_special_tokens=True)
         if math:
-            value = math_mode.answer(text) if stop else None
+            value = coach22.answer(text) if stop else None
             text = value if value is not None else "[no integer answer]"
         return dict(
             text=text,

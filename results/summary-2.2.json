@@ -1,0 +1,746 @@
+{
+  "device": "NVIDIA GeForce RTX 4070 Ti",
+  "driver": "621.47",
+  "perf": {
+    "0.6B": {
+      "cases": 128,
+      "requests": 128,
+      "methods": {
+        "v1": {
+          "tokens": 5877,
+          "decode_ids": 5749,
+          "dispatches": 4687,
+          "widths": [
+            0,
+            204,
+            4351,
+            132
+          ],
+          "fallback_calls": 0,
+          "fallback_extra": 0,
+          "windows": 5,
+          "tps": 445.674,
+          "jpt": 0.4942669,
+          "median_jpt": 0.4961805,
+          "wall_tps": 437.533,
+          "tps_by_round": [
+            444.366,
+            442.757,
+            443.248,
+            446.504,
+            451.612
+          ],
+          "jpt_by_round": [
+            0.4859573,
+            0.4961805,
+            0.4965569,
+            0.4952081,
+            0.4974317
+          ]
+        },
+        "adaptive": {
+          "tokens": 5877,
+          "decode_ids": 5749,
+          "dispatches": 4685,
+          "widths": [
+            102,
+            102,
+            4189,
+            292
+          ],
+          "fallback_calls": 0,
+          "fallback_extra": 0,
+          "windows": 5,
+          "tps": 448.251,
+          "jpt": 0.4988121,
+          "median_jpt": 0.5004802,
+          "wall_tps": 440.082,
+          "tps_by_round": [
+            444.172,
+            450.811,
+            443.19,
+            452.5,
+            450.746
+          ],
+          "jpt_by_round": [
+            0.495193,
+            0.4964751,
+            0.5010817,
+            0.5004802,
+            0.5008305
+          ]
+        },
+        "width": {
+          "tokens": 5877,
+          "decode_ids": 5749,
+          "dispatches": 4687,
+          "widths": [
+            102,
+            102,
+            4351,
+            132
+          ],
+          "fallback_calls": 0,
+          "fallback_extra": 0,
+          "windows": 5,
+          "tps": 449.624,
+          "jpt": 0.4924388,
+          "median_jpt": 0.4925802,
+          "wall_tps": 441.245,
+          "tps_by_round": [
+            453.435,
+            444.529,
+            441.529,
+            457.356,
+            451.649
+          ],
+          "jpt_by_round": [
+            0.4874267,
+            0.4959643,
+            0.4937873,
+            0.4924356,
+            0.4925802
+          ]
+        },
+        "prior": {
+          "tokens": 5877,
+          "decode_ids": 5749,
+          "dispatches": 4126,
+          "widths": [
+            90,
+            92,
+            3769,
+            175
+          ],
+          "fallback_calls": 2495,
+          "fallback_extra": 604,
+          "windows": 5,
+          "tps": 509.394,
+          "jpt": 0.4390242,
+          "median_jpt": 0.4381843,
+          "wall_tps": 497.416,
+          "tps_by_round": [
+            504.725,
+            514.708,
+            512.39,
+            501.309,
+            514.125
+          ],
+          "jpt_by_round": [
+            0.4402481,
+            0.4373568,
+            0.4381843,
+            0.4411712,
+            0.4381605
+          ]
+        },
+        "vector": {
+          "tokens": 5877,
+          "decode_ids": 5749,
+          "dispatches": 4126,
+          "widths": [
+            90,
+            92,
+            3769,
+            175
+          ],
+          "fallback_calls": 2495,
+          "fallback_extra": 604,
+          "windows": 5,
+          "tps": 520.28,
+          "jpt": 0.4166164,
+          "median_jpt": 0.415764,
+          "wall_tps": 507.75,
+          "tps_by_round": [
+            523.085,
+            521.14,
+            522.927,
+            512.372,
+            522.036
+          ],
+          "jpt_by_round": [
+            0.4141269,
+            0.4152489,
+            0.415764,
+            0.4215911,
+            0.4163509
+          ]
+        }
+      },
+      "comparisons": {
+        "vector_vs_v1": {
+          "speed_pct": 16.74,
+          "ci95": [
+            15.125,
+            18.391
+          ],
+          "faster": 128,
+          "total": 128,
+          "energy_pct": -15.71,
+          "round_speed_pct": [
+            17.715,
+            17.703,
+            17.976,
+            14.752,
+            15.594
+          ],
+          "round_energy_pct": [
+            -14.781,
+            -16.311,
+            -16.271,
+            -14.866,
+            -16.3
+          ]
+        },
+        "width_vs_v1": {
+          "speed_pct": 0.886,
+          "ci95": [
+            0.561,
+            1.231
+          ],
+          "faster": 90,
+          "total": 128,
+          "energy_pct": -0.37,
+          "round_speed_pct": [
+            2.041,
+            0.4,
+            -0.388,
+            2.43,
+            0.008
+          ],
+          "round_energy_pct": [
+            0.302,
+            -0.044,
+            -0.558,
+            -0.56,
+            -0.975
+          ]
+        },
+        "prior_vs_width": {
+          "speed_pct": 13.293,
+          "ci95": [
+            11.799,
+            14.871
+          ],
+          "faster": 122,
+          "total": 128,
+          "energy_pct": -10.847,
+          "round_speed_pct": [
+            11.311,
+            15.787,
+            16.049,
+            9.61,
+            13.833
+          ],
+          "round_energy_pct": [
+            -9.679,
+            -11.817,
+            -11.261,
+            -10.41,
+            -11.048
+          ]
+        },
+        "vector_vs_prior": {
+          "speed_pct": 2.137,
+          "ci95": [
+            1.796,
+            2.486
+          ],
+          "faster": 106,
+          "total": 128,
+          "energy_pct": -5.104,
+          "round_speed_pct": [
+            3.638,
+            1.25,
+            2.056,
+            2.207,
+            1.539
+          ],
+          "round_energy_pct": [
+            -5.933,
+            -5.055,
+            -5.117,
+            -4.438,
+            -4.978
+          ]
+        },
+        "vector_vs_adaptive": {
+          "speed_pct": 16.069,
+          "ci95": [
+            14.549,
+            17.637
+          ],
+          "faster": 128,
+          "total": 128,
+          "energy_pct": -16.478,
+          "round_speed_pct": [
+            17.766,
+            15.601,
+            17.992,
+            13.231,
+            15.816
+          ],
+          "round_energy_pct": [
+            -16.371,
+            -16.361,
+            -17.027,
+            -15.763,
+            -16.868
+          ]
+        },
+        "prior_vs_v1": {
+          "speed_pct": 14.297,
+          "ci95": [
+            12.725,
+            15.925
+          ],
+          "faster": 125,
+          "total": 128,
+          "energy_pct": -11.177,
+          "round_speed_pct": [
+            13.583,
+            16.251,
+            15.599,
+            12.274,
+            13.842
+          ],
+          "round_energy_pct": [
+            -9.406,
+            -11.855,
+            -11.755,
+            -10.912,
+            -11.915
+          ]
+        }
+      },
+      "eos": 10,
+      "categories": {
+        "Coding": {
+          "cases": 32,
+          "decode_ids": 1437,
+          "tps": {
+            "v1": 423.939,
+            "adaptive": 425.587,
+            "width": 425.971,
+            "prior": 476.461,
+            "vector": 486.849
+          }
+        },
+        "Conversation": {
+          "cases": 32,
+          "decode_ids": 1304,
+          "tps": {
+            "v1": 412.072,
+            "adaptive": 415.015,
+            "width": 414.904,
+            "prior": 452.626,
+            "vector": 459.955
+          }
+        },
+        "Math": {
+          "cases": 64,
+          "decode_ids": 3008,
+          "tps": {
+            "v1": 474.041,
+            "adaptive": 476.943,
+            "width": 479.754,
+            "prior": 558.173,
+            "vector": 571.524
+          }
+        }
+      },
+      "historical": {
+        "cases": 12,
+        "requests": 96,
+        "methods": {
+          "v1": {
+            "tokens": 3072,
+            "decode_ids": 2976,
+            "dispatches": 1912,
+            "widths": [
+              0,
+              136,
+              1680,
+              96
+            ],
+            "fallback_calls": 0,
+            "fallback_extra": 0,
+            "windows": 2,
+            "tps": 567.181,
+            "jpt": 0.4376665,
+            "median_jpt": 0.4376665,
+            "wall_tps": 508.158,
+            "tps_by_round": [
+              565.582,
+              568.789
+            ],
+            "jpt_by_round": [
+              0.4404176,
+              0.4349154
+            ]
+          },
+          "vector": {
+            "tokens": 3072,
+            "decode_ids": 2976,
+            "dispatches": 1872,
+            "widths": [
+              72,
+              64,
+              1640,
+              96
+            ],
+            "fallback_calls": 520,
+            "fallback_extra": 40,
+            "windows": 2,
+            "tps": 588.465,
+            "jpt": 0.4099443,
+            "median_jpt": 0.4099443,
+            "wall_tps": 525.324,
+            "tps_by_round": [
+              589.505,
+              587.428
+            ],
+            "jpt_by_round": [
+              0.4068415,
+              0.4130472
+            ]
+          }
+        },
+        "comparisons": {
+          "vector_vs_v1": {
+            "speed_pct": 3.753,
+            "ci95": [
+              1.626,
+              6.361
+            ],
+            "faster": 12,
+            "total": 12,
+            "energy_pct": -6.334,
+            "round_speed_pct": [
+              4.23,
+              3.277
+            ],
+            "round_energy_pct": [
+              -7.624,
+              -5.028
+            ]
+          }
+        }
+      }
+    },
+    "1.7B": {
+      "cases": 48,
+      "requests": 48,
+      "methods": {
+        "v1": {
+          "tokens": 2238,
+          "decode_ids": 2190,
+          "dispatches": 1847,
+          "widths": [
+            0,
+            79,
+            1726,
+            42
+          ],
+          "fallback_calls": 0,
+          "fallback_extra": 0,
+          "windows": 2,
+          "tps": 170.193,
+          "jpt": 1.3648648,
+          "median_jpt": 1.3648648,
+          "wall_tps": 165.085,
+          "tps_by_round": [
+            170.621,
+            169.767
+          ],
+          "jpt_by_round": [
+            1.3552297,
+            1.3745
+          ]
+        },
+        "vector": {
+          "tokens": 2238,
+          "decode_ids": 2190,
+          "dispatches": 1635,
+          "widths": [
+            35,
+            37,
+            1504,
+            59
+          ],
+          "fallback_calls": 1083,
+          "fallback_extra": 229,
+          "windows": 2,
+          "tps": 195.559,
+          "jpt": 1.1605322,
+          "median_jpt": 1.1605322,
+          "wall_tps": 188.27,
+          "tps_by_round": [
+            193.601,
+            197.556
+          ],
+          "jpt_by_round": [
+            1.1609571,
+            1.1601072
+          ]
+        }
+      },
+      "comparisons": {
+        "vector_vs_v1": {
+          "speed_pct": 14.904,
+          "ci95": [
+            12.579,
+            17.43
+          ],
+          "faster": 46,
+          "total": 48,
+          "energy_pct": -14.971,
+          "round_speed_pct": [
+            13.468,
+            16.369
+          ],
+          "round_energy_pct": [
+            -14.335,
+            -15.598
+          ]
+        }
+      },
+      "eos": 3,
+      "categories": {
+        "Coding": {
+          "cases": 16,
+          "decode_ids": 709,
+          "tps": {
+            "v1": 164.465,
+            "vector": 188.6
+          }
+        },
+        "Conversation": {
+          "cases": 16,
+          "decode_ids": 729,
+          "tps": {
+            "v1": 164.394,
+            "vector": 183.095
+          }
+        },
+        "Math": {
+          "cases": 16,
+          "decode_ids": 752,
+          "tps": {
+            "v1": 182.421,
+            "vector": 217.475
+          }
+        }
+      }
+    },
+    "4B": {
+      "cases": 48,
+      "requests": 48,
+      "methods": {
+        "v1": {
+          "tokens": 2245,
+          "decode_ids": 2197,
+          "dispatches": 1838,
+          "widths": [
+            0,
+            80,
+            1712,
+            46
+          ],
+          "fallback_calls": 0,
+          "fallback_extra": 0,
+          "windows": 2,
+          "tps": 77.698,
+          "jpt": 3.1282009,
+          "median_jpt": 3.1282009,
+          "wall_tps": 74.003,
+          "tps_by_round": [
+            77.221,
+            78.181
+          ],
+          "jpt_by_round": [
+            3.1232437,
+            3.1331581
+          ]
+        },
+        "vector": {
+          "tokens": 2245,
+          "decode_ids": 2197,
+          "dispatches": 1630,
+          "widths": [
+            34,
+            37,
+            1492,
+            67
+          ],
+          "fallback_calls": 1075,
+          "fallback_extra": 219,
+          "windows": 2,
+          "tps": 85.123,
+          "jpt": 2.6945138,
+          "median_jpt": 2.6945138,
+          "wall_tps": 80.541,
+          "tps_by_round": [
+            84.337,
+            85.924
+          ],
+          "jpt_by_round": [
+            2.7079301,
+            2.6810976
+          ]
+        }
+      },
+      "comparisons": {
+        "vector_vs_v1": {
+          "speed_pct": 9.557,
+          "ci95": [
+            7.244,
+            12.167
+          ],
+          "faster": 43,
+          "total": 48,
+          "energy_pct": -13.864,
+          "round_speed_pct": [
+            9.215,
+            9.904
+          ],
+          "round_energy_pct": [
+            -13.298,
+            -14.428
+          ]
+        }
+      },
+      "eos": 2,
+      "categories": {
+        "Coding": {
+          "cases": 16,
+          "decode_ids": 727,
+          "tps": {
+            "v1": 76.489,
+            "vector": 84.044
+          }
+        },
+        "Conversation": {
+          "cases": 16,
+          "decode_ids": 718,
+          "tps": {
+            "v1": 73.752,
+            "vector": 77.808
+          }
+        },
+        "Math": {
+          "cases": 16,
+          "decode_ids": 752,
+          "tps": {
+            "v1": 83.221,
+            "vector": 94.811
+          }
+        }
+      }
+    }
+  },
+  "math": [
+    {
+      "model": "0.6B",
+      "cases": 64,
+      "previous": 20,
+      "assisted": 24,
+      "parser_only": 20,
+      "invalid": 10,
+      "previous_invalid": 21,
+      "gained": 9,
+      "lost": 5,
+      "totals": {
+        "previous": {
+          "requests": 64,
+          "input_ids": 16888,
+          "output_ids": 805,
+          "no_eos": 1,
+          "prefill_us": 561435.1,
+          "decode_us": 1584053.4,
+          "wall_us": 2150688.3
+        },
+        "assisted": {
+          "requests": 64,
+          "input_ids": 24184,
+          "output_ids": 623,
+          "no_eos": 0,
+          "prefill_us": 636523.0,
+          "decode_us": 1249820.9,
+          "wall_us": 1891224.7
+        }
+      },
+      "vector_matches": 64
+    },
+    {
+      "model": "1.7B",
+      "cases": 64,
+      "previous": 24,
+      "assisted": 38,
+      "parser_only": 27,
+      "invalid": 8,
+      "previous_invalid": 11,
+      "gained": 17,
+      "lost": 3,
+      "totals": {
+        "previous": {
+          "requests": 64,
+          "input_ids": 16888,
+          "output_ids": 574,
+          "no_eos": 0,
+          "prefill_us": 1606369.3,
+          "decode_us": 2758113.6,
+          "wall_us": 4371440.3
+        },
+        "assisted": {
+          "requests": 64,
+          "input_ids": 24184,
+          "output_ids": 670,
+          "no_eos": 0,
+          "prefill_us": 1846430.1,
+          "decode_us": 3471059.3,
+          "wall_us": 5324029.4
+        }
+      },
+      "vector_matches": 64
+    },
+    {
+      "model": "4B",
+      "cases": 64,
+      "previous": 46,
+      "assisted": 52,
+      "parser_only": 48,
+      "invalid": 8,
+      "previous_invalid": 11,
+      "gained": 8,
+      "lost": 2,
+      "totals": {
+        "previous": {
+          "requests": 64,
+          "input_ids": 16888,
+          "output_ids": 665,
+          "no_eos": 0,
+          "prefill_us": 4518590.3,
+          "decode_us": 7702400.4,
+          "wall_us": 12228513.5
+        },
+        "assisted": {
+          "requests": 64,
+          "input_ids": 24184,
+          "output_ids": 662,
+          "no_eos": 0,
+          "prefill_us": 4687265.0,
+          "decode_us": 7564765.3,
+          "wall_us": 12259457.2
+        }
+      },
+      "vector_matches": 64
+    }
+  ],
+  "math_api": {
+    "total": 64,
+    "matches": 64,
+    "correct": 24
+  },
+  "api": 6
+}

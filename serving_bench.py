@@ -28,7 +28,7 @@ def run(root, out):
     inputs = read("holdout/inputs.json")
     queries = cases()
     raw = dict(model=SIZE, energy=[], streams=[])
-    with Backend(root) as backend, Meter() as meter:
+    with Backend(root, "adaptive") as backend, Meter() as meter:
         e = backend.engine
         raw.update(device=e.gpu.info["device"], driver=meter.driver)
 

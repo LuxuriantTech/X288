@@ -9,7 +9,7 @@ from adaptive import Adaptive
 from engine import ceil, require, WIDTHS
 
 
-def kernel_list(e, r, b, parallel):
+def kernel_list(e, r, b, parallel, bank=None):
     require(
         b in (2, 4, 8) and b <= e.lanes and e.streams == (b if parallel else 1),
         "Incorrect allocation",
@@ -30,8 +30,14 @@ def kernel_list(e, r, b, parallel):
     def mv(a, x, y, logits=0):
         width = 8 if a.q == 1 else a.q
         threads = 128 if width == 12 else 64
+        name = f"many_{b}_{width}"
+        if bank is not None and bank.variant == "vector":
+            require(width == 12 and a.cols % 256 == 0, "Invalid aligned W12 matrix")
+            name, threads = {2: ("lane_2_1_1", 64), 4: ("lane_4_0_2", 64), 8: ("lane_8_1_2", 128)}[
+                b
+            ]
         run(
-            f"many_{b}_{width}",
+            name,
             ceil(a.rows * 32, threads),
             threads,
             a.w,
@@ -43,7 +49,9 @@ def kernel_list(e, r, b, parallel):
             logits,
         )
 
-    if not parallel:
+    if bank is not None and bank.variant in ("prior", "vector"):
+        run("propose22", 1, 256, ctrl, b, 24, e.draft_table)
+    elif not parallel:
         run("suffix", 1, 256, ctrl, b, 24)
     run(
         "residual_norm",
@@ -108,6 +116,20 @@ def kernel_list(e, r, b, parallel):
     return ops
 
 
+def draft_table():
+    """Expand the public transition prior once, without model or evaluation data."""
+    from width22 import PRIOR, DEFAULT
+
+    nxt = np.full(151936, DEFAULT, dtype=np.int32)
+    for source, target in PRIOR.items():
+        require(0 <= source < len(nxt) and 0 <= target < len(nxt), "Invalid transition")
+        nxt[source] = target
+    cols = [nxt]
+    for _ in range(6):
+        cols.append(nxt[cols[-1]])
+    return np.stack(cols, axis=1)
+
+
 class DecodeBank:
     """Reuse single-stream decode graphs across prompt lengths on one W12 engine.
 
@@ -116,7 +138,9 @@ class DecodeBank:
     Close all dependent programs before releasing the bank.
     """
 
-    def __init__(self, engine, *, pinned=True):
+    def __init__(self, engine, *, pinned=True, variant="base"):
+        require(variant in ("base", "prior", "vector"), "Unsupported verification variant")
+        self._variant = variant
         self.e = engine
         self.host = Ptr()
         self.status = None
@@ -125,8 +149,14 @@ class DecodeBank:
         self.pinned = pinned
         self.closed = False
 
+    @property
+    def variant(self):
+        return self._variant
+
     def __enter__(self):
         require(not self.closed and not self.live and self.e.streams == 1, "Invalid decode bank")
+        if self.variant != "base" and not hasattr(self.e, "draft_table"):
+            self.e.draft_table = self.e.gpu.upload(draft_table())
         if self.pinned:
             self.e.gpu.call("cuMemHostAlloc", byref(self.host), 32, 0)
             self.status = (c_int32 * 8).from_address(self.host.value)
@@ -229,7 +259,9 @@ class Program:
 
             def decode(b):
                 def build():
-                    return e.operations(r, n, True) if b == 1 else kernel_list(e, r, b, parallel)
+                    return (
+                        e.operations(r, n, True) if b == 1 else kernel_list(e, r, b, parallel, bank)
+                    )
 
                 return capture(build()) if bank is None else bank.bind(r, b, build)
 

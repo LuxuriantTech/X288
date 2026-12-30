@@ -1,0 +1,581 @@
+{
+  "model": "x288-qwen3-0.6b",
+  "rows": {
+    "M22-01": {
+      "text": "34",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 374,
+        "completion_tokens": 9,
+        "total_tokens": 383
+      }
+    },
+    "M22-02": {
+      "text": "44",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 379,
+        "completion_tokens": 9,
+        "total_tokens": 388
+      }
+    },
+    "M22-03": {
+      "text": "39",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 384,
+        "completion_tokens": 9,
+        "total_tokens": 393
+      }
+    },
+    "M22-04": {
+      "text": "28",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 381,
+        "completion_tokens": 8,
+        "total_tokens": 389
+      }
+    },
+    "M22-05": {
+      "text": "19",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 378,
+        "completion_tokens": 11,
+        "total_tokens": 389
+      }
+    },
+    "M22-06": {
+      "text": "520",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 379,
+        "completion_tokens": 12,
+        "total_tokens": 391
+      }
+    },
+    "M22-07": {
+      "text": "[no integer answer]",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 380,
+        "completion_tokens": 12,
+        "total_tokens": 392
+      }
+    },
+    "M22-08": {
+      "text": "30",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 380,
+        "completion_tokens": 11,
+        "total_tokens": 391
+      }
+    },
+    "M22-09": {
+      "text": "72",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 381,
+        "completion_tokens": 10,
+        "total_tokens": 391
+      }
+    },
+    "M22-10": {
+      "text": "2",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 372,
+        "completion_tokens": 8,
+        "total_tokens": 380
+      }
+    },
+    "M22-11": {
+      "text": "[no integer answer]",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 383,
+        "completion_tokens": 12,
+        "total_tokens": 395
+      }
+    },
+    "M22-12": {
+      "text": "50",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 378,
+        "completion_tokens": 3,
+        "total_tokens": 381
+      }
+    },
+    "M22-13": {
+      "text": "8",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 381,
+        "completion_tokens": 10,
+        "total_tokens": 391
+      }
+    },
+    "M22-14": {
+      "text": "64",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 381,
+        "completion_tokens": 14,
+        "total_tokens": 395
+      }
+    },
+    "M22-15": {
+      "text": "270",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 378,
+        "completion_tokens": 16,
+        "total_tokens": 394
+      }
+    },
+    "M22-16": {
+      "text": "23",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 383,
+        "completion_tokens": 11,
+        "total_tokens": 394
+      }
+    },
+    "M22-17": {
+      "text": "30",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 386,
+        "completion_tokens": 3,
+        "total_tokens": 389
+      }
+    },
+    "M22-18": {
+      "text": "670",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 375,
+        "completion_tokens": 16,
+        "total_tokens": 391
+      }
+    },
+    "M22-19": {
+      "text": "135",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 378,
+        "completion_tokens": 17,
+        "total_tokens": 395
+      }
+    },
+    "M22-20": {
+      "text": "16",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 376,
+        "completion_tokens": 8,
+        "total_tokens": 384
+      }
+    },
+    "M22-21": {
+      "text": "84",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 380,
+        "completion_tokens": 10,
+        "total_tokens": 390
+      }
+    },
+    "M22-22": {
+      "text": "25",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 383,
+        "completion_tokens": 5,
+        "total_tokens": 388
+      }
+    },
+    "M22-23": {
+      "text": "45",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 376,
+        "completion_tokens": 10,
+        "total_tokens": 386
+      }
+    },
+    "M22-24": {
+      "text": "36",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 385,
+        "completion_tokens": 12,
+        "total_tokens": 397
+      }
+    },
+    "M22-25": {
+      "text": "95",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 370,
+        "completion_tokens": 10,
+        "total_tokens": 380
+      }
+    },
+    "M22-26": {
+      "text": "12",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 371,
+        "completion_tokens": 7,
+        "total_tokens": 378
+      }
+    },
+    "M22-27": {
+      "text": "150",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 381,
+        "completion_tokens": 11,
+        "total_tokens": 392
+      }
+    },
+    "M22-28": {
+      "text": "25",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 370,
+        "completion_tokens": 16,
+        "total_tokens": 386
+      }
+    },
+    "M22-29": {
+      "text": "112",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 381,
+        "completion_tokens": 18,
+        "total_tokens": 399
+      }
+    },
+    "M22-30": {
+      "text": "45",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 377,
+        "completion_tokens": 11,
+        "total_tokens": 388
+      }
+    },
+    "M22-31": {
+      "text": "28",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 370,
+        "completion_tokens": 8,
+        "total_tokens": 378
+      }
+    },
+    "M22-32": {
+      "text": "[no integer answer]",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 368,
+        "completion_tokens": 6,
+        "total_tokens": 374
+      }
+    },
+    "M22-33": {
+      "text": "14",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 371,
+        "completion_tokens": 8,
+        "total_tokens": 379
+      }
+    },
+    "M22-34": {
+      "text": "[no integer answer]",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 375,
+        "completion_tokens": 9,
+        "total_tokens": 384
+      }
+    },
+    "M22-35": {
+      "text": "55",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 380,
+        "completion_tokens": 9,
+        "total_tokens": 389
+      }
+    },
+    "M22-36": {
+      "text": "75",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 386,
+        "completion_tokens": 8,
+        "total_tokens": 394
+      }
+    },
+    "M22-37": {
+      "text": "8",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 383,
+        "completion_tokens": 16,
+        "total_tokens": 399
+      }
+    },
+    "M22-38": {
+      "text": "15",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 375,
+        "completion_tokens": 11,
+        "total_tokens": 386
+      }
+    },
+    "M22-39": {
+      "text": "384",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 375,
+        "completion_tokens": 5,
+        "total_tokens": 380
+      }
+    },
+    "M22-40": {
+      "text": "4",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 389,
+        "completion_tokens": 16,
+        "total_tokens": 405
+      }
+    },
+    "M22-41": {
+      "text": "[no integer answer]",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 377,
+        "completion_tokens": 11,
+        "total_tokens": 388
+      }
+    },
+    "M22-42": {
+      "text": "25",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 376,
+        "completion_tokens": 4,
+        "total_tokens": 380
+      }
+    },
+    "M22-43": {
+      "text": "24",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 372,
+        "completion_tokens": 9,
+        "total_tokens": 381
+      }
+    },
+    "M22-44": {
+      "text": "[no integer answer]",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 367,
+        "completion_tokens": 3,
+        "total_tokens": 370
+      }
+    },
+    "M22-45": {
+      "text": "65",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 371,
+        "completion_tokens": 14,
+        "total_tokens": 385
+      }
+    },
+    "M22-46": {
+      "text": "[no integer answer]",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 372,
+        "completion_tokens": 11,
+        "total_tokens": 383
+      }
+    },
+    "M22-47": {
+      "text": "18",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 378,
+        "completion_tokens": 3,
+        "total_tokens": 381
+      }
+    },
+    "M22-48": {
+      "text": "73",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 385,
+        "completion_tokens": 11,
+        "total_tokens": 396
+      }
+    },
+    "M22-49": {
+      "text": "[no integer answer]",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 385,
+        "completion_tokens": 17,
+        "total_tokens": 402
+      }
+    },
+    "M22-50": {
+      "text": "[no integer answer]",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 385,
+        "completion_tokens": 12,
+        "total_tokens": 397
+      }
+    },
+    "M22-51": {
+      "text": "7",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 386,
+        "completion_tokens": 7,
+        "total_tokens": 393
+      }
+    },
+    "M22-52": {
+      "text": "30",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 374,
+        "completion_tokens": 15,
+        "total_tokens": 389
+      }
+    },
+    "M22-53": {
+      "text": "28",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 372,
+        "completion_tokens": 7,
+        "total_tokens": 379
+      }
+    },
+    "M22-54": {
+      "text": "25",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 374,
+        "completion_tokens": 4,
+        "total_tokens": 378
+      }
+    },
+    "M22-55": {
+      "text": "12",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 372,
+        "completion_tokens": 3,
+        "total_tokens": 375
+      }
+    },
+    "M22-56": {
+      "text": "54",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 381,
+        "completion_tokens": 3,
+        "total_tokens": 384
+      }
+    },
+    "M22-57": {
+      "text": "48",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 378,
+        "completion_tokens": 12,
+        "total_tokens": 390
+      }
+    },
+    "M22-58": {
+      "text": "75",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 384,
+        "completion_tokens": 8,
+        "total_tokens": 392
+      }
+    },
+    "M22-59": {
+      "text": "[no integer answer]",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 377,
+        "completion_tokens": 17,
+        "total_tokens": 394
+      }
+    },
+    "M22-60": {
+      "text": "5",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 384,
+        "completion_tokens": 2,
+        "total_tokens": 386
+      }
+    },
+    "M22-61": {
+      "text": "0",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 377,
+        "completion_tokens": 12,
+        "total_tokens": 389
+      }
+    },
+    "M22-62": {
+      "text": "13",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 368,
+        "completion_tokens": 11,
+        "total_tokens": 379
+      }
+    },
+    "M22-63": {
+      "text": "160",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 375,
+        "completion_tokens": 5,
+        "total_tokens": 380
+      }
+    },
+    "M22-64": {
+      "text": "96",
+      "reason": "stop",
+      "usage": {
+        "prompt_tokens": 381,
+        "completion_tokens": 7,
+        "total_tokens": 388
+      }
+    }
+  }
+}

@@ -1,9 +1,16 @@
 # Release history
 
+## v2.2.0 · 30 December 2026
+
+- Added `vector`, `prior` and `width` policies. The new controller offers a learned continuation when a suffix cannot be copied. W12 projections can now read eight weights at a time using aligned CUDA loads.
+- Measured decode speed and board energy together on a fresh set, with matched v1 and v2.1 controls and two larger-model checks. [Experiment design](docs/EXPERIMENT22.md) · [Engineering report](docs/X288-v2.2.0-EN.pdf)
+- Changed the optional arithmetic prompt and added bounded support for decimal literals and checked equalities. Compared the prompt and parser changes separately and checked complete v2.2 output sequences.
+- Updated the API, [dashboard](dashboard.html), evidence checks and tests. The earlier prompts, benchmark inputs, code and hardware records remain available. The [full v2.1.0 archive](https://github.com/LuxuriantTech/X288/releases/download/v2.2.0/X288-v2.1.0-Archive.zip) preserves the prior 233 files with SHA-256 `af08b87428bb45ba8f041bdbf97f6d8bdb8a06dd019f82fc79b5af7badf13cb7`.
+
 ## v2.1.0 · 30 December 2026
 
 - The default controller now uses committed IDs, prior copy success and suffix length. The previous v1, LiveWidth and scalar methods remain selectable. The W12 service reuses decode graphs and keeps up to eight prefill lengths.
-- Added optional calculator-assisted chat, 64 new arithmetic questions, 64 new coding and conversation prompts and a [report](docs/X288-v2.1.0-EN.pdf) with paired comparisons.
+- Added optional calculator-assisted chat, 64 new arithmetic questions, 64 new coding and conversation prompts and a [report](https://github.com/LuxuriantTech/X288/releases/download/v2.1.0/X288-v2.1.0-EN.pdf) with paired comparisons.
 - The [interactive demo](dashboard.html) compares measured throughput, short and long energy windows, exact answers and rejections. View the [limitations](docs/PERFORMANCE.md) before interpreting the results.
 - The [complete v2.0.0 ZIP](https://github.com/LuxuriantTech/X288/releases/download/v2.1.0/X288-v2.0.0-Archive.zip) retains the previous report, its generator and the earlier dashboard, byte-identical to the original distribution. SHA-256 `c9906f4dc8450e4ce4ea898103c7605fb2af3189be54f22f495f332e602ba046`. The current branch retains prior measurements and hardware studies.
 

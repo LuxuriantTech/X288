@@ -175,7 +175,7 @@ class GPU:
             raise RuntimeError("This test targets compute capability 7.5 or later")
         code = b"\n".join(
             Path(__file__).with_name(f).read_bytes()
-            for f in ("decode.cu", "resident.cu", "reuse.cu")
+            for f in ("decode.cu", "resident.cu", "reuse.cu", "verify22.cu")
         )
         from shape import CUDA_DEFINES
 

@@ -122,6 +122,22 @@ class TestBank(unittest.TestCase):
     def program(self, n=16, route=1, **kwargs):
         return wide.Program(self.e, Route(route), n, bank=self.bank, **kwargs)
 
+    def test_variant_and_prior_ownership(self):
+        # The dense table belongs to the engine. A new bank must not allocate another.
+        self.e.draft_table = object()
+        with wide.DecodeBank(self.e, variant="vector") as bank:
+            with wide.Program(self.e, Route(1), 16, bank=bank) as graph:
+                with self.assertRaises(ValueError):
+                    live.complete(graph, [42] * 16, 8, "prior")
+                graph.finish = lambda count: [[42, 151645][:count]]
+                result = live.complete(graph, [42] * 16, 2, "vector")
+                self.assertEqual(result["ids"], [42, 151645])
+                self.assertEqual(result["trace"], [[1, 1, 0]])
+                with self.assertRaises(AttributeError):
+                    bank.variant = "base"
+        with self.assertRaises(ValueError):
+            wide.DecodeBank(self.e, variant="unknown")
+
     def test_graph_ownership(self):
         with patch.object(wide, "kernel_list", side_effect=lambda *args: []), self.bank:
             with self.program(widths=(2,)) as a:

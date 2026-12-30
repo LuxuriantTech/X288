@@ -548,14 +548,18 @@ if __name__ == "__main__":
     import audit21
     current = audit21.build()
     valid(current == read("results/summary-2.1.json"), "v2.1 summary")
+    import audit22
+    latest=audit22.build()
+    valid(latest==read("results/summary-2.2.json"),"v2.2 summary")
     html = (ROOT / "dashboard.html").read_text(encoding="utf-8")
     payload = re.search(r'<script type="application/json" id="evidence">(.+?)</script>', html)
-    valid(payload and json.loads(payload[1]) == audit21.dashboard(current), "Dashboard payload")
+    valid(payload and json.loads(payload[1]) == audit22.dashboard(latest), "Dashboard payload")
     if args.manifest:
         valid(
             manifest() == (ROOT / "SHA256SUMS").read_text(encoding="utf-8"),
             "Archive inventory or checksum",
         )
+    print("Verified 3,584 matched v2.2 outputs, 384 math generations, 192 integrated math replies and four historical windows.")
     print("Verified 128 paired requests, 576 math outputs, 31 prefix lengths, 9 serving runs and the v2.1 loopback probe.")
     print(
         "Verified 4 model sizes, 240 stop-aware tasks, 64 retrieval trials, 140 integer probes and 2 peer engines."

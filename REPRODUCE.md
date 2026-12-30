@@ -1,4 +1,4 @@
-# Reproduce X288 v2.1.0
+# Reproduce X288 v2.2.0
 
 ## Verify the published evidence offline
 
@@ -8,7 +8,7 @@ Start in the original release root in PowerShell 7.4 or newer with 64-bit CPytho
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
 python -B -S audit.py --manifest
-python -B -S -m unittest -v test_serve test_evidence test_probes test_challenges test_controller test_math_mode test_math_audit test_bank test_release21
+python -B -S -m unittest -v test_serve test_evidence test_probes test_challenges test_controller test_math_mode test_math_audit test_bank test_release21 test_coach22 test_holdout22 test_score22 test_trace22 test_width22 test_campaign22
 python -B -S peers/exllama/verify.py
 ```
 
@@ -43,7 +43,30 @@ foreach ($size in '1.7B','4B','8B') {
 
 For pre-staged weights omit `--download` and append `--verify-only` to the fetch command. A mismatch stops the run. Preserve any suspect file for inspection and choose a clean destination. Rerunning the fetcher reuses verified files and restarts incomplete assets.
 
-## Measure v2.1
+## Measure v2.2
+
+In the isolated copy run one model at a time. This study needs only the three W12 checkpoints. Leave all older evidence in place. The transition table is fixed before the new runs, and the offline tests reconstruct it from the included historical v2.0 outputs.
+
+```powershell
+foreach ($size in '0.6B','1.7B','4B') {
+    $env:X288_SIZE = $size
+    & $py arith22.py --model-dir "$weights\$size" --out "results/arith22-$size.json"
+    & $py -B -S score22.py "results/arith22-$size.json"
+}
+foreach ($size in '0.6B','1.7B','4B') {
+    $env:X288_SIZE = $size
+    & $py campaign22.py --model-dir "$weights\$size" --out "results/traffic22-$size.json"
+}
+$env:X288_SIZE = '0.6B'
+& $py cross22.py --model-dir "$weights\0.6B" --out results/vector22-0.6B.json
+& $py tokens22.py "$weights\0.6B\tokenizer.json"
+```
+
+The two transfer runs call [cross22.py](cross22.py) after saving their timed windows. This reuses the loaded weights. To repeat only the cross-check, set `X288_SIZE` and run the same standalone command with the matching checkpoint and output name. During a campaign a .partial file records completed rotations. A successful rerun removes that temporary file. An interrupted or stale record cannot stand in for a complete run.
+
+For a new API record, start the 0.6B service using the [API instructions](docs/API.md) with the default vector policy. While the process runs, execute `python -B -S probe21.py --port 8288 --out results/api-2.2.json` in the copy from another shell. This intentionally uses the same client and checks as v2.1. Then run `python -B -S probe22.py --port 8288 --out results/api-math22.json` against the same service for 64 single-user calls. Stop the service and run `python -B -S audit22.py`. The [measurement protocol](docs/EXPERIMENT22.md) explains the timing boundaries and controls.
+
+## Reproduce the retained v2.1 measurements
 
 Run these commands sequentially in the isolated copy. The fresh W12 workload needs the 0.6B, 1.7B and 4B profiles only. The 8B checkpoint is used in the historical W4 study below. All three W12 tokenizers have identical bytes. Each model process verifies its own files.
 
@@ -59,7 +82,7 @@ $env:X288_SIZE = '0.6B'
 & $py tokens21.py "$weights\0.6B\tokenizer.json"
 ```
 
-The [performance protocol](docs/PERFORMANCE.md) defines the four timed methods, scalar control and cold measurements. The [math protocol](docs/MATH.md) specifies how to score a failed expression. To reproduce the API record, start the 0.6B service using the [API instructions](docs/API.md). With that process running, in another shell from the copy run `python -B -S probe21.py --port 8288 --out results/api-2.1.json`. Stop the service after the probe. The client calls only the local server. Run `python -B -S audit21.py` for the newly computed summary.
+The [performance protocol](docs/PERFORMANCE.md) defines the four timed methods, scalar control and cold measurements. The [math protocol](docs/MATH.md) specifies how to score a failed expression. To reproduce the historical API record, use the [archived v2.1 distribution](https://github.com/LuxuriantTech/X288/releases/download/v2.2.0/X288-v2.1.0-Archive.zip) with its original calculator prompt and policy. Run `python -B -S audit21.py` for the newly computed summary.
 
 The shipping report can be rebuilt offline from its summary with ReportLab and the included fonts. In a separate environment with ReportLab installed, run `python -B docs/report.py`. Building a PDF may change the manifest. Use an isolated copy.
 
@@ -127,6 +150,7 @@ For ExLlamaV3 set `$env:QWEN3_MODEL = "$weights\0.6B"`, run `Push-Location peers
 From the copied source root run
 
 ```powershell
+python -B -S audit22.py
 python -B -S audit21.py
 python -B -S -c "import audit; print(audit.build())"
 ```
