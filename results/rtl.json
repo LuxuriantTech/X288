@@ -1,0 +1,26 @@
+{
+  "codes": 4096,
+  "faults": 9,
+  "checkpoint": {
+    "matrices": 197,
+    "weights": 595984384,
+    "changed": 772765,
+    "max_abs": 2.384185791015625e-07,
+    "blocks": 282,
+    "sample_hash": "c814c48b67f6d0792c78d9cc55df66bce03d94e6cee913c10a08b888cc0284bf"
+  },
+  "cycles": 1713,
+  "transfers": 632,
+  "stalled_cycles": 551,
+  "generic_cells": 1319,
+  "cell_types": {
+    "$_AND_": 16,
+    "$_DFFE_PP_": 1024,
+    "$_MUX_": 261,
+    "$_NOT_": 7,
+    "$_OR_": 4,
+    "$_SDFFE_PP0N_": 1,
+    "$_SDFFE_PP0P_": 4,
+    "$_XOR_": 2
+  }
+}

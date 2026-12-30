@@ -1,0 +1,295 @@
+"""Causal multi-position verification and independent multi-stream decoding."""
+
+from ctypes import c_void_p as Ptr
+from time import perf_counter_ns
+import numpy as np
+from native import at
+from engine import ceil, require, WIDTHS
+
+
+def kernel_list(e, r, b, parallel):
+    require(
+        b in (2, 4, 8) and b <= e.lanes and e.streams == (b if parallel else 1),
+        "Incorrect allocation",
+    )
+    require(
+        (r.packed, r.kv) in ((12, "k16v8"), (4, "k8v6")) and r.projection == 2 and r.shared == 2,
+        "Unsupported path",
+    )
+    require(r.cache_bytes(e.cap) <= 28 * e.kv_stride, "Insufficient storage")
+    g = e.gpu
+    ops = []
+    ctrl = e.ctl
+    w = e.weights[r.packed]
+
+    def run(name, blocks, threads, *p, rows=1):
+        ops.append(g.launch(name, blocks, threads, *p, rows=rows))
+
+    def mv(a, x, y, logits=0):
+        width = 8 if a.q == 1 else a.q
+        threads = 128 if width == 12 else 64
+        run(
+            f"many_{b}_{width}",
+            ceil(a.rows * 32, threads),
+            threads,
+            a.w,
+            a.s,
+            x,
+            y,
+            a.rows,
+            a.cols,
+            logits,
+        )
+
+    if not parallel:
+        run("suffix", 1, 256, ctrl, b, 24)
+    run(
+        "residual_norm",
+        b,
+        256,
+        w.head.w,
+        e.res,
+        e.u,
+        w.layers[0]["norm"],
+        ctrl,
+        3 if r.packed == 12 else 2,
+        1,
+        0,
+        w.head.s,
+    )
+    for i, layer in enumerate(w.layers):
+        mv(layer["qkv"], e.u, e.temp)
+        run(
+            "head_norm_rope",
+            24 * b,
+            128,
+            e.temp,
+            e.q,
+            e.k,
+            e.v,
+            layer["qnorm"],
+            layer["knorm"],
+            e.rope,
+            ctrl,
+            1 if parallel else 2,
+            0,
+        )
+        run("batch_pairs" if parallel else "kv_pairs", b, 256, e.k, e.v, e.pairs, b)
+        cache = e.arenas[i]
+        groups, count = (8 * b, 1) if parallel else (8, b)
+        scales = Ptr()
+        if r.layout == 6:
+            run("store_wide", 2 * b, 128, e.pairs, cache, groups, e.cap, 0, count, 6, 1, ctrl)
+        else:
+            scales = at(cache, groups * e.cap * WIDTHS[3])
+            run("store6", 2 * b, 128, e.pairs, cache, groups, e.cap, 0, count, 3, scales, 1, ctrl)
+        args = (e.q, cache, e.splits, e.meta, ctrl, e.cap, r.splits)
+        if parallel:
+            run(f"streams_{r.layout}", 2 * r.splits * b, 128, *args, b, scales)
+        else:
+            run(f"check_prefix_{r.layout}", 2 * r.splits, 128, *args, scales, rows=b)
+        run("half_merge", 16 * b, 256, e.splits, e.meta, e.ctx, r.splits)
+        mv(layer["attn"], e.ctx, e.temp)
+        run("residual_norm", b, 256, e.temp, e.res, e.u, layer["post"], ctrl, 0, 0, 0, Ptr())
+        mv(layer["pair"], e.u, e.temp)
+        run("activate", 12 * b, 256, e.temp, e.ff, b)
+        mv(layer["down"], e.ff, e.temp)
+        gain = w.norm if i + 1 == len(w.layers) else w.layers[i + 1]["norm"]
+        run("residual_norm", b, 256, e.temp, e.res, e.u, gain, ctrl, 0, 0, 0, Ptr())
+    mv(w.head, e.u, e.logits, 1)
+    for last in (0, 1):
+        run("multi_pick", 1 if last else 256, 256, e.logits, e.maxima, e.pred, ctrl, last, rows=b)
+    if parallel:
+        run("batch_advance", 1, 1, ctrl, e.results, e.pred, b, e.cap + 1)
+    else:
+        run("commit", 1, 1, ctrl, e.pred, b)
+    return ops
+
+
+class Program:
+    """A fixed prefix length. Each invocation starts an exclusive request on the arena."""
+
+    def __init__(self, e, r, n, widths=(), parallel=False):
+        self.e = e
+        self.r = r
+        self.n = n
+        self.parallel = parallel
+        self.widths = tuple(widths)
+        self.release = []
+        self.live = True
+        self.goal = None
+        self.prefills = []
+        self.graphs = {}
+        if e.owner is not None:
+            e.gpu.sync()
+        e.owner = None
+        require(4 <= n < e.cap and n >= r.splits and (r.layout != 3 or n >= 128), "Prefix shape")
+        require(
+            r.kv in ("k16v8", "k8v6") and r.cache_bytes(e.cap) <= 28 * e.kv_stride, "Cache storage"
+        )
+        require(
+            (parallel and e.streams > 1 and self.widths == (e.streams,))
+            or (not parallel and e.streams == 1),
+            "Stream count",
+        )
+
+        def capture(seq):
+            op, free = e.gpu.capture(seq, 1)
+            self.release.append(free)
+            return op
+
+        try:
+            # Warm the prompt operation before capture, with valid private inputs.
+            for j in range(e.streams):
+                off = j * 8 * e.cap * WIDTHS[r.layout]
+                e.prefill_slot = j
+                e.cache = [at(p, off) for p in e.arenas]
+                seq = e.operations(r, n, False)
+                if parallel:
+                    seq.append(e.gpu.launch("collect", 1, 1, e.ctl, e.results, j, e.cap + 1))
+                    if j + 1 == e.streams:
+                        seq.append(
+                            e.gpu.launch(
+                                "batch_start", 1, 1, e.ctl, e.results, n, e.streams, e.cap + 1
+                            )
+                        )
+                if not j:
+                    e.init([1] * n)
+                    for fn in seq:
+                        fn()
+                    e.state()
+                self.prefills.append(capture(seq))
+            e.cache = e.arenas
+            e.prefill_slot = 0
+            if not parallel:
+                self.graphs[1] = capture(e.operations(r, n, True))
+            for b in self.widths:
+                self.graphs[b] = capture(kernel_list(e, r, b, parallel))
+        except BaseException:
+            self.close()
+            raise
+        finally:
+            e.cache = e.arenas
+            e.prefill_slot = 0
+
+    def begin(self, prefixes, count):
+        e = self.e
+        require(
+            self.live
+            and type(count) is int
+            and count > 0
+            and self.n + count + max(self.widths or (1,)) - 2 <= e.cap,
+            "Count exceeds allocation",
+        )
+        require(
+            len(prefixes) == e.streams and all(len(p) == self.n for p in prefixes), "Prefix length"
+        )
+        if e.owner is not None:
+            e.gpu.sync()
+        e.owner = None
+        self.goal = None
+        goal = self.n + count - 1
+        for j, (p, pre) in enumerate(zip(prefixes, self.prefills)):
+            if j:
+                e.gpu.sync()
+            e.init(p, goal=goal)
+            pre()
+        self.goal = goal
+        e.owner = self
+
+    def decode(self, mode):
+        e = self.e
+        require(e.owner is self and self.live and self.goal is not None, "Inactive request")
+        cur = self.n
+        goal = self.goal
+        self.goal = None
+        trace = []
+        if self.parallel or mode == 1:
+            op = self.graphs[e.streams if self.parallel else 1]
+            for _ in range(goal - cur):
+                op()
+        else:
+            require(
+                mode in self.widths or (mode == "auto" and {2, 4, 8}.issubset(self.widths)),
+                "Uncaptured width",
+            )
+            misses = 0
+            hot = False
+            while cur < goal:
+                b = (
+                    mode
+                    if mode != "auto"
+                    else min(
+                        8 if hot else (2 if self.n >= 4096 else 4),
+                        8 if goal - cur > 4 else (4 if goal - cur > 2 else 2),
+                    )
+                )
+                if mode == "auto" and misses >= 4 and self.n >= 4096:
+                    # Back off for a short segment after consecutive unsuccessful proposals.
+                    n = min(6, goal - cur)
+                    for _ in range(n):
+                        self.graphs[1]()
+                    trace.append([1, n, 0])
+                    cur += n
+                    misses = 0
+                    continue
+                self.graphs[b]()
+                header = e.gpu.read(e.ctl, (8,), np.int32)
+                if header[2]:
+                    raise ArithmeticError("Device error")
+                pos = int(header[0])
+                require(
+                    cur < pos <= min(cur + b, goal) and header[6] == pos - cur, "Invalid commit"
+                )
+                misses = misses + 1 if pos - cur == 1 else 0
+                hot = pos - cur == b
+                trace.append([b, pos - cur, int(header[7])])
+                cur = pos
+        return trace
+
+    def finish(self, count):
+        e = self.e
+        require(self.live and e.owner is self and self.goal is None, "Unfinished request")
+        state = e.state()
+        require(state[0] == self.n + count - 1, "Invalid final cursor")
+        if self.parallel:
+            ids = e.gpu.read(e.results, (e.streams, e.cap + 1), np.int32)[:, :count]
+        else:
+            ids = state[16 + self.n : 16 + self.n + count][None, :]
+        require(((ids >= 0) & (ids < 151936)).all(), "Invalid output IDs")
+        e.owner = None
+        return ids.tolist()
+
+    def execute(self, prefixes, count, mode):
+        g = self.e.gpu
+        a = perf_counter_ns()
+        self.begin(prefixes, count)
+        g.sync()
+        b = perf_counter_ns()
+        trace = self.decode(mode)
+        g.sync()
+        c = perf_counter_ns()
+        ids = self.finish(count)
+        d = perf_counter_ns()
+        return dict(
+            ids=ids,
+            prefill_us=(b - a) / 1e3,
+            decode_us=(c - b) / 1e3,
+            wall_us=(d - a) / 1e3,
+            trace=trace,
+        )
+
+    def close(self):
+        if self.live:
+            self.live = False
+            self.e.gpu.sync()
+            if self.e.owner is self:
+                self.e.owner = None
+            for free in reversed(self.release):
+                free()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        self.close()

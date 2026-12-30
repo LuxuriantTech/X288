@@ -1,0 +1,25 @@
+Ardoise X288
+Copyright 2026 LuxuriantTech and the X288 contributors.
+
+Apache License 2.0 applies to the project's original software and
+SystemVerilog RTL, including the original experimental hardware blocks.
+Third-party software, model assets, fonts and their licenses remain separate.
+The P06 KiCad design and its engineering reference are published for study.
+The P06 files have no separate open hardware license or manufacturing approval.
+Historical archives preserve the status and statements of their release dates.
+
+The engine uses Qwen/Qwen3-0.6B, pinned by SHA-256 and revision. The weights,
+tokenizer, third-party libraries, toolchains and executables are not bundled.
+Model license and source
+https://huggingface.co/Qwen/Qwen3-0.6B/blob/c1899de289a04d12100db370d81485cdf75e47ca/LICENSE
+
+The bundled IBM Plex fonts and the corresponding embedded PDF subsets
+are covered by the SIL Open Font License in docs/IBM-Plex-OFL.txt and
+hardware/p06/IBM-Plex-OFL.txt.
+
+The short experimental prompt and normalization convention come from
+https://github.com/emmanuelalo52/Qwen3-0.6B-megakernel-on-Blackwell
+The local timing implementation is independent.
+
+Product names identify the equipment and software used or compared.
+This project does not claim affiliation with NVIDIA, MLCommons or Qwen.

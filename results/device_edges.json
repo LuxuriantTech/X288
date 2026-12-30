@@ -1,0 +1,141 @@
+{
+  "device": {
+    "device": "NVIDIA GeForce RTX 4070 Ti",
+    "capability": 89,
+    "driver_api": 13050,
+    "sms": 60,
+    "l2_bytes": 50331648,
+    "nvrtc": "12.9",
+    "flags": [
+      "--gpu-architecture=compute_89",
+      "--std=c++17"
+    ],
+    "compiler_log": ""
+  },
+  "trials": [
+    {
+      "route": "w12kv8",
+      "outputs": 1,
+      "sha256": "43c66c260828c9839f26474151db105481ff92f5e01377f75389d4ce3d2dd574"
+    },
+    {
+      "route": "w12kv8",
+      "outputs": 2,
+      "sha256": "4951d1301e342d5aca06e732b629ae26c445107ce3f17cb9b203452a43eb7bd6"
+    },
+    {
+      "route": "w12kv8",
+      "outputs": 3,
+      "sha256": "ba2d92059d494315cc96de8e8dd301d99cc4e4c6733b5cf6e60ee81cb4a50e18"
+    },
+    {
+      "route": "w12kv8",
+      "outputs": 4,
+      "sha256": "684f31b6b543c8129335ff963221a6ae92494d8afa133022259b475ca855216c"
+    },
+    {
+      "route": "w12kv8",
+      "outputs": 5,
+      "sha256": "ad3a02a740e5b7007a9b946b730f73e89efb8e296170b8f08d53d87e1f701299"
+    },
+    {
+      "route": "w12kv8",
+      "outputs": 7,
+      "sha256": "f2ba244551efa7c0fd17c9c1ae04b58b3305a499bc72071c3562d5e73c914991"
+    },
+    {
+      "route": "w12kv8",
+      "outputs": 8,
+      "sha256": "3760e4fbae334f28e488ec8f21278dc65d4aeaa1545e90cb4361e1fa21c568ec"
+    },
+    {
+      "route": "w12kv8",
+      "outputs": 9,
+      "sha256": "686eabbe2d322c982caa3e2e387a6e152a4a0e3d85e0414099e8fcd1ea266c52"
+    },
+    {
+      "route": "w12kv8",
+      "outputs": 16,
+      "sha256": "01543e9a9ae021ec754e41f86744075364a0e5b0589006aeec8f74f247cb3abe"
+    },
+    {
+      "route": "w12kv8",
+      "outputs": 17,
+      "sha256": "863491ce2bdfc69146f7327099b85b279acdfcb861da3f69a85a7b2172fbc763"
+    },
+    {
+      "route": "w12kv8",
+      "outputs": 31,
+      "sha256": "97f18a6e71c25955f424e351a64735153c6d825d1b783400c6e2816bc68a1da0"
+    },
+    {
+      "route": "w12kv8",
+      "outputs": 42,
+      "sha256": "668bcf18a9b731f261cb563595a58683de84799998863ff30222f67fe501c2dc"
+    },
+    {
+      "route": "w4kv6",
+      "outputs": 1,
+      "sha256": "54c739bb3c01738bedb9b97aca0d398e2263527e0d4d0f6e8def7c6aefbe25f3"
+    },
+    {
+      "route": "w4kv6",
+      "outputs": 2,
+      "sha256": "0bb851ac372ad0760382780e9ed310620ae9ffdaa72759d275f51fa18fa6ed4a"
+    },
+    {
+      "route": "w4kv6",
+      "outputs": 3,
+      "sha256": "06c275236a62671db62a459e73da8adfa023434b3dec59a5c1516ae607782dd8"
+    },
+    {
+      "route": "w4kv6",
+      "outputs": 4,
+      "sha256": "684f31b6b543c8129335ff963221a6ae92494d8afa133022259b475ca855216c"
+    },
+    {
+      "route": "w4kv6",
+      "outputs": 5,
+      "sha256": "ad3a02a740e5b7007a9b946b730f73e89efb8e296170b8f08d53d87e1f701299"
+    },
+    {
+      "route": "w4kv6",
+      "outputs": 7,
+      "sha256": "08caf38858f44f7be79c1f73ab276634c29404ceaeefcedcec7fabb3d405bf5f"
+    },
+    {
+      "route": "w4kv6",
+      "outputs": 8,
+      "sha256": "62f968db821f4ecec5c646b6b2e07ae6ea2887594699661e075a6db90f538794"
+    },
+    {
+      "route": "w4kv6",
+      "outputs": 9,
+      "sha256": "2af45864f59812dededa9b485f206ddd1e438d7e7a1d440ccbd8f277ce55be90"
+    },
+    {
+      "route": "w4kv6",
+      "outputs": 16,
+      "sha256": "8070f00804b02adabc11fc8cbb19be4c51f806c41852038be3ebd6070dcdebf1"
+    },
+    {
+      "route": "w4kv6",
+      "outputs": 17,
+      "sha256": "44b9b3339317461234a7e2fc69d913d31c4bd8c04f29acdcffc5127c5bc3a600"
+    },
+    {
+      "route": "w4kv6",
+      "outputs": 31,
+      "sha256": "97f18a6e71c25955f424e351a64735153c6d825d1b783400c6e2816bc68a1da0"
+    },
+    {
+      "route": "w4kv6",
+      "outputs": 42,
+      "sha256": "3c0e7abfcd659334b45f8f073b269ad360ef6bedcf141b1c9f43c2378f628a2a"
+    }
+  ],
+  "tail_comparisons": 96,
+  "overlap": 4,
+  "short": 1,
+  "rejections": 20
+}

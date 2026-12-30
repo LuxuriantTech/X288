@@ -1,0 +1,4 @@
+(version 1)
+(rule "P06 differential via to plane clearance"
+  (condition "A.Type == 'Via' && (A.NetName == 'PCIE_*' || A.NetName == 'REFCLK*') && B.Type == 'Zone'")
+  (constraint clearance (min 0.290mm)))

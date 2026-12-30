@@ -1,0 +1,14 @@
+{
+  "masks": 7680,
+  "invalid": 196,
+  "replayed": 728,
+  "total": 8604,
+  "generic_cells": 548,
+  "cell_types": {
+    "$_AND_": 61,
+    "$_MUX_": 169,
+    "$_NOT_": 40,
+    "$_OR_": 137,
+    "$_XOR_": 141
+  }
+}
