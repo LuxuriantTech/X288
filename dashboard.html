@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>X288 v2.2.0 · Local inference</title>
+<title>X288 v2.3.0 · Local inference</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0 auto;padding:0 5vw 60px;max-width:1220px;background:#fafafa;color:#111;font:16px/1.5 system-ui,sans-serif}
@@ -56,6 +56,23 @@ select{min-width:215px;font-weight:600}
 @media(prefers-reduced-motion:no-preference){.bar{animation:grow .35s ease-out}}
 @keyframes grow{from{transform:scaleX(0)}}
 #scoreMode{min-width:132px}
+#precision{margin-top:5px;font-size:14px}
+#headToHead{display:flex;flex-wrap:wrap;align-items:stretch;margin-top:18px}
+#headToHead:empty{display:none}
+#headToHead>div{flex:1 1 190px;background:#171717;color:white;padding:16px 21px}
+#headToHead>div+div{border-left:1px solid #666}
+#headToHead b{display:block;font-size:clamp(25px,3vw,34px);line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+#headToHead small{font-size:11px;color:#ddd;letter-spacing:.07em}
+#headToHead .versus{background:#eee;color:#111;flex:2 1 260px;display:grid;align-content:center;overflow-wrap:anywhere}
+#headToHead .versus small{color:#444}
+#headToHead .versus span{font-weight:600}
+#math .precision{display:block;font:12px monospace;color:#555;margin-top:4px}
+#rows tr:last-child td:first-child{font-weight:750}
+@media(max-width:720px){
+#headToHead>div{flex-basis:40%;padding:11px 12px}
+#headToHead .versus{flex-basis:100%}
+#headToHead small{font-size:10px}
+}
 #category{max-width:100%}
 #recorded label{min-width:0;max-width:100%}
 #recorded table{white-space:normal}
@@ -121,10 +138,11 @@ th{font-size:10px;letter-spacing:0}
 }
 @media(max-width:380px){header small{font-size:9px}.mark{width:18px}header strong{gap:7px}}
 </style>
-<header><strong><span class="mark"></span>X288 / v2.2.0</strong><small>Qwen3 · RTX 4070 Ti</small></header>
+<header><strong><span class="mark"></span>X288 / v2.3.0</strong><small>Qwen3 · RTX 4070 Ti</small></header>
 <main>
 <h1>Local inference</h1>
 <p id="device"></p>
+<p id="precision">The 8B model uses W4. Smaller models use W12. For 8B, the v2.2 baseline runs the earlier policy on the same W4 weights.</p>
 <section id="recorded">
 <div><h2>Recorded results</h2>
 <div id="resultsNav">
@@ -132,6 +150,7 @@ th{font-size:10px;letter-spacing:0}
 <button id="previous" type="button" aria-label="Previous category">←</button>
 <button id="next" type="button" aria-label="Next category">→</button>
 </div></div>
+<div id="headToHead" aria-live="polite"></div>
 <div class="scroll"><table aria-label="Recorded measurements">
 <thead><tr><th>Method</th><th id="metric">Tokens/s ↑</th><th id="comparison">Relative speed</th><th id="fidelity">Matches</th></tr></thead>
 <tbody id="rows"></tbody></table></div>
@@ -142,10 +161,10 @@ th{font-size:10px;letter-spacing:0}
 <section id="math" hidden>
 <div><h2>Integer accuracy</h2><label>Show &nbsp;<select id="scoreMode"><option value="count">Counts</option><option value="percent">Percentages</option></select></label></div>
 <div class="scroll"><table aria-label="Correct integer answers and rejected requests by model">
-<thead><tr><th>Model</th><th>v2.1 correct</th><th>v2.2 correct</th><th>Change</th><th>v2.2 rejected</th></tr></thead>
+<thead><tr><th>Model</th><th>Raw correct</th><th>Coach22 correct</th><th>Change</th><th>Coach22 rejected</th></tr></thead>
 <tbody id="scores"></tbody></table></div>
 <p class="note" id="mathNote" aria-live="polite"></p>
-<p class="note">Both versions use a calculator to evaluate the expression selected by the model. Rejected questions count toward the total. The rejection column covers v2.2 only.</p>
+<p class="note">Raw replies count only when the model stops within 48 tokens and returns the integer alone. Explanations fail this check. Coach22 adds calculator assistance to the same questions. Rejected expressions count as misses.</p>
 </section>
 <section>
 <div><h2>Try a prompt</h2><small id="mode"></small></div>
@@ -162,8 +181,8 @@ th{font-size:10px;letter-spacing:0}
 </form>
 </section>
 </main>
-<footer><span>X288 / v2.2.0</span><span>Greedy decoding · Single request</span></footer>
-<script type="application/json" id="evidence">{"device":"Single W12 requests on one NVIDIA GeForce RTX 4070 Ti. The full study uses Qwen3-0.6B. The larger models use a subset.","math":[{"model":"0.6B","cases":64,"previous":20,"assisted":24,"invalid":10},{"model":"1.7B","cases":64,"previous":24,"assisted":38,"invalid":8},{"model":"4B","cases":64,"previous":46,"assisted":52,"invalid":8}],"categories":[{"name":"Qwen3-0.6B · matched runs","note":"Five rotations of all 128 fresh prompts with each method. Width only changes block sizing. Width + prior adds the learned draft. The full path also changes memory loads. Speed excludes prefill. Energy includes prefill. Matches compare whole sequences to scalar W12.","methods":[{"name":"v1","cases":128,"matches":128,"tps":445.674,"joules":0.4942669},{"name":"v2.1","cases":128,"matches":128,"tps":448.251,"joules":0.4988121},{"name":"Width only","cases":128,"matches":128,"tps":449.624,"joules":0.4924388},{"name":"Width + prior","cases":128,"matches":128,"tps":509.394,"joules":0.4390242},{"name":"v2.2 full","cases":128,"matches":128,"tps":520.28,"joules":0.4166164}]},{"name":"Qwen3-1.7B · matched runs","note":"Two rotations over the first 16 prompts of each category. This smaller check uses 48 of the same questions. Speed excludes prefill. Energy includes prefill. Matches compare whole sequences to scalar W12.","methods":[{"name":"v1","cases":48,"matches":48,"tps":170.193,"joules":1.3648648},{"name":"v2.2 full","cases":48,"matches":48,"tps":195.559,"joules":1.1605322}]},{"name":"Qwen3-4B · matched runs","note":"Two rotations over the first 16 prompts of each category. This smaller check uses 48 of the same questions. Speed excludes prefill. Energy includes prefill. Matches compare whole sequences to scalar W12.","methods":[{"name":"v1","cases":48,"matches":48,"tps":77.698,"joules":3.1282009},{"name":"v2.2 full","cases":48,"matches":48,"tps":85.123,"joules":2.6945138}]},{"name":"0.6B · Coding","note":"Decode after prefill with ordinary chat. No calculator assistance. Energy is measured across the whole mixed window and cannot be allocated to a single category.","methods":[{"name":"v1","tps":423.939,"joules":null,"matches":32,"cases":32},{"name":"v2.1","tps":425.587,"joules":null,"matches":32,"cases":32},{"name":"Width only","tps":425.971,"joules":null,"matches":32,"cases":32},{"name":"Width + prior","tps":476.461,"joules":null,"matches":32,"cases":32},{"name":"v2.2 full","tps":486.849,"joules":null,"matches":32,"cases":32}]},{"name":"0.6B · Conversation","note":"Decode after prefill with ordinary chat. No calculator assistance. Energy is measured across the whole mixed window and cannot be allocated to a single category.","methods":[{"name":"v1","tps":412.072,"joules":null,"matches":32,"cases":32},{"name":"v2.1","tps":415.015,"joules":null,"matches":32,"cases":32},{"name":"Width only","tps":414.904,"joules":null,"matches":32,"cases":32},{"name":"Width + prior","tps":452.626,"joules":null,"matches":32,"cases":32},{"name":"v2.2 full","tps":459.955,"joules":null,"matches":32,"cases":32}]},{"name":"0.6B · Math","note":"Decode after prefill with ordinary chat. No calculator assistance. Energy is measured across the whole mixed window and cannot be allocated to a single category.","methods":[{"name":"v1","tps":474.041,"joules":null,"matches":64,"cases":64},{"name":"v2.1","tps":476.943,"joules":null,"matches":64,"cases":64},{"name":"Width only","tps":479.754,"joules":null,"matches":64,"cases":64},{"name":"Width + prior","tps":558.173,"joules":null,"matches":64,"cases":64},{"name":"v2.2 full","tps":571.524,"joules":null,"matches":64,"cases":64}]},{"name":"0.6B · historical passages","note":"An additional check with twelve earlier 256-ID prefixes, repeated eight times per window. Two windows per method, 3,072 generated IDs each. Separate from the fresh workload.","methods":[{"name":"v1","tps":567.181,"joules":0.4376665,"matches":12,"cases":12},{"name":"v2.2 full","tps":588.465,"joules":0.4099443,"matches":12,"cases":12}]}]}</script>
+<footer><span>X288 / v2.3.0</span><span>Greedy decoding · Single request</span></footer>
+<script type="application/json" id="evidence">{"device":"Software measured on one NVIDIA GeForce RTX 4070 Ti. No physical X288 processor was used. Single requests, ordinarily capped at 48 tokens. The 8B test uses half of the 128 prompts. The 1.7B and 4B tests use one quarter.","math":[{"model":"0.6B","cases":64,"previous":0,"assisted":31,"invalid":8},{"model":"1.7B","cases":16,"previous":0,"assisted":12,"invalid":0},{"model":"4B","cases":16,"previous":0,"assisted":15,"invalid":1},{"model":"8B","cases":32,"previous":0,"assisted":26,"invalid":2}],"categories":[{"name":"Qwen3-8B · W4","note":"3 rounds of 64 prompts. Both controllers use W4 layers, W8 vocabulary matrices and K16/V8. Draft only adds the learned proposals to the earlier kernels. Speed excludes prefill. Board energy includes prefill. Matches use the same-precision scalar output.","methods":[{"name":"Draft only","tps":90.725,"matches":64,"cases":64,"joules":3.3767492},{"name":"v2.2 W4 port","tps":81.018,"matches":64,"cases":64,"joules":3.7268291},{"name":"v2.3","tps":91.076,"matches":64,"cases":64,"joules":3.237455}]},{"name":"8B W4 · 256-token limit","note":"Follow-up on 12 of the same prompts, four per category. 11 ended naturally at the higher limit. Two rounds per method.","methods":[{"name":"v2.2 W4 port","tps":74.944,"joules":3.7904256,"cases":12,"matches":12},{"name":"v2.3","tps":80.606,"joules":3.3873696,"cases":12,"matches":12}]},{"name":"8B W4 · Coding","note":"Ordinary chat on the same questions. The mixed GPU energy window cannot isolate one category.","methods":[{"name":"Draft only","tps":87.025,"matches":16,"cases":16,"joules":null},{"name":"v2.2 W4 port","tps":77.714,"matches":16,"cases":16,"joules":null},{"name":"v2.3","tps":86.883,"matches":16,"cases":16,"joules":null}]},{"name":"8B W4 · Conversation","note":"Ordinary chat on the same questions. The mixed GPU energy window cannot isolate one category.","methods":[{"name":"Draft only","tps":84.256,"matches":16,"cases":16,"joules":null},{"name":"v2.2 W4 port","tps":72.138,"matches":16,"cases":16,"joules":null},{"name":"v2.3","tps":85.466,"matches":16,"cases":16,"joules":null}]},{"name":"8B W4 · Math","note":"Ordinary chat on the same questions. The mixed GPU energy window cannot isolate one category.","methods":[{"name":"Draft only","tps":96.305,"matches":32,"cases":32,"joules":null},{"name":"v2.2 W4 port","tps":88.061,"matches":32,"cases":32,"joules":null},{"name":"v2.3","tps":96.43,"matches":32,"cases":32,"joules":null}]},{"name":"Qwen3-0.6B · W12","note":"4 rounds of 128 prompts. Draft only adds the learned proposals to the earlier kernels. Speed excludes prefill. Board energy includes prefill. Matches use the same-precision scalar output.","methods":[{"name":"v1","tps":369.945,"matches":128,"cases":128,"joules":0.5828157},{"name":"Draft only","tps":463.875,"matches":128,"cases":128,"joules":0.459478},{"name":"v2.2","tps":421.723,"matches":128,"cases":128,"joules":0.501322},{"name":"v2.3","tps":464.455,"matches":128,"cases":128,"joules":0.4543832}]},{"name":"0.6B W12 · Coding","note":"Ordinary chat on the same questions. The mixed GPU energy window cannot isolate one category.","methods":[{"name":"v1","tps":350.297,"matches":32,"cases":32,"joules":null},{"name":"Draft only","tps":440.401,"matches":32,"cases":32,"joules":null},{"name":"v2.2","tps":400.711,"matches":32,"cases":32,"joules":null},{"name":"v2.3","tps":442.001,"matches":32,"cases":32,"joules":null}]},{"name":"0.6B W12 · Conversation","note":"Ordinary chat on the same questions. The mixed GPU energy window cannot isolate one category.","methods":[{"name":"v1","tps":346.45,"matches":32,"cases":32,"joules":null},{"name":"Draft only","tps":426.769,"matches":32,"cases":32,"joules":null},{"name":"v2.2","tps":381.91,"matches":32,"cases":32,"joules":null},{"name":"v2.3","tps":428.565,"matches":32,"cases":32,"joules":null}]},{"name":"0.6B W12 · Math","note":"Ordinary chat on the same questions. The mixed GPU energy window cannot isolate one category.","methods":[{"name":"v1","tps":393.228,"matches":64,"cases":64,"joules":null},{"name":"Draft only","tps":497.195,"matches":64,"cases":64,"joules":null},{"name":"v2.2","tps":455.853,"matches":64,"cases":64,"joules":null},{"name":"v2.3","tps":496.367,"matches":64,"cases":64,"joules":null}]},{"name":"Qwen3-1.7B · W12","note":"2 rounds of 32 prompts. Speed excludes prefill. Board energy includes prefill. Matches use the same-precision scalar output.","methods":[{"name":"v2.2","tps":181.361,"matches":32,"cases":32,"joules":1.2117788},{"name":"v2.3","tps":193.96,"matches":32,"cases":32,"joules":1.0969607}]},{"name":"Qwen3-4B · W12","note":"2 rounds of 32 prompts. Speed excludes prefill. Board energy includes prefill. Matches use the same-precision scalar output.","methods":[{"name":"v2.2","tps":75.726,"matches":32,"cases":32,"joules":2.8948429},{"name":"v2.3","tps":86.639,"matches":32,"cases":32,"joules":2.5597929}]}]}</script>
 <script>
 "use strict";
 const byId = id => document.getElementById(id);
@@ -181,6 +200,32 @@ for(const [id,step] of [["previous",-1],["next",1]]){
   };
 }
 const fmt = (n,d) => Number.isFinite(n) ? n.toFixed(d) : "—";
+function showComparison(methods,hasSpeed,hasEnergy,joules){
+  const panel = byId("headToHead");
+  panel.replaceChildren();
+  if(methods.length < 2) return;
+  const previous = methods.at(-2), current = methods.at(-1);
+  function card(label,result,comparison=false){
+    const block = document.createElement("div");
+    if(comparison) block.className = "versus";
+    const caption = document.createElement("small");
+    caption.textContent = label;
+    const value = document.createElement(comparison ? "span" : "b");
+    value.textContent = result;
+    block.append(caption,value);
+    panel.append(block);
+  }
+  function change(label,a,b){
+    if(!(a > 0) || !Number.isFinite(b)) return;
+    const delta = 100 * (b / a - 1);
+    const sign = delta < 0 ? "−" : delta > 0 ? "+" : "";
+    const value = Math.abs(delta) > 0 && Math.abs(delta) < .01 ? "<0.01" : fmt(Math.abs(delta),2);
+    card(label,sign + value + "%");
+  }
+  card("v2.3 vs v2.2",current.name + " vs " + previous.name,true);
+  if(hasSpeed) change("Tokens/s ↑",previous.tps,current.tps);
+  if(hasEnergy) change("GPU J/token ↓",joules(previous),joules(current));
+}
 function render(){
   const rows = byId("rows");
   rows.replaceChildren();
@@ -205,14 +250,16 @@ function render(){
   const values = methods.map(m => m[field]).filter(Number.isFinite);
   const peak = Math.max(0,...values);
   const best = energy ? Math.min(...values) : peak;
-  const baseline = methods[0]?.[field];
+  const reference = methods.at(-2) || methods[0];
+  const baseline = reference?.[field];
+  showComparison(methods,hasSpeed,energy || paired,joules);
   byId("metric").textContent = energy ? "GPU J/token ↓" : "Tokens/s ↑";
   byId("comparison").textContent = paired ? "GPU J/token ↓" : energy ? "Relative energy" : "Relative speed";
   byId("fidelity").hidden = energy;
   byId("summary").textContent = values.length ?
     (energy ? "Lower energy per output token is better." : "Higher throughput is better.") +
     (paired ? " Speed and energy use the same workload." :
-      " Ratios use " + methods[0].name + " as the baseline.") : "";
+      " Ratios use " + reference.name + " as the baseline.") : "";
   if(!methods.length){
     const empty = rows.insertRow().insertCell();
     empty.colSpan = 4;
@@ -247,16 +294,23 @@ function render(){
 }
 const math = (evidence.math || []).filter(m => Number.isInteger(m.previous) && m.cases > 0);
 const scoreMode = byId("scoreMode");
-const scoreNames = {previous:"v2.1 correct",assisted:"v2.2 correct",delta:"Change",invalid:"v2.2 rejected"};
+const scoreNames = {previous:"Raw correct",assisted:"Coach22 correct",delta:"Change",invalid:"Coach22 rejected"};
 function renderScores(){
   const rows = byId("scores");
   rows.replaceChildren();
   const percentage = scoreMode.value === "percent";
-  byId("mathNote").textContent = "Bars show exact integer answers. Change is v2.2 minus v2.1 in " +
+  byId("mathNote").textContent = "Bars show exact integer matches. Change is Coach22 minus raw in " +
     (percentage ? "percentage points (pp)." : "correct answers.");
   for(const entry of math){
     const row = rows.insertRow();
-    row.insertCell().textContent = entry.model;
+    const model = row.insertCell();
+    model.textContent = entry.model;
+    if(!/W(?:4|12)\b/i.test(entry.model)){
+      const precision = document.createElement("span");
+      precision.className = "precision";
+      precision.textContent = /(?:^|[^0-9.])8\s*B\b/i.test(entry.model) ? "W4" : "W12";
+      model.append(precision);
+    }
     for(const [key,name] of Object.entries(scoreNames)){
       const cell = row.insertCell();
       cell.className = key === "invalid" ? "rejected" : key;

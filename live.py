@@ -12,20 +12,20 @@ EOS = (151643, 151645)
 
 def complete(graph, prefix, limit, method):
     require(
-        method in ("scalar", "v1", "live", "adaptive", "width", "prior", "vector")
+        method in ("scalar", "v1", "live", "adaptive", "width", "prior", "vector", "draft", "nova")
         and not graph.parallel,
         "Unknown chat path",
     )
     variant = graph.bank.variant if graph.bank is not None else "base"
     require(
-        variant == (method if method in ("prior", "vector") else "base"),
+        variant == (method if method in ("prior", "vector", "draft", "nova") else "base"),
         "Mismatched graph and policy",
     )
     e = graph.e
     trace = []
     policy = (
         Width22()
-        if method in ("width", "prior", "vector")
+        if method in ("width", "prior", "vector", "draft", "nova")
         else Controller()
         if method == "adaptive"
         else LiveWidth()
@@ -53,7 +53,7 @@ def complete(graph, prefix, limit, method):
         left = goal - pos
         if method == "scalar":
             width = 1
-        elif method in ("live", "adaptive", "width", "prior", "vector"):
+        elif method in ("live", "adaptive", "width", "prior", "vector", "draft", "nova"):
             width = policy.choose(left)
         else:
             width = min(8 if hot else 4, 8 if left > 4 else 4 if left > 2 else 2)
@@ -66,7 +66,7 @@ def complete(graph, prefix, limit, method):
         trace.append([width, committed, overlap if width > 1 else 0])
         if method == "live":
             policy.observe(width, committed)
-        elif method in ("adaptive", "width", "prior", "vector"):
+        elif method in ("adaptive", "width", "prior", "vector", "draft", "nova"):
             policy.observe(width, committed, overlap if width > 1 else 0)
         hot = committed == width
         pos = next_pos

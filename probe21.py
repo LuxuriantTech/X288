@@ -1,4 +1,4 @@
-"""Run a deterministic loopback smoke test against an active 0.6B demo."""
+"""Run a deterministic loopback smoke test against an active 0.6B or 8B demo."""
 
 import argparse
 import json
@@ -17,9 +17,9 @@ CASES = [
 ]
 
 
-def check(data):
-    if data["model"] != "x288-qwen3-0.6b" or len(data["calls"]) != len(CASES):
-        raise ValueError("Expected the 0.6B demo")
+def check(data, size="0.6B"):
+    if data["model"] != "x288-qwen3-" + size.lower() or len(data["calls"]) != len(CASES):
+        raise ValueError(f"Expected the {size} demo")
     rows = data["calls"]
     for row, (text, limit, math) in zip(rows, CASES):
         if (row["prompt"], row["limit"], row["math"]) != (text, limit, math):
@@ -93,7 +93,8 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--port", type=int, default=8288)
+    p.add_argument("--size", choices=("0.6B", "8B"), default="0.6B")
     args = p.parse_args()
     evidence = run(args.port)
     args.out.write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8", newline="\n")
-    print(check(evidence), "successful HTTP checks")
+    print(check(evidence, args.size), "successful HTTP checks")

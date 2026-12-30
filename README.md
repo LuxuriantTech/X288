@@ -1,50 +1,70 @@
-# Ardoise X288 · v2.2.0
+# Ardoise X288 · v2.3.0
 
-**Verified decoding for Qwen3 on NVIDIA GPUs.** X288 checks several possible next tokens in one pass over the weights. This release adds a fallback when a prompt contains no earlier match, aligned W12 weight reads and a revised optional arithmetic mode.
+**Verified Qwen3 inference on a single NVIDIA GPU.** X288 suggests several possible next tokens, checks them in one model pass and keeps only the greedy continuation. This release adds short-prompt Qwen3-8B chat, a draft table built from earlier model responses and a bounded cache of restored weights.
 
-[Engineering report](docs/X288-v2.2.0-EN.pdf) · [Interactive demo download](https://github.com/LuxuriantTech/X288/releases/download/v2.2.0/X288-v2.2.0-Demo.html) · [Reproduction guide](REPRODUCE.md) · [Local API](docs/API.md) · [Hardware studies](hardware/README.md)
+[Engineering report](docs/X288-v2.3.0-EN.pdf) · [Interactive results](https://github.com/LuxuriantTech/X288/releases/download/v2.3.0/X288-v2.3.0-Demo.html) · [Local API](docs/API.md) · [Reproduction guide](REPRODUCE.md) · [Hardware studies](hardware/README.md)
 
-## Faster decoding with less GPU energy
+## What actually ran?
 
-On one **GeForce RTX 4070 Ti**, the full path delivered **520.28 decode tokens/s** on Qwen3-0.6B, up **16.74%** from the v1 controller. Average board energy per generated token fell **15.71%**. The comparison used the same W12 model, 128 prompts, generation limit and CUDA runtime. All five paired rounds were faster and used less GPU energy.
+| Question | Execution | Evidence |
+| --- | --- | --- |
+| How fast is the software? | CUDA on a physical RTX 4070 Ti | Timings and GPU energy counter readings |
+| Does the logic choose the right tokens? | CPU simulation using Icarus Verilog | 153,883 passing selection and stopping comparisons |
+| How fast would a physical X288 processor be? | No fabricated chip exists | Frequency, board power, cost and throughput remain unknown |
 
-| Qwen3 W12 | Prompts × rounds | v1 tokens/s | v2.2 tokens/s | Rate change | v1 J/token | v2.2 J/token | Energy change |
+With Python and Icarus Verilog installed, [simulate the selector](hardware/README.md) on a CPU without downloading weights or installing CUDA.
+
+~~~sh
+python -B -S -m rtl.check_stop23 --out ../x288-stop-check.json
+~~~
+
+The block is supplied with predictions. It selects a contiguous prefix and includes the first correction. It stops at an end marker or budget. The [replay](rtl/check_stop23.py) covers 7,767 recorded decisions across four model sizes. A separate [Yosys proof](rtl/prove_stop23.sv) checks the block against an independent combinational rule for all binary inputs. The simulation covers this part of inference only. The standard-library checks below also work without a GPU or HDL tools.
+
+## Main result
+
+On a GeForce RTX 4070 Ti, Qwen3-8B reached **91.08 decode tokens/s** at **3.2375 GPU joules per output token**. The baseline uses the v2.2 controller ported to the same short-prompt W4 path. Both methods use W4 transformer layers, W8 vocabulary matrices and K16/V8 attention storage. The original v2.2 server supported only the three W12 models.
+
+| Qwen3 | Cases × rounds | v2.2 ID/s | v2.3 ID/s | Speed | v2.2 J/ID | v2.3 J/ID | Energy |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 0.6B | 128 × 5 | 445.67 | **520.28** | +16.74% | 0.4943 | **0.4166** | −15.71% |
-| 1.7B | 48 × 2 | 170.19 | **195.56** | +14.90% | 1.3649 | **1.1605** | −14.97% |
-| 4B | 48 × 2 | 77.70 | **85.12** | +9.56% | 3.1282 | **2.6945** | −13.86% |
+| 8B W4 | 64 × 3 | 81.02 | 91.08 | **+12.41%** | 3.7268 | 3.2375 | **-13.13%** |
+| 0.6B W12 | 128 × 4 | 421.72 | 464.45 | **+10.13%** | 0.5013 | 0.4544 | **-9.36%** |
+| 1.7B W12 | 32 × 2 | 181.36 | 193.96 | **+6.95%** | 1.2118 | 1.0970 | **-9.47%** |
+| 4B W12 | 32 × 2 | 75.73 | 86.64 | **+14.41%** | 2.8948 | 2.5598 | **-11.57%** |
 
-The 1.7B and 4B runs use the first 16 prompts in each of three categories. They provide only two energy readings per method and reuse part of the 0.6B workload. All **3,584 timed responses** across the three models matched their scalar W12 token sequences exactly. This checks consistency with the greedy control. It does not measure answer quality.
+The main study covers 2,880 timed responses on 128 new English prompts. All timed outputs matched the same-precision scalar IDs. Each model sees the same prompts across methods. The larger models use overlapping subsets of the 128 prompts. Rates exclude the first token. Energy covers the full warm request including prefill and generated end markers. CPU, system power and startup costs are outside the readings.
 
-**What the numbers cover.** Decode rate excludes the first prediction. Energy uses the GPU's NVML cumulative counter over the same windows, including prompt processing and the first prediction. Measurements exclude model loading, program construction, tokenization and HTTP. Graphs are warm. Board energy excludes the rest of the computer. This is a single-device experiment.
+The 8B stream including prefill and final result reads went from 71.28 to 79.50 output IDs/s. Decode was faster on 61 of 64 prompts. The paired 95% bootstrap interval for the speed change was +9.95% to +14.86%. Removing the three prompts with the largest time savings left a change of **+10.91%**. The three paired energy changes were -16.49%, -9.93%, -12.96%. Background activity is included in board readings.
 
-### How much each change contributed
+The earlier v1 controller is another control for 0.6B. Relative to v1 on these same prompts, v2.3 changed decode speed by +25.55% and GPU energy per token by -22.04%. Compare within each row. Earlier releases used different workloads and ran at different times.
 
-| Path on Qwen3-0.6B | Dispatches per round | Decode tokens/s | GPU J/token |
-| --- | ---: | ---: | ---: |
-| v1 controller | 4,687 | 445.67 | 0.4943 |
-| v2.1 controller | 4,685 | 448.25 | 0.4988 |
-| v2.2 width rule alone | 4,687 | 449.62 | 0.4924 |
-| New width rule and learned draft | 4,126 | 509.39 | 0.4390 |
-| **Full v2.2 with aligned projections** | **4,126** | **520.28** | **0.4166** |
+### What changes with a longer answer?
 
-The [controller](docs/WIDTH22.md) keeps the suffix copy when a match exists. Otherwise, a table trained on earlier public v2.0 outputs proposes a continuation. The model accepts correct guesses, commits its correction at the first mismatch and ignores later guesses. The table contains 128 transitions and a default. Its expanded GPU layout costs 4,254,208 bytes. [Aligned projection kernels](verify22.cu) load eight weights per lane while preserving the original accumulation order.
+Only 4/64 ordinary 8B replies reached an end marker within 48 IDs. A separate [256-token follow-up](long23.py) reran the first four prompts per category, with two rotations. Natural stops changed from 1/12 to 11/12. The v2.3 path reached 80.61 decode IDs/s and 3.3874 J/ID, a change of +7.55% in speed and -10.63% in energy. All 48 timed outputs matched scalar W4. This exploratory check reuses questions and is separate from the main comparison.
 
-The full-path gain over v1 has a paired 95% speed interval of **+15.125% to +18.391%** across the 128 prompts. Gains depend on the workload. On twelve historical passages the speed improvement was **3.75%** and the energy reduction was **6.33%**. [Study design and limits](docs/EXPERIMENT22.md) · [Audited summary](results/summary-2.2.json) · [Raw 0.6B windows](results/traffic22-0.6B.json)
+## How it works
 
-## Calculator-assisted math
+1. **Draft from context.** [Draft23](docs/DRAFT23.md) uses up to three accepted token IDs to look up seven guesses. It keeps strong local copies and can replace a one-token match only when support is sufficient. The 29,101 rows come from 592 earlier generations. Keep the five archived training records in place.
+2. **Verify on the GPU.** The [W4 projection](docs/PROJECT23.md) shares aligned loads across candidate positions. A matching prefix and the first correction are committed. The v2.2 width rule stays fixed. On 8B, the draft alone reduced decode dispatches per round from 2,177 to 1,992. It delivered 90.72 IDs/s on the original kernels. Most of the speed change came from the proposals.
+3. **Reuse prefill weights.** The [planner](cache23.py) admits whole restored matrices up to 1 GiB and reserves 2 GiB of reported free memory when deciding how much to cache. The 8B run used 1,008 MiB extra. Choose `--policy draft` for the same proposals without this allocation.
 
-Set `x288_math` to `true` for one integer-valued arithmetic question. Qwen3 proposes a calculation. The parser evaluates it with exact fractions and never executes generated code. Ordinary chat remains the default. The new prompt teaches six problem types. The parser adds support for decimal literals and checked equalities.
+The default serving policy is `nova`. The [measurement protocol](docs/EXPERIMENT23.md) defines each control. [Raw records](results/) include token IDs, traces, temperatures, energy endpoints and timings. The [machine-readable summary](results/summary-2.3.json) drives the dashboard and report.
 
-| Model | v2.1 correct | New parser on old replies | v2.2 correct | Gained | Lost | Rejected in v2.2 |
+## Answer quality
+
+The ordinary chat score requires the integer alone and a stop marker within 48 IDs. A verbal explanation or truncation fails even if the correct number appears. [Coach22](docs/COACH22.md) uses a separate prompt and restricted arithmetic evaluator. It receives the same questions and a separate 48-ID allowance. Invalid or truncated expressions count as misses.
+
+| Qwen3 | Questions | Raw correct | Assisted correct | Rejected | Gained | Lost |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 0.6B | 20/64 | 20/64 | **24/64** | 9 | 5 | 10 |
-| 1.7B | 24/64 | 27/64 | **38/64** | 17 | 3 | 8 |
-| 4B | 46/64 | 48/64 | **52/64** | 8 | 2 | 8 |
+| 0.6B | 64 | 0 | 31 | 8 | 31 | 0 |
+| 1.7B | 16 | 0 | 12 | 0 | 12 | 0 |
+| 4B | 16 | 0 | 15 | 1 | 15 | 0 |
+| 8B | 32 | 0 | 26 | 2 | 26 | 0 |
 
-These are new questions. Both formats ran on the same v2.1 decoder with the same 48-ID limit. A separate integrated run reproduced the new replies on the full v2.2 path, **192/192 complete ID sequences**. Rejections count as misses. A correct integer may hide a mistaken interpretation. The longer prompt can also cost more. On 1.7B, time across 64 generations rose from 4.37 to 5.32 seconds. [Scoring and parser](docs/COACH22.md) · [Frozen cases](docs/HOLDOUT22.md) · [4B expressions](results/arith22-4B.json)
+The assisted score measures the combined model and calculator. Its extra prompt cost is outside ordinary chat timings. Token parity alone says nothing about whether a coding or conversation answer is useful.
 
 ## Earlier releases
+
+[The v2.2 release](https://github.com/LuxuriantTech/X288/releases/tag/v2.2.0) introduced the transition prior and the calculator prompt. The [archived v2.2 distribution](https://github.com/LuxuriantTech/X288/releases/download/v2.3.0/X288-v2.2.0-Archive.zip) preserves its original report, code, dashboard and results.
 
 [The v2.1 study](https://github.com/LuxuriantTech/X288/releases/tag/v2.1.0) introduced shared decode graphs and a separate calculator option. [The v2.0 study](https://github.com/LuxuriantTech/X288/releases/tag/v2.0.0) covers additional 8B W4, retrieval and independent llama.cpp and ExLlamaV3 measurements. The original measurements remain auditable. Use the matched rows above for direct comparisons.
 
@@ -55,25 +75,25 @@ From the repository root, CPython 3.12 or newer can check the recorded evidence 
 
 ~~~sh
 python -B -S audit.py --manifest
-python -B -S -m unittest -v test_serve test_evidence test_probes test_challenges test_controller test_math_mode test_math_audit test_bank test_release21 test_coach22 test_holdout22 test_score22 test_trace22 test_width22 test_campaign22
+python -B -S -m unittest -v test_serve test_evidence test_probes test_challenges test_controller test_math_mode test_math_audit test_bank test_release21 test_coach22 test_holdout22 test_score22 test_trace22 test_width22 test_campaign22 test_holdout23 test_trace23 test_draft23 test_project23 test_campaign23
 python -B -S peers/exllama/verify.py
 ~~~
 
-Open [dashboard.html](dashboard.html) locally to compare measured results offline. After setting up the [isolated GPU environment](REPRODUCE.md), run the local demo with the 0.6B model.
+Open [dashboard.html](dashboard.html) locally to compare measured results offline. After setting up the [isolated GPU environment](REPRODUCE.md), run the local demo with the 8B model.
 
 ~~~powershell
-$env:X288_SIZE = '0.6B'
-& $py serve.py --model-dir "$weights\0.6B" --port 8288
+$env:X288_SIZE = '8B'
+& $py serve.py --model-dir "$weights\8B" --port 8288
 ~~~
 
-Open the address printed by the server. It binds to 127.0.0.1 and implements a [greedy, non-streaming subset of the OpenAI chat format](docs/API.md). It serves one local W12 model at a time. Stop it with Ctrl+C. The source archive includes no weights or proprietary runtime binaries.
+Open the address printed by the server. It binds to 127.0.0.1 and implements a [greedy, non-streaming subset of the OpenAI chat format](docs/API.md). It serves one checkpoint at a time. Set the size and model directory together. Stop it with Ctrl+C. The source archive includes no weights or proprietary runtime binaries.
 
 ## Repository map
 
 | Area | Start here |
 |---|---|
-| GPU engine | [Shape profiles](shape.py), [weight loader](model/profiles.py), [execution](engine.py), [CUDA kernels](reuse.cu) |
-| Policy and experiments | [Controller](width22.py), [chat stop rule](live.py), [questions](holdout22.py), [auditor](audit22.py) |
+| GPU engine | [Shape profiles](shape.py), [weight loader](model/profiles.py), [execution](engine.py), [W4 kernels](project23.cu), [verification](verify23.cu) |
+| Policy and experiments | [Candidate table](draft23.py), [controller](width22.py), [chat stop rule](live.py), [questions](holdout23.py), [auditor](audit23.py) |
 | Hardware | [SystemVerilog and KiCad index](hardware/README.md), [simulation inputs](rtl/), [P06 engineering reference](hardware/p06/X288-Engineering-Reference-EN.pdf) |
 | Earlier work | [v2.1.0 ZIP](https://github.com/LuxuriantTech/X288/releases/download/v2.2.0/X288-v2.1.0-Archive.zip), [v2.0.0 ZIP](https://github.com/LuxuriantTech/X288/releases/download/v2.1.0/X288-v2.0.0-Archive.zip), [Complete v1.0.0 archive, including retired files](https://github.com/LuxuriantTech/X288/releases/download/v2.0.0/X288-v1.0.0-Archive.zip), [original release](https://github.com/LuxuriantTech/X288/releases/tag/v1.0.0) |
 | Contributing | [Evidence requirements](CONTRIBUTING.md), [release notes](CHANGELOG.md) |

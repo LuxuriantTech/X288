@@ -262,9 +262,9 @@ def main():
     parser.add_argument("--port", type=int, default=8288)
     parser.add_argument(
         "--policy",
-        choices=("vector", "prior", "width", "adaptive", "v1", "live", "scalar"),
-        default="vector",
-        help="Decoding policy (default: vector).",
+        choices=("nova", "draft", "vector", "prior", "width", "adaptive", "v1", "live", "scalar"),
+        default="nova",
+        help="Decoding policy (default: nova).",
     )
     args = parser.parse_args()
     if not 1 <= args.port <= 65535:

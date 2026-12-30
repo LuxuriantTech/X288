@@ -1,14 +1,16 @@
-# Contributing to X288 v2.2.0
+# Contributing to X288 v2.3.0
 
 Describe the problem, your change, the test that catches the original failure and the observed result. Run these checks from the repository root with standard Python. Use `python` on Windows if needed.
 
 ```sh
 python3 -B -S audit.py
-python3 -B -S -m unittest -v test_serve test_evidence test_probes test_challenges test_controller test_math_mode test_math_audit test_bank test_release21 test_coach22 test_holdout22 test_score22 test_trace22 test_width22 test_campaign22
+python3 -B -S -m unittest -v test_serve test_evidence test_probes test_challenges test_controller test_math_mode test_math_audit test_bank test_release21 test_coach22 test_holdout22 test_score22 test_trace22 test_width22 test_campaign22 test_holdout23 test_trace23 test_draft23 test_project23 test_campaign23
 python3 -B -S peers/exllama/verify.py
 ```
 
 These checks use saved measurements and a simulated server backend. On an untouched release, also run `python3 -B -S audit.py --manifest` before editing. The manifest covers the entire release, including documentation.
+
+To change the hardware selector, rerun `python -B -S -m rtl.check_stop23 --synth --out ../x288-stop-check.json` with Icarus and Yosys, and inspect both the simulation and the separate combinational proof. See the [logic test boundaries](hardware/README.md).
 
 ## Evidence for a change
 

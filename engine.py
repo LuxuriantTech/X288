@@ -118,6 +118,7 @@ class Route:
     shared: int = 2
     splits: int = 64
     threads: int = 128
+    cached: bool = False
 
     def __post_init__(self):
         require(self.kv in ("cudnn", "fp16", "k8v6", "k8v8", "k16v6", "k16v8"), "KV format")
@@ -179,6 +180,7 @@ class Engine:
         self.decoder = None
         self.prefills = {}
         self.owner = None
+        self.prefill_weights = {}
         self.allocated = sum(g.sizes.values())
         g.sync()
 
@@ -226,7 +228,7 @@ class Engine:
             self.prefills[n] = op
         return op
 
-    def linear(self, ops, wt, x, y, n, vec, threads, logits=False):
+    def linear(self, ops, wt, x, y, n, vec, threads, logits=False, *, cached=False):
         g = self.gpu
         m, k = wt.rows, wt.cols
         if n == 1 and vec:
@@ -246,7 +248,9 @@ class Engine:
             )
         else:
             data = wt.w
-            if wt.q:
+            if cached and wt.w.value in self.prefill_weights:
+                data = self.prefill_weights[wt.w.value]
+            elif wt.q:
                 require(m * k <= PAIR * D, "Unexpected unpack size")
                 data = self.restored
                 ops.append(
@@ -293,7 +297,9 @@ class Engine:
         )
         for i, r in enumerate(w.layers):
             vec = route.projection if step else 0
-            self.linear(ops, r["qkv"], self.u, self.temp, s, vec, route.threads)
+            self.linear(
+                ops, r["qkv"], self.u, self.temp, s, vec, route.threads, cached=route.cached
+            )
             cache = self.cache[i]
             k, v = (cache, at(cache, self.cap * 2048)) if native else (self.k, self.v)
             run(
@@ -346,7 +352,9 @@ class Engine:
                         gain,
                     )
                     run("half_merge", HEADS, 256, self.splits, self.meta, self.ctx, route.splits)
-            self.linear(ops, r["attn"], self.ctx, self.temp, s, vec, route.threads)
+            self.linear(
+                ops, r["attn"], self.ctx, self.temp, s, vec, route.threads, cached=route.cached
+            )
             run(
                 "residual_norm",
                 s,
@@ -361,9 +369,13 @@ class Engine:
                 0,
                 Ptr(),
             )
-            self.linear(ops, r["pair"], self.u, self.temp, s, vec, route.threads)
+            self.linear(
+                ops, r["pair"], self.u, self.temp, s, vec, route.threads, cached=route.cached
+            )
             run("activate", FF // 256 * s, 256, self.temp, self.ff, s)
-            self.linear(ops, r["down"], self.ff, self.temp, s, vec, route.threads)
+            self.linear(
+                ops, r["down"], self.ff, self.temp, s, vec, route.threads, cached=route.cached
+            )
             last = i == LAYERS - 1
             gain = w.norm if last else w.layers[i + 1]["norm"]
             run(

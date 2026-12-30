@@ -1,9 +1,17 @@
 # Release history
 
+## v2.3.0 · 30 December 2026
+
+- Added Qwen3-8B W4 chat with short prompts, an aligned verifier, a bounded prefill cache and the `nova` policy. The `draft` control isolates the [new proposal rule](docs/DRAFT23.md).
+- On 64 matched 8B prompts over three rotations, decode speed changed by +12.41% and board joules per output ID by -13.13% against the v2.2 policy port. The [report](docs/X288-v2.3.0-EN.pdf) includes a separate 256-token check, exact output comparisons and limitations.
+- Added a [four-model dashboard](dashboard.html), [fresh 128-prompt set](docs/HOLDOUT23.md), [8B API example](docs/API.md), independent CPU replay and device probes. No fabrication or rack result is claimed.
+- Added a [SystemVerilog stop selector](rtl/x288_stop_commit.sv). CPU simulation passed 153,883 comparisons including 7,767 reconstructed decisions. Physical chip performance remains unknown.
+- Preserved the [complete v2.2.0 ZIP](https://github.com/LuxuriantTech/X288/releases/download/v2.3.0/X288-v2.2.0-Archive.zip), byte-identical to the previous distribution. SHA-256 `673721762c7bc4a722ae92df176db67444bf15c0235809577af7faab1aee6852`.
+
 ## v2.2.0 · 30 December 2026
 
 - Added `vector`, `prior` and `width` policies. The new controller offers a learned continuation when a suffix cannot be copied. W12 projections can now read eight weights at a time using aligned CUDA loads.
-- Measured decode speed and board energy together on a fresh set, with matched v1 and v2.1 controls and two larger-model checks. [Experiment design](docs/EXPERIMENT22.md) · [Engineering report](docs/X288-v2.2.0-EN.pdf)
+- Measured decode speed and board energy together on a fresh set, with matched v1 and v2.1 controls and two larger-model checks. [Experiment design](docs/EXPERIMENT22.md) · [Engineering report](https://github.com/LuxuriantTech/X288/releases/download/v2.2.0/X288-v2.2.0-EN.pdf)
 - Changed the optional arithmetic prompt and added bounded support for decimal literals and checked equalities. Compared the prompt and parser changes separately and checked complete v2.2 output sequences.
 - Updated the API, [dashboard](dashboard.html), evidence checks and tests. The earlier prompts, benchmark inputs, code and hardware records remain available. The [full v2.1.0 archive](https://github.com/LuxuriantTech/X288/releases/download/v2.2.0/X288-v2.1.0-Archive.zip) preserves the prior 233 files with SHA-256 `af08b87428bb45ba8f041bdbf97f6d8bdb8a06dd019f82fc79b5af7badf13cb7`.
 

@@ -2,14 +2,13 @@
 
 from collections import OrderedDict
 from contextlib import ExitStack
-from dataclasses import replace
 from device import GPU
 from engine import Engine
 from generate import clipped
 from model.profiles import load
 from native import Libraries
 from shape import SIZE
-from study import make_route
+from cache23 import profile, prepare, serving_route
 from wide import Program, DecodeBank
 import coach22
 from live import complete
@@ -30,8 +29,10 @@ SHAPE_LIMIT = 8
 
 
 class Backend:
-    def __init__(self, model_dir, method="vector"):
-        if SIZE not in ("0.6B", "1.7B", "4B") or method not in (
+    def __init__(self, model_dir, method="nova"):
+        if SIZE not in ("0.6B", "1.7B", "4B", "8B") or method not in (
+            "nova",
+            "draft",
             "vector",
             "prior",
             "width",
@@ -40,7 +41,7 @@ class Backend:
             "live",
             "scalar",
         ):
-            raise ValueError("Select a W12 checkpoint and a supported serving method")
+            raise ValueError("Select a supported checkpoint and a supported serving method")
         self.method = method
         self.shape_limit = SHAPE_LIMIT
         self.path = model_dir
@@ -52,10 +53,13 @@ class Backend:
         try:
             model = load(self.path)
             self.tok = model.tokenizer
+            self.revision = model.revision
             gpu = self.stack.enter_context(GPU())
             lib = self.stack.enter_context(Libraries(gpu))
-            self.engine = Engine(lib, model, 2320, (12,), "k16v8", lanes=8)
-            variant = self.method if self.method in ("prior", "vector") else "base"
+            self.engine = Engine(lib, model, 2320, (profile(SIZE),), "k16v8", lanes=8)
+            if self.method == "nova":
+                prepare(self.engine, profile(SIZE))
+            variant = self.method if self.method in ("prior", "vector", "draft", "nova") else "base"
             self.bank = self.stack.enter_context(DecodeBank(self.engine, variant=variant))
             return self
         except BaseException:
@@ -83,9 +87,7 @@ class Backend:
                 old, program = self.graphs.popitem(last=False)
                 program.close()
                 self.engine.prefills.pop(old, None)
-            route = make_route("w12kv8", n)
-            if n < route.splits:
-                route = replace(route, splits=4)
+            route = serving_route(SIZE, n, self.method)
             self.graphs[n] = Program(self.engine, route, n, (2, 4, 8), bank=self.bank)
         self.graphs.move_to_end(n)
         result = complete(self.graphs[n], ids, max_tokens, self.method)

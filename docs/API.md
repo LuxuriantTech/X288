@@ -1,4 +1,4 @@
-# X288 v2.2.0 local API
+# X288 v2.3.0 local API
 
 Run from the project directory after preparing the model files and GPU runtime described in the project README.
 
@@ -6,11 +6,13 @@ Run from the project directory after preparing the model files and GPU runtime d
 python serve.py --model-dir "D:\models\Qwen3-0.6B" --port 8288
 ```
 
-The default is `--policy vector`. The W12 service keeps eight recent prompt lengths and uses a pinned status transfer. Select a policy when starting the service.
+The default is `--policy nova`. The service keeps eight recent prompt lengths and uses a pinned status transfer. Select a policy when starting the service.
 
 | Policy | Behavior |
 | --- | --- |
-| `vector` | Full v2.2 path with the new proposal fallback and aligned projection loads |
+| `nova` | Draft23, aligned multi-position kernels and a bounded prefill cache |
+| `draft` | Draft23 on the v2.2 kernels without the prefill cache |
+| `vector` | v2.2 decision rule and fallback. Uses aligned W12 loads or the original W4 verifier |
 | `prior` | Same controller and fallback with the original projections |
 | `width` | New block size rule with the original draft and projections |
 | `adaptive` | v2.1 width controller and draft |
@@ -18,7 +20,14 @@ The default is `--policy vector`. The W12 service keeps eight recent prompt leng
 | `live` | Rolling acceptance controller |
 | `scalar` | One-token reference |
 
-The policy controls decoding. Arithmetic questions use the same [v2.2 prompt and parser](COACH22.md) with any policy. Set `X288_SIZE` to `1.7B` or `4B` before starting a process with the corresponding model directory. Use the ID from `/v1/models` for requests. The W4 8B study requires a longer prefix and is excluded from chat serving.
+The policy controls decoding. Arithmetic questions use the same [v2.2 prompt and parser](COACH22.md) with any policy. Set `X288_SIZE` before starting each process. Use the matching directory for `0.6B`, `1.7B`, `4B` or `8B`. Use the ID from `/v1/models` for requests. The three smaller models use W12. The 8B service uses W4 linear layers, W8 vocabulary matrices and the K16/V8 cache, including on short inputs. Its ID is `x288-qwen3-8b`.
+
+```powershell
+$env:X288_SIZE = '8B'
+python serve.py --model-dir "D:\models\Qwen3-8B" --policy nova --port 8288
+```
+
+All policies share the request format, stop rule and 48-token minimum for calculator mode. Only `nova` attempts to retain up to 1 GiB of restored prefill weights. It skips whole matrices when there is too little free memory. Choose `draft` to avoid this extra allocation. Keep the archived JSON files used by [Draft23](DRAFT23.md) in place. The service builds the table offline once per process.
 
 Replace the example path with the directory containing the model weights and tokenizer. The defaults are `model` and port `8288`. Open [the dashboard](http://127.0.0.1:8288/) after the startup message appears. Ctrl+C stops the process. Opening `dashboard.html` directly displays the embedded measurements offline and disables generation. The page loads no external scripts or fonts. Its live test submits one independent prompt at a time and shows round-trip time including HTTP overhead. The recorded table stays unchanged.
 
@@ -89,4 +98,4 @@ The server holds one model instance and processes requests serially on its ownin
 python -m unittest -v test_serve
 ```
 
-Tests use an ephemeral loopback port and an in-memory engine. They exercise validation, response formatting, calculator request handling, failures and serialization. A mocked startup test checks all seven policy choices. These tests do not run the calculator, model or GPU.
+Tests use an ephemeral loopback port and an in-memory engine. They exercise validation, response formatting, calculator request handling, failures and serialization. A mocked startup test checks all nine policy choices. These tests do not run the calculator, model or GPU.

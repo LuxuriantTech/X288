@@ -51,7 +51,9 @@ def logits(raw):
         )
 
 
-def summarize_windows(windows, plan, prefixes, controls, limit):
+def summarize_windows(
+    windows, plan, prefixes, controls, limit, *, replay=trace22.verify, pairs=None, same=()
+):
     """Treat the entire window as the energy unit. Never impute per-prompt energy."""
     valid(len(windows) == len(plan) and len(windows) > 0, "Number of measurements")
     last = 0
@@ -85,7 +87,7 @@ def summarize_windows(windows, plan, prefixes, controls, limit):
             timing(trial)
             k = (arm, key)
             if k not in evidence:
-                info = trace22.verify(prefixes[key], ids, trial["trace"], arm, limit)
+                info = replay(prefixes[key], ids, trial["trace"], arm, limit)
                 evidence[k] = (trial["trace"], info)
             trace, info = evidence[k]
             valid(trace == trial["trace"], "Trace drift")
@@ -113,6 +115,11 @@ def summarize_windows(windows, plan, prefixes, controls, limit):
                 fallback_calls=fallback,
                 fallback_extra=extra,
             )
+        )
+    for old, new in same:
+        valid(
+            all(evidence[old, key] == evidence[new, key] for key in controls),
+            "Changed draft decisions",
         )
     if "prior" in data:
         valid(
@@ -157,7 +164,8 @@ def summarize_windows(windows, plan, prefixes, controls, limit):
         for arm, measures in costs.items()
     }
     comparisons = {}
-    pairs = [("v1", "vector")]
+    if pairs is None:
+        pairs = [("v1", "vector")]
     if "prior" in stats:
         pairs.extend(
             [

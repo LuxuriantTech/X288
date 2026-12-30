@@ -1,0 +1,33 @@
+{
+  "vectors": {
+    "patterns": 145920,
+    "invalid": 196,
+    "replayed": {
+      "0.6B": 3781,
+      "1.7B": 992,
+      "4B": 1002,
+      "8B": 1992
+    },
+    "total": 153883,
+    "vectors_sha256": "3c7b37438cfd8c5732f19c793d0321446765abdfed6a8e9ff0336f27c0ea9cef",
+    "sources": {
+      "x288_commit.sv": "a2d864b4fb7e365fd8d757f11f3d47ce93028332d73b63e1f25889395c75815c",
+      "x288_stop_commit.sv": "fa89155f58bbc7c938da5b5acb21719c1e09947f24c4de20c9f2c806662ebbac",
+      "tb_stop23.sv": "ff605f47b373dd1cf983c4243903dba1f2ab972da81502638ea2b6f7aa1fa460",
+      "prove_stop23.sv": "77cd158d3d30896159b6812750ca0df5d17511b401e200c8e0d7eb2778b31ade"
+    }
+  },
+  "passed": 153883,
+  "synthesis": {
+    "generic_cells": 918,
+    "types": {
+      "$_AND_": 97,
+      "$_MUX_": 201,
+      "$_NOT_": 139,
+      "$_OR_": 340,
+      "$_XOR_": 141
+    },
+    "scope_markers": 1
+  },
+  "property": "all binary inputs, ok == 1"
+}

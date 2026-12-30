@@ -128,6 +128,7 @@ class GPU:
             "cuStreamSynchronize": [V],
             "cuStreamDestroy_v2": [V],
             "cuMemAlloc_v2": [P(V), Z],
+            "cuMemGetInfo_v2": [P(Z), P(Z)],
             "cuMemFree_v2": [V],
             "cuMemcpyHtoD_v2": [V, V, Z],
             "cuMemcpyDtoH_v2": [V, V, Z],
@@ -175,7 +176,14 @@ class GPU:
             raise RuntimeError("This test targets compute capability 7.5 or later")
         code = b"\n".join(
             Path(__file__).with_name(f).read_bytes()
-            for f in ("decode.cu", "resident.cu", "reuse.cu", "verify22.cu")
+            for f in (
+                "decode.cu",
+                "resident.cu",
+                "reuse.cu",
+                "verify22.cu",
+                "project23.cu",
+                "verify23.cu",
+            )
         )
         from shape import CUDA_DEFINES
 

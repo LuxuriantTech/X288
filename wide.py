@@ -15,7 +15,9 @@ def kernel_list(e, r, b, parallel, bank=None):
         "Incorrect allocation",
     )
     require(
-        (r.packed, r.kv) in ((12, "k16v8"), (4, "k8v6")) and r.projection == 2 and r.shared == 2,
+        (r.packed, r.kv) in ((12, "k16v8"), (4, "k8v6"), (4, "k16v8"))
+        and r.projection == 2
+        and r.shared == 2,
         "Unsupported path",
     )
     require(r.cache_bytes(e.cap) <= LAYERS * e.kv_stride, "Insufficient storage")
@@ -31,11 +33,15 @@ def kernel_list(e, r, b, parallel, bank=None):
         width = 8 if a.q == 1 else a.q
         threads = 128 if width == 12 else 64
         name = f"many_{b}_{width}"
-        if bank is not None and bank.variant == "vector":
+        if bank is not None and bank.variant in ("vector", "draft", "nova") and width == 12:
             require(width == 12 and a.cols % 256 == 0, "Invalid aligned W12 matrix")
             name, threads = {2: ("lane_2_1_1", 64), 4: ("lane_4_0_2", 64), 8: ("lane_8_1_2", 128)}[
                 b
             ]
+        elif bank is not None and bank.variant == "nova" and width == 4:
+            require(a.cols % 256 == 0, "Invalid aligned W4 matrix")
+            name = f"aligned_{b}_4"
+            threads = 128 if b == 8 and a.rows > 4096 else 256
         run(
             name,
             ceil(a.rows * 32, threads),
@@ -49,7 +55,9 @@ def kernel_list(e, r, b, parallel, bank=None):
             logits,
         )
 
-    if bank is not None and bank.variant in ("prior", "vector"):
+    if bank is not None and bank.variant in ("draft", "nova"):
+        run("propose23", 1, 256, ctrl, b, 24, e.ngrams, e.ngram_count)
+    elif bank is not None and bank.variant in ("prior", "vector"):
         run("propose22", 1, 256, ctrl, b, 24, e.draft_table)
     elif not parallel:
         run("suffix", 1, 256, ctrl, b, 24)
@@ -131,7 +139,7 @@ def draft_table():
 
 
 class DecodeBank:
-    """Reuse single-stream decode graphs across prompt lengths on one W12 engine.
+    """Reuse single-stream decode graphs across prompt lengths on one W12 or W4 engine.
 
     Prefill plans remain private. Decode kernels obtain their position from ctl.
     Inserting the final copy into each graph allows one stream wait per decision.
@@ -139,7 +147,10 @@ class DecodeBank:
     """
 
     def __init__(self, engine, *, pinned=True, variant="base"):
-        require(variant in ("base", "prior", "vector"), "Unsupported verification variant")
+        require(
+            variant in ("base", "prior", "vector", "draft", "nova"),
+            "Unsupported verification variant",
+        )
         self._variant = variant
         self.e = engine
         self.host = Ptr()
@@ -155,7 +166,20 @@ class DecodeBank:
 
     def __enter__(self):
         require(not self.closed and not self.live and self.e.streams == 1, "Invalid decode bank")
-        if self.variant != "base" and not hasattr(self.e, "draft_table"):
+        if self.variant in ("draft", "nova") and not hasattr(self.e, "ngrams"):
+            from draft23 import gpu_table
+
+            values = np.frombuffer(gpu_table(), dtype="<u4").reshape(-1, 10)
+            require(
+                0 < len(values) <= 1 << 20
+                and not values[0, :2].any()
+                and (values[:, 2] <= 1).all()
+                and (values[:, 3:] < 151936).all(),
+                "Invalid proposals",
+            )
+            self.e.ngrams = self.e.gpu.upload(values)
+            self.e.ngram_count = len(values)
+        if self.variant in ("prior", "vector") and not hasattr(self.e, "draft_table"):
             self.e.draft_table = self.e.gpu.upload(draft_table())
         if self.pinned:
             self.e.gpu.call("cuMemHostAlloc", byref(self.host), 32, 0)
@@ -199,7 +223,11 @@ class Program:
         self.bank = bank
         if bank is not None:
             require(
-                bank.live and bank.e is e and not parallel and (r.packed, r.kv) == (12, "k16v8"),
+                bank.live
+                and bank.e is e
+                and not parallel
+                and r.packed in (4, 12)
+                and r.kv == "k16v8",
                 "Incompatible decode bank",
             )
         self.e = e
