@@ -2,20 +2,19 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>X288 v2.0.0 · Local inference</title>
+<title>X288 v2.1.0 · Local inference</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0 auto;padding:0 5vw 60px;max-width:1250px;background:#f7f7f5;color:#111;font:16px/1.5 system-ui,sans-serif}
+body{margin:0 auto;padding:0 5vw 60px;max-width:1220px;background:#fafafa;color:#111;font:16px/1.5 system-ui,sans-serif}
 header,section>div:first-child,footer,.controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
-header{height:80px;border-bottom:1px solid}
+header{height:68px;border-bottom:1px solid}
 strong{font-size:21px;letter-spacing:-.05em}
 small,footer,th,output,button,select,input{font:13px/1.45 ui-monospace,Consolas,monospace}
 small,th,footer{text-transform:uppercase;letter-spacing:.065em}
 h1,h2,p{margin:0}
-h1{font-size:clamp(38px,6.8vw,92px);letter-spacing:-.065em;line-height:1.04;margin:56px 0 15px}
+h1{font-size:clamp(38px,5vw,68px);letter-spacing:-.065em;line-height:1.04;margin:38px 0 10px}
 h2{font-size:26px;letter-spacing:-.045em}
 p,footer,th,output{color:#535353}
-section{margin-top:42px}
 button,input,textarea,select{background:white;border:1px solid #999;color:#111;border-radius:4px;padding:10px}
 button,select{cursor:pointer}
 button{color:white;background:#151515;padding:11px 22px;border-color:#151515}
@@ -30,8 +29,8 @@ th{font-weight:500;border-top:1px solid #111}
 td:first-child{font-weight:600}
 td:nth-child(2){width:44%}
 .speed{display:flex;align-items:center;gap:16px}
-.track{height:11px;flex:1;background:#ddd;min-width:50px}
-.bar{height:100%;background:#151515}
+.track{height:14px;flex:1;background:#e5e5e5;min-width:50px}
+.bar{height:100%;background:#777;transform-origin:left}
 .value{min-width:7ch}
 .note{font-size:14px;max-width:80ch}
 form{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;border:1px solid #bbb;background:white}
@@ -41,11 +40,8 @@ textarea,pre{font:16px/1.5 system-ui,sans-serif;width:100%;min-height:110px;marg
 pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow:auto}
 input{width:76px}
 footer{border-top:1px solid #111;padding-top:16px;margin-top:56px}
-body{background:#fafafa;max-width:1220px}
-header{height:68px}
 header strong{display:flex;align-items:center;gap:12px}
 .mark{width:26px;height:24px;transform:skew(-16deg);background:repeating-linear-gradient(90deg,#111 0 4px,transparent 4px 7px)}
-h1{font-size:clamp(38px,5vw,68px);margin:38px 0 10px}
 h2{display:flex;align-items:center;gap:14px}
 h2:before{content:counter(section,decimal-leading-zero);font:13px monospace;padding:4px 7px;background:#151515;color:white;letter-spacing:0;border-radius:3px}
 section{counter-increment:section;margin-top:38px}
@@ -55,25 +51,29 @@ select{min-width:215px;font-weight:600}
 #summary{font-size:16px;margin:17px 0 6px;font-weight:600;color:#111}
 #note{max-width:104ch}
 #rows td:nth-child(2){width:50%}
-.track{background:#e5e5e5;height:14px}
-.bar{background:#777;transform-origin:left}
 .best .bar{background:#111}
 .best .value{font-weight:700}
 @media(prefers-reduced-motion:no-preference){.bar{animation:grow .35s ease-out}}
 @keyframes grow{from{transform:scaleX(0)}}
-#scores{display:grid;grid-template-columns:repeat(4,1fr);margin:20px 0 12px;border:1px solid #ccc;background:white}
-.score{padding:18px}
-.score+.score{border-left:1px solid #ccc}
-.score b{display:block;font-size:21px;letter-spacing:-.04em}
-.score span{display:flex;justify-content:space-between;font-size:14px;gap:6px;margin:14px 0 5px}
-.score em{font:14px monospace;font-style:normal}
-.ticks{height:12px;background:linear-gradient(to right,#111 var(--fill),#e5e5e5 var(--fill));mask:repeating-linear-gradient(90deg,#000 0 calc(6.25% - 2px),transparent calc(6.25% - 2px) 6.25%)}
-.ticks:last-child{opacity:.63}
+#scoreMode{min-width:132px}
+#math table{table-layout:fixed;white-space:normal}
+#math td{width:auto;overflow-wrap:anywhere}
+#math th{font-size:12px;letter-spacing:.025em}
+#math td:last-child,#math th:last-child{width:15%}
+#math .track{height:8px;margin-top:8px}
+#math .assisted .bar{background:#111}
+#math .rejected{color:#555}
+#math p{max-width:100ch}
+#math .metric-label{display:none}
+#math .note+ .note{margin-top:5px}
+#mathHint{border-left:2px solid #555;padding-left:12px}
+.toggle{display:flex;align-items:center;gap:8px;font-size:15px;cursor:pointer}
+.toggle input{margin:0;width:17px;height:17px;accent-color:#111}
+input:disabled+span{color:#666}
+:focus-visible{outline:2px solid #111;outline-offset:3px}
+pre{resize:none}
 #mode{overflow-wrap:anywhere}
 @media(max-width:880px){
-#scores{grid-template-columns:repeat(2,1fr)}
-.score:nth-child(odd){border-left:0}
-.score:nth-child(n+3){border-top:1px solid #ccc}
 #rows td:nth-child(2){width:40%}
 }
 @media(max-width:720px){
@@ -82,7 +82,15 @@ header{height:62px}header strong{font-size:17px}
 small{font-size:11px}h2{font-size:23px}
 #category{width:100%;margin-top:5px}
 #recorded label{width:100%;font-size:14px}
-.score{padding:12px}.score span,.score em{font-size:12px}
+#math table,#math tbody,#math td{display:block}
+#math thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#math tr{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;border-top:1px solid #aaa;padding:14px 0}
+#math td,#math td:last-child{width:auto;border:none;padding:0;text-align:left;font-size:14px}
+#math td:first-child{grid-column:1/-1;font-size:17px}
+#math .metric-label{display:block;font-size:12px;color:#444;margin-bottom:3px}
+#math .track{margin-top:4px}
+#math .scroll{border-bottom:1px solid #aaa;margin:14px 0}
+#math td.rejected:last-child{background:#eee;padding:6px 9px;align-self:start}
 th,td{font-size:12px;padding:12px 4px;white-space:normal}
 td:first-child{width:32%;overflow-wrap:anywhere}
 #rows td:nth-child(2){width:36%}
@@ -90,9 +98,9 @@ td:first-child{width:32%;overflow-wrap:anywhere}
 th{font-size:10px;letter-spacing:0}
 #summary{font-size:15px}
 }
-@media(max-width:380px){.score span{display:grid}header small{font-size:9px}.mark{width:18px}header strong{gap:7px}}
+@media(max-width:380px){header small{font-size:9px}.mark{width:18px}header strong{gap:7px}}
 </style>
-<header><strong><span class="mark"></span>X288 / v2.0.0</strong><small>Qwen3 · RTX 4070 Ti</small></header>
+<header><strong><span class="mark"></span>X288 / v2.1.0</strong><small>Qwen3 · RTX 4070 Ti</small></header>
 <main>
 <h1>Local inference</h1>
 <p id="device"></p>
@@ -104,10 +112,13 @@ th{font-size:10px;letter-spacing:0}
 <p id="summary" aria-live="polite"></p>
 <p class="note" id="note"></p>
 </section>
-<section id="lookup" hidden>
-<div><h2>Lookup accuracy</h2><small>16 questions per model</small></div>
-<div id="scores"></div>
-<p class="note">Each bar counts correct answers out of 16. The 8B model alone uses W4. These scores measure a separate lookup task. Matching a reference sequence in the table above does not establish answer quality.</p>
+<section id="math" hidden>
+<div><h2>Integer accuracy</h2><label>Show &nbsp;<select id="scoreMode"><option value="count">Counts</option><option value="percent">Percentages</option></select></label></div>
+<div class="scroll"><table aria-label="Correct integer answers and rejected requests by model">
+<thead><tr><th>Model</th><th>Plain</th><th>v2 examples</th><th>Calculator-assisted</th><th>Rejected</th></tr></thead>
+<tbody id="scores"></tbody></table></div>
+<p class="note" id="mathNote" aria-live="polite"></p>
+<p class="note">Only the calculator-assisted method uses exact arithmetic after the model selects an expression. Rejected questions still count toward the total for this method.</p>
 </section>
 <section>
 <div><h2>Try a prompt</h2><small id="mode"></small></div>
@@ -115,6 +126,8 @@ th{font-size:10px;letter-spacing:0}
 <article>
 <label for="prompt">User message</label>
 <textarea id="prompt" required maxlength="16000">Why does a metal spoon feel colder than wood?</textarea>
+<label class="toggle"><input id="useMath" type="checkbox" aria-describedby="mathHint"><span>Use calculator assistance</span></label>
+<p id="mathHint" class="note" hidden>Ask one arithmetic question with an integer answer. The response is a single integer or [no integer answer]. This mode requires at least 48 tokens.</p>
 <div class="controls"><label>Token limit &nbsp;<input id="limit" type="number" min="1" max="256" value="64" required></label>
 <button id="run" type="submit">Generate →</button></div>
 </article>
@@ -122,8 +135,8 @@ th{font-size:10px;letter-spacing:0}
 </form>
 </section>
 </main>
-<footer><span>X288 / v2.0.0</span><span>Greedy decoding · Single request</span></footer>
-<script type="application/json" id="evidence">{"device":"Measured on one NVIDIA GeForce RTX 4070 Ti with Qwen3-0.6B.","categories":[{"name":"All \u00b7 chat","note":"Stop-aware decode, up to 48 IDs. All methods use the same end markers. Matches compare the entire sequence with scalar W12. The model gave the exact required integer on 0 of 140 scored requests. Choose the energy study to see the independent GPU measurement.","methods":[{"name":"W12 scalar","tps":390.771001353617,"cases":240,"matches":240,"joules":null},{"name":"W12 v1","tps":490.57357413222627,"cases":240,"matches":240,"joules":null},{"name":"W12 adaptive","tps":482.03196088463136,"cases":240,"matches":240,"joules":null}]},{"name":"Coding \u00b7 chat","note":"Stop-aware decode, up to 48 IDs. All methods use the same end markers. Matches compare the entire sequence with scalar W12. The model gave the exact required integer on 0 of 60 scored requests. Choose the energy study to see the independent GPU measurement.","methods":[{"name":"W12 scalar","tps":392.0438591967511,"cases":80,"matches":80,"joules":null},{"name":"W12 v1","tps":575.1229573219102,"cases":80,"matches":80,"joules":null},{"name":"W12 adaptive","tps":555.8237026464132,"cases":80,"matches":80,"joules":null}]},{"name":"Math \u00b7 chat","note":"Stop-aware decode, up to 48 IDs. All methods use the same end markers. Matches compare the entire sequence with scalar W12. The model gave the exact required integer on 0 of 80 scored requests. Choose the energy study to see the independent GPU measurement.","methods":[{"name":"W12 scalar","tps":393.31207132906883,"cases":80,"matches":80,"joules":null},{"name":"W12 v1","tps":480.0795522461448,"cases":80,"matches":80,"joules":null},{"name":"W12 adaptive","tps":469.5798258415848,"cases":80,"matches":80,"joules":null}]},{"name":"Conversation \u00b7 chat","note":"Stop-aware decode, up to 48 IDs. All methods use the same end markers. Matches compare the entire sequence with scalar W12. Choose the energy study to see the independent GPU measurement.","methods":[{"name":"W12 scalar","tps":386.34818127777106,"cases":80,"matches":80,"joules":null},{"name":"W12 v1","tps":427.7158126603128,"cases":80,"matches":80,"joules":null},{"name":"W12 adaptive","tps":428.5832179280224,"cases":80,"matches":80,"joules":null}]},{"name":"Engine comparison","methods":[{"name":"X288 W12 v1","tps":444.79482332958116,"matches":12,"cases":12,"joules":null},{"name":"llama.cpp Q8_0","tps":263.0795586155301,"matches":7,"cases":12,"joules":null},{"name":"ExLlamaV3 FP16","tps":99.36016709896101,"matches":11,"cases":12,"joules":null}],"note":"Request throughput includes prompt processing. Matches use the independent 0.6B CPU output for 12 fixed prompts. llama.cpp includes local HTTP. Precision and runtime costs differ."},{"name":"GPU energy study","methods":[{"name":"W12 scalar","tps":null,"matches":null,"cases":0,"joules":0.49611458333333336},{"name":"W12 v1","tps":null,"matches":null,"cases":0,"joules":0.39775781250000003},{"name":"W12 adaptive","tps":null,"matches":null,"cases":0,"joules":0.42524218750000004}],"note":"Separate sample of 12 fixed passages, 384 output tokens per window. Median of three GPU energy windows per method. No whole-system power measurement."}],"lookup":{"0.6B":{"exact":1,"short":0,"long":1,"restricted":4},"1.7B":{"exact":13,"short":7,"long":6,"restricted":15},"4B":{"exact":15,"short":8,"long":7,"restricted":15},"8B":{"exact":16,"short":8,"long":8,"restricted":16}}}</script>
+<footer><span>X288 / v2.1.0</span><span>Greedy decoding · Single request</span></footer>
+<script type="application/json" id="evidence">{"device":"Qwen3-0.6B on one NVIDIA GeForce RTX 4070 Ti. The math study also tested 1.7B and 4B.","categories":[{"name":"All requests","note":"W12 decode after the first token, up to 48 output IDs. Each of three passes matched scalar on every request. Scalar ran once. The new rule runs with standard transfers or with a shared bank and a pinned status copy in v2.1. All math prompts in this speed study used ordinary chat.","methods":[{"name":"Scalar","tps":382.34,"matches":128,"cases":128,"joules":null},{"name":"v1","tps":454.53,"matches":128,"cases":128,"joules":null},{"name":"LiveWidth","tps":444.72,"matches":128,"cases":128,"joules":null},{"name":"New rule only","tps":453.39,"matches":128,"cases":128,"joules":null},{"name":"X288 v2.1","tps":455.45,"matches":128,"cases":128,"joules":null}]},{"name":"Coding","note":"W12 decode after the first token, up to 48 output IDs. Each of three passes matched scalar on every request. Scalar ran once. The new rule runs with standard transfers or with a shared bank and a pinned status copy in v2.1. All math prompts in this speed study used ordinary chat.","methods":[{"name":"Scalar","tps":375.58,"matches":32,"cases":32,"joules":null},{"name":"v1","tps":424.39,"matches":32,"cases":32,"joules":null},{"name":"LiveWidth","tps":420.74,"matches":32,"cases":32,"joules":null},{"name":"New rule only","tps":424.62,"matches":32,"cases":32,"joules":null},{"name":"X288 v2.1","tps":426.36,"matches":32,"cases":32,"joules":null}]},{"name":"Conversation","note":"W12 decode after the first token, up to 48 output IDs. Each of three passes matched scalar on every request. Scalar ran once. The new rule runs with standard transfers or with a shared bank and a pinned status copy in v2.1. All math prompts in this speed study used ordinary chat.","methods":[{"name":"Scalar","tps":373.88,"matches":32,"cases":32,"joules":null},{"name":"v1","tps":421.67,"matches":32,"cases":32,"joules":null},{"name":"LiveWidth","tps":417.56,"matches":32,"cases":32,"joules":null},{"name":"New rule only","tps":419.38,"matches":32,"cases":32,"joules":null},{"name":"X288 v2.1","tps":420.01,"matches":32,"cases":32,"joules":null}]},{"name":"Math","note":"W12 decode after the first token, up to 48 output IDs. Each of three passes matched scalar on every request. Scalar ran once. The new rule runs with standard transfers or with a shared bank and a pinned status copy in v2.1. All math prompts in this speed study used ordinary chat.","methods":[{"name":"Scalar","tps":389.69,"matches":64,"cases":64,"joules":null},{"name":"v1","tps":488.42,"matches":64,"cases":64,"joules":null},{"name":"LiveWidth","tps":471.5,"matches":64,"cases":64,"joules":null},{"name":"New rule only","tps":487.1,"matches":64,"cases":64,"joules":null},{"name":"X288 v2.1","tps":490.19,"matches":64,"cases":64,"joules":null}]},{"name":"GPU energy · 384 IDs","note":"Median of three NVML windows per method. Each window produced 384 IDs from 12 fixed passages. Includes prefill. Other GPU activity affects the counter. See both window sizes before drawing conclusions.","methods":[{"name":"v1","tps":null,"cases":0,"matches":null,"joules":0.399133},{"name":"LiveWidth","tps":null,"cases":0,"matches":null,"joules":0.375883},{"name":"X288 v2.1","tps":null,"cases":0,"matches":null,"joules":0.468125}]},{"name":"GPU energy · 3,072 IDs","note":"Median of three NVML windows per method. Each window produced 3,072 IDs from 12 fixed passages repeated eight times with the larger serving arena. Includes prefill. Other GPU activity affects the counter. See both window sizes before drawing conclusions.","methods":[{"name":"v1","tps":null,"cases":0,"matches":null,"joules":0.426917},{"name":"LiveWidth","tps":null,"cases":0,"matches":null,"joules":0.409705},{"name":"X288 v2.1","tps":null,"cases":0,"matches":null,"joules":0.44421}]}],"math":[{"model":"0.6B","cases":64,"plain":0,"examples":4,"assisted":22,"invalid":27},{"model":"1.7B","cases":64,"plain":0,"examples":15,"assisted":29,"invalid":14},{"model":"4B","cases":64,"plain":0,"examples":29,"assisted":41,"invalid":17}]}</script>
 <script>
 "use strict";
 const byId = id => document.getElementById(id);
@@ -177,25 +190,44 @@ function render(){
     if(!energy) row.insertCell().textContent = Number.isInteger(m.matches) && m.cases > 0 ? m.matches + " / " + m.cases : "—";
   }
 }
-for(const [size,results] of Object.entries(evidence.lookup || {})){
-  byId("lookup").hidden = false;
-  const card = document.createElement("div");
-  card.className = "score";
-  const title = document.createElement("b");
-  title.textContent = size + (size === "8B" ? " · W4" : "");
-  card.append(title);
-  for(const key of ["exact","restricted"]){
-    const label = document.createElement("span");
-    label.textContent = key === "exact" ? "Exact" : "Restricted";
-    const count = document.createElement("em");
-    count.textContent = results[key] + " / 16";
-    label.append(count);
-    const ticks = document.createElement("div");
-    ticks.className = "ticks";
-    ticks.style.setProperty("--fill",100 * results[key]/16 + "%");
-    card.append(label,ticks);
+const math = evidence.math || [];
+const scoreMode = byId("scoreMode");
+const scoreNames = {plain:"Plain",examples:"v2 examples",assisted:"Calculator-assisted",invalid:"Rejected"};
+function renderScores(){
+  const rows = byId("scores");
+  rows.replaceChildren();
+  const percentage = scoreMode.value === "percent";
+  byId("mathNote").textContent = "Each model received the same " + math[0].cases +
+    " new questions. Bars show " + (percentage ? "the percentage of answers" : "the number of answers") +
+    " that matched the required integer exactly.";
+  for(const entry of math){
+    const row = rows.insertRow();
+    row.insertCell().textContent = entry.model;
+    for(const [key,name] of Object.entries(scoreNames)){
+      const cell = row.insertCell();
+      cell.className = key === "invalid" ? "rejected" : key;
+      const label = document.createElement("span");
+      label.className = "metric-label";
+      label.setAttribute("aria-hidden","true");
+      label.textContent = name;
+      const ratio = 100 * entry[key] / entry.cases;
+      cell.append(label, percentage ? fmt(ratio,1) + "%" : entry[key] + " / " + entry.cases);
+      if(key !== "invalid"){
+        const track = document.createElement("div");
+        track.className = "track";
+        const bar = document.createElement("div");
+        bar.className = "bar";
+        bar.style.width = ratio + "%";
+        track.append(bar);
+        cell.append(track);
+      }
+    }
   }
-  byId("scores").append(card);
+}
+if(math.length){
+  byId("math").hidden = false;
+  scoreMode.onchange = renderScores;
+  renderScores();
 }
 category.onchange = render;
 render();
@@ -204,11 +236,34 @@ const live = location.protocol === "http:" && ["localhost","127.0.0.1"].includes
 const run = byId("run"), answer = byId("answer"), usage = byId("usage");
 byId("mode").textContent = live ? "Local API · Single turn" : "Offline preview";
 answer.textContent = live ? "Your response will appear here." : "Start serve.py and open the local address it prints to generate a response.";
-for(const id of ["run","prompt","limit"]) byId(id).disabled = !live;
+const useMath = byId("useMath"), limit = byId("limit"), promptBox = byId("prompt");
+const defaultPrompt = promptBox.defaultValue;
+const example = "A shelf has 6 boxes with 8 pencils each. How many pencils are there in total?";
+function updateMode(){
+  byId("mathHint").hidden = !useMath.checked;
+  limit.min = useMath.checked ? 48 : 1;
+  if(useMath.checked && Number(limit.value) < 48) limit.value = 48;
+  if(useMath.checked && promptBox.value === defaultPrompt) promptBox.value = example;
+  else if(!useMath.checked && promptBox.value === example) promptBox.value = defaultPrompt;
+}
+useMath.onchange = updateMode;
+updateMode();
+function lockChat(locked){
+  for(const control of [run,promptBox,limit,useMath]) control.disabled = locked;
+}
+lockChat(!live);
 byId("chat").onsubmit = async event => {
   event.preventDefault();
   if(!live || run.disabled) return;
-  run.disabled = true;
+  const payload = {
+    temperature:0, messages:[{role:"user",content:promptBox.value}],
+    max_completion_tokens:Number(limit.value)
+  };
+  if(useMath.checked){
+    payload.x288_math = true;
+    payload.max_completion_tokens = Math.max(48,payload.max_completion_tokens);
+  }
+  lockChat(true);
   answer.textContent = "Generating…";
   usage.textContent = "";
   const start = performance.now();
@@ -221,8 +276,7 @@ byId("chat").onsubmit = async event => {
     }
     const response = await fetch("/v1/chat/completions", {
       method:"POST", headers:{"Content-Type":"application/json"}, redirect:"error",
-      body: JSON.stringify({model:liveModel,temperature:0,
-        messages:[{role:"user",content:byId("prompt").value}],max_completion_tokens:Number(byId("limit").value)})
+      body: JSON.stringify({model:liveModel,...payload})
     });
     const data = await response.json();
     if(!response.ok) throw new Error(data.error?.message || "Request failed.");
@@ -233,7 +287,7 @@ byId("chat").onsubmit = async event => {
   }catch(error){
     answer.textContent = error.message;
   }finally{
-    run.disabled = false;
+    lockChat(false);
   }
 };
 </script>

@@ -526,78 +526,6 @@ def build():
     )
 
 
-def dashboard(data):
-    names = ["W12 scalar", "W12 v1", "W12 adaptive"]
-    categories = []
-    for k, entry in data["live"]["categories"].items():
-        note = (
-            "Stop-aware decode, up to 48 IDs. All methods use the same end markers. Matches compare the entire "
-            "sequence with scalar W12. "
-        )
-        if entry["scored"]:
-            note += f"The model gave the exact required integer on {entry['correct']} of {entry['scored']} scored requests. "
-        note += "Choose the energy study to see the independent GPU measurement."
-        categories.append(
-            dict(
-                name=k + " · chat",
-                note=note,
-                methods=[
-                    dict(
-                        name=label,
-                        tps=entry["methods"][m]["tps"],
-                        cases=entry["cases"],
-                        matches=entry["cases"],
-                        joules=None,
-                    )
-                    for m, label in zip(MODES, names)
-                ],
-            )
-        )
-    base = data["scale"]["0.6B-w12"]
-    comparison = [
-        dict(
-            name="X288 W12 v1",
-            tps=base["methods"]["v1"]["request_tps"],
-            matches=base["cpu_matches"],
-            cases=12,
-            joules=None,
-        )
-    ]
-    for name, d in data["peers"].items():
-        comparison.append(
-            dict(
-                name=name + (" Q8_0" if name == "llama.cpp" else " FP16"),
-                tps=d["request_tps"],
-                matches=d["cpu_matches"],
-                cases=12,
-                joules=None,
-            )
-        )
-    categories.append(
-        dict(
-            name="Engine comparison",
-            methods=comparison,
-            note="Request throughput includes prompt processing. Matches use the independent 0.6B CPU output for 12 fixed prompts. llama.cpp includes local HTTP. Precision and runtime costs differ.",
-        )
-    )
-    energy = data["energy"]
-    categories.append(
-        dict(
-            name="GPU energy study",
-            methods=[
-                dict(name=label, tps=None, matches=None, cases=0, joules=energy[m]["jpt"])
-                for m, label in zip(MODES, names)
-            ],
-            note="Separate sample of 12 fixed passages, 384 output tokens per window. Median of three GPU energy windows per method. No whole-system power measurement.",
-        )
-    )
-    return dict(
-        device=f"Measured on one {data['device']} with Qwen3-0.6B.",
-        categories=categories,
-        lookup=data["retrieval"],
-    )
-
-
 def manifest():
     entries = {}
     for p in ROOT.rglob("*"):
@@ -617,14 +545,18 @@ if __name__ == "__main__":
     args = a.parse_args()
     evidence = build()
     valid(evidence == read("results/summary.json"), "Published summary")
+    import audit21
+    current = audit21.build()
+    valid(current == read("results/summary-2.1.json"), "v2.1 summary")
     html = (ROOT / "dashboard.html").read_text(encoding="utf-8")
     payload = re.search(r'<script type="application/json" id="evidence">(.+?)</script>', html)
-    valid(payload and json.loads(payload[1]) == dashboard(evidence), "Dashboard payload")
+    valid(payload and json.loads(payload[1]) == audit21.dashboard(current), "Dashboard payload")
     if args.manifest:
         valid(
             manifest() == (ROOT / "SHA256SUMS").read_text(encoding="utf-8"),
             "Archive inventory or checksum",
         )
+    print("Verified 128 paired requests, 576 math outputs, 31 prefix lengths, 9 serving runs and the v2.1 loopback probe.")
     print(
         "Verified 4 model sizes, 240 stop-aware tasks, 64 retrieval trials, 140 integer probes and 2 peer engines."
     )

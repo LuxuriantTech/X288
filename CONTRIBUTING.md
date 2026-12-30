@@ -1,10 +1,10 @@
-# Contributing to X288 v2.0.0
+# Contributing to X288 v2.1.0
 
 Describe the problem, your change, the test that catches the original failure and the observed result. Run these checks from the repository root with standard Python. Use `python` on Windows if needed.
 
 ```sh
 python3 -B -S audit.py
-python3 -B -S -m unittest -v test_serve test_evidence test_probes
+python3 -B -S -m unittest -v test_serve test_evidence test_probes test_challenges test_controller test_math_mode test_math_audit test_bank test_release21
 python3 -B -S peers/exllama/verify.py
 ```
 

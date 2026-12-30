@@ -1,6 +1,6 @@
 """Causal multi-position verification and independent multi-stream decoding."""
 
-from ctypes import c_void_p as Ptr
+from ctypes import byref, c_int32, c_void_p as Ptr
 from time import perf_counter_ns
 import numpy as np
 from native import at
@@ -108,10 +108,70 @@ def kernel_list(e, r, b, parallel):
     return ops
 
 
+class DecodeBank:
+    """Reuse single-stream decode graphs across prompt lengths on one W12 engine.
+
+    Prefill plans remain private. Decode kernels obtain their position from ctl.
+    Inserting the final copy into each graph allows one stream wait per decision.
+    Close all dependent programs before releasing the bank.
+    """
+
+    def __init__(self, engine, *, pinned=True):
+        self.e = engine
+        self.host = Ptr()
+        self.status = None
+        self.cache = {}
+        self.live = False
+        self.pinned = pinned
+        self.closed = False
+
+    def __enter__(self):
+        require(not self.closed and not self.live and self.e.streams == 1, "Invalid decode bank")
+        if self.pinned:
+            self.e.gpu.call("cuMemHostAlloc", byref(self.host), 32, 0)
+            self.status = (c_int32 * 8).from_address(self.host.value)
+        self.live = True
+        return self
+
+    def copy(self):
+        g = self.e.gpu
+        g.call("cuMemcpyDtoHAsync_v2", self.host, self.e.ctl, 32, g.stream)
+
+    def bind(self, route, width, build):
+        require(self.live, "Closed decode bank")
+        key = (route, width)
+        if key not in self.cache:
+            seq = build()
+            if self.pinned:
+                seq.append(self.copy)
+            self.cache[key] = self.e.gpu.capture(seq, 1)
+        return self.cache[key][0]
+
+    def __exit__(self, *exc):
+        self.e.gpu.sync()
+        self.live = False
+        self.closed = True
+        try:
+            for _, free in self.cache.values():
+                free()
+        finally:
+            self.cache.clear()
+            self.status = None
+            if self.host:
+                self.e.gpu.call("cuMemFreeHost", self.host)
+                self.host = Ptr()
+
+
 class Program:
     """A fixed prefix length. Each invocation starts an exclusive request on the arena."""
 
-    def __init__(self, e, r, n, widths=(), parallel=False):
+    def __init__(self, e, r, n, widths=(), parallel=False, *, bank=None):
+        self.bank = bank
+        if bank is not None:
+            require(
+                bank.live and bank.e is e and not parallel and (r.packed, r.kv) == (12, "k16v8"),
+                "Incompatible decode bank",
+            )
         self.e = e
         self.r = r
         self.n = n
@@ -161,13 +221,22 @@ class Program:
                     for fn in seq:
                         fn()
                     e.state()
+                if bank is not None and bank.pinned:
+                    seq.append(bank.copy)
                 self.prefills.append(capture(seq))
             e.cache = e.arenas
             e.prefill_slot = 0
+
+            def decode(b):
+                def build():
+                    return e.operations(r, n, True) if b == 1 else kernel_list(e, r, b, parallel)
+
+                return capture(build()) if bank is None else bank.bind(r, b, build)
+
             if not parallel:
-                self.graphs[1] = capture(e.operations(r, n, True))
+                self.graphs[1] = decode(1)
             for b in self.widths:
-                self.graphs[b] = capture(kernel_list(e, r, b, parallel))
+                self.graphs[b] = decode(b)
         except BaseException:
             self.close()
             raise
@@ -179,6 +248,7 @@ class Program:
         e = self.e
         require(
             self.live
+            and (self.bank is None or self.bank.live)
             and type(count) is int
             and count > 0
             and self.n + count + max(self.widths or (1,)) - 2 <= e.cap,
@@ -202,7 +272,13 @@ class Program:
 
     def decode(self, mode):
         e = self.e
-        require(e.owner is self and self.live and self.goal is not None, "Inactive request")
+        require(
+            e.owner is self
+            and self.live
+            and self.goal is not None
+            and (self.bank is None or self.bank.live),
+            "Inactive request",
+        )
         cur = self.n
         goal = self.goal
         self.goal = None

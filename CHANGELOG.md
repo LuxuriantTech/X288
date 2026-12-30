@@ -1,5 +1,12 @@
 # Release history
 
+## v2.1.0 · 30 December 2026
+
+- The default controller now uses committed IDs, prior copy success and suffix length. The previous v1, LiveWidth and scalar methods remain selectable. The W12 service reuses decode graphs and keeps up to eight prefill lengths.
+- Added optional calculator-assisted chat, 64 new arithmetic questions, 64 new coding and conversation prompts and a [report](docs/X288-v2.1.0-EN.pdf) with paired comparisons.
+- The [interactive demo](dashboard.html) compares measured throughput, short and long energy windows, exact answers and rejections. View the [limitations](docs/PERFORMANCE.md) before interpreting the results.
+- The [complete v2.0.0 ZIP](https://github.com/LuxuriantTech/X288/releases/download/v2.1.0/X288-v2.0.0-Archive.zip) retains the previous report, its generator and the earlier dashboard, byte-identical to the original distribution. SHA-256 `c9906f4dc8450e4ce4ea898103c7605fb2af3189be54f22f495f332e602ba046`. The current branch retains prior measurements and hardware studies.
+
 ## v2.0.0 · 30 December 2026
 
 This release replaces the single-checkpoint software study with a four-profile CUDA implementation and a local inference demonstration.

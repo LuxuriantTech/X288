@@ -41,6 +41,7 @@ def validate(data):
         "temperature",
         "stream",
         "n",
+        "x288_math",
     }
     if not isinstance(data, dict) or data.keys() - allowed:
         raise Invalid("Expected an object with supported chat parameters only.")
@@ -57,12 +58,18 @@ def validate(data):
             raise Invalid(f"Only {field}={value} is supported.", param=field)
     if "max_tokens" in data and "max_completion_tokens" in data:
         raise Invalid("Supply only one token limit.")
+    math = data.get("x288_math", False)
+    if type(math) is not bool:
+        raise Invalid("x288_math must be a boolean.", param="x288_math")
     limit = data.get("max_completion_tokens", data.get("max_tokens", 64))
-    if type(limit) is not int or not 1 <= limit <= 256:
-        raise Invalid("Output limit must be an integer from 1 to 256.")
+    minimum = 48 if math else 1
+    if type(limit) is not int or not minimum <= limit <= 256:
+        raise Invalid(f"Output limit must be an integer from {minimum} to 256.")
     messages = data.get("messages")
     if not isinstance(messages, list) or not 1 <= len(messages) <= 64:
         raise Invalid("Supply 1 to 64 messages.", param="messages")
+    if math and len(messages) != 1:
+        raise Invalid("x288_math requires a single user message.", param="messages")
     expected = "user"
     for index, message in enumerate(messages):
         if not isinstance(message, dict) or message.keys() != {"role", "content"}:
@@ -83,7 +90,7 @@ def validate(data):
         expected = "assistant" if expected == "user" else "user"
     if expected != "assistant":
         raise Invalid("End with a user message.")
-    return messages, limit
+    return messages, limit, math
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -165,10 +172,13 @@ class Handler(BaseHTTPRequestHandler):
             )
         if self.command != "POST" or self.path != "/v1/chat/completions":
             raise Invalid("Unknown endpoint or method.", 404)
-        messages, limit = self.read_chat()
+        messages, limit, math = self.read_chat()
         created = int(time.time())
         try:
-            result = self.server.engine.complete(messages, limit)
+            if math:
+                result = self.server.engine.complete(messages, limit, math=True)
+            else:
+                result = self.server.engine.complete(messages, limit)
         except ValueError:
             raise Invalid(
                 "Backend rejected the input. Check content and the 2048-token prompt limit."
@@ -250,7 +260,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model-dir", type=Path, default=Path("model"))
     parser.add_argument("--port", type=int, default=8288)
-    parser.add_argument("--policy", choices=("v1", "live", "scalar"), default="v1")
+    parser.add_argument(
+        "--policy",
+        choices=("adaptive", "v1", "live", "scalar"),
+        default="adaptive",
+        help="Decoding policy (default: adaptive).",
+    )
     args = parser.parse_args()
     if not 1 <= args.port <= 65535:
         parser.error("Use a port between 1 and 65535.")

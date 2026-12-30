@@ -1,4 +1,4 @@
-# Reproduce X288 v2.0.0
+# Reproduce X288 v2.1.0
 
 ## Verify the published evidence offline
 
@@ -8,7 +8,7 @@ Start in the original release root in PowerShell 7.4 or newer with 64-bit CPytho
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
 python -B -S audit.py --manifest
-python -B -S -m unittest -v test_serve test_evidence test_probes
+python -B -S -m unittest -v test_serve test_evidence test_probes test_challenges test_controller test_math_mode test_math_audit test_bank test_release21
 python -B -S peers/exllama/verify.py
 ```
 
@@ -43,7 +43,27 @@ foreach ($size in '1.7B','4B','8B') {
 
 For pre-staged weights omit `--download` and append `--verify-only` to the fetch command. A mismatch stops the run. Preserve any suspect file for inspection and choose a clean destination. Rerunning the fetcher reuses verified files and restarts incomplete assets.
 
-## Measure X288
+## Measure v2.1
+
+Run these commands sequentially in the isolated copy. The fresh W12 workload needs the 0.6B, 1.7B and 4B profiles only. The 8B checkpoint is used in the historical W4 study below. All three W12 tokenizers have identical bytes. Each model process verifies its own files.
+
+```powershell
+foreach ($size in '0.6B','1.7B','4B') {
+    $env:X288_SIZE = $size
+    & $py math_bench.py --model-dir "$weights\$size" --out "results/math-$size.json"
+    & $py -B -S math_audit.py "results/math-$size.json"
+}
+$env:X288_SIZE = '0.6B'
+& $py speed_bench.py --model-dir "$weights\0.6B" --out results/speed-2.1.json
+& $py serving_bench.py --model-dir "$weights\0.6B" --out results/serving-2.1.json
+& $py tokens21.py "$weights\0.6B\tokenizer.json"
+```
+
+The [performance protocol](docs/PERFORMANCE.md) defines the four timed methods, scalar control and cold measurements. The [math protocol](docs/MATH.md) specifies how to score a failed expression. To reproduce the API record, start the 0.6B service using the [API instructions](docs/API.md). With that process running, in another shell from the copy run `python -B -S probe21.py --port 8288 --out results/api-2.1.json`. Stop the service after the probe. The client calls only the local server. Run `python -B -S audit21.py` for the newly computed summary.
+
+The shipping report can be rebuilt offline from its summary with ReportLab and the included fonts. In a separate environment with ReportLab installed, run `python -B docs/report.py`. Building a PDF may change the manifest. Use an isolated copy.
+
+## Reproduce the retained v2.0 measurements
 
 Each process reads X288_SIZE at import time. Change it with the checkpoint directory. Scale uses 12 fixed prefixes and a 32-token horizon. Retrieval has its own fixed cases and takes no trial count. The 8B run uses W4 because W12 exceeds the reference board budget.
 
@@ -107,6 +127,7 @@ For ExLlamaV3 set `$env:QWEN3_MODEL = "$weights\0.6B"`, run `Push-Location peers
 From the copied source root run
 
 ```powershell
+python -B -S audit21.py
 python -B -S -c "import audit; print(audit.build())"
 ```
 

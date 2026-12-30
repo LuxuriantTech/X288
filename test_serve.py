@@ -6,8 +6,9 @@ import json
 import threading
 import time
 import unittest
+from unittest.mock import MagicMock, patch
 
-from serve import LocalServer, MODEL, MAX_BYTES
+from serve import LocalServer, MODEL, MAX_BYTES, main
 
 
 class Fake:
@@ -15,10 +16,14 @@ class Fake:
         self.calls = []
         self.reject = None
 
-    def complete(self, messages, limit):
+    def complete(self, messages, limit, *, math=None):
         self.calls.append((messages, limit, threading.get_ident()))
         if self.reject:
             raise self.reject("private backend details")
+        if math is True:
+            return self.math_result
+        if math is not None:
+            raise AssertionError("Standard chat must omit the math keyword")
         time.sleep(0.01)
         return dict(
             text="Hello ☀",
@@ -45,6 +50,9 @@ class TestLocal(unittest.TestCase):
     def setUp(self):
         self.engine.calls.clear()
         self.engine.reject = None
+        self.engine.math_result = dict(
+            text="48", prompt_tokens=87, completion_tokens=7, finish_reason="stop"
+        )
         self.payload = dict(model=MODEL, messages=[dict(role="user", content="Hello")])
 
     def request(self, method="POST", path="/v1/chat/completions", body=None, headers=None):
@@ -94,6 +102,70 @@ class TestLocal(unittest.TestCase):
             self.assertEqual(reply["choices"][0]["finish_reason"], "length")
             self.assertEqual(reply["usage"]["total_tokens"], 10)
             del self.payload[field]
+
+    def test_math_usage_and_bounds(self):
+        question = [dict(role="user", content="How many pencils in 6 boxes of 8?")]
+        self.payload.update(messages=question, x288_math=True)
+        for options, limit in (
+            ({}, 64),
+            ({"max_tokens": 48}, 48),
+            ({"max_completion_tokens": 256}, 256),
+        ):
+            with self.subTest(options=options):
+                status, reply = self.request(body=json.dumps(self.payload | options))
+                self.assertEqual(status, 200)
+                self.assertEqual(self.engine.calls[-1], (question, limit, self.thread.ident))
+                self.assertEqual(reply["choices"][0]["message"]["content"], "48")
+                self.assertEqual(
+                    reply["usage"], dict(prompt_tokens=87, completion_tokens=7, total_tokens=94)
+                )
+        self.payload.update(x288_math=False, max_tokens=1)
+        self.assertEqual(self.request()[1]["choices"][0]["message"]["content"], "Hello ☀")
+
+    def test_math_invalid_expression_and_truncation(self):
+        self.payload.update(x288_math=True, max_completion_tokens=48)
+        for reason, count in (("stop", 9), ("length", 48)):
+            with self.subTest(reason=reason):
+                self.engine.math_result.update(
+                    text="[no integer answer]", finish_reason=reason, completion_tokens=count
+                )
+                status, reply = self.request()
+                self.assertEqual(status, 200)
+                choice = reply["choices"][0]
+                self.assertEqual(choice["message"]["content"], "[no integer answer]")
+                self.assertEqual(choice["finish_reason"], reason)
+                self.assertEqual(reply["usage"]["completion_tokens"], count)
+
+    def test_math_request_rejections(self):
+        self.payload["x288_math"] = True
+        user = self.payload["messages"][0]
+        for changes in (
+            *(dict(x288_math=value) for value in (0, 1, None, "true", [], {})),
+            dict(max_tokens=47),
+            dict(max_completion_tokens=47),
+            dict(max_tokens=257),
+            dict(messages=[dict(role="system", content="Test"), user]),
+            dict(messages=[user, dict(role="assistant", content="Test"), user]),
+            dict(messages=[dict(role="assistant", content="Test")]),
+            dict(messages=[dict(role="system", content="Test")]),
+        ):
+            with self.subTest(changes=changes):
+                self.assertEqual(self.request(body=json.dumps(self.payload | changes))[0], 400)
+        self.assertFalse(self.engine.calls)
+
+    def test_startup_policies(self):
+        for policy in (None, "adaptive", "v1", "live", "scalar"):
+            argv = ["serve.py"] + (["--policy", policy] if policy else [])
+            backend = MagicMock()
+            with (
+                self.subTest(policy=policy),
+                patch.dict("sys.modules", {"backend": backend}),
+                patch("sys.argv", argv),
+                patch("serve.LocalServer"),
+                patch("builtins.print"),
+            ):
+                main()
+                self.assertEqual(backend.Backend.call_args.args[1], policy or "adaptive")
 
     def test_refused_chat_options(self):
         for changes in (

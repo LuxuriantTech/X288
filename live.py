@@ -3,19 +3,26 @@
 from time import perf_counter_ns
 import numpy as np
 from adaptive import LiveWidth
+from controller import Controller
 from engine import require
 
 EOS = (151643, 151645)
 
 
 def complete(graph, prefix, limit, method):
-    require(method in ("scalar", "v1", "live") and not graph.parallel, "Unknown chat path")
+    require(
+        method in ("scalar", "v1", "live", "adaptive") and not graph.parallel, "Unknown chat path"
+    )
     e = graph.e
     trace = []
-    policy = LiveWidth()
+    policy = Controller() if method == "adaptive" else LiveWidth()
 
     def header():
-        h = e.gpu.read(e.ctl, (8,), np.int32)
+        if graph.bank is not None and graph.bank.pinned:
+            e.gpu.sync()
+            h = graph.bank.status
+        else:
+            h = e.gpu.read(e.ctl, (8,), np.int32)
         if h[2]:
             raise ArithmeticError("Device error")
         return int(h[0]), int(h[3]), int(h[6]), int(h[7])
@@ -32,7 +39,7 @@ def complete(graph, prefix, limit, method):
         left = goal - pos
         if method == "scalar":
             width = 1
-        elif method == "live":
+        elif method in ("live", "adaptive"):
             width = policy.choose(left)
         else:
             width = min(8 if hot else 4, 8 if left > 4 else 4 if left > 2 else 2)
@@ -45,6 +52,8 @@ def complete(graph, prefix, limit, method):
         trace.append([width, committed, overlap if width > 1 else 0])
         if method == "live":
             policy.observe(width, committed)
+        elif method == "adaptive":
+            policy.observe(width, committed, overlap if width > 1 else 0)
         hot = committed == width
         pos = next_pos
     end = perf_counter_ns()
