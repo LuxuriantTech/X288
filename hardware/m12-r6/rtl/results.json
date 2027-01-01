@@ -1,0 +1,256 @@
+{
+  "source_sha256_lf": {
+    "m12_fabric.v": "8c6ef3cebcc11153bb0f3b7950c8a0753658a275f027a1574e173666d59c6118",
+    "tb.sv": "1c06cc8fe304a404013d0ac67e504e9e839a14da59d26a0b5b5e65568ecade90",
+    "audit.py": "7ad9eada7377b3c7da4a75594d9ef4fefd2f91f68534bac6c2a52676f00a489c",
+    "r5/SHA256SUMS": "1be6d786e0bbdcd2f4ccd7c784b898679303892de1086513436396c89421c9b5"
+  },
+  "cases": {
+    "1": {
+      "columns": [
+        [
+          0,
+          "ffffff78",
+          "c0c00000"
+        ],
+        [
+          1,
+          "ffffffc0",
+          "c1400000"
+        ],
+        [
+          2,
+          "00000008",
+          "c1900000"
+        ],
+        [
+          3,
+          "00000050",
+          "c1c00000"
+        ],
+        [
+          4,
+          "00000098",
+          "c1f00000"
+        ],
+        [
+          5,
+          "000000e0",
+          "c2100000"
+        ],
+        [
+          6,
+          "00000128",
+          "c2280000"
+        ],
+        [
+          7,
+          "00000170",
+          "c2400000"
+        ]
+      ],
+      "counters": {
+        "islands": 1,
+        "cores": 8,
+        "calls": 144,
+        "faults": 6,
+        "stalled": 14,
+        "partial": 0,
+        "resets": 3,
+        "cycles": 903,
+        "region": 154,
+        "dot2": 64,
+        "bf16": 32,
+        "peak_live": 8,
+        "peak_mac": 2,
+        "concurrent": 19
+      }
+    },
+    "3": {
+      "columns": [
+        [
+          0,
+          "fffffdcc",
+          "c0c00000"
+        ],
+        [
+          1,
+          "fffffeec",
+          "c1400000"
+        ],
+        [
+          2,
+          "0000000c",
+          "c1900000"
+        ],
+        [
+          3,
+          "0000012c",
+          "c1c00000"
+        ],
+        [
+          4,
+          "0000024c",
+          "c1f00000"
+        ],
+        [
+          5,
+          "0000036c",
+          "c2100000"
+        ],
+        [
+          6,
+          "0000048c",
+          "c2280000"
+        ],
+        [
+          7,
+          "000005ac",
+          "c2400000"
+        ]
+      ],
+      "counters": {
+        "islands": 3,
+        "cores": 24,
+        "calls": 180,
+        "faults": 7,
+        "stalled": 14,
+        "partial": 1,
+        "resets": 3,
+        "cycles": 1078,
+        "region": 154,
+        "dot2": 192,
+        "bf16": 96,
+        "peak_live": 24,
+        "peak_mac": 6,
+        "concurrent": 19
+      }
+    },
+    "8": {
+      "columns": [
+        [
+          0,
+          "fffff610",
+          "c0c00000"
+        ],
+        [
+          1,
+          "fffffaf0",
+          "c1400000"
+        ],
+        [
+          2,
+          "ffffffd0",
+          "c1900000"
+        ],
+        [
+          3,
+          "000004b0",
+          "c1c00000"
+        ],
+        [
+          4,
+          "00000990",
+          "c1f00000"
+        ],
+        [
+          5,
+          "00000e70",
+          "c2100000"
+        ],
+        [
+          6,
+          "00001350",
+          "c2280000"
+        ],
+        [
+          7,
+          "00001830",
+          "c2400000"
+        ]
+      ],
+      "counters": {
+        "islands": 8,
+        "cores": 64,
+        "calls": 265,
+        "faults": 7,
+        "stalled": 14,
+        "partial": 1,
+        "resets": 3,
+        "cycles": 1503,
+        "region": 154,
+        "dot2": 512,
+        "bf16": 256,
+        "peak_live": 64,
+        "peak_mac": 16,
+        "concurrent": 19
+      }
+    },
+    "32": {
+      "columns": [
+        [
+          0,
+          "ffff8a40",
+          "c0c00000"
+        ],
+        [
+          1,
+          "ffffc1c0",
+          "c1400000"
+        ],
+        [
+          2,
+          "fffff940",
+          "c1900000"
+        ],
+        [
+          3,
+          "000030c0",
+          "c1c00000"
+        ],
+        [
+          4,
+          "00006840",
+          "c1f00000"
+        ],
+        [
+          5,
+          "00009fc0",
+          "c2100000"
+        ],
+        [
+          6,
+          "0000d740",
+          "c2280000"
+        ],
+        [
+          7,
+          "00010ec0",
+          "c2400000"
+        ]
+      ],
+      "counters": {
+        "islands": 32,
+        "cores": 256,
+        "calls": 671,
+        "faults": 5,
+        "stalled": 14,
+        "partial": 1,
+        "resets": 3,
+        "cycles": 3539,
+        "region": 154,
+        "dot2": 2048,
+        "bf16": 1024,
+        "peak_live": 256,
+        "peak_mac": 64,
+        "concurrent": 19
+      }
+    }
+  },
+  "negative_controls": {
+    "lose_blocked_reply": "held reply",
+    "xor_instead_of_add": "held reply",
+    "store_bad_source": "got 0:0000f00c expected 0:87654321",
+    "clear_fault_bitmap": "got 3:00000000 expected 3:00000001"
+  }
+}

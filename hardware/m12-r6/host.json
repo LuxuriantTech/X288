@@ -1,0 +1,28 @@
+{
+  "hardware": "NVIDIA A100-SXM4-40GB, 40960, 580.82.07",
+  "outputs": {
+    "inference/qwen3-0.6B.json": "e6eed64a18f2d3c215e7e92861f6b8ae2790c5ec6f5674718280f48a9db9fbfe",
+    "inference/qwen3-1.7B.json": "a9b9d481cf870a1fbc4ea00a467e69fabd11a52080dc648d780afb9ec5f2ec36",
+    "inference/qwen3-14B.json": "111d5f8a293b7132e6363e1687e053ce3ccbd817616b1c462213215b416f3d08",
+    "inference/qwen3-4B.json": "816bad6147ec5dffbb1a461bb6428c04fbe629edf5a316d69066aa674701fe1b",
+    "inference/qwen3-8B.json": "f05a57246ad56e1f9436256973406744016c93623c3adc9738bb6451815b2122",
+    "sim/results.json": "354d864a27ca178fe1f438a5882d4ae5d16ef413c3e4d3757196bf371394ef8b",
+    "training/results.json": "de3d5907a2e62970c4f27e0d2fd2a9684d73b64a80b64505cbf63539fab9fac2"
+  },
+  "packages": {
+    "cupy-cuda13x": "14.0.1",
+    "huggingface_hub": "1.33.0",
+    "numpy": "2.4.6",
+    "safetensors": "0.8.0",
+    "tokenizers": "0.23.3",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1"
+  },
+  "python": "3.13.18",
+  "schema": "x288-m12-r6-host-v1",
+  "scripts": {
+    "inference/run.py": "d7176c6aa1e9434f2cf99b6fec5e965c366409a6664d19ff3325125183ace090",
+    "sim/run.py": "9b273f00cfc45e0c800b2034749a700b2f6dd3430192a5f1b71a9ff2389a9f22",
+    "training/run.py": "cc3cf804a7ee36aef7262e9ad16383b2448f5bb4f237e35ef06587f0aad66f59"
+  }
+}

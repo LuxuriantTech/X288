@@ -1,0 +1,34 @@
+Ardoise X288 M12 R5
+Copyright 2027 LuxuriantTech and the X288 contributors.
+
+Original X288 software and RTL are released under the Apache License 2.0
+in LICENSE. The physical examples are engineering studies. Publication
+does not confer foundry access, manufacturing approval or a warranty.
+Organizations and products are named for attribution only.
+
+IHP Open PDK, SG13G2
+Copyright 2023 IHP PDK Authors and respective contributors.
+https://github.com/IHP-GmbH/IHP-Open-PDK
+Revision e73adb4045731ddec21634146d536380057f6a26
+Apache License 2.0, included at memory/models/LICENSE.
+The unmodified Verilog sources retain their original notices. See
+memory/models/provenance.json. The GDS examples assemble standard-cell and
+SRAM masters into new X288 placements and interconnect. Pin geometry and
+electrical results are derived from the technology views. The retained
+cell instances do not constitute a complete process design kit. Source
+URLs and digests, including OpenROAD-flow-scripts platform inputs, are
+in physical/sources.json.
+
+E. Alpaydin and C. Kaynak (1998)
+Optical Recognition of Handwritten Digits [Dataset]
+UCI Machine Learning Repository. https://doi.org/10.24432/C50P49
+https://creativecommons.org/licenses/by/4.0/
+The unchanged files inference/optdigits.tra and inference/optdigits.tes
+are CC BY 4.0. Their reshaped and normalized input data, rendered digits
+in the explorer and report, and other adaptations retain this attribution.
+The authors and UCI have not endorsed this project.
+
+IBM Plex
+Copyright 2017 IBM Corp. with Reserved Font Name "Plex".
+The fonts and their embedded subsets are subject to the SIL Open Font
+License 1.1 at fonts/IBM-Plex-OFL.txt.

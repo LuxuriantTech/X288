@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>X288 M12 R6 | Experiment explorer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#171717;background:#f8f8f6;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1100px,93%);margin:0 auto 65px}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{padding:1.55rem 0 1.15rem;border-bottom:3px solid}header b{font-size:1.2rem;letter-spacing:-.03em}.mono,small,header span,.top{font:600 .78rem/1.55 Consolas,monospace;text-transform:uppercase;letter-spacing:.07em;color:#484848}
+.top{display:block;margin:2.5rem 0 .4rem}h1{font-size:clamp(2rem,4.2vw,3.8rem);line-height:1.05;letter-spacing:-.058em;margin:.2rem 0 .75rem}h2{font-size:clamp(1.35rem,2.4vw,2rem);line-height:1.15;letter-spacing:-.035em;margin:.5rem 0 .8rem}h3{margin:1rem 0 .3rem}p{margin:.5rem 0 1.3rem;max-width:79ch}nav{justify-content:flex-start;gap:0;border-bottom:1px solid #999;margin:2rem 0 0}
+button,select{font:inherit;cursor:pointer;background:white;color:#111;border:1px solid #999;padding:.55rem .8rem;border-radius:4px}button{background:none;border:none;border-radius:0;font-size:.95rem;font-weight:600;padding:.9em 1.25em}button[aria-pressed=true]{background:#141414;color:#fff}button:hover,select:hover{box-shadow:inset 0 -3px #888}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px double #111;outline-offset:4px}
+section{background:white;border:1px solid #ccc;border-top:none;padding:clamp(1rem,3vw,2.5rem)}[hidden]{display:none}
+label{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:.88rem}select{font-weight:400;max-width:100%}.controls{justify-content:flex-start;align-items:end;margin:1.25rem 0;gap:1.4rem}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;margin:1.7rem 0}.metrics div{border-top:2px solid;padding:.55rem 0}.metrics strong{display:block;font-size:clamp(1.6rem,3.6vw,2.65rem);letter-spacing:-.05em;line-height:1.35}
+.barchart{padding:1.3rem 0;border-block:1px solid #bbb}.bar{display:grid;grid-template-columns:9rem 1fr 6.4rem;gap:12px;align-items:center;font-size:.94rem;margin:10px 0}.bar b{text-align:right}.track{display:flex;height:1.4rem;background:#efefef}.track i{display:block;background:#191919}.track i:nth-child(2){background:#888}.track i:nth-child(3){background:repeating-linear-gradient(45deg,#333 0 2px,#eee 2px 4px)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.85rem;color:#414141}.legend span:before{display:inline-block;content:'';width:.75rem;height:.75rem;border:1px solid #333;background:#191919;margin-right:6px;vertical-align:-1px}.legend span:nth-child(2):before{background:#888}.legend span:nth-child(3):before{background:repeating-linear-gradient(45deg,#333 0 2px,#eee 2px 4px)}
+.hint{padding:1rem 1.2rem;background:#f2f2ef;border-left:3px solid;margin:1.5rem 0 .25rem;font-size:.95rem}
+.grid{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;margin:1rem 0;font-size:.93rem}th,td{text-align:right;padding:.6rem .65rem;border-bottom:1px solid #ccc}th:first-child,td:first-child{text-align:left}th{background:#ededeb}td.left{text-align:left}td code{white-space:pre-wrap;overflow-wrap:anywhere}code{font: .92em Consolas,monospace}footer{margin-top:1.4rem;color:#565656;font-size:.9rem}summary{cursor:pointer;font-weight:600;margin-top:1rem}details svg{display:block;width:100%;height:auto;margin:1rem auto}.miss{background:#eee;border-bottom:1px solid #aaa;font-weight:bold}
+@media(max-width:680px){nav button{flex:1 1 50%;font-size:.87rem;padding:.8rem .35rem}nav{border:1px solid #bbb}.metrics{gap:.65rem}.metrics small{font-size:.68rem;letter-spacing:0}.metrics strong{font-size:clamp(1.12rem,5vw,1.55rem)}.bar{grid-template-columns:6.5rem 1fr 4rem;font-size:.82rem;gap:6px}header{gap:4px}.controls{gap:.65rem}label{max-width:100%}select{white-space:normal}section{padding:1rem .85rem}.top{margin-top:1.3rem}}
+@media print{body{background:white}nav,.controls{display:none}section[hidden],section{display:block;break-inside:avoid;border:0;padding:1rem 0}*{print-color-adjust:exact}}
+</style></head>
+<body><main>
+<header><b>/// &nbsp; ARDOISE &nbsp; / &nbsp; X288</b><span>M12 R6 &nbsp; / &nbsp; Experiment explorer</span></header>
+<span class="top">Hardware research &nbsp; / &nbsp; Recorded evidence</span>
+<h1>What changes at 256 cores?</h1>
+<p>Explore one change at a time. The RTL tests count circuit cycles, the CUDA model estimates bank traffic, and the A100 measurements describe real PyTorch workloads.</p>
+<nav aria-label="Experiments">
+<button aria-pressed="true" aria-controls="tiles">01 &nbsp; Input sharing</button>
+<button aria-pressed="false" aria-controls="banks">02 &nbsp; Core scaling</button>
+<button aria-pressed="false" aria-controls="models">03 &nbsp; Qwen3</button>
+<button aria-pressed="false" aria-controls="training">04 &nbsp; Training</button>
+</nav>
+<section id="tiles">
+<small>RTL replay &nbsp; / &nbsp; 8 cores</small><h2>Write the common input once</h2>
+<p>Two tiles compute eight rows. The weights and results remain private to each row. Change the spacing between rows or the bank selector to see which cycles are saved.</p>
+<div class="row controls">
+<label>Lane spacing<select id="spacing"><option value="0">1 word</option><option value="1">8 words</option></select></label>
+<label>Bank selection<select id="mapping"><option value="low">Low bits · baseline RTL</option><option value="xor_variant">XOR · temporary variant</option></select></label>
+</div>
+<div id="tileFacts" class="metrics" aria-live="polite"></div><div class="barchart"><div class="legend"><span>Host writes</span><span>Submit through fence</span><span>Readback</span></div><div id="tileBars"></div></div>
+<div class="grid" id="tileRows"></div>
+<div class="hint">One fewer host write saves five cycles. The common vector removes 448 writes over two tiles. All three tested shapes give these counts. This experiment uses only the first two tiles of each projection.</div>
+</section>
+<section hidden id="banks">
+<small>CUDA simulation &nbsp; / &nbsp; A100 host</small><h2>Follow the busiest island</h2>
+<p>Keep the amount of work fixed and spread it across more eight-core islands. The bank simulation excludes host transfers, arithmetic latency and command handling.</p>
+<div class="row controls">
+<label>Projection<select id="shape"><option value="0">1,024 × 1,024 · DOT2</option><option value="1" selected>1,024 × 3,072 · BF16</option><option value="2">896 × 896 · DOT2</option></select></label>
+<label>Address layout<select id="layout"><option value="spread_low">Pitch 1 · low bits</option><option value="collide_low">Pitch 8 · low bits</option><option value="collide_xor">Pitch 8 · XOR</option></select></label>
+<label>Core count<select id="cores"><option>8</option><option>16</option><option>32</option><option>64</option><option>128</option><option selected>256</option></select></label></div>
+<div id="scaleFacts" class="metrics" aria-live="polite"></div><div class="barchart" id="scaleBars"></div>
+<div class="hint" id="scaleTip"></div>
+<h3>Separate circuit simulation</h3>
+<p>These Icarus runs replicate the same work per island. Occupied cores include cores waiting for a response.</p>
+<div id="fabricRows" class="grid"></div>
+</section>
+<section hidden id="models">
+<small>PyTorch BF16 &nbsp; / &nbsp; Colab A100</small><h2>Read the answers behind each score</h2>
+<p>Four requests per checkpoint. Three measured repetitions per request. A strict match requires the requested format and an end token. The timings describe one NVIDIA A100, with one active sequence.</p>
+<label>Checkpoint<select id="checkpoint"></select></label>
+<div id="qFacts" class="metrics" aria-live="polite"></div><div class="grid" id="answers"></div>
+<h3>All five checkpoints</h3><div id="qRows" class="grid"></div>
+<div class="hint">The 14B rule answer is correct in meaning but fails the exact format. The 32B weights alone would require 61.02 GiB, so they were skipped on this 40 GiB card.</div>
+</section>
+<section hidden id="training">
+<small>Full parameter training &nbsp; / &nbsp; Colab A100</small><h2>Compare matched training runs</h2>
+<p>Each pair uses the same initial weights and shuffle order. Both hidden layers and the output layer update over 300 steps. Held-out accuracy is evaluated in FP32.</p>
+<div class="row controls"><label>Hidden width<select id="width"><option value="128">128 units</option><option value="2048" selected>2,048 units</option></select></label><label>Seed<select id="seed"><option>288</option><option>1206</option></select></label></div>
+<div id="trainFacts" class="metrics" aria-live="polite"></div><div id="trainBars" class="barchart"></div>
+<div id="trainRows" class="grid"></div>
+<div class="hint">The bars measure wall time for the optimizer loop, including CPU dispatch. BF16 uses mixed precision. All four BF16 runs took longer than their FP32 partners.</div>
+</section>
+<details><summary>View the 32-island architecture</summary>{{GRAPH}}</details>
+<footer>These are archived experiments. No GPU is required to use this file. No X288 silicon, chip power or MLPerf score was measured.</footer>
+</main><script id="evidence" type="application/json">{{DATA}}</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), data=JSON.parse($("evidence").textContent);
+const num=v=>v.toLocaleString("en-US"), node=(tag,text)=>{const a=document.createElement(tag);a.textContent=text;return a};
+function facts(id,pairs){$(id).replaceChildren(...pairs.map(([label,value])=>{let d=node("div","");d.append(node("small",label),node("strong",value));return d}))}
+function grid(id,cols,rows){
+ const t=node("table",""),head=t.createTHead().insertRow(),body=t.createTBody();
+ cols.forEach(x=>head.append(node("th",x)));
+ for(let r of rows){let row=body.insertRow();for(let x of r){let cell=row.insertCell();cell.textContent=x;if(x==="Miss")cell.className="miss"}}
+ $(id).replaceChildren(t)
+}
+function bars(id,rows,cap){
+ $(id).replaceChildren(...rows.map(([tag,values,txt])=>{
+  let d=node("div",""),t=node("div","");d.className="bar";t.className="track";
+  values.forEach(n=>{let b=node("i","");b.style.width=100*n/cap+"%";t.append(b)});
+  d.append(node("span",tag),t,node("b",txt));return d
+ }))
+}
+const sum=a=>a.reduce((x,y)=>x+y,0);
+function tiles(){
+ const src=data.bridge[$("mapping").value],pitch=+$("spacing").value;
+ const scores=[pitch,pitch+2].map(j=>[2,3,4].map(k=>src[2*j][k]+src[2*j+1][k]));
+ const [p,s]=scores.map(sum);
+ facts("tileFacts",[["Private cycles",num(p)],["Shared cycles",num(s)],["Reduction",((p-s)*100/p).toFixed(2)+"%"]]);
+ let rows=scores.map((v,i)=>[i?"Shared":"Private",v,num(sum(v))]);
+ bars("tileBars",rows,p);grid("tileRows",["Layout","Host writes","Issue + fence","Readback","Total cycles"],rows.map(([l,v,t])=>[l,...v.map(num),t]));
+}
+function banks(){
+ const cfg=data.sim[+$("shape").value], rows=cfg.rows.filter(x=>x.mapping===$("layout").value),row=rows.find(x=>x.cores===+$("cores").value);
+ facts("scaleFacts",[["Model cycles",num(row.cycles)],["Ratio vs 8 cores",(rows[0].cycles/row.cycles).toFixed(1)+"×"],["Denied requests",num(row.stalls)]]);
+ bars("scaleBars",rows.map(r=>[(r===row?"● ":"")+r.cores+" cores",[r.cycles],num(r.cycles)]),rows[0].cycles);
+ $("scaleTip").textContent="The busiest core processes "+row.outputs_per_core[1]+" rows. The least busy handles "+row.outputs_per_core[0]+". Estimated slot use is "+(100*cfg.n/row.cores/row.outputs_per_core[1]).toFixed(1)+"%. These ratios do not predict application speed.";
+}
+const gib=b=>(b/1073741824).toFixed(2);
+function qwen(){
+ let m=data.models[+$("checkpoint").value],s=m.summary;
+ facts("qFacts",[["Exact answers",s.correct+" / 4"],["Decode tok/s",s.decode_tokens_per_s.toFixed(2)],["Peak GiB",gib(s.peak_bytes)]]);
+ grid("answers",["Request","Input tokens","Expected","Returned","Status"],m.rows.map(r=>[r.case,num(r.input_tokens),r.expected,r.output,r.exact?"Pass":"Miss"]))
+}
+function train(){
+ let a=data.training.filter(r=>r.seed===+$("seed").value&&r.width===+$("width").value).sort((a,b)=>b.precision.localeCompare(a.precision));
+ facts("trainFacts",[["Parameters",num(a[0].parameters)],["FP32 correct",num(a[0].test.correct)],["BF16 correct",num(a[1].test.correct)]]);
+ bars("trainBars",a.map(r=>[r.precision.toUpperCase()+" (ms)",[r.wall_s],(r.wall_s*1000).toFixed(1)]),Math.max(...a.map(r=>r.wall_s)));
+ grid("trainRows",["Precision","Initial loss","Final loss","Correct / 1,797","Accuracy"],a.map(r=>[r.precision.toUpperCase(),r.before.loss.toFixed(4),r.train.loss.toFixed(5),num(r.test.correct),(100*r.test.accuracy).toFixed(2)+"%"]))
+}
+grid("fabricRows",["Cores","Occupied peak","Issue peak","Mixed cycles","Whole test"],Object.values(data.fabric).map(({counters:r})=>[r.cores,r.peak_live,r.peak_mac,r.concurrent,num(r.cycles)]));
+data.models.forEach((m,i)=>$("checkpoint").add(new Option(m.model.slice(5),i)));
+$("checkpoint").value="4";
+grid("qRows",["Model","First token (ms)","Decode tok/s","Peak GiB","Exact"],data.models.map(({model,summary:s})=>[model.slice(5),s.median_ttft_ms.toFixed(2),s.decode_tokens_per_s.toFixed(2),gib(s.peak_bytes),s.correct+" / 4"]));
+const tabs=document.querySelectorAll("nav button");
+for(let b of tabs)b.addEventListener("click",()=>{for(let a of tabs){a.setAttribute("aria-pressed",String(a===b));$(a.getAttribute("aria-controls")).hidden=a!==b}});
+for(const [id,fn] of [["tiles",tiles],["banks",banks],["models",qwen],["training",train]]){for(let e of $(id).querySelectorAll("select"))e.addEventListener("change",fn);fn()}
+</script></body></html>

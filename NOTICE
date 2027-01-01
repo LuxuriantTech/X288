@@ -41,3 +41,8 @@ studies. See hardware/m12-r4/NOTICE for GT2N and IBM Plex attribution.
 M12 R5 includes IHP SG13G2 SRAM models and physical cell layouts, UCI
 Optdigits data under CC BY 4.0, and IBM Plex fonts. See hardware/m12-r5/NOTICE
 for attribution, modifications and the applicable licenses.
+
+M12 R6 includes IHP SG13G2 SRAM simulation models, IBM Plex fonts and
+measurements from UCI Optdigits and Qwen3 experiments. The code retrieves
+public datasets and checkpoints separately. See hardware/m12-r6/NOTICE for
+attribution, upstream revisions and licenses.

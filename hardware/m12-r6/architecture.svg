@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+<title id="title">X288 M12 R6 | Inside the 256-core simulation</title>
+<desc id="desc">The host sends masked requests to 32 islands. Each island contains a two-stream dispatcher, eight mixed cores with four contexts each and eight data and parity banks. The return bus supports masked sums. Each island has its own local address space.</desc>
+<defs>
+<marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3L0 6Z"/></marker>
+<g id="core"><rect width="79" height="48" stroke="#181818" stroke-width="1.6" fill="#fff"/><text x="39.5" y="30" font-size="17">4 ctx</text></g>
+<style>
+text{font-family:"IBM Plex Sans",Arial,sans-serif;fill:#181818;text-anchor:middle}
+.title{font-size:30px;font-weight:700;text-anchor:start}.tag{font-size:17px;font-weight:600;letter-spacing:1.6px}.w{fill:white}
+.h{font-size:21px;font-weight:bold}.b{font-size:18px}.box{fill:#f4f4f4;stroke:#222;stroke-width:1.6}.wire{stroke:#181818;stroke-width:2;fill:none;marker-end:url(#arrow)}
+</style>
+</defs>
+<rect width="1200" height="620" fill="white"/>
+<text x="42" y="50" class="title">X288 M12 R6</text><text x="926" y="48" class="tag">RTL SIMULATION  /  32 ISLANDS  /  256 CORES</text>
+<path d="M42 70H1158" stroke="#111" stroke-width="3"/>
+<rect x="42" y="103" width="284" height="85" fill="#181818"/>
+<text x="184" y="136" class="h w">Host interface</text><text x="184" y="164" class="b w">One request in flight</text>
+<path d="M326 145H393" class="wire"/>
+<rect x="396" y="103" width="762" height="85" class="box"/>
+<text x="777" y="136" class="h">Masked command distribution</text><text x="777" y="164" class="b">32-bit target mask   /   80-bit descriptor   /   two streams</text>
+<path d="M184 225V188" class="wire"/><path d="M777 188V224" class="wire"/>
+<rect x="42" y="225" width="284" height="77" class="box"/>
+<text x="184" y="255" class="h">Response path</text><text x="184" y="280" class="b">Read, fault map or sum</text>
+<path d="M380 451H354V265H326" class="wire"/>
+<rect x="42" y="331" width="284" height="221" class="box"/>
+<text x="184" y="362" class="tag">ALL 32 ISLANDS</text>
+<text x="184" y="408" class="h">1,024 contexts</text>
+<text x="184" y="440" class="h">512 KiB data</text><text x="184" y="472" class="h">128 KiB parity</text>
+<text x="184" y="518" class="b">Local address spaces</text>
+<rect x="380" y="225" width="778" height="327" fill="white" stroke="#181818" stroke-width="2"/>
+<rect x="380" y="225" width="778" height="43" fill="#181818"/>
+<text x="769" y="253" class="tag w">ONE ISLAND   /   REPEATED 32 TIMES</text>
+<rect x="402" y="282" width="734" height="39" class="box"/>
+<text x="769" y="308" class="b">Dispatcher    /    stream 0 and stream 1    /    32 execution contexts</text>
+<path d="M769 321V337" class="wire"/>
+<use href="#core" x="402" y="338"/><use href="#core" x="495" y="338"/><use href="#core" x="589" y="338"/><use href="#core" x="682" y="338"/>
+<use href="#core" x="776" y="338"/><use href="#core" x="870" y="338"/><use href="#core" x="963" y="338"/><use href="#core" x="1057" y="338"/>
+<text x="769" y="410" class="b">8 mixed cores   /   two signed INT8 products or a BF16 multiply per issue</text>
+<path d="M769 418V432" class="wire"/>
+<rect x="402" y="433" width="734" height="40" class="box"/><text x="769" y="459" class="b">Round-robin arbitration   /   8 independent banks</text>
+<path d="M581 473V490" class="wire"/><path d="M956 473V490" class="wire"/>
+<rect x="402" y="490" width="360" height="42" class="box"/><rect x="777" y="490" width="359" height="42" class="box"/>
+<text x="582" y="517" class="b">8 × 512 × 32-bit data</text><text x="956" y="517" class="b">8 × 512 × 8-bit parity</text>
+<text x="600" y="593" class="b">Logical structure only. SRAM uses IHP functional models. The design has no external memory controller.</text>
+</svg>

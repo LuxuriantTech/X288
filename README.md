@@ -2,6 +2,16 @@
 
 X288 studies efficient language model inference and full training. The hardware project and CUDA experiments have separate evidence and version histories.
 
+## M12 R6 | 256 simulated cores and five Qwen3 checkpoints
+
+[14-page design review](hardware/m12-r6/X288-M12-R6-EN.pdf) · [Hardware and tests](hardware/m12-r6/README.md) · [Run in Colab](https://colab.research.google.com/github/LuxuriantTech/X288/blob/m12-r6/hardware/m12-r6/X288-M12-R6-Colab.ipynb) · [Offline explorer](https://github.com/LuxuriantTech/X288/releases/download/m12-r6/Explore-M12-R6.html) · [Release files](https://github.com/LuxuriantTech/X288/releases/tag/m12-r6)
+
+R6 connects 32 islands in a single RTL simulation. **All 256 cores** held work together, with a peak of 64 simultaneous arithmetic issues. The [matched tile experiment](hardware/m12-r6/bridge/README.md) shows that sending a common input vector once reduces total cycles from **5,914 to 3,674** on one eight-core island, including operand writes and readback.
+
+[![R6 interface, 32 islands, mixed compute and local SRAM](hardware/m12-r6/architecture.svg)](hardware/m12-r6/rtl/README.md)
+
+Google Colab assigned an **A100-SXM4-40GB** on all three G4 requests. The A100 ran [54 projection simulations](hardware/m12-r6/sim/README.md), [eight full classifier training runs](hardware/m12-r6/training/README.md) and [Qwen3 inference](hardware/m12-r6/inference/README.md) from 0.6B to 14B. Qwen3-14B decoded at 18.86 tokens/s on this host. The models ran directly in PyTorch. The project makes no silicon speed or power claim.
+
 ## M12 R5 | Eight mixed cores, IHP SRAM and power delivery
 
 [15-page design review](hardware/m12-r5/X288-M12-R5-EN.pdf) · [Hardware and tests](hardware/m12-r5/README.md) · [Release files](https://github.com/LuxuriantTech/X288/releases/tag/m12-r5) · [Offline explorer](https://github.com/LuxuriantTech/X288/releases/download/m12-r5/Explore-M12-R5.html) · [GDS layout](https://github.com/LuxuriantTech/X288/releases/download/m12-r5/M12-R5-aligned.gds.gz)

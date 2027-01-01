@@ -1,0 +1,30 @@
+{
+  "repository": "https://github.com/IHP-GmbH/IHP-Open-PDK",
+  "revision": "e73adb4045731ddec21634146d536380057f6a26",
+  "files": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "blob_sha1": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    },
+    "RM_IHPSG13_1P_512x32_c2_bm_bist.v": {
+      "path": "ihp-sg13g2/libs.ref/sg13g2_sram/verilog/RM_IHPSG13_1P_512x32_c2_bm_bist.v",
+      "blob_sha1": "7c92612d91d791a41d9561c95b057f16b6a6f7ec",
+      "sha256": "2bec4b86c665f485e795da0321da2d8153947090e93d11555b19f222cbee7ed8",
+      "bytes": 7504
+    },
+    "RM_IHPSG13_1P_512x8_c3_bm_bist.v": {
+      "path": "ihp-sg13g2/libs.ref/sg13g2_sram/verilog/RM_IHPSG13_1P_512x8_c3_bm_bist.v",
+      "blob_sha1": "bfcd60b336a5e0fb18b7ffef0ee539e8fb0f7c5a",
+      "sha256": "7d501734d6a546bd1d4236686d80b91fb7350d6aec4244c6fcb9ab4c21465884",
+      "bytes": 7492
+    },
+    "RM_IHPSG13_1P_core_behavioral_bm_bist.v": {
+      "path": "ihp-sg13g2/libs.ref/sg13g2_sram/verilog/RM_IHPSG13_1P_core_behavioral_bm_bist.v",
+      "blob_sha1": "f6f009ecca80cb999fec6b76d2dbe54bf76a5957",
+      "sha256": "d0a6258f8e9c93d1d5b1f78c0a1d66f30d28b1ad8037e5e07f53d1a4e3670b12",
+      "bytes": 3951
+    }
+  }
+}
