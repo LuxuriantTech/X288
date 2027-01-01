@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="618" viewBox="0 0 1120 618" role="img" aria-labelledby="title description">
+<title id="title">Time to first token on independent prompts</title>
+<desc id="description">Relative change from X288 v2.3 to v2.4. A dot left of zero means less time. Horizontal lines span a 95 percent paired interval. The adjacent tables give the numbers.</desc>
+<rect width="1120" height="618" fill="white" stroke="#b3b3b3" stroke-width="2"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#101010">
+<text x="32.0" y="45" text-anchor="start" font-weight="700" font-size="32">Time to first token</text>
+<text x="1086.0" y="42" text-anchor="end" font-weight="700" font-size="20">X288   /   v2.4.0</text>
+<text x="32.0" y="80" text-anchor="start" font-weight="400" font-size="19">Qwen3-8B · RTX 4070 Ti · Change from v2.3 for independent requests, with paired 95% intervals</text>
+<path fill="none" stroke="#111" stroke-width="2" d="M32.00 101 L1088.00 101"/>
+<text x="32.0" y="132" text-anchor="start" font-weight="700" font-size="15">INPUT SET</text>
+<text x="370.0" y="132" text-anchor="end" font-weight="700" font-size="15">TOKENS</text>
+<text x="447.0" y="132" text-anchor="start" font-weight="700" font-size="15">FASTER</text>
+<text x="865.0" y="132" text-anchor="end" font-weight="700" font-size="15">SLOWER</text>
+<text x="1088.0" y="132" text-anchor="end" font-weight="700" font-size="15">CHANGE</text>
+<path fill="none" stroke="#dedede" stroke-width="1" d="M447.00 174 L447.00 535"/>
+<text x="447.0" y="163" text-anchor="middle" font-weight="400" font-size="16">-6%</text>
+<path fill="none" stroke="#dedede" stroke-width="1" d="M551.50 174 L551.50 535"/>
+<text x="551.5" y="163" text-anchor="middle" font-weight="400" font-size="16">-3%</text>
+<path fill="none" stroke="#222" stroke-width="1.75" d="M656.00 174 L656.00 535"/>
+<text x="656.0" y="163" text-anchor="middle" font-weight="400" font-size="16">0</text>
+<path fill="none" stroke="#dedede" stroke-width="1" d="M760.50 174 L760.50 535"/>
+<text x="760.5" y="163" text-anchor="middle" font-weight="400" font-size="16">+3%</text>
+<path fill="none" stroke="#dedede" stroke-width="1" d="M865.00 174 L865.00 535"/>
+<text x="865.0" y="163" text-anchor="middle" font-weight="400" font-size="16">+6%</text>
+<text x="32.0" y="205" text-anchor="start" font-weight="700" font-size="20">Structured requests</text>
+<text x="370.0" y="205" text-anchor="end" font-weight="400" font-size="20">128</text>
+<text x="1088.0" y="205" text-anchor="end" font-weight="700" font-size="20">-2.16%</text>
+<path fill="none" stroke="#333" stroke-width="2.5" d="M534.97 198 L630.16 198"/>
+<path fill="none" stroke="#333" stroke-width="2" d="M534.97 192 L534.97 204"/>
+<path fill="none" stroke="#333" stroke-width="2" d="M630.16 192 L630.16 204"/>
+<circle cx="580.61" cy="198" r="6.5" stroke="#111" stroke-width="2.5" fill="#111"/>
+<text x="370.0" y="250" text-anchor="end" font-weight="400" font-size="20">512</text>
+<text x="1088.0" y="250" text-anchor="end" font-weight="700" font-size="20">-1.64%</text>
+<path fill="none" stroke="#333" stroke-width="2.5" d="M555.41 243 L639.24 243"/>
+<path fill="none" stroke="#333" stroke-width="2" d="M555.41 237 L555.41 249"/>
+<path fill="none" stroke="#333" stroke-width="2" d="M639.24 237 L639.24 249"/>
+<circle cx="598.87" cy="243" r="6.5" stroke="#111" stroke-width="2.5" fill="#111"/>
+<text x="370.0" y="295" text-anchor="end" font-weight="400" font-size="20">1,024</text>
+<text x="1088.0" y="295" text-anchor="end" font-weight="700" font-size="20">+0.68%</text>
+<path fill="none" stroke="#333" stroke-width="2.5" d="M615.87 288 L742.72 288"/>
+<path fill="none" stroke="#333" stroke-width="2" d="M615.87 282 L615.87 294"/>
+<path fill="none" stroke="#333" stroke-width="2" d="M742.72 282 L742.72 294"/>
+<circle cx="679.69" cy="288" r="6.5" stroke="#111" stroke-width="2.5" fill="white"/>
+<text x="370.0" y="340" text-anchor="end" font-weight="400" font-size="20">2,048</text>
+<text x="1088.0" y="340" text-anchor="end" font-weight="700" font-size="20">-0.62%</text>
+<path fill="none" stroke="#333" stroke-width="2.5" d="M574.08 333 L687.46 333"/>
+<path fill="none" stroke="#333" stroke-width="2" d="M574.08 327 L574.08 339"/>
+<path fill="none" stroke="#333" stroke-width="2" d="M687.46 327 L687.46 339"/>
+<circle cx="634.27" cy="333" r="6.5" stroke="#111" stroke-width="2.5" fill="white"/>
+<path fill="none" stroke="#bcbcbc" stroke-width="1" d="M32.00 355 L1088.00 355"/>
+<text x="32.0" y="385" text-anchor="start" font-weight="700" font-size="20">Source excerpts</text>
+<text x="370.0" y="385" text-anchor="end" font-weight="400" font-size="20">128</text>
+<text x="1088.0" y="385" text-anchor="end" font-weight="700" font-size="20">-1.56%</text>
+<path fill="none" stroke="#333" stroke-width="2.5" d="M495.57 378 L682.07 378"/>
+<path fill="none" stroke="#333" stroke-width="2" d="M495.57 372 L495.57 384"/>
+<path fill="none" stroke="#333" stroke-width="2" d="M682.07 372 L682.07 384"/>
+<circle cx="601.82" cy="378" r="6.5" stroke="#111" stroke-width="2.5" fill="white"/>
+<text x="370.0" y="430" text-anchor="end" font-weight="400" font-size="20">2,048</text>
+<text x="1088.0" y="430" text-anchor="end" font-weight="700" font-size="20">-0.47%</text>
+<path fill="none" stroke="#333" stroke-width="2.5" d="M563.78 423 L721.51 423"/>
+<path fill="none" stroke="#333" stroke-width="2" d="M563.78 417 L563.78 429"/>
+<path fill="none" stroke="#333" stroke-width="2" d="M721.51 417 L721.51 429"/>
+<circle cx="639.63" cy="423" r="6.5" stroke="#111" stroke-width="2.5" fill="white"/>
+<path fill="none" stroke="#bcbcbc" stroke-width="1" d="M32.00 445 L1088.00 445"/>
+<text x="32.0" y="475" text-anchor="start" font-weight="700" font-size="20">Multi-file reviews</text>
+<text x="370.0" y="475" text-anchor="end" font-weight="400" font-size="20">4,096</text>
+<text x="1088.0" y="475" text-anchor="end" font-weight="700" font-size="20">+0.11%</text>
+<path fill="none" stroke="#333" stroke-width="2.5" d="M473.59 468 L824.35 468"/>
+<path fill="none" stroke="#333" stroke-width="2" d="M473.59 462 L473.59 474"/>
+<path fill="none" stroke="#333" stroke-width="2" d="M824.35 462 L824.35 474"/>
+<circle cx="659.74" cy="468" r="6.5" stroke="#111" stroke-width="2.5" fill="white"/>
+<text x="370.0" y="520" text-anchor="end" font-weight="400" font-size="20">8,192</text>
+<text x="1088.0" y="520" text-anchor="end" font-weight="700" font-size="20">-1.02%</text>
+<path fill="none" stroke="#333" stroke-width="2.5" d="M558.54 513 L675.29 513"/>
+<path fill="none" stroke="#333" stroke-width="2" d="M558.54 507 L558.54 519"/>
+<path fill="none" stroke="#333" stroke-width="2" d="M675.29 507 L675.29 519"/>
+<circle cx="620.40" cy="513" r="6.5" stroke="#111" stroke-width="2.5" fill="white"/>
+<path fill="none" stroke="#111" stroke-width="2" d="M32.00 538 L1088.00 538"/>
+<text x="32.0" y="568" text-anchor="start" font-weight="400" font-size="18">Open dots mark intervals that include zero. Each estimate compares the same tasks at the same length.</text>
+<text x="32.0" y="595" text-anchor="start" font-weight="400" font-size="18">The three input sets use different questions. Document reuse and training are measured separately.</text>
+</g>
+</svg>

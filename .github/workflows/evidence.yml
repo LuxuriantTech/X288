@@ -27,5 +27,9 @@ jobs:
         run: python3 -B -S studies/context24/verify24.py
       - name: Exercise study audits and negative cases
         run: python3 -B -S -m unittest discover -v -s studies/context24
+      - name: Verify v2.4.0 guarded GPU campaigns and offline explorer
+        run: python3 -B -S release24/audit240.py
+      - name: Test v2.4.0 replay, admission, cache and training
+        run: python3 -B -S -m unittest discover -s release24 -v
       - name: Verify the source manifest
         run: python3 -B -S audit.py --manifest

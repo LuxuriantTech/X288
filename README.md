@@ -1,10 +1,42 @@
-# Ardoise X288 · v2.3.0
+# Ardoise X288 · v2.4.0
 
-**Verified Qwen3 inference on a single NVIDIA GPU.** X288 suggests several possible next tokens, checks them in one model pass and keeps only the greedy continuation. This release adds short-prompt Qwen3-8B chat, a draft table built from earlier model responses and a bounded cache of restored weights.
+X288 is an open research project for running and training language models efficiently. This release measures CUDA software on one RTX 4070 Ti. The [hardware proposal](hardware/README.md) remains a simulation and design study.
 
-[Engineering report](docs/X288-v2.3.0-EN.pdf) · [Interactive results](https://github.com/LuxuriantTech/X288/releases/download/v2.3.0/X288-v2.3.0-Demo.html) · [Local API](docs/API.md) · [Reproduction guide](REPRODUCE.md) · [Hardware studies](hardware/README.md)
+[Release and downloads](https://github.com/LuxuriantTech/X288/releases/tag/v2.4.0) · [Engineering report](release24/X288-v2.4.0-EN.pdf) · [Interactive results](https://github.com/LuxuriantTech/X288/releases/download/v2.4.0/X288-v2.4.0-Demo.html) · [Evidence and methods](release24/README.md) · [Reproduce the measurements](release24/REPRODUCE.md)
 
-## Follow-up study • Longer prompts and full training
+## What changed since v2.3?
+
+**Independent prompts.** For the 16 structured tasks at 2,048 input tokens, mean time to the first token changed from 466.39 to 463.48 ms (-0.62%). Throughput for the complete stream changed by -0.66% and board energy per generated token by -0.28%. Across eight code excerpts of the same length, first-token latency changed by -0.47%. The decoder is unchanged. At 2,048 tokens the paired 95% interval for the structured tasks runs from -2.35% to +0.90%. The interval includes zero, and the result changes sign when the three largest savings are removed. A general speedup at this length is unproven.
+
+**Longer code reviews.** Across six multi-file tasks, full-stream throughput fell by 2.83% at 4,096 tokens and rose by 0.35% at 8,192. Neither length showed a consistent first-token improvement across tasks. These tests run the engine directly. The chat API accepts up to 2,048 input tokens.
+
+**Repeated documents.** Four questions per file gave a 75% hit rate. With a private 648 MiB buffer, average first-token latency changed by -42.67% and complete-stream throughput by +24.10%, including the first request for each file. Board energy per output token changed by -18.45%. Each new question still generates an answer from scratch.
+
+**Full training.** All 7,626,880 parameters of a separate byte-level decoder trained from scratch. Median paired speed improved by 1.73% at 640 updates and 2.13% at 1,280. Board energy fell by 4.17% and 3.15%, respectively. All eight pairs met the final validation loss tolerance of +0.05 nats per byte.
+
+All 752 timed responses across the new inference experiments matched their scalar controls on the same Qwen3-8B 4-bit weights. This checks token identity for the tested requests. It does not measure factual accuracy, 8B training or performance on Blackwell or Vera Rubin.
+
+![First-token latency changes by length. Open dots indicate intervals including zero.](release24/first-token.svg)
+
+### Try it
+
+Run these checks at the repository root with Python 3.12 or 3.14. Both work offline without weights, PyTorch or a GPU.
+
+~~~sh
+python -B -S audit.py --manifest
+python -B -S release24/audit240.py
+~~~
+
+For inference, follow the [v2.4 setup and chat guide](release24/REPRODUCE.md). The new [local API](release24/serve24.py) uses the independent prompt path. The [document cache](release24/DOCUMENTS.md) is a separate single-session experiment. The [training code](release24/TRAINING.md) includes paired baselines, checkpoints and held-out losses.
+
+## Do the earlier short-prompt gains carry over?
+
+The original 12.41% decode gain concerned **v2.3 versus the v2.2 W4 policy** on 64 short prompts. In the new quiet-start repeat at 2,048 tokens, that comparison yielded +4.53% for structured inputs, +5.49% for code and +2.82% with alternating arms per request. The [length-by-length table](release24/README.md#repeating-the-earlier-comparison) keeps that question separate from the new prefill results.
+
+## Earlier studies and releases
+
+### Initial study • Longer prompts and full training
+
 
 **Does the 12.41% decode gain hold on longer prompts?** On the same RTX 4070 Ti, v2.3 gained 11.74% at 128 input tokens and 6.28% at 512 on 16 paired tasks. At 2,048 tokens the main estimate was −0.32%, with a paired interval spanning zero. At the same length, alternating the methods on each request gave +3.13%, and a separate test on eight code excerpts gave +7.53%. A game shared the GPU.
 

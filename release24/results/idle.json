@@ -1,0 +1,327 @@
+{
+  "replication": {
+    "phase": "replication",
+    "started": "2027-01-01T00:15:37.980+00:00",
+    "finished": "2027-01-01T00:28:54.667+00:00",
+    "preflight": [
+      {
+        "utc": "2027-01-01T00:15:27.289+00:00",
+        "busy_pct": 8.0,
+        "watts": 43.07,
+        "free_mib": 11005.0,
+        "celsius": 40.52,
+        "game": false
+      },
+      {
+        "utc": "2027-01-01T00:15:29.414+00:00",
+        "busy_pct": 6.0,
+        "watts": 42.97,
+        "free_mib": 11004.0,
+        "celsius": 40.63,
+        "game": false
+      },
+      {
+        "utc": "2027-01-01T00:15:31.532+00:00",
+        "busy_pct": 1.0,
+        "watts": 43.05,
+        "free_mib": 11011.0,
+        "celsius": 40.71,
+        "game": false
+      },
+      {
+        "utc": "2027-01-01T00:15:33.654+00:00",
+        "busy_pct": 5.0,
+        "watts": 43.36,
+        "free_mib": 11004.0,
+        "celsius": 40.93,
+        "game": false
+      },
+      {
+        "utc": "2027-01-01T00:15:35.779+00:00",
+        "busy_pct": 5.0,
+        "watts": 43.14,
+        "free_mib": 11011.0,
+        "celsius": 41.01,
+        "game": false
+      },
+      {
+        "utc": "2027-01-01T00:15:37.899+00:00",
+        "busy_pct": 2.0,
+        "watts": 42.98,
+        "free_mib": 11004.0,
+        "celsius": 41.12,
+        "game": false
+      }
+    ],
+    "criteria": {
+      "samples": 6,
+      "spacing_s": 2.0,
+      "max_gpu_pct": 12,
+      "min_free_mib": 8500,
+      "max_w": 65.0
+    },
+    "checks": 383,
+    "detected": false,
+    "interrupted": false
+  },
+  "inference": {
+    "phase": "inference",
+    "started": "2027-01-01T00:29:50.546+00:00",
+    "finished": "2027-01-01T00:43:35.222+00:00",
+    "preflight": [
+      {
+        "utc": "2027-01-01T00:29:39.725+00:00",
+        "busy_pct": 9.0,
+        "watts": 44.28,
+        "free_mib": 11054.0,
+        "celsius": 40.27,
+        "game": false
+      },
+      {
+        "utc": "2027-01-01T00:29:41.888+00:00",
+        "busy_pct": 7.0,
+        "watts": 44.09,
+        "free_mib": 11062.0,
+        "celsius": 40.08,
+        "game": false
+      },
+      {
+        "utc": "2027-01-01T00:29:44.012+00:00",
+        "busy_pct": 7.0,
+        "watts": 44.01,
+        "free_mib": 11082.0,
+        "celsius": 39.89,
+        "game": false
+      },
+      {
+        "utc": "2027-01-01T00:29:46.161+00:00",
+        "busy_pct": 7.0,
+        "watts": 43.77,
+        "free_mib": 11076.0,
+        "celsius": 39.8,
+        "game": false
+      },
+      {
+        "utc": "2027-01-01T00:29:48.303+00:00",
+        "busy_pct": 7.0,
+        "watts": 43.89,
+        "free_mib": 11080.0,
+        "celsius": 39.91,
+        "game": false
+      },
+      {
+        "utc": "2027-01-01T00:29:50.442+00:00",
+        "busy_pct": 8.0,
+        "watts": 44.03,
+        "free_mib": 11083.0,
+        "celsius": 40.13,
+        "game": false
+      }
+    ],
+    "criteria": {
+      "samples": 6,
+      "spacing_s": 2.0,
+      "max_gpu_pct": 12,
+      "min_free_mib": 8500,
+      "max_w": 65.0
+    },
+    "checks": 493,
+    "detected": false,
+    "interrupted": false
+  },
+  "training": {
+    "phase": "training",
+    "started": "2027-01-01T00:44:04.428+00:00",
+    "finished": "2027-01-01T00:44:45.721+00:00",
+    "preflight": [
+      {
+        "utc": "2027-01-01T00:43:53.724+00:00",
+        "busy_pct": 4.0,
+        "watts": 43.81,
+        "free_mib": 11152.0,
+        "celsius": 42.66,
+        "game": false
+      },
+      {
+        "utc": "2027-01-01T00:43:55.848+00:00",
+        "busy_pct": 11.0,
+        "watts": 43.78,
+        "free_mib": 11153.0,
+        "celsius": 42.5,
+        "game": false
+      },
+      {
+        "utc": "2027-01-01T00:43:57.982+00:00",
+        "busy_pct": 8.0,
+        "watts": 43.7,
+        "free_mib": 11160.0,
+        "celsius": 42.25,
+        "game": false
+      },
+      {
+        "utc": "2027-01-01T00:44:00.110+00:00",
+        "busy_pct": 5.0,
+        "watts": 43.9,
+        "free_mib": 11148.0,
+        "celsius": 42.05,
+        "game": false
+      },
+      {
+        "utc": "2027-01-01T00:44:02.231+00:00",
+        "busy_pct": 5.0,
+        "watts": 43.82,
+        "free_mib": 11153.0,
+        "celsius": 41.86,
+        "game": false
+      },
+      {
+        "utc": "2027-01-01T00:44:04.352+00:00",
+        "busy_pct": 11.0,
+        "watts": 44.25,
+        "free_mib": 11156.0,
+        "celsius": 41.73,
+        "game": false
+      }
+    ],
+    "criteria": {
+      "samples": 6,
+      "spacing_s": 2.0,
+      "max_gpu_pct": 12,
+      "min_free_mib": 8500,
+      "max_w": 65.0
+    },
+    "checks": 37,
+    "detected": false,
+    "interrupted": false
+  },
+  "long": {
+    "phase": "long",
+    "started": "2027-01-01T00:46:37.921+00:00",
+    "finished": "2027-01-01T00:51:30.596+00:00",
+    "preflight": [
+      {
+        "utc": "2027-01-01T00:46:27.215+00:00",
+        "busy_pct": 11.0,
+        "watts": 44.47,
+        "free_mib": 11158.0,
+        "celsius": 42.08,
+        "game": false
+      },
+      {
+        "utc": "2027-01-01T00:46:29.340+00:00",
+        "busy_pct": 12.0,
+        "watts": 44.12,
+        "free_mib": 11145.0,
+        "celsius": 41.84,
+        "game": false
+      },
+      {
+        "utc": "2027-01-01T00:46:31.462+00:00",
+        "busy_pct": 8.0,
+        "watts": 43.87,
+        "free_mib": 11145.0,
+        "celsius": 41.59,
+        "game": false
+      },
+      {
+        "utc": "2027-01-01T00:46:33.589+00:00",
+        "busy_pct": 9.0,
+        "watts": 44.11,
+        "free_mib": 11147.0,
+        "celsius": 41.43,
+        "game": false
+      },
+      {
+        "utc": "2027-01-01T00:46:35.722+00:00",
+        "busy_pct": 11.0,
+        "watts": 44.48,
+        "free_mib": 11153.0,
+        "celsius": 41.26,
+        "game": false
+      },
+      {
+        "utc": "2027-01-01T00:46:37.841+00:00",
+        "busy_pct": 10.0,
+        "watts": 44.21,
+        "free_mib": 11146.0,
+        "celsius": 41.07,
+        "game": false
+      }
+    ],
+    "criteria": {
+      "samples": 6,
+      "spacing_s": 2.0,
+      "max_gpu_pct": 12,
+      "min_free_mib": 8500,
+      "max_w": 65.0
+    },
+    "checks": 157,
+    "detected": false,
+    "interrupted": false
+  },
+  "extended": {
+    "phase": "extended",
+    "started": "2027-01-01T00:45:00.337+00:00",
+    "finished": "2027-01-01T00:46:00.633+00:00",
+    "preflight": [
+      {
+        "utc": "2027-01-01T00:44:49.642+00:00",
+        "busy_pct": 7.0,
+        "watts": 45.08,
+        "free_mib": 11154.0,
+        "celsius": 44.66,
+        "game": false
+      },
+      {
+        "utc": "2027-01-01T00:44:51.769+00:00",
+        "busy_pct": 11.0,
+        "watts": 45.01,
+        "free_mib": 11149.0,
+        "celsius": 44.01,
+        "game": false
+      },
+      {
+        "utc": "2027-01-01T00:44:53.894+00:00",
+        "busy_pct": 12.0,
+        "watts": 44.33,
+        "free_mib": 11145.0,
+        "celsius": 43.59,
+        "game": false
+      },
+      {
+        "utc": "2027-01-01T00:44:56.022+00:00",
+        "busy_pct": 3.0,
+        "watts": 43.98,
+        "free_mib": 11153.0,
+        "celsius": 43.21,
+        "game": false
+      },
+      {
+        "utc": "2027-01-01T00:44:58.144+00:00",
+        "busy_pct": 7.0,
+        "watts": 44.61,
+        "free_mib": 11159.0,
+        "celsius": 42.93,
+        "game": false
+      },
+      {
+        "utc": "2027-01-01T00:45:00.264+00:00",
+        "busy_pct": 9.0,
+        "watts": 44.61,
+        "free_mib": 11149.0,
+        "celsius": 42.69,
+        "game": false
+      }
+    ],
+    "criteria": {
+      "samples": 6,
+      "spacing_s": 2.0,
+      "max_gpu_pct": 12,
+      "min_free_mib": 8500,
+      "max_w": 65.0
+    },
+    "checks": 46,
+    "detected": false,
+    "interrupted": false
+  }
+}
