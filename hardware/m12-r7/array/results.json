@@ -1,0 +1,18 @@
+{
+  "counters": {
+    "blocked_in": 171,
+    "blocked_out": 33,
+    "cycles": 791,
+    "dots": 36096,
+    "loads": 3840,
+    "replies": 13
+  },
+  "fault_replies": 5,
+  "replies_sha256": "b404878c90468b69b42a140a0c6b27f24fb8e6381f2c035d4757792fb4533a63",
+  "sources": {
+    "audit.py": "5b52f79f220bebc01059341a0c5a1be7d4ce7287e1b7bd5fb808ed1ccac150fe",
+    "m12_array.sv": "4886e9b0d192b11a6ac2ada2d513c92ef6b6c3fe4f30a8650f82fe760a5ad16e",
+    "tb.sv": "85a18173e8c0391226f6415df7c678455d51c94e98791772425a62cb6e3800b4"
+  },
+  "stimulus_sha256": "de0027b50f74b8549d00d6126f321da364af2c8fd2fc2210985a70fc6e0747d0"
+}

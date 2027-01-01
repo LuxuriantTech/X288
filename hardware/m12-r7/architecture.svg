@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 820" width="1140" height="820" role="img" aria-labelledby="heading desc">
+<title id="heading">X288 M12 R7 data paths for a causal Transformer block</title>
+<desc id="desc">The 32-bit stream loads two banks of activations and one set of weights. The schedule sends operands through a 256-core array. Dedicated behavioral logic computes normalization, masked softmax, activation and residuals. The final output leaves on a 32-bit port.</desc>
+<defs>
+<marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L6,3 L0,6 Z" fill="#141414"/></marker>
+<g id="island"><rect width="109" height="16" fill="#ededed"/><path d="M9 3v10m13-10v10m13-10v10m13-10v10m13-10v10m13-10v10m13-10v10m13-10v10" stroke="#181818" stroke-width="8"/></g>
+<g id="row"><use href="#island"/><use href="#island" x="120"/><use href="#island" x="240"/><use href="#island" x="360"/></g>
+<style>
+text{font-family:Arial,sans-serif;fill:#181818;text-anchor:middle;font-size:17px}
+.id{font-family:monospace;font-size:15px;letter-spacing:1px;text-anchor:start}
+.name{font-size:21px;font-weight:bold}
+.desc{font-size:16px;fill:#444}
+.frame{fill:#fff;stroke:#141414;stroke-width:1.75}
+.wire{stroke:#141414;stroke-width:2;fill:none;marker-end:url(#a)}
+</style>
+</defs>
+<rect width="1140" height="820" fill="#fff"/>
+<text x="38" y="39" class="id">ARDOISE / X288     M12 R7    •    RTL SIMULATION</text>
+<text x="38" y="84" style="text-anchor:start;font-size:34px;font-weight:bold">A full decoder block on 256 mixed cores</text>
+<path d="M38 104H1102" stroke="#181818" stroke-width="2"/>
+<rect class="frame" x="38" y="135" width="232" height="103"/>
+<text class="name" x="154" y="168">32-bit input</text><text x="154" y="196">8-bit activations</text><text x="154" y="219">4- or 8-bit weights</text>
+<path class="wire" d="M270 186H333"/>
+<rect class="frame" x="334" y="135" width="470" height="103" style="fill:#efefef"/>
+<text class="name" x="569" y="168">Elastic frame receiver</text>
+<text x="569" y="196">Infer addresses and expand signed fields</text><text x="569" y="219">Track committed operands by stage</text>
+<path class="wire" d="M804 186H868"/>
+<rect class="frame" x="869" y="135" width="233" height="103"/>
+<text class="name" x="985" y="168">Input banks</text><text x="985" y="196">A and B, 256 B each</text><text x="985" y="219">Optional prefetch</text>
+<path class="wire" d="M510 238V263H154V292"/>
+<rect class="frame" x="38" y="293" width="232" height="111"/>
+<text class="name" x="154" y="327">Weights</text><text x="154" y="354">8,192 signed bytes</text><text x="154" y="380">W2 in 32 stripes</text>
+<rect class="frame" x="334" y="293" width="470" height="111"/>
+<text class="name" x="569" y="327">Operand registers and controller</text>
+<text x="569" y="354">Gather two signed pairs for each core</text>
+<text x="569" y="380">Wait for valid input and array readiness</text>
+<path class="wire" d="M270 346H333"/><path class="wire" d="M985 238V263H710V292"/>
+<path class="wire" d="M569 238V292"/>
+<rect class="frame" x="869" y="293" width="233" height="111" style="fill:#efefef"/>
+<text class="name" x="985" y="327">Stage storage</text><text x="985" y="354">Scores and tensors</text><text x="985" y="380">Behavioral registers</text>
+<path class="wire" d="M869 346H805"/>
+<path class="wire" d="M569 404V453"/>
+<rect class="frame" x="304" y="454" width="530" height="265"/>
+<text class="name" x="569" y="484">32 logical islands of 8 cores</text>
+<g transform="translate(335 501)"><use href="#row"/><use href="#row" y="21"/><use href="#row" y="42"/><use href="#row" y="63"/><use href="#row" y="84"/><use href="#row" y="105"/><use href="#row" y="126"/><use href="#row" y="147"/></g>
+<text x="569" y="695" class="desc">Nine reductions per block • 136 DOT2 beats per core</text>
+<path class="wire" d="M834 489H984V405"/>
+<rect class="frame" x="869" y="535" width="233" height="184"/>
+<text class="name" x="985" y="569">Side operations</text><text x="985" y="600">Two RMSNorm passes</text><text x="985" y="628">Causal softmax</text><text x="985" y="656">ReLU and residuals</text><text x="985" y="688" class="desc">Behavioral RTL</text>
+<path class="wire" d="M1041 404V534"/><path class="wire" d="M900 535V501H938V405"/>
+<path class="wire" d="M869 377H853V429H154V498"/>
+<rect x="38" y="499" width="232" height="129" fill="#181818"/>
+<text class="name" x="154" y="538" style="fill:#fff">32-bit output</text><text x="154" y="571" style="fill:#fff">64 words per context</text><text x="154" y="600" style="fill:#fff">Final residual</text>
+<text x="154" y="661" class="desc">8 tokens × 32 channels</text><text x="154" y="685" class="desc">4 heads × 8 lanes</text>
+<path d="M38 753H1102" stroke="#181818" stroke-width="2"/>
+<text x="38" y="786" class="id">FUNCTIONAL DATA FLOW    /    NO PHYSICAL SRAM, HBM, CLOCK OR POWER MODEL</text>
+</svg>

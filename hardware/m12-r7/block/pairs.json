@@ -1,0 +1,150 @@
+{
+  "schema": "x288.r7.reuse.v1",
+  "sources": {
+    "array/r5/m12_bf16_mac.v": "104598741b0e308bd3920ad65ea32b4b9453cc149ab3cd1483b09636a410ddae",
+    "array/r5/m12_core.v": "61e721196635f62a69e0b04b9ab3ba1441d2a5bef027da798898c3ed5804ea59",
+    "array/m12_array.sv": "4886e9b0d192b11a6ac2ada2d513c92ef6b6c3fe4f30a8650f82fe760a5ad16e",
+    "transfer/m12_loader.sv": "b053a81c0818ce165ebfe4139ac299ea32cd488e9bc2f737e5ee0f2dc4441988",
+    "block/m12_block.sv": "d5eedd5ff04f9fc7bb0d5b1d3302d0d0cb64504b42162282b97ed200a85a8051",
+    "block/exp.svh": "60e204f13cb95ecd209637019a86bb2891672e5097b7a46331fd6e90fbbf390b",
+    "model/block.py": "50a78e7f02ba16fd550149550c41548c27555bbe389a8acccda2d26189f6c862",
+    "block/pair_tb.sv": "f9b31c20aaae6a77599a906339d5ae2fc93b8bbf7fcfeaeaf18dc73d41047973"
+  },
+  "tests": [
+    {
+      "name": "cold_a",
+      "counters": {
+        "cycles": 1161,
+        "ingress": 1088,
+        "egress": 64,
+        "finish_a": 1161,
+        "finish_b": 0,
+        "bank_commit": 0,
+        "first_b": 0,
+        "pair_beats": 136,
+        "fault": 0
+      },
+      "request_sha256": "3be151b5685910cb282f0de9d01733fdbfd1d6d05d15f02e52df9e69276eb771",
+      "wire_sha256": "89cc8f2c558f2dc2c732727f70900a58726e143dbf2372eee1cc6da87592b119",
+      "valid_outputs": [
+        "89cc8f2c558f2dc2c732727f70900a58726e143dbf2372eee1cc6da87592b119"
+      ]
+    },
+    {
+      "name": "cold_b",
+      "counters": {
+        "cycles": 1161,
+        "ingress": 1088,
+        "egress": 64,
+        "finish_a": 1161,
+        "finish_b": 0,
+        "bank_commit": 0,
+        "first_b": 0,
+        "pair_beats": 136,
+        "fault": 0
+      },
+      "request_sha256": "474d1a4f6254fe0c30dcc90c3e6fe54f5d188ca1ca453f9eb1c2f696f6f1723e",
+      "wire_sha256": "80b36abd45c8a5021348bd08780f7f612a95dd49f3b29c3780c5643d3bc05c49",
+      "valid_outputs": [
+        "80b36abd45c8a5021348bd08780f7f612a95dd49f3b29c3780c5643d3bc05c49"
+      ]
+    },
+    {
+      "name": "shared",
+      "counters": {
+        "cycles": 1883,
+        "ingress": 1152,
+        "egress": 128,
+        "finish_a": 1161,
+        "finish_b": 1883,
+        "bank_commit": 1154,
+        "first_b": 1162,
+        "pair_beats": 272,
+        "fault": 0
+      },
+      "request_sha256": "721956bb44e87041859b5a3c54d4e3b79b63dd015301f8a67fe023fa7788a600",
+      "wire_sha256": "e155a929dcb3dea7e676d86ee2af66da75c20a9db91eabd0051d7ea6640277af",
+      "valid_outputs": [
+        "89cc8f2c558f2dc2c732727f70900a58726e143dbf2372eee1cc6da87592b119",
+        "80b36abd45c8a5021348bd08780f7f612a95dd49f3b29c3780c5643d3bc05c49"
+      ]
+    },
+    {
+      "name": "late_b",
+      "counters": {
+        "cycles": 2038,
+        "ingress": 1152,
+        "egress": 128,
+        "finish_a": 1161,
+        "finish_b": 2038,
+        "bank_commit": 1315,
+        "first_b": 1317,
+        "pair_beats": 272,
+        "fault": 0
+      },
+      "request_sha256": "612203eca2bc836f7c23a20431722e3b65ebbf6c652c85b7175c9cb3f701debc",
+      "wire_sha256": "e155a929dcb3dea7e676d86ee2af66da75c20a9db91eabd0051d7ea6640277af",
+      "valid_outputs": [
+        "89cc8f2c558f2dc2c732727f70900a58726e143dbf2372eee1cc6da87592b119",
+        "80b36abd45c8a5021348bd08780f7f612a95dd49f3b29c3780c5643d3bc05c49"
+      ]
+    },
+    {
+      "name": "held_output",
+      "counters": {
+        "cycles": 1947,
+        "ingress": 1152,
+        "egress": 128,
+        "finish_a": 1193,
+        "finish_b": 1947,
+        "bank_commit": 1154,
+        "first_b": 1194,
+        "pair_beats": 272,
+        "fault": 0
+      },
+      "request_sha256": "1be69355886bea31deb49a7ed962429ee93f160afe6b3560970abeecca70268a",
+      "wire_sha256": "e155a929dcb3dea7e676d86ee2af66da75c20a9db91eabd0051d7ea6640277af",
+      "valid_outputs": [
+        "89cc8f2c558f2dc2c732727f70900a58726e143dbf2372eee1cc6da87592b119",
+        "80b36abd45c8a5021348bd08780f7f612a95dd49f3b29c3780c5643d3bc05c49"
+      ]
+    },
+    {
+      "name": "bad_length",
+      "counters": {
+        "cycles": 1104,
+        "ingress": 1103,
+        "egress": 7,
+        "finish_a": 0,
+        "finish_b": 0,
+        "bank_commit": 0,
+        "first_b": 0,
+        "pair_beats": 136,
+        "fault": 1
+      },
+      "request_sha256": "cc0889f8d7f901c14b1d06d8ed52f9dd914ce107e584c07ea6a23a89153b08df",
+      "wire_sha256": "555f3270f59d712160124adee5c7d56f751dc9ab453e26c838446a57861b4993",
+      "valid_outputs": []
+    },
+    {
+      "name": "recovery",
+      "counters": {
+        "cycles": 1883,
+        "ingress": 1152,
+        "egress": 128,
+        "finish_a": 1161,
+        "finish_b": 1883,
+        "bank_commit": 1154,
+        "first_b": 1162,
+        "pair_beats": 272,
+        "fault": 0
+      },
+      "request_sha256": "02aadbcacbaea915ec560e24e4f232651743e486846dc1aa2dde047743ba5b2d",
+      "wire_sha256": "fde731ad1d61c2e9a0c0385f14ee3fca178f9b9a70d4030cf1741c2f39bc2616",
+      "valid_outputs": [
+        "e6ba2eb5e9d8f34d32a57a166ef1e9cad64061d905373c6fe2e368c1f3c66e81",
+        "2f87f9470ed9c15043d97fcc8b53042afd961ed760bb04daac27d7a170f7745d"
+      ]
+    }
+  ]
+}

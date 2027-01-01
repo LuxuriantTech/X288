@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Ardoise X288 • M12 R7 • Block explorer</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1180px;padding:24px clamp(15px,4vw,48px);font:16px/1.48 system-ui,sans-serif;color:#151515;background:white}
+header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.eyebrow,small,code{font:13px/1.5 ui-monospace,Consolas,monospace}
+header,footer{padding:10px 0;border-block:1.5px solid}
+h1{font-size:clamp(35px,5vw,57px);line-height:1.06;letter-spacing:-.05em;margin:28px 0 14px}
+h2{font-size:24px;line-height:1.2;letter-spacing:-.035em;margin:5px 0 12px}
+p{max-width:75ch;margin:0 0 16px}.lede{font-size:18px;margin-bottom:26px}
+select,button{font:inherit;color:inherit;background:white;padding:7px;border:1px solid;cursor:pointer}
+select:focus-visible,button:focus-visible{outline:3px double;outline-offset:2px}
+label{font-weight:550;display:flex;align-items:center;gap:8px}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:30px}
+.grid>*{min-width:0}section{border-top:2px solid;margin:24px 0 8px;padding:15px 0}
+#metrics{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0;gap:10px}
+#metrics div{background:#eee;padding:13px}#metrics b{font-size:clamp(21px,3vw,34px);line-height:1.2;display:block;font-variant-numeric:tabular-nums}
+.mode{display:grid;grid-template-columns:6em 1fr 4em;align-items:center;gap:10px;width:100%;margin:4px 0;border:1px solid transparent;text-align:left;font-size:14px}
+.mode:hover{background:#eee}.mode[aria-pressed=true]{border-color:#111;font-weight:650}
+.mode i{display:block;background:#777;height:13px}.mode[aria-pressed=true] i{background:#111}
+.mode b{text-align:right;font-variant-numeric:tabular-nums}
+#heat,.heat{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:2px;text-align:center;margin:14px 0}
+#heat span{font:clamp(11px,1.3vw,14px)/1.2 ui-monospace,monospace;display:grid;align-content:center;aspect-ratio:1}
+#heat .masked{color:#777;background:#f4f4f4}#heat .edge{font-weight:700}
+.note{background:#f3f3f3;border-left:3px solid #111;padding:14px;margin:12px 0;font-size:14px}
+#y{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;margin:12px 0}
+#y span{padding:5px;text-align:right;font:14px/1.5 ui-monospace,monospace;background:#eee}
+code{overflow-wrap:anywhere;display:block}footer{margin-top:30px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}
+th,td{text-align:right;border-bottom:1px solid #bbb;padding:9px 5px}th:first-child,td:first-child{text-align:left}
+@media(max-width:820px){.grid{grid-template-columns:1fr;gap:0}#metrics div{padding:6px}#metrics small{font-size:11px}}
+</style>
+<header><strong>/// &nbsp; ARDOISE &nbsp; / &nbsp; X288</strong><span>M12 &nbsp; R7 &nbsp; / &nbsp; DIGITAL SIMULATION</span></header>
+<main>
+<h1>One block, 256 cores</h1>
+<p class="lede">Follow eight embedded tokens through a causal Transformer block. Change the transfer schedule and inspect the integer output. All values come from saved simulation results or their checked reference.</p>
+<div class="row"><label>Input seed <select id="seed"><option>288</option><option>1207</option><option>4711</option></select></label>
+<small>32 channels · 4 heads · 8,192 weights</small></div>
+<div class="grid">
+<div><section>
+<div class="eyebrow">01 &nbsp; / &nbsp; SINGLE REQUEST</div><h2>Where the clocks go</h2>
+<p>Select a row to compare it with the serial eight-bit run. Timing covers input, compute and output.</p>
+<div id="bars" aria-label="Select a timing profile"></div>
+<div id="metrics" aria-live="polite"></div><div class="note" id="detail"></div>
+<p>Four-bit fields hold the same coefficients as the eight-bit stream. Overlap starts each stage as soon as its data arrives. Striping supplies the last projection in the order the cores consume it.</p>
+</section>
+<section>
+<div class="eyebrow">02 &nbsp; / &nbsp; TWO REQUESTS</div><h2>Keep one set of weights</h2>
+<p>Different inputs use the weights from seed 288. The next 256 input bytes can arrive before the first result finishes. Both outputs match their separate runs.</p>
+<table><thead><tr><th>Schedule</th><th>In / words</th><th>Cycles</th></tr></thead><tbody id="pairs"></tbody></table>
+<div id="gain" class="note"></div>
+</section></div>
+<div><section>
+<div class="eyebrow">03 &nbsp; / &nbsp; ATTENTION</div><div class="row"><h2>Causal mask</h2>
+<label>Head <select id="head"><option>1</option><option>2</option><option>3</option><option>4</option></select></label></div>
+<p>Rows are queries and columns are keys. Each cell shows the integer mass out of 127. Dots mark future keys.</p>
+<div id="heat" aria-label="Causal attention by query and key" role="group"></div>
+<div id="sum" class="note"></div>
+</section>
+<section>
+<div class="eyebrow">04 &nbsp; / &nbsp; FINAL RESIDUAL</div><div class="row"><h2>Output channels</h2>
+<label>Token <select id="token"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option selected>8</option></select></label></div>
+<div id="y" aria-live="polite"></div>
+<p>Read left to right, then down. Divide each signed byte by 16 to recover its real scale.</p>
+<small>SHA-256 · ALL 256 OUTPUT BYTES · SIX SCHEDULES</small><code id="hash"></code>
+</section></div></div>
+</main><footer><span>Untrained forward block · Behavioral storage</span><span>No silicon, energy or token-rate estimate</span></footer>
+<script>
+"use strict";
+const d=@@DATA@@;
+const el=id=>document.getElementById(id);
+const fmt=x=>x.toLocaleString("en-US");
+const labels=["Serial 8","Overlap 8","Striped 8","Serial 4","Overlap 4","Striped 4"];
+function choose(index){
+ const f=d.frames[index], c=f.counters, base=d.frames[0].counters.cycles;
+ el("bars").innerHTML=d.frames.map((v,i)=>'<button type="button" class="mode" data-index="'+i+'" aria-pressed="'+(i===index)+'"><span>'+labels[i]+'</span><span><i style="width:'+100*v.counters.cycles/base+'%"></i></span><b>'+fmt(v.counters.cycles)+'</b></button>').join("");
+ el("metrics").innerHTML=[[fmt(c.cycles),"cycles"],[fmt(4*f.words),"bytes in"],[(100*(1-c.cycles/base)).toFixed(2)+"%","cycles saved"]].map(x=>"<div><b>"+x[0]+"</b><small>"+x[1]+"</small></div>").join("");
+ el("detail").textContent=fmt(c.waiting)+" waiting clocks + "+c.compute+" active phase clocks + 64 output clocks. "+c.concurrent_writes+" writes coincide with active phases. All 256 cores accept 136 DOT2 beats each.";
+}
+el("bars").addEventListener("click",event=>{const b=event.target.closest("button");if(b){choose(+b.dataset.index);el("bars").children[+b.dataset.index].focus()}});
+function numbers(){
+ const t=d.inputs[el("seed").value], h=+el("head").value-1, n=+el("token").value-1;
+ let cells='<span class="edge">Q/K</span>',sums=[];
+ for(let k=1;k<=8;k++)cells+='<span class="edge">'+k+'</span>';
+ for(let q=0;q<8;q++){
+  cells+='<span class="edge">'+(q+1)+'</span>';let s=0;
+  for(let k=0;k<8;k++){
+   const p=t.prob[(q*4+h)*8+k],g=Math.round(249-p*1.86);
+   s+=p;
+   cells+=k>q?'<span class="masked" title="Masked, zero">·</span>':'<span style="background:rgb('+g+','+g+','+g+');color:'+(g<119?"white":"black")+'">'+p+'</span>';
+  }
+  sums.push(s);
+ }
+ el("heat").innerHTML=cells;
+ el("sum").textContent="Row sums   "+sums.join(" / ")+". Independent rounding can shift a row away from 127.";
+ el("y").innerHTML=t.y.slice(n*32,(n+1)*32).map(v=>"<span>"+v+"</span>").join("");
+ el("hash").textContent=t.digest;
+}
+const p=d.pairs.map(f=>f.counters),cold=p[0].cycles+p[1].cycles;
+el("pairs").innerHTML=[["Reload twice",p[0].ingress+p[1].ingress,cold],...["Shared","Late input","Output stalls"].map((x,i)=>[x,p[i+2].ingress,p[i+2].cycles])].map(r=>"<tr><td>"+r[0]+"</td><td>"+fmt(r[1])+"</td><td>"+fmt(r[2])+"</td></tr>").join("");
+el("gain").textContent="Sharing saves "+(cold-p[2].cycles)+" cycles ("+(100*(1-p[2].cycles/cold)).toFixed(2)+"%) with an uninterrupted source. Only one context computes at a time.";
+for(const k of ["seed","head","token"])el(k).addEventListener("change",numbers);
+numbers();choose(5);
+</script>
+</html>

@@ -11,7 +11,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - name: Fetch source without retaining credentials
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -51,5 +51,7 @@ jobs:
         run: python3 -B -S hardware/m12-r5/audit.py --rtl
       - name: Verify R6 fabric, matched RTL tiles, Colab captures and model evidence
         run: python3 -B -S hardware/m12-r6/audit.py --rtl
+      - name: Replay M12 R7 transfers, 256-core Transformer and independent contexts
+        run: python3 -B -S hardware/m12-r7/audit.py --rtl
       - name: Verify the source manifest
         run: python3 -B -S audit.py --manifest

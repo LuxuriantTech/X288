@@ -1,0 +1,20 @@
+Ardoise X288 M12 R7
+Copyright 2027 LuxuriantTech and the X288 contributors.
+
+Original X288 software and RTL are released under the Apache License 2.0
+in LICENSE. Product names identify the equipment and models used in these
+experiments. No endorsement, foundry access or manufacturing approval is implied.
+
+IHP Open PDK, SG13G2
+Copyright 2023 IHP PDK Authors and respective contributors.
+https://github.com/IHP-GmbH/IHP-Open-PDK
+Revision e73adb4045731ddec21634146d536380057f6a26
+The three SRAM simulation files in transfer/reference/r5/memory/models retain their
+original notices and Apache License 2.0. See the adjacent provenance.json
+and LICENSE. The included R5 subset retains its original notice. R7 does
+not bundle the R5 physical layouts, its training data or model weights.
+
+IBM Plex
+Copyright 2017 IBM Corp. with Reserved Font Name "Plex".
+The fonts and their embedded subsets are subject to the SIL Open Font
+License 1.1 at fonts/IBM-Plex-OFL.txt.

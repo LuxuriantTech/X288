@@ -46,3 +46,7 @@ M12 R6 includes IHP SG13G2 SRAM simulation models, IBM Plex fonts and
 measurements from UCI Optdigits and Qwen3 experiments. The code retrieves
 public datasets and checkpoints separately. See hardware/m12-r6/NOTICE for
 attribution, upstream revisions and licenses.
+
+M12 R7 includes IHP SG13G2 memory models in the receiver comparison and
+IBM Plex fonts in the design review. See hardware/m12-r7/NOTICE for
+attribution, upstream revisions and licenses.

@@ -1,0 +1,148 @@
+{
+  "seeds": [
+    288,
+    1207,
+    4711
+  ],
+  "banks_per_operand": 32,
+  "read_bits": 16,
+  "lane_bytes": 139264,
+  "linear": {
+    "operations": [
+      {
+        "op": "q",
+        "beats": 16,
+        "distinct_bytes": 1280,
+        "service_rounds": 256,
+        "peak_per_bank": 16
+      },
+      {
+        "op": "k",
+        "beats": 16,
+        "distinct_bytes": 1280,
+        "service_rounds": 256,
+        "peak_per_bank": 16
+      },
+      {
+        "op": "v",
+        "beats": 16,
+        "distinct_bytes": 1280,
+        "service_rounds": 256,
+        "peak_per_bank": 16
+      },
+      {
+        "op": "scores",
+        "beats": 4,
+        "distinct_bytes": 512,
+        "service_rounds": 16,
+        "peak_per_bank": 4
+      },
+      {
+        "op": "ctx",
+        "beats": 4,
+        "distinct_bytes": 512,
+        "service_rounds": 16,
+        "peak_per_bank": 4
+      },
+      {
+        "op": "proj",
+        "beats": 16,
+        "distinct_bytes": 1280,
+        "service_rounds": 256,
+        "peak_per_bank": 16
+      },
+      {
+        "op": "up0",
+        "beats": 16,
+        "distinct_bytes": 1280,
+        "service_rounds": 256,
+        "peak_per_bank": 16
+      },
+      {
+        "op": "up1",
+        "beats": 16,
+        "distinct_bytes": 1280,
+        "service_rounds": 256,
+        "peak_per_bank": 16
+      },
+      {
+        "op": "down",
+        "beats": 32,
+        "distinct_bytes": 2560,
+        "service_rounds": 1024,
+        "peak_per_bank": 32
+      }
+    ],
+    "service_rounds": 2592,
+    "distinct_bytes": 11264
+  },
+  "skew": {
+    "operations": [
+      {
+        "op": "q",
+        "beats": 16,
+        "distinct_bytes": 1280,
+        "service_rounds": 16,
+        "peak_per_bank": 1
+      },
+      {
+        "op": "k",
+        "beats": 16,
+        "distinct_bytes": 1280,
+        "service_rounds": 16,
+        "peak_per_bank": 1
+      },
+      {
+        "op": "v",
+        "beats": 16,
+        "distinct_bytes": 1280,
+        "service_rounds": 16,
+        "peak_per_bank": 1
+      },
+      {
+        "op": "scores",
+        "beats": 4,
+        "distinct_bytes": 512,
+        "service_rounds": 4,
+        "peak_per_bank": 1
+      },
+      {
+        "op": "ctx",
+        "beats": 4,
+        "distinct_bytes": 512,
+        "service_rounds": 4,
+        "peak_per_bank": 1
+      },
+      {
+        "op": "proj",
+        "beats": 16,
+        "distinct_bytes": 1280,
+        "service_rounds": 16,
+        "peak_per_bank": 1
+      },
+      {
+        "op": "up0",
+        "beats": 16,
+        "distinct_bytes": 1280,
+        "service_rounds": 16,
+        "peak_per_bank": 1
+      },
+      {
+        "op": "up1",
+        "beats": 16,
+        "distinct_bytes": 1280,
+        "service_rounds": 16,
+        "peak_per_bank": 1
+      },
+      {
+        "op": "down",
+        "beats": 32,
+        "distinct_bytes": 2560,
+        "service_rounds": 32,
+        "peak_per_bank": 1
+      }
+    ],
+    "service_rounds": 136,
+    "distinct_bytes": 11264
+  }
+}

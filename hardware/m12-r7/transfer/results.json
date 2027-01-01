@@ -1,0 +1,172 @@
+{
+  "seed": 288,
+  "word_bits": 32,
+  "frames": {
+    "int8": {
+      "bytes": 8448,
+      "words": 2112,
+      "sha256": "d6608b1489d95f8206230cb581f55a6933923cd013799776daf1ae846dde3526",
+      "r6_host": {
+        "writes": 2112,
+        "write_cycles": 10560,
+        "reads": 2112,
+        "read_cycles": 10560
+      },
+      "r7_loader": {
+        "clean": {
+          "cycles": 2113,
+          "accepted": 2112,
+          "writes": 2112,
+          "write_stalls": 0,
+          "input_blocked": 1,
+          "input_bubbles": 0,
+          "done": 1,
+          "fault": 0
+        },
+        "stalled": {
+          "cycles": 3664,
+          "accepted": 2112,
+          "writes": 2112,
+          "write_stalls": 1167,
+          "input_blocked": 1076,
+          "input_bubbles": 476,
+          "done": 1,
+          "fault": 0
+        },
+        "early_first": {
+          "cycles": 1,
+          "accepted": 1,
+          "writes": 0,
+          "write_stalls": 0,
+          "input_blocked": 0,
+          "input_bubbles": 0,
+          "done": 0,
+          "fault": 1
+        },
+        "early_64": {
+          "cycles": 64,
+          "accepted": 64,
+          "writes": 63,
+          "write_stalls": 0,
+          "input_blocked": 0,
+          "input_bubbles": 0,
+          "done": 0,
+          "fault": 1
+        },
+        "missing_last": {
+          "cycles": 2112,
+          "accepted": 2112,
+          "writes": 2111,
+          "write_stalls": 0,
+          "input_blocked": 0,
+          "input_bubbles": 0,
+          "done": 0,
+          "fault": 1
+        },
+        "reset_pending": {
+          "cycles": 23,
+          "accepted": 22,
+          "writes": 21,
+          "write_stalls": 1,
+          "input_blocked": 1,
+          "input_bubbles": 0,
+          "done": 0,
+          "fault": 0
+        },
+        "reset_final": {
+          "cycles": 2113,
+          "accepted": 2112,
+          "writes": 2111,
+          "write_stalls": 1,
+          "input_blocked": 1,
+          "input_bubbles": 0,
+          "done": 0,
+          "fault": 0
+        }
+      }
+    },
+    "int4_weights": {
+      "bytes": 4352,
+      "words": 1088,
+      "sha256": "f7948adbc5823dd2d3314e8a10d9c88be38d0010cb7c3a4d518192a8cf660677",
+      "r6_host": {
+        "writes": 1088,
+        "write_cycles": 5440,
+        "reads": 1088,
+        "read_cycles": 5440
+      },
+      "r7_loader": {
+        "clean": {
+          "cycles": 1089,
+          "accepted": 1088,
+          "writes": 1088,
+          "write_stalls": 0,
+          "input_blocked": 1,
+          "input_bubbles": 0,
+          "done": 1,
+          "fault": 0
+        },
+        "stalled": {
+          "cycles": 1893,
+          "accepted": 1088,
+          "writes": 1088,
+          "write_stalls": 603,
+          "input_blocked": 560,
+          "input_bubbles": 245,
+          "done": 1,
+          "fault": 0
+        },
+        "early_first": {
+          "cycles": 1,
+          "accepted": 1,
+          "writes": 0,
+          "write_stalls": 0,
+          "input_blocked": 0,
+          "input_bubbles": 0,
+          "done": 0,
+          "fault": 1
+        },
+        "early_64": {
+          "cycles": 64,
+          "accepted": 64,
+          "writes": 63,
+          "write_stalls": 0,
+          "input_blocked": 0,
+          "input_bubbles": 0,
+          "done": 0,
+          "fault": 1
+        },
+        "missing_last": {
+          "cycles": 1088,
+          "accepted": 1088,
+          "writes": 1087,
+          "write_stalls": 0,
+          "input_blocked": 0,
+          "input_bubbles": 0,
+          "done": 0,
+          "fault": 1
+        },
+        "reset_pending": {
+          "cycles": 23,
+          "accepted": 22,
+          "writes": 21,
+          "write_stalls": 1,
+          "input_blocked": 1,
+          "input_bubbles": 0,
+          "done": 0,
+          "fault": 0
+        },
+        "reset_final": {
+          "cycles": 1089,
+          "accepted": 1088,
+          "writes": 1087,
+          "write_stalls": 1,
+          "input_blocked": 1,
+          "input_bubbles": 0,
+          "done": 0,
+          "fault": 0
+        }
+      }
+    }
+  }
+}

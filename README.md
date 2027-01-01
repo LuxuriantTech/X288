@@ -2,6 +2,16 @@
 
 X288 studies efficient language model inference and full training. The hardware project and CUDA experiments have separate evidence and version histories.
 
+## M12 R7 | A full Transformer block on 256 simulated cores
+
+[14-page design review](hardware/m12-r7/X288-M12-R7-EN.pdf) · [Hardware and tests](hardware/m12-r7/README.md) · [Cycle measurements](hardware/m12-r7/X288-M12-R7-cycles.csv) · [Offline explorer](https://github.com/LuxuriantTech/X288/releases/download/m12-r7/Explore-M12-R7.html) · [Release files](https://github.com/LuxuriantTech/X288/releases/tag/m12-r7)
+
+R7 runs one complete causal forward block on **256 simulated cores**. The serial eight-bit schedule takes 2,835 clocks. Overlapping transfers and feeding the last projection in pairs reduces this to 2,185 at the same precision. Packing the fixture’s weights without loss reduces the count to **1,161 clocks**. The comparison includes input and output on the same R7 port.
+
+[![R7 data flow through memory, the 256-core array and side operations](hardware/m12-r7/architecture.svg)](hardware/m12-r7/block/README.md)
+
+[Two distinct inputs](hardware/m12-r7/block/pairs.json) reuse one set of weights in **1,883 clocks** instead of 2,322 for two optimized cold runs. Both outputs match exactly. These are digital simulation clocks for a small synthetic decoder with behavioral storage. Physical timing, energy and model-level inference remain unmeasured on X288.
+
 ## M12 R6 | 256 simulated cores and five Qwen3 checkpoints
 
 [14-page design review](hardware/m12-r6/X288-M12-R6-EN.pdf) · [Hardware and tests](hardware/m12-r6/README.md) · [Run in Colab](https://colab.research.google.com/github/LuxuriantTech/X288/blob/m12-r6/hardware/m12-r6/X288-M12-R6-Colab.ipynb) · [Offline explorer](https://github.com/LuxuriantTech/X288/releases/download/m12-r6/Explore-M12-R6.html) · [Release files](https://github.com/LuxuriantTech/X288/releases/tag/m12-r6)
