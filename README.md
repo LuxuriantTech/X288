@@ -4,6 +4,16 @@
 
 [Engineering report](docs/X288-v2.3.0-EN.pdf) · [Interactive results](https://github.com/LuxuriantTech/X288/releases/download/v2.3.0/X288-v2.3.0-Demo.html) · [Local API](docs/API.md) · [Reproduction guide](REPRODUCE.md) · [Hardware studies](hardware/README.md)
 
+## Follow-up study • Longer prompts and full training
+
+**Does the 12.41% decode gain hold on longer prompts?** On the same RTX 4070 Ti, v2.3 gained 11.74% at 128 input tokens and 6.28% at 512 on 16 paired tasks. At 2,048 tokens the main estimate was −0.32%, with a paired interval spanning zero. At the same length, alternating the methods on each request gave +3.13%, and a separate test on eight code excerpts gave +7.53%. A game shared the GPU.
+
+We also trained all 7,626,880 parameters of a separate byte-level decoder from scratch. Switching to scaled dot-product attention and fused AdamW produced a 1.37× median speed ratio for complete runs over four paired seeds.
+
+[Read the study](studies/context24/README.md) · [English PDF](studies/context24/X288-Context-and-Training-EN.pdf) · [Offline explorer](studies/context24/dashboard.html) · [Audit the evidence](studies/context24/REPRODUCE.md)
+
+The [v2.3.0 tag](https://github.com/LuxuriantTech/X288/tree/v2.3.0) retains the original release. The results below describe that earlier campaign.
+
 ## What actually ran?
 
 | Question | Execution | Evidence |

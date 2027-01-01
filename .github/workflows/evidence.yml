@@ -23,6 +23,9 @@ jobs:
         run: python3 -B -S -m unittest -v test_serve test_evidence test_probes test_challenges test_controller test_math_mode test_math_audit test_bank test_release21 test_coach22 test_holdout22 test_score22 test_trace22 test_width22 test_campaign22 test_holdout23 test_trace23 test_draft23 test_project23 test_campaign23
       - name: Verify the ExLlamaV3 measurements
         run: python3 -B -S peers/exllama/verify.py
-      - name: Verify the release manifest
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: Recompute the longer-input and training study
+        run: python3 -B -S studies/context24/verify24.py
+      - name: Exercise study audits and negative cases
+        run: python3 -B -S -m unittest discover -v -s studies/context24
+      - name: Verify the source manifest
         run: python3 -B -S audit.py --manifest

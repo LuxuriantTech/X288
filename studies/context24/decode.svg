@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="460" viewBox="0 0 1060 460" role="img" aria-labelledby="title description">
+<title id="title">X288 decode speed as prompts grow</title>
+<desc id="description">v2.3 relative to the v2.2 W4 policy port on the same GeForce RTX 4070 Ti. The paired intervals cover task variation only.</desc>
+<rect width="1060" height="460" fill="#fafaf9" />
+<g fill="#161616" font-family="Arial, Helvetica, sans-serif">
+<text x="35" y="46" font-size="17" font-weight="bold" letter-spacing="2">X288   /   QWEN3-8B</text>
+<text x="1026" y="46" font-size="16" text-anchor="end">GeForce RTX 4070 Ti    /    Shared GPU</text>
+<text x="35" y="93" font-size="33" font-weight="bold">The decode gain narrowed on longer inputs</text>
+<path d="M35 116 H1025 M35 374 H1025" stroke="#181818"/>
+<g font-size="16" font-weight="bold">
+<text x="35" y="149">Input tokens</text>
+<text x="865" y="149" text-anchor="end">Decode</text>
+<text x="1025" y="149" text-anchor="end">Full stream</text>
+</g>
+<path d="M226 161 v198" stroke="#d2d2d2"/><text x="226" y="149" text-anchor="middle" font-size="15">-10%</text>
+<path d="M321 161 v198" stroke="#d2d2d2"/><text x="321" y="149" text-anchor="middle" font-size="15">-5%</text>
+<path d="M416 161 v198" stroke="#121212"/><text x="416" y="149" text-anchor="middle" font-size="15">0%</text>
+<path d="M511 161 v198" stroke="#d2d2d2"/><text x="511" y="149" text-anchor="middle" font-size="15">+5%</text>
+<path d="M606 161 v198" stroke="#d2d2d2"/><text x="606" y="149" text-anchor="middle" font-size="15">+10%</text>
+<path d="M701 161 v198" stroke="#d2d2d2"/><text x="701" y="149" text-anchor="middle" font-size="15">+15%</text>
+<text x="35" y="194" font-size="20">128</text>
+<path d="M562 188 H723 M562 182 v12 M723 182 v12" stroke="#161616" stroke-width="2.5"/><circle cx="638" cy="188" r="7" stroke="#111" stroke-width="2" fill="#151515"/>
+<text x="865" y="194" text-anchor="end" font-family="monospace" font-size="19">+11.74%</text>
+<text x="1025" y="194" text-anchor="end" font-family="monospace" font-size="19">+10.89%</text>
+<text x="35" y="243" font-size="20">512</text>
+<path d="M472 237 H604 M472 231 v12 M604 231 v12" stroke="#161616" stroke-width="2.5"/><circle cx="535" cy="237" r="7" stroke="#111" stroke-width="2" fill="#151515"/>
+<text x="865" y="243" text-anchor="end" font-family="monospace" font-size="19">+6.28%</text>
+<text x="1025" y="243" text-anchor="end" font-family="monospace" font-size="19">+5.17%</text>
+<text x="35" y="292" font-size="20">1,024</text>
+<path d="M258 286 H396 M258 280 v12 M396 280 v12" stroke="#161616" stroke-width="2.5"/><circle cx="327" cy="286" r="7" stroke="#111" stroke-width="2" fill="#fafaf9"/>
+<text x="865" y="292" text-anchor="end" font-family="monospace" font-size="19">-4.64%</text>
+<text x="1025" y="292" text-anchor="end" font-family="monospace" font-size="19">-5.72%</text>
+<text x="35" y="341" font-size="20">2,048</text>
+<path d="M338 335 H485 M338 329 v12 M485 329 v12" stroke="#161616" stroke-width="2.5"/><circle cx="409" cy="335" r="7" stroke="#111" stroke-width="2" fill="#fafaf9"/>
+<text x="865" y="341" text-anchor="end" font-family="monospace" font-size="19">-0.32%</text>
+<text x="1025" y="341" text-anchor="end" font-family="monospace" font-size="19">-1.53%</text>
+<text x="35" y="406" font-size="17">v2.3 vs the v2.2 W4 port. Dots show pooled decode speed changes. Lines show 95% paired intervals.</text>
+<text x="35" y="433" font-size="16" fill="#555">16 tasks × 4 rounds per length. Intervals reflect task variation only. A game was running during measurements.</text>
+</g></svg>
