@@ -1,0 +1,392 @@
+{
+  "clock_scenario_GHz": 1.8,
+  "carrier_mm": [
+    180,
+    240
+  ],
+  "designs": {
+    "M12": {
+      "dies": 4,
+      "clusters_per_die": 8,
+      "cores_per_cluster": 8,
+      "cores": 256,
+      "warp_threads": 32,
+      "schedulers_per_core": 4,
+      "fp32_lanes": 32768,
+      "matrix_pipes": 512,
+      "bf16_mac_slots_per_tick": 524288,
+      "registers_MiB": 64,
+      "shared_MiB": 32,
+      "L2_MiB": 128,
+      "selected_SRAM_MiB": 224,
+      "L2_slices_per_die": 64,
+      "L2_read_ceiling_TBps": 58.9824,
+      "target_area_per_die_mm2": 400,
+      "data_signals_per_die": 6144,
+      "channel_count": 384,
+      "mean_area_per_core_including_uncore_mm2": 6.25
+    },
+    "M20": {
+      "dies": 4,
+      "clusters_per_die": 12,
+      "cores_per_cluster": 8,
+      "cores": 384,
+      "warp_threads": 32,
+      "schedulers_per_core": 4,
+      "fp32_lanes": 49152,
+      "matrix_pipes": 768,
+      "bf16_mac_slots_per_tick": 786432,
+      "registers_MiB": 96,
+      "shared_MiB": 48,
+      "L2_MiB": 256,
+      "selected_SRAM_MiB": 400,
+      "L2_slices_per_die": 64,
+      "L2_read_ceiling_TBps": 58.9824,
+      "target_area_per_die_mm2": 775,
+      "data_signals_per_die": 10240,
+      "channel_count": 640,
+      "mean_area_per_core_including_uncore_mm2": 8.073
+    }
+  },
+  "variants": {
+    "8x36": {
+      "physical_stack_count": 8,
+      "assumed_signal_rate_Gbps": 10,
+      "raw_pin_TBps": 20.48,
+      "pin_TBps_at_12_8": null,
+      "sensitivity_W_at_full_pin_load": {
+        "0.5": 81.92,
+        "1": 163.84,
+        "2": 327.68
+      },
+      "assembly_survival_if_99pct_per_stack": 0.92274,
+      "contiguous": {
+        "local_fraction": 0.25,
+        "payload_bytes": 536870912,
+        "hop_bytes": 536870912,
+        "edge_bytes": {
+          "0>1": 67108864,
+          "0>2": 67108864,
+          "1>0": 67108864,
+          "1>3": 67108864,
+          "2>0": 67108864,
+          "2>3": 67108864,
+          "3>1": 67108864,
+          "3>2": 67108864
+        },
+        "stack_bytes": [
+          67108864,
+          67108864,
+          67108864,
+          67108864,
+          67108864,
+          67108864,
+          67108864,
+          67108864
+        ],
+        "payload_bound_TBps": 15.36
+      },
+      "home_placed": {
+        "local_fraction": 1.0,
+        "payload_bytes": 536870912,
+        "hop_bytes": 0,
+        "edge_bytes": {},
+        "stack_bytes": [
+          67108864,
+          67108864,
+          67108864,
+          67108864,
+          67108864,
+          67108864,
+          67108864,
+          67108864
+        ],
+        "payload_bound_TBps": 15.36
+      }
+    },
+    "12x36": {
+      "physical_stack_count": 12,
+      "assumed_signal_rate_Gbps": 10,
+      "raw_pin_TBps": 30.72,
+      "pin_TBps_at_12_8": null,
+      "sensitivity_W_at_full_pin_load": {
+        "0.5": 122.88,
+        "1": 245.76,
+        "2": 491.52
+      },
+      "assembly_survival_if_99pct_per_stack": 0.88638,
+      "contiguous": {
+        "local_fraction": 0.25,
+        "payload_bytes": 536870912,
+        "hop_bytes": 536870912,
+        "edge_bytes": {
+          "0>1": 67108864,
+          "0>2": 67108864,
+          "1>0": 67108864,
+          "1>3": 67108864,
+          "2>0": 67108864,
+          "2>3": 67108864,
+          "3>1": 67108864,
+          "3>2": 67108864
+        },
+        "stack_bytes": [
+          44739328,
+          44739328,
+          44739072,
+          44739328,
+          44739328,
+          44739072,
+          44739328,
+          44739328,
+          44739072,
+          44739328,
+          44739328,
+          44739072
+        ],
+        "payload_bound_TBps": 16.0
+      },
+      "home_placed": {
+        "local_fraction": 1.0,
+        "payload_bytes": 536870912,
+        "hop_bytes": 0,
+        "edge_bytes": {},
+        "stack_bytes": [
+          44739328,
+          44739328,
+          44739072,
+          44739328,
+          44739328,
+          44739072,
+          44739328,
+          44739328,
+          44739072,
+          44739328,
+          44739328,
+          44739072
+        ],
+        "payload_bound_TBps": 23.039956
+      }
+    },
+    "12x48": {
+      "physical_stack_count": 12,
+      "assumed_signal_rate_Gbps": 14,
+      "raw_pin_TBps": 43.008,
+      "pin_TBps_at_12_8": 39.3216,
+      "sensitivity_W_at_full_pin_load": {
+        "0.5": 172.032,
+        "1": 344.064,
+        "2": 688.128
+      },
+      "assembly_survival_if_99pct_per_stack": 0.88638,
+      "contiguous": {
+        "local_fraction": 0.25,
+        "payload_bytes": 536870912,
+        "hop_bytes": 536870912,
+        "edge_bytes": {
+          "0>1": 67108864,
+          "0>2": 67108864,
+          "1>0": 67108864,
+          "1>3": 67108864,
+          "2>0": 67108864,
+          "2>3": 67108864,
+          "3>1": 67108864,
+          "3>2": 67108864
+        },
+        "stack_bytes": [
+          44739328,
+          44739328,
+          44739072,
+          44739328,
+          44739328,
+          44739072,
+          44739328,
+          44739328,
+          44739072,
+          44739328,
+          44739328,
+          44739072
+        ],
+        "payload_bound_TBps": 16.0
+      },
+      "home_placed": {
+        "local_fraction": 1.0,
+        "payload_bytes": 536870912,
+        "hop_bytes": 0,
+        "edge_bytes": {},
+        "stack_bytes": [
+          44739328,
+          44739328,
+          44739072,
+          44739328,
+          44739328,
+          44739072,
+          44739328,
+          44739328,
+          44739072,
+          44739328,
+          44739328,
+          44739072
+        ],
+        "payload_bound_TBps": 32.255938
+      }
+    },
+    "20x48": {
+      "physical_stack_count": 20,
+      "assumed_signal_rate_Gbps": 14,
+      "raw_pin_TBps": 71.68,
+      "pin_TBps_at_12_8": 65.536,
+      "sensitivity_W_at_full_pin_load": {
+        "0.5": 286.72,
+        "1": 573.44,
+        "2": 1146.88
+      },
+      "assembly_survival_if_99pct_per_stack": 0.81791,
+      "contiguous": {
+        "local_fraction": 0.25,
+        "payload_bytes": 536870912,
+        "hop_bytes": 536870912,
+        "edge_bytes": {
+          "0>1": 67108864,
+          "0>2": 67108864,
+          "1>0": 67108864,
+          "1>3": 67108864,
+          "2>0": 67108864,
+          "2>3": 67108864,
+          "3>1": 67108864,
+          "3>2": 67108864
+        },
+        "stack_bytes": [
+          26843648,
+          26843648,
+          26843648,
+          26843392,
+          26843392,
+          26843648,
+          26843648,
+          26843648,
+          26843392,
+          26843392,
+          26843648,
+          26843648,
+          26843648,
+          26843392,
+          26843392,
+          26843648,
+          26843648,
+          26843648,
+          26843392,
+          26843392
+        ],
+        "payload_bound_TBps": 16.0
+      },
+      "home_placed": {
+        "local_fraction": 1.0,
+        "payload_bytes": 536870912,
+        "hop_bytes": 0,
+        "edge_bytes": {},
+        "stack_bytes": [
+          26843648,
+          26843648,
+          26843648,
+          26843392,
+          26843392,
+          26843648,
+          26843648,
+          26843648,
+          26843392,
+          26843392,
+          26843648,
+          26843648,
+          26843648,
+          26843392,
+          26843392,
+          26843648,
+          26843648,
+          26843648,
+          26843392,
+          26843392
+        ],
+        "payload_bound_TBps": 53.759795
+      }
+    },
+    "20x64": {
+      "physical_stack_count": 20,
+      "assumed_signal_rate_Gbps": 14,
+      "raw_pin_TBps": 71.68,
+      "pin_TBps_at_12_8": 65.536,
+      "sensitivity_W_at_full_pin_load": {
+        "0.5": 286.72,
+        "1": 573.44,
+        "2": 1146.88
+      },
+      "assembly_survival_if_99pct_per_stack": 0.81791,
+      "contiguous": {
+        "local_fraction": 0.25,
+        "payload_bytes": 536870912,
+        "hop_bytes": 536870912,
+        "edge_bytes": {
+          "0>1": 67108864,
+          "0>2": 67108864,
+          "1>0": 67108864,
+          "1>3": 67108864,
+          "2>0": 67108864,
+          "2>3": 67108864,
+          "3>1": 67108864,
+          "3>2": 67108864
+        },
+        "stack_bytes": [
+          26843648,
+          26843648,
+          26843648,
+          26843392,
+          26843392,
+          26843648,
+          26843648,
+          26843648,
+          26843392,
+          26843392,
+          26843648,
+          26843648,
+          26843648,
+          26843392,
+          26843392,
+          26843648,
+          26843648,
+          26843648,
+          26843392,
+          26843392
+        ],
+        "payload_bound_TBps": 16.0
+      },
+      "home_placed": {
+        "local_fraction": 1.0,
+        "payload_bytes": 536870912,
+        "hop_bytes": 0,
+        "edge_bytes": {},
+        "stack_bytes": [
+          26843648,
+          26843648,
+          26843648,
+          26843392,
+          26843392,
+          26843648,
+          26843648,
+          26843648,
+          26843392,
+          26843392,
+          26843648,
+          26843648,
+          26843648,
+          26843392,
+          26843392,
+          26843648,
+          26843648,
+          26843648,
+          26843392,
+          26843392
+        ],
+        "payload_bound_TBps": 53.759795
+      }
+    }
+  }
+}

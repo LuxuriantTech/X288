@@ -1,0 +1,86 @@
+{
+  "pcb_sha256": "5d7caee4e0ab0e8c9d523aefa9285a990eb520d7961967e6f0cb2f4ceef72a1d",
+  "footprints": 469,
+  "board_mm": [
+    128,
+    200
+  ],
+  "origin": [
+    104,
+    135
+  ],
+  "projections": {
+    "P06": {
+      "width": 96,
+      "depth": 96,
+      "side_margin_mm": 16.0,
+      "front_origins_inside": 0,
+      "mount_origins": 0,
+      "references": []
+    },
+    "M12": {
+      "width": 100,
+      "depth": 100,
+      "side_margin_mm": 14.0,
+      "front_origins_inside": 0,
+      "mount_origins": 0,
+      "references": []
+    },
+    "M20": {
+      "width": 124,
+      "depth": 132,
+      "side_margin_mm": 2.0,
+      "front_origins_inside": 47,
+      "mount_origins": 4,
+      "references": [
+        "C1",
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17",
+        "C18",
+        "C19",
+        "C2",
+        "C20",
+        "C21",
+        "C22",
+        "C23",
+        "C24",
+        "C25",
+        "C26",
+        "C27",
+        "C28",
+        "C29",
+        "C3",
+        "C30",
+        "C31",
+        "C32",
+        "C4",
+        "C470",
+        "C471",
+        "C472",
+        "C473",
+        "C474",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C9",
+        "H5",
+        "H6",
+        "H7",
+        "H8",
+        "R10",
+        "R16",
+        "R17",
+        "R7",
+        "R8",
+        "R9"
+      ]
+    }
+  }
+}

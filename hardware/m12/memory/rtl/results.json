@@ -1,0 +1,133 @@
+{
+  "seed": 288041,
+  "variants": {
+    "8x36": {
+      "commands": 94,
+      "completions": 91,
+      "transfers": 3093,
+      "reads": 2483,
+      "writes": 610,
+      "mapped": 4225,
+      "request_stalls": 6161,
+      "response_waits": 7727,
+      "invalid": 13,
+      "faults": 3,
+      "aborts": 3,
+      "vectors_sha256": "a6fce971da8103d5fdc901cc80e46bd6307f6b2fb5b995d88ef01272ace71b7b",
+      "generic_cells": {
+        "$_AND_": 5949,
+        "$_DFF_P_": 9,
+        "$_MUX_": 560,
+        "$_NOT_": 459,
+        "$_OR_": 2234,
+        "$_SDFFE_PP0P_": 414,
+        "$_XOR_": 3642
+      },
+      "generic_count": 13267
+    },
+    "12x36": {
+      "commands": 94,
+      "completions": 91,
+      "transfers": 2916,
+      "reads": 2337,
+      "writes": 579,
+      "mapped": 4240,
+      "request_stalls": 5742,
+      "response_waits": 7287,
+      "invalid": 13,
+      "faults": 3,
+      "aborts": 3,
+      "vectors_sha256": "2229f6a4e01cae6c89e0c4e288ee4c440ca9dc00f23c53dffe6a6212c4ab9e50",
+      "generic_cells": {
+        "$_AND_": 8343,
+        "$_DFF_P_": 9,
+        "$_MUX_": 1381,
+        "$_NOT_": 1311,
+        "$_OR_": 3776,
+        "$_SDFFE_PP0P_": 414,
+        "$_XOR_": 4466
+      },
+      "generic_count": 19700
+    },
+    "12x48": {
+      "commands": 94,
+      "completions": 91,
+      "transfers": 3093,
+      "reads": 2483,
+      "writes": 610,
+      "mapped": 4240,
+      "request_stalls": 6161,
+      "response_waits": 7727,
+      "invalid": 13,
+      "faults": 3,
+      "aborts": 3,
+      "vectors_sha256": "c46225186a636aa7ef1e709c70fd9e1b22e7b5f50f5e02e4a9df328c53333784",
+      "generic_cells": {
+        "$_AND_": 8332,
+        "$_DFF_P_": 9,
+        "$_MUX_": 1381,
+        "$_NOT_": 1310,
+        "$_OR_": 3775,
+        "$_SDFFE_PP0P_": 414,
+        "$_XOR_": 4466
+      },
+      "generic_count": 19687
+    },
+    "20x48": {
+      "commands": 94,
+      "completions": 91,
+      "transfers": 3045,
+      "reads": 2431,
+      "writes": 614,
+      "mapped": 4270,
+      "request_stalls": 6082,
+      "response_waits": 7557,
+      "invalid": 13,
+      "faults": 3,
+      "aborts": 3,
+      "vectors_sha256": "556d61eaa152d103fffbbf328e49ebf9093ae910807a31e98569507e93e598a5",
+      "generic_cells": {
+        "$_AND_": 8255,
+        "$_DFF_P_": 9,
+        "$_MUX_": 1353,
+        "$_NOT_": 1282,
+        "$_OR_": 3723,
+        "$_SDFFE_PP0P_": 414,
+        "$_XOR_": 4438
+      },
+      "generic_count": 19474
+    },
+    "20x64": {
+      "commands": 94,
+      "completions": 91,
+      "transfers": 3328,
+      "reads": 2689,
+      "writes": 639,
+      "mapped": 4270,
+      "request_stalls": 6718,
+      "response_waits": 8308,
+      "invalid": 13,
+      "faults": 3,
+      "aborts": 3,
+      "vectors_sha256": "0220c84c6f94d6d5b82a390f8fe9a6aed8ebf7b3025e7b6f27a9ba03c2a67fb1",
+      "generic_cells": {
+        "$_AND_": 8249,
+        "$_DFF_P_": 9,
+        "$_MUX_": 1353,
+        "$_NOT_": 1281,
+        "$_OR_": 3723,
+        "$_SDFFE_PP0P_": 414,
+        "$_XOR_": 4438
+      },
+      "generic_count": 19467
+    }
+  },
+  "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)",
+  "sha256": {
+    "x288_hbm_map.sv": "d7b0cffabe2dc8b80383bc774bf0aa4b378709e6086c0e44fdfe2a2b7262ad69",
+    "x288_vector.sv": "38b58e3ac8a0fe6ff2328d37e58708f8824d7e9da8c4312b20212966d7b326e0",
+    "tb_vector.sv": "2e691853e6d8474475296329bb282bf5c3c602464044ec99bdb70bea98cd3a43",
+    "verify.py": "a4fb6c5987553aafe7c5fe6c663dd16ffcf2bc36f13760909437e7908061acd5"
+  },
+  "yosys": "Yosys 0.72"
+}

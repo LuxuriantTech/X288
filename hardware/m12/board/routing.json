@@ -1,0 +1,70 @@
+{
+  "components": 331,
+  "nets": 180,
+  "contacts": 7335,
+  "tracks": 921,
+  "vias": 4420,
+  "planes": 22,
+  "layers": 24,
+  "serial_pairs": 49,
+  "serial_vias": 0,
+  "polarity_delta_mm": 0.0,
+  "copper_lengths_mm": {
+    "J2_TX": [
+      51.604214
+    ],
+    "J2_direct": [
+      51.92397
+    ],
+    "J3_TX": [
+      31.354214
+    ],
+    "J3_direct": [
+      31.67397
+    ],
+    "J4_TX": [
+      31.354214
+    ],
+    "J4_direct": [
+      31.67397
+    ]
+  },
+  "projection": {
+    "reference_layer": "In1.Cu",
+    "net": "GND",
+    "sample_pitch_max_mm": 0.1,
+    "sampled_track_points": 45324,
+    "missing": 0
+  },
+  "package_paths": {
+    "Q0": {
+      "active_in_reference": false,
+      "mean_direct_mm": 68.714,
+      "max_direct_mm": 81.799,
+      "mean_manhattan_mm": 85.594,
+      "max_manhattan_mm": 115.12
+    },
+    "Q1": {
+      "active_in_reference": false,
+      "mean_direct_mm": 68.714,
+      "max_direct_mm": 81.799,
+      "mean_manhattan_mm": 85.594,
+      "max_manhattan_mm": 115.12
+    },
+    "Q2": {
+      "active_in_reference": true,
+      "mean_direct_mm": 41.765,
+      "max_direct_mm": 61.344,
+      "mean_manhattan_mm": 55.094,
+      "max_manhattan_mm": 84.62
+    },
+    "Q3": {
+      "active_in_reference": false,
+      "mean_direct_mm": 41.765,
+      "max_direct_mm": 61.344,
+      "mean_manhattan_mm": 55.094,
+      "max_manhattan_mm": 84.62
+    }
+  },
+  "fabrication_allowed": false
+}

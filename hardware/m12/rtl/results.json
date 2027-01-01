@@ -1,0 +1,156 @@
+{
+  "seed": 28812,
+  "capacity_bytes": 576000000000,
+  "bank_bytes": 48000000000,
+  "tail_start": 575995379712,
+  "tail_bytes_per_quadrant": 1155072,
+  "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)",
+  "source_sha256": {
+    "m12_map.sv": "27bd93c7a88377c0842fdbf9027b678f83722c70999aa266f6c1f1ed216086dc",
+    "m12_fabric.sv": "1d75902a0d48d9eada25c7260e74a4f6fcee8ea9377bb9b419184f94c2f84b45",
+    "m12_gemv.sv": "117719eb2decec6d9d867a3a06fc70b3bb9095e9fd6fb0d33ca0321ea2bf3403",
+    "tb_fabric.sv": "284cc90e0f5a7a358be1f1dedbbd886a82d3a777580b839cc4ef9c3f959a38df",
+    "tb_gemv.sv": "c55cf3af73fd22fb7fc5bb7f1a5f8744725423b5791d13c9fbca4f2eb5b50931",
+    "verify.py": "d7c0e58f9aa08cb053ebefc672164a2d93ef983fc30b58dc62fa69447c80debf",
+    "oracle.py": "b8eb50021c294989368ecd5b4a76b0b7bc2ec22134c132f4a5f8d386cf5ec320"
+  },
+  "mapping_probes": 44555,
+  "fabric": {
+    "cycles": 6150,
+    "bank_accepts": [
+      1091,
+      201,
+      172,
+      160,
+      118,
+      95,
+      167,
+      86,
+      89,
+      177,
+      110,
+      114
+    ],
+    "same_bank_rounds": 6,
+    "cancelled": 5,
+    "locks_cancelled": 3,
+    "four_way_issues": 22,
+    "contended_bank_cycles": 1438,
+    "accepted": 2790,
+    "responses": 2785,
+    "issues_during_port0_stall": 91,
+    "stalled_bank_replies": 1243,
+    "stalled_bank_requests": 1343,
+    "local_errors": 210,
+    "bank_read_faults": 67,
+    "bank_write_faults": 74
+  },
+  "gemv": {
+    "rows": 32,
+    "columns": 512,
+    "signed_int8_macs": 16384,
+    "reads": 4096,
+    "writes": 32,
+    "cpu_results": [
+      2884289,
+      356224,
+      -353441,
+      0,
+      -166963,
+      146547,
+      -27075,
+      -110843,
+      -47062,
+      110764,
+      220322,
+      17425,
+      -56811,
+      -20646,
+      58214,
+      107442,
+      -146095,
+      -13817,
+      106587,
+      136924,
+      -107635,
+      188749,
+      -197439,
+      114414,
+      141145,
+      107266,
+      -143404,
+      -75034,
+      -144511,
+      -58437,
+      -184309,
+      -198462
+    ],
+    "modes": {
+      "parallel": {
+        "rows": 32,
+        "cycles": 2080,
+        "reads": 4096,
+        "writes": 32,
+        "peak": 4
+      },
+      "serialized": {
+        "rows": 32,
+        "cycles": 8272,
+        "reads": 4096,
+        "writes": 32,
+        "peak": 1
+      },
+      "shared_vector": {
+        "rows": 32,
+        "cycles": 4242,
+        "reads": 4096,
+        "writes": 32,
+        "peak": 4
+      },
+      "faults": {
+        "rows": 32,
+        "cycles": 2080,
+        "reads": 1032,
+        "writes": 8,
+        "peak": 2
+      }
+    },
+    "serialized_over_parallel_cycles": 3.976923
+  },
+  "vector_sha256": {
+    "map.txt": "6c5f9c3426255227dfb94e04a6319e06421af7645ba8d216d57c4f0dd7f452be",
+    "trace.txt": "6d26ab0011b49577d288c4a3793fa1fdb97c0ad6d5c4093713310a03f0fe54cd",
+    "ram.txt": "646c627ff42c1338b7d17a3c736640298b7817edc097804cd34fe1e8e27ce3f1",
+    "cmd.txt": "e14941e6b55a40b03c01c644d6a3aec74d89c76a1f8f4f265499b0e051ef643e"
+  },
+  "synthesis": {
+    "version": "Yosys 0.72",
+    "m12_fabric": {
+      "generic_cells": 21093,
+      "by_type": {
+        "$_AND_": 6632,
+        "$_MUX_": 6564,
+        "$_NOT_": 401,
+        "$_OR_": 3100,
+        "$_SDFFE_PP0P_": 84,
+        "$_SDFF_PP0_": 12,
+        "$_XOR_": 4300
+      },
+      "command": "read_verilog -sv m12_map.sv m12_fabric.sv m12_gemv.sv; synth -flatten -noabc -top m12_fabric; check -assert; stat"
+    },
+    "m12_gemv": {
+      "generic_cells": 48593,
+      "by_type": {
+        "$_AND_": 19359,
+        "$_DFF_P_": 32,
+        "$_MUX_": 6392,
+        "$_NOT_": 1221,
+        "$_OR_": 7552,
+        "$_SDFFE_PP0P_": 1044,
+        "$_SDFF_PP0_": 12,
+        "$_XOR_": 12981
+      },
+      "command": "read_verilog -sv m12_map.sv m12_fabric.sv m12_gemv.sv; synth -flatten -noabc -top m12_gemv; check -assert; stat"
+    }
+  }
+}

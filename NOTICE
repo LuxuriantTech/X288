@@ -6,6 +6,8 @@ SystemVerilog RTL, including the original experimental hardware blocks.
 Third-party software, model assets, fonts and their licenses remain separate.
 The P06 KiCad design and its engineering reference are published for study.
 The P06 files have no separate open hardware license or manufacturing approval.
+M12 R1 electrical models, mechanical files and engineering documents are
+also shared for study. See hardware/m12/NOTICE for scope and font attribution.
 Historical archives preserve the status and statements of their release dates.
 
 The inference studies use pinned Qwen3 checkpoints.

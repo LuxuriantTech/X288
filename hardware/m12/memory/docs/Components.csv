@@ -1,0 +1,20 @@
+Subsystem,M12 quantity,M20 quantity,Proposed role,Missing evidence
+Compute logic A,2,2,N2 north-west and rotated south-east die,PDK and area and timing
+Compute logic B,2,2,N2 north-east and rotated south-west die,Second layout and masks
+Local memory,12,20,48 GB HBM4E reference density,Ordering code and sample access and footprint
+HBM controllers and PHYs,12,20,On the four logic dies,Specific node implementation and joint pin rate
+In-package mesh links,4,4,Two bidirectional links terminating at each die,Reach and PHY area and BER
+Interposer or bridge system,1,1,Advanced 2.5D interconnect,Stitching and routes and assembly service
+Organic substrate,1,1,Package power and BGA escape,Stack-up and warpage
+Host endpoint,1,1,One PCIe Gen6 x16 target enabled on Q0,Hard IP and channel compliance
+Scale-up connector zones,2,2,Peer traffic,Protocol and bandwidth and connectors unspecified
+Module carrier,1,1,180 x 240 mm planning outline,Electrical stack-up and schematic and routes
+Power entry,1,1,48 V candidate input,Connector and system power limits
+Protection zone,1,1,Isolation and supervision and sequencing,Fault analysis and qualified circuit
+Intermediate conversion zones,2,2,Supply the point-of-load stages,Efficiency and transient response
+Regulator banks,2,2,Separate compute and HBM rails,Regulator count and PDN analysis
+Management zone,1,1,Controller and boot flash and sensors,Parts and firmware and trust root
+Service and clock zones,2,2,Reference clocks and test access,Jitter budget and pinout
+Mount exclusions,4,4,Reserve mechanical fastener access,Clamp load and backplate CAD
+Thermal interface reserves,16,24,Die and HBM contacts,Real heights and compliance and ageing
+Cold plate,1,1,Remove heat from logic and stacks,Calorimetry and manifold and reliability

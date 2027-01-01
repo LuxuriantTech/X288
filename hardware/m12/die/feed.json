@@ -1,0 +1,97 @@
+{
+  "status": "SCHEDULE_MODEL_ONLY",
+  "shape_MKN": [
+    64,
+    64,
+    256
+  ],
+  "fresh_B_per_tick": 512,
+  "panel_B_per_tick": 16,
+  "blocked_A_read_B_per_issue": 128,
+  "blocked_B_read_B_per_issue": 256,
+  "resident_bytes": {
+    "panel": 8192,
+    "RF": 4096,
+    "shared": 32768,
+    "L2": 106496,
+    "local_accumulators": 4096
+  },
+  "extra_cell_budget_um2": 104080.8678,
+  "max_um2_per_local_bit_before_routing_and_control": 3.176296,
+  "schedules": [
+    {
+      "seed": 288,
+      "feedback_ticks": 1,
+      "preload_ticks": 896,
+      "compute_ticks": 512,
+      "drain_tail_ticks": 16,
+      "total_ticks": 1424,
+      "issues_per_pipe": [
+        512,
+        512
+      ],
+      "macs": 1048576,
+      "results": 16384,
+      "max_abs_error": 0.0,
+      "ideal_slot_fraction": 0.3595505617977528,
+      "peak_words_per_tick": {
+        "L2_R": 16,
+        "shared_W": 16,
+        "panel_W": 2,
+        "panel_R": 2,
+        "RF_W": 2,
+        "RF_R": 16,
+        "shared_R": 32,
+        "L2_W": 16
+      },
+      "total_words": {
+        "L2_R": 5120,
+        "shared_W": 4096,
+        "panel_W": 1024,
+        "panel_R": 1024,
+        "RF_W": 1024,
+        "RF_R": 8192,
+        "shared_R": 16384,
+        "L2_W": 8192
+      },
+      "fp32_le_sha256": "575b2c97f6278552b14319582970f196df684bfe755c44a3e2014f7932881c02"
+    },
+    {
+      "seed": 288,
+      "feedback_ticks": 4,
+      "preload_ticks": 896,
+      "compute_ticks": 2048,
+      "drain_tail_ticks": 16,
+      "total_ticks": 2960,
+      "issues_per_pipe": [
+        512,
+        512
+      ],
+      "macs": 1048576,
+      "results": 16384,
+      "max_abs_error": 0.0,
+      "ideal_slot_fraction": 0.17297297297297298,
+      "peak_words_per_tick": {
+        "L2_R": 16,
+        "shared_W": 16,
+        "panel_W": 2,
+        "panel_R": 2,
+        "RF_W": 2,
+        "RF_R": 16,
+        "shared_R": 32,
+        "L2_W": 16
+      },
+      "total_words": {
+        "L2_R": 5120,
+        "shared_W": 4096,
+        "panel_W": 1024,
+        "panel_R": 1024,
+        "RF_W": 1024,
+        "RF_R": 8192,
+        "shared_R": 16384,
+        "L2_W": 8192
+      },
+      "fp32_le_sha256": "575b2c97f6278552b14319582970f196df684bfe755c44a3e2014f7932881c02"
+    }
+  ]
+}

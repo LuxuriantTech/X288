@@ -1,0 +1,205 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2027-01-01T04:33:56",
+    "ignored_checks": [
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/f73fc2cf-c4a3-56d2-8a17-2704ff0392dd",
+            "violations": []
+        },
+        {
+            "path": "/gpu_package_01/",
+            "uuid_path": "/f73fc2cf-c4a3-56d2-8a17-2704ff0392dd/07fed1e4-68ee-5b0c-b6de-a5f9dd68483d",
+            "violations": []
+        },
+        {
+            "path": "/gpu_package_02/",
+            "uuid_path": "/f73fc2cf-c4a3-56d2-8a17-2704ff0392dd/c68eb6b6-850b-5224-9b00-4cd2ce4d9734",
+            "violations": []
+        },
+        {
+            "path": "/gpu_package_03/",
+            "uuid_path": "/f73fc2cf-c4a3-56d2-8a17-2704ff0392dd/a4192ed9-e44c-565c-8028-7067495f618c",
+            "violations": []
+        },
+        {
+            "path": "/gpu_package_04/",
+            "uuid_path": "/f73fc2cf-c4a3-56d2-8a17-2704ff0392dd/9e13d9f1-7768-53a9-97fe-ff6a5c73174b",
+            "violations": []
+        },
+        {
+            "path": "/gpu_package_05/",
+            "uuid_path": "/f73fc2cf-c4a3-56d2-8a17-2704ff0392dd/4c918942-9e3e-56ac-a32e-255bc98ca41f",
+            "violations": []
+        },
+        {
+            "path": "/gpu_package_06/",
+            "uuid_path": "/f73fc2cf-c4a3-56d2-8a17-2704ff0392dd/b39b89c3-0a2d-53be-8d8e-0d7117551d43",
+            "violations": []
+        },
+        {
+            "path": "/gpu_package_07/",
+            "uuid_path": "/f73fc2cf-c4a3-56d2-8a17-2704ff0392dd/8a5894c2-22d8-5903-bbad-181c3b0b6507",
+            "violations": []
+        },
+        {
+            "path": "/gpu_package_08/",
+            "uuid_path": "/f73fc2cf-c4a3-56d2-8a17-2704ff0392dd/0e4697a6-02b6-5003-8dfd-e2e9f4f9881c",
+            "violations": []
+        },
+        {
+            "path": "/gpu_package_09/",
+            "uuid_path": "/f73fc2cf-c4a3-56d2-8a17-2704ff0392dd/0b6a30f3-4460-5a3f-98f8-6ddefbb69226",
+            "violations": []
+        },
+        {
+            "path": "/gpu_package_10/",
+            "uuid_path": "/f73fc2cf-c4a3-56d2-8a17-2704ff0392dd/9e14ee70-04c8-564e-b375-8e2d2a6a7395",
+            "violations": []
+        },
+        {
+            "path": "/gpu_package_11/",
+            "uuid_path": "/f73fc2cf-c4a3-56d2-8a17-2704ff0392dd/cf401755-468f-5d0b-93aa-76299621e6d0",
+            "violations": []
+        },
+        {
+            "path": "/series_coupling_01/",
+            "uuid_path": "/f73fc2cf-c4a3-56d2-8a17-2704ff0392dd/2a32882b-35cc-52a5-9e1e-9be523ae9872",
+            "violations": []
+        },
+        {
+            "path": "/series_coupling_02/",
+            "uuid_path": "/f73fc2cf-c4a3-56d2-8a17-2704ff0392dd/1aabaa09-7af6-5f6a-8d39-133361d70eb2",
+            "violations": []
+        },
+        {
+            "path": "/rail_bypass_01/",
+            "uuid_path": "/f73fc2cf-c4a3-56d2-8a17-2704ff0392dd/349b88f0-458d-59d9-908c-5fd73dc476ce",
+            "violations": []
+        },
+        {
+            "path": "/rail_bypass_02/",
+            "uuid_path": "/f73fc2cf-c4a3-56d2-8a17-2704ff0392dd/6f7e8dd5-8d70-5a5a-b2be-4bd9b9ea4b19",
+            "violations": []
+        },
+        {
+            "path": "/rail_bypass_03/",
+            "uuid_path": "/f73fc2cf-c4a3-56d2-8a17-2704ff0392dd/907f9ad3-88ce-580a-81df-82128d59123d",
+            "violations": []
+        },
+        {
+            "path": "/rail_bypass_04/",
+            "uuid_path": "/f73fc2cf-c4a3-56d2-8a17-2704ff0392dd/47bb36d1-f20a-5437-98f6-6018a7cb4de3",
+            "violations": []
+        },
+        {
+            "path": "/rail_bypass_05/",
+            "uuid_path": "/f73fc2cf-c4a3-56d2-8a17-2704ff0392dd/b431ef88-03a3-5040-9e05-afced9dd1bbb",
+            "violations": []
+        },
+        {
+            "path": "/power_entry_01/",
+            "uuid_path": "/f73fc2cf-c4a3-56d2-8a17-2704ff0392dd/90dbbb20-d188-5bad-b935-48aec69a0cbe",
+            "violations": []
+        },
+        {
+            "path": "/host_connector_01/",
+            "uuid_path": "/f73fc2cf-c4a3-56d2-8a17-2704ff0392dd/043b6967-96f8-5903-a9b8-b044c3b89909",
+            "violations": []
+        },
+        {
+            "path": "/peer_connectors_01/",
+            "uuid_path": "/f73fc2cf-c4a3-56d2-8a17-2704ff0392dd/9d02aa17-1652-5575-9959-eff717f90be4",
+            "violations": []
+        },
+        {
+            "path": "/boot_and_test_01/",
+            "uuid_path": "/f73fc2cf-c4a3-56d2-8a17-2704ff0392dd/2a5503f8-f4df-5162-9038-1d15c0b1cfa1",
+            "violations": []
+        },
+        {
+            "path": "/monitoring_01/",
+            "uuid_path": "/f73fc2cf-c4a3-56d2-8a17-2704ff0392dd/7b90ef76-c940-5f1b-a554-4f54aca7b987",
+            "violations": []
+        },
+        {
+            "path": "/intermediate_bus_01/",
+            "uuid_path": "/f73fc2cf-c4a3-56d2-8a17-2704ff0392dd/8e6f8f28-81e3-572d-825d-540975c6d6cc",
+            "violations": []
+        },
+        {
+            "path": "/intermediate_bus_02/",
+            "uuid_path": "/f73fc2cf-c4a3-56d2-8a17-2704ff0392dd/f339a7b8-2580-5c7a-961e-5456284c40b7",
+            "violations": []
+        },
+        {
+            "path": "/vertical_conversion_01/",
+            "uuid_path": "/f73fc2cf-c4a3-56d2-8a17-2704ff0392dd/d77ae671-dba8-5f27-aade-002f535b644c",
+            "violations": []
+        },
+        {
+            "path": "/vertical_conversion_02/",
+            "uuid_path": "/f73fc2cf-c4a3-56d2-8a17-2704ff0392dd/177203c2-202e-54a5-89ef-20c9271d50ac",
+            "violations": []
+        },
+        {
+            "path": "/vertical_conversion_03/",
+            "uuid_path": "/f73fc2cf-c4a3-56d2-8a17-2704ff0392dd/e0fc75e4-01c0-5777-8834-a758d5568bf3",
+            "violations": []
+        },
+        {
+            "path": "/vertical_conversion_04/",
+            "uuid_path": "/f73fc2cf-c4a3-56d2-8a17-2704ff0392dd/8634149f-cdc4-5a17-b93d-aa42cf27915b",
+            "violations": []
+        },
+        {
+            "path": "/vertical_conversion_05/",
+            "uuid_path": "/f73fc2cf-c4a3-56d2-8a17-2704ff0392dd/495873ae-1466-503b-8cde-65a366ceb305",
+            "violations": []
+        },
+        {
+            "path": "/vertical_conversion_06/",
+            "uuid_path": "/f73fc2cf-c4a3-56d2-8a17-2704ff0392dd/f43ff51c-3f31-5f08-992f-a9abbd7af8d5",
+            "violations": []
+        },
+        {
+            "path": "/vertical_conversion_07/",
+            "uuid_path": "/f73fc2cf-c4a3-56d2-8a17-2704ff0392dd/7b874933-d107-595d-8571-e26754870042",
+            "violations": []
+        },
+        {
+            "path": "/vertical_conversion_08/",
+            "uuid_path": "/f73fc2cf-c4a3-56d2-8a17-2704ff0392dd/707b13ad-2d0b-5cfd-976e-eb4d4a32467c",
+            "violations": []
+        },
+        {
+            "path": "/vertical_conversion_09/",
+            "uuid_path": "/f73fc2cf-c4a3-56d2-8a17-2704ff0392dd/ed09702b-5abb-5091-ab5b-81bac6433faf",
+            "violations": []
+        },
+        {
+            "path": "/vertical_conversion_10/",
+            "uuid_path": "/f73fc2cf-c4a3-56d2-8a17-2704ff0392dd/388fdad7-d930-57b6-9933-f11b7d41a9ca",
+            "violations": []
+        },
+        {
+            "path": "/vertical_conversion_11/",
+            "uuid_path": "/f73fc2cf-c4a3-56d2-8a17-2704ff0392dd/96046d22-2cc9-555e-aed0-e565e9a2482e",
+            "violations": []
+        }
+    ],
+    "source": "M12.kicad_sch"
+}

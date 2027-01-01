@@ -1,0 +1,136 @@
+{
+  "target_mhz": 50,
+  "seed": 288,
+  "device_options": [
+    "--85k",
+    "--package",
+    "CABGA381",
+    "--speed",
+    "8"
+  ],
+  "top": "x288_lab",
+  "configuration": "12x48",
+  "io_constraints": "none",
+  "tools": {
+    "yowasp-yosys": "0.72.0.0.post1310",
+    "yowasp-nextpnr-ecp5": "0.11.1.0.post826"
+  },
+  "builds": {
+    "direct": {
+      "host": {
+        "12x48": {
+          "checks": 156,
+          "wait_cycles": 158
+        },
+        "20x64": {
+          "checks": 188,
+          "wait_cycles": 158
+        }
+      },
+      "sha256": {
+        "x288_hbm_map.sv": "d7b0cffabe2dc8b80383bc774bf0aa4b378709e6086c0e44fdfe2a2b7262ad69",
+        "x288_vector.sv": "38b58e3ac8a0fe6ff2328d37e58708f8824d7e9da8c4312b20212966d7b326e0",
+        "x288_cluster.sv": "7f1c50405ce3dc24130f0b6d704a1ee1a79d3d7fd3f0a42cc8fce67a912865e7",
+        "x288_lab.sv": "d675e6589fd0ad2bc791617636510b7ab37924cb813fcd03a8030b68aa30eaf9"
+      },
+      "route": {
+        "estimated_mhz": 13.3808,
+        "meets_internal_target": false,
+        "critical_path_ns": 74.734,
+        "start": "cluster.cores[1].engine.state_TRELLIS_FF_Q_5",
+        "end": "ram.0.0",
+        "used": {
+          "DCCA": 1,
+          "DP16KD": 8,
+          "MULT18X18D": 17,
+          "TRELLIS_COMB": 9686,
+          "TRELLIS_FF": 2350,
+          "TRELLIS_IO": 147
+        }
+      }
+    },
+    "reciprocal": {
+      "host": {
+        "12x48": {
+          "checks": 156,
+          "wait_cycles": 158
+        },
+        "20x64": {
+          "checks": 188,
+          "wait_cycles": 158
+        }
+      },
+      "sha256": {
+        "x288_hbm_map_fast.sv": "c8932d01e82ea65837b9ff1b86d6231e17642251b641cfc8a703c0b02d6fcbe2",
+        "x288_vector.sv": "38b58e3ac8a0fe6ff2328d37e58708f8824d7e9da8c4312b20212966d7b326e0",
+        "x288_cluster.sv": "7f1c50405ce3dc24130f0b6d704a1ee1a79d3d7fd3f0a42cc8fce67a912865e7",
+        "x288_lab.sv": "d675e6589fd0ad2bc791617636510b7ab37924cb813fcd03a8030b68aa30eaf9"
+      },
+      "route": {
+        "estimated_mhz": 35.0791,
+        "meets_internal_target": false,
+        "critical_path_ns": 28.507,
+        "start": "cluster.cores[2].engine.dst_TRELLIS_FF_Q_11",
+        "end": "ram.0.4",
+        "used": {
+          "DCCA": 1,
+          "DP16KD": 8,
+          "MULT18X18D": 25,
+          "TRELLIS_COMB": 9256,
+          "TRELLIS_FF": 2350,
+          "TRELLIS_IO": 147
+        }
+      }
+    },
+    "staged": {
+      "host": {
+        "12x48": {
+          "checks": 156,
+          "wait_cycles": 306
+        },
+        "20x64": {
+          "checks": 188,
+          "wait_cycles": 306
+        }
+      },
+      "sha256": {
+        "x288_hbm_map_fast.sv": "c8932d01e82ea65837b9ff1b86d6231e17642251b641cfc8a703c0b02d6fcbe2",
+        "x288_vector.sv": "38b58e3ac8a0fe6ff2328d37e58708f8824d7e9da8c4312b20212966d7b326e0",
+        "x288_cluster.sv": "7f1c50405ce3dc24130f0b6d704a1ee1a79d3d7fd3f0a42cc8fce67a912865e7",
+        "x288_staged.sv": "8e76cc439afa54b83ffbd3436b25df5c58a1b1309475465a3cdd34b72c61d8c7",
+        "x288_lab.sv": "01f8f115a787fc47dbe2331b641f65fa9477b34b60a25d8510b5ce2a94ac4dcc"
+      },
+      "route": {
+        "estimated_mhz": 60.1034,
+        "meets_internal_target": true,
+        "critical_path_ns": 16.638,
+        "start": "cluster.map.seq_TRELLIS_FF_Q_1",
+        "end": "cluster.req_stack_TRELLIS_FF_Q_4",
+        "used": {
+          "DCCA": 1,
+          "DP16KD": 8,
+          "MULT18X18D": 22,
+          "TRELLIS_COMB": 8696,
+          "TRELLIS_FF": 2564,
+          "TRELLIS_IO": 147
+        }
+      }
+    }
+  },
+  "fast_mapper": {
+    "mapped": 21245,
+    "transfers": 15475
+  },
+  "link_fit": [
+    {
+      "capacity_gib": 576,
+      "direct_cycles": 4055,
+      "staged_cycles": 6256
+    },
+    {
+      "capacity_gib": 1280,
+      "direct_cycles": 4055,
+      "staged_cycles": 6256
+    }
+  ]
+}

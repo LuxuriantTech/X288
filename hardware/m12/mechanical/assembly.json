@@ -1,0 +1,305 @@
+{
+  "status": "Concept geometry only. Do not manufacture, connect or energize.",
+  "electrical_references": 331,
+  "front_references": 315,
+  "rear_references": 16,
+  "solid_count": 385,
+  "groups": {
+    "Carrier": 1,
+    "Connectors": 3,
+    "Control": 3,
+    "HBM": 12,
+    "Interface": 32,
+    "Logic": 4,
+    "Package": 4,
+    "Passives": 303,
+    "Power": 5,
+    "Rear_POL": 16,
+    "Thermal": 2
+  },
+  "pair_checks": 73920,
+  "positive_volume_intersections": 0,
+  "verified_face_contacts": 414,
+  "mounting_checks": [
+    {
+      "x_mm": -82,
+      "y_mm": 112,
+      "bore_mm": 4.2,
+      "bore_edge_to_outline_mm": 5.9,
+      "nearest": "U2",
+      "axis_to_nearest_mm": 9.0,
+      "clearance_from_10mm_keepout_mm": 4.0
+    },
+    {
+      "x_mm": -82,
+      "y_mm": -112,
+      "bore_mm": 4.2,
+      "bore_edge_to_outline_mm": 5.9,
+      "nearest": "J3",
+      "axis_to_nearest_mm": 26.40076,
+      "clearance_from_10mm_keepout_mm": 21.40076
+    },
+    {
+      "x_mm": 82,
+      "y_mm": 112,
+      "bore_mm": 4.2,
+      "bore_edge_to_outline_mm": 5.9,
+      "nearest": "R8",
+      "axis_to_nearest_mm": 12.5001,
+      "clearance_from_10mm_keepout_mm": 7.5001
+    },
+    {
+      "x_mm": 82,
+      "y_mm": -112,
+      "bore_mm": 4.2,
+      "bore_edge_to_outline_mm": 5.9,
+      "nearest": "J4",
+      "axis_to_nearest_mm": 26.40076,
+      "clearance_from_10mm_keepout_mm": 21.40076
+    },
+    {
+      "x_mm": -64,
+      "y_mm": 61,
+      "bore_mm": 3.2,
+      "bore_edge_to_outline_mm": 24.4,
+      "nearest": "J5",
+      "axis_to_nearest_mm": 8.32166,
+      "clearance_from_10mm_keepout_mm": 3.32166
+    },
+    {
+      "x_mm": -64,
+      "y_mm": -61,
+      "bore_mm": 3.2,
+      "bore_edge_to_outline_mm": 24.4,
+      "nearest": "U1_PLATE",
+      "axis_to_nearest_mm": 12.20656,
+      "clearance_from_10mm_keepout_mm": 7.20656
+    },
+    {
+      "x_mm": 64,
+      "y_mm": 61,
+      "bore_mm": 3.2,
+      "bore_edge_to_outline_mm": 24.4,
+      "nearest": "U1_PLATE",
+      "axis_to_nearest_mm": 12.20656,
+      "clearance_from_10mm_keepout_mm": 7.20656
+    },
+    {
+      "x_mm": 64,
+      "y_mm": -61,
+      "bore_mm": 3.2,
+      "bore_edge_to_outline_mm": 24.4,
+      "nearest": "U1_PLATE",
+      "axis_to_nearest_mm": 12.20656,
+      "clearance_from_10mm_keepout_mm": 7.20656
+    }
+  ],
+  "min_component_gap": {
+    "gap_mm": 0.5,
+    "refs": [
+      "R10",
+      "R11"
+    ]
+  },
+  "min_rear_gap": {
+    "gap_mm": 1.12,
+    "refs": [
+      "U21",
+      "U22"
+    ]
+  },
+  "min_die_gap": {
+    "gap_mm": 1.0,
+    "refs": [
+      "U1_H00",
+      "U1_H01"
+    ]
+  },
+  "top_plate_to_other_front_parts": {
+    "gap_mm": 2.575,
+    "refs": [
+      "U1_PLATE",
+      "C257"
+    ]
+  },
+  "min_rear_plate_overhang_mm": 3.56,
+  "z_min_mm": -12.4,
+  "z_max_mm": 16.7,
+  "overall_mm": [
+    180,
+    240,
+    29.1
+  ],
+  "nominal_face_to_face_PCB_mm": 3.2,
+  "rear_space_shortfall_at_10mm_allowance_mm": 2.4,
+  "spacing_comparison": {
+    "AC_VALUE_TBD": {
+      "count": 48,
+      "initial_gap_mm": 0.34,
+      "revised_gap_mm": 0.5,
+      "initial_conflicts": 24,
+      "revised_conflicts": 0
+    },
+    "PULLUP_TBD": {
+      "count": 11,
+      "initial_gap_mm": 0.37,
+      "revised_gap_mm": 0.5,
+      "initial_conflicts": 10,
+      "revised_conflicts": 0
+    }
+  },
+  "initial_affected_pairs": [
+    [
+      "C1",
+      "C2"
+    ],
+    [
+      "C3",
+      "C4"
+    ],
+    [
+      "C5",
+      "C6"
+    ],
+    [
+      "C7",
+      "C8"
+    ],
+    [
+      "C9",
+      "C10"
+    ],
+    [
+      "C11",
+      "C12"
+    ],
+    [
+      "C13",
+      "C14"
+    ],
+    [
+      "C15",
+      "C16"
+    ],
+    [
+      "C17",
+      "C18"
+    ],
+    [
+      "C19",
+      "C20"
+    ],
+    [
+      "C21",
+      "C22"
+    ],
+    [
+      "C23",
+      "C24"
+    ],
+    [
+      "C25",
+      "C26"
+    ],
+    [
+      "C27",
+      "C28"
+    ],
+    [
+      "C29",
+      "C30"
+    ],
+    [
+      "C31",
+      "C32"
+    ],
+    [
+      "C33",
+      "C34"
+    ],
+    [
+      "C35",
+      "C36"
+    ],
+    [
+      "C37",
+      "C38"
+    ],
+    [
+      "C39",
+      "C40"
+    ],
+    [
+      "C41",
+      "C42"
+    ],
+    [
+      "C43",
+      "C44"
+    ],
+    [
+      "C45",
+      "C46"
+    ],
+    [
+      "C47",
+      "C48"
+    ],
+    [
+      "R1",
+      "R2"
+    ],
+    [
+      "R2",
+      "R3"
+    ],
+    [
+      "R3",
+      "R4"
+    ],
+    [
+      "R4",
+      "R5"
+    ],
+    [
+      "R5",
+      "R6"
+    ],
+    [
+      "R6",
+      "R7"
+    ],
+    [
+      "R7",
+      "R8"
+    ],
+    [
+      "R8",
+      "R9"
+    ],
+    [
+      "R9",
+      "R10"
+    ],
+    [
+      "R10",
+      "R11"
+    ]
+  ],
+  "pairs_in_conflict_with_0p20mm_per_edge_growth": [],
+  "thermal_stretch_W": {
+    "package": 1047.064,
+    "backside_conversion": 118.714739,
+    "remaining_nonpackage_load": 69.773076
+  },
+  "board_volume_mm3": 137959.71967,
+  "step_readback": {
+    "roots": 1,
+    "subassemblies": 11,
+    "solid_names": 385,
+    "valid_solids": 385,
+    "matching_bounds_and_volumes": 385,
+    "matching_vertical_bores": 8,
+    "step_sha256": "f633dcde0728f2d8fd1fe64c6a3e07e05c799c74cb02083b6dad360f9b34475e"
+  }
+}

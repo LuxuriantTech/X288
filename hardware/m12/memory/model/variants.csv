@@ -1,0 +1,6 @@
+variant,technology,conditional_density,stacks,nominal_GB_per_stack,per_pin_Gbps,nominal_GB,budget_GB,peak_TBps,local_75_TBps,uniform_75_TBps,rtl_aperture_bytes,min_local_pct_at_75
+8x36,HBM4,False,8,36,10,288,259.2,20.48,15.36,15.36,309237645312,21.875
+12x36,HBM4,False,12,36,10,432,388.8,30.72,23.04,16.0,463856467968,47.916667
+12x48,HBM4E,False,12,48,14,576,518.4,43.008,32.256,16.0,618475290624,62.797619
+20x48,HBM4E,False,20,48,14,960,864.0,71.68,53.76,16.0,1030792151040,77.678571
+20x64,HBM4E,True,20,64,14,1280,1152.0,71.68,53.76,16.0,1374389534720,77.678571

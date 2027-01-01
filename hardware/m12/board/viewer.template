@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X288 M12 / Carrier explorer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 Arial,Helvetica,sans-serif;color:#131313;background:#f8f8f6}header{color:white;background:#151515}header div,main{max-width:1320px;width:94%;margin:auto}header div,nav,.top,.row,.zoom,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header div{padding:16px 0}strong{font-size:21px;letter-spacing:-.03em}.top{padding:26px 0 24px}h1{font-size:clamp(34px,4.2vw,66px);margin:0;line-height:1;letter-spacing:-.055em}.top p{max-width:380px;margin:0}.tag,button,select,.num{font:600 12px/1.35 Consolas,'Courier New',monospace}.tag{text-transform:uppercase;letter-spacing:.04em}
+.stage{display:grid;grid-template-columns:1.75fr 1fr;border-top:2px solid #111;border-bottom:1px solid #111;background:white}section{border-right:1px solid #bbb;min-width:0}aside{background:#eee;padding:24px;min-width:0}
+nav{padding:10px 14px;flex-wrap:wrap;border-bottom:1px solid #ddd}button,select{background:white;border:1px solid #888;padding:9px 13px;border-radius:3px;cursor:pointer;color:#121212}button:hover,select:hover{border-color:#111}button[aria-pressed=true]{color:white;background:#111;border-color:#111}.zoom{gap:4px}select{width:100%;margin:7px 0;font-size:13px;line-height:1.6}
+canvas{display:block;width:100%;height:clamp(490px,69vh,780px);cursor:crosshair;touch-action:none}section p{padding:12px 16px;border-top:1px solid #ddd;margin:0;color:#333;font-size:13px}.row{padding:10px 0;border-bottom:1px solid #ccc;font-size:14px}.row b{font-variant-numeric:tabular-nums;text-align:right}
+h2{font-size:34px;margin:16px 0 6px;line-height:1;letter-spacing:-.05em}.big{font-size:42px;font-weight:bold;letter-spacing:-.05em}#desc{margin:0 0 13px;overflow-wrap:anywhere}
+.panel{padding-top:22px}.picks{display:flex;gap:4px;flex-wrap:wrap;padding:6px 0}#nets{margin:12px 0}#nets button,.picks button{padding:7px 8px}#nets button{margin:2px 3px 2px 0}.notice{border-left:3px solid #111;padding:0 0 0 12px;font-size:14px;margin-top:22px}
+footer{padding:18px 0 26px;flex-wrap:wrap}.muted{color:#444;font-size:13px}
+@media(max-width:850px){.top{align-items:flex-start;flex-direction:column}.stage{grid-template-columns:1fr}section{border-right:0}canvas{height:570px}header .tag{font-size:10px;text-align:right}strong{font-size:17px}header strong{white-space:nowrap}aside{padding:18px}.top{padding:20px 0}}@media(max-width:450px){nav{padding:9px 8px}button{padding:7px}canvas{height:465px}}
+</style></head>
+<body><header><div><strong>/// &nbsp;X288 &nbsp; / &nbsp; M12</strong><span class="tag">Carrier R1 &nbsp; / &nbsp; Engineering study</span></div></header>
+<main><div class="top"><h1>Inside the M12 carrier</h1><p>Explore both sides of the 180 × 240 mm board. Select a component or trace a connection. Views use the same top-down coordinates.</p></div>
+<div class="stage"><section><nav><div class="tabs"><button data-side="F" aria-pressed="true">Front</button> <button data-side="B" aria-pressed="false">Rear</button> <button data-side="S" aria-pressed="false">Signals</button></div><div class="zoom"><button id="minus" aria-label="Zoom out">−</button><button id="home">Fit</button><button id="plus" aria-label="Zoom in">+</button></div></nav>
+<canvas id="pcb" tabindex="0" aria-label="Component and signal projection"></canvas><p id="caption">Drag to pan. Zoom at the pointer or use the controls. Click a body to see its terminal assignments.</p></section>
+<aside><label class="tag" for="ref">01 &nbsp; / &nbsp; Component</label>
+<select id="ref"></select>
+<div class="picks"><button data-ref="U1">GPU</button><button data-ref="U20">Rear power</button><button data-ref="J2">Host</button><button data-ref="U6">Control</button></div>
+<h2 id="part"></h2><p id="desc"></p>
+<div class="row">Side and contact count <b id="side"></b></div><div class="row">Body allocation <b id="body"></b></div><div class="row">Centre X and Y <b id="pos"></b></div>
+<div class="panel"><label class="tag" for="net">02 &nbsp; / &nbsp; Board net</label>
+<select id="net"></select><div id="netinfo" class="muted" aria-live="polite"></div><div id="nets"></div>
+<div class="picks"><button id="fitPart">Zoom to part</button><button id="fitNet">Fit net</button><button id="clear">Clear net</button></div>
+</div><div class="notice"><b>Study only. Do not energize.</b><br>All electrical functions are abstract. Power views highlight connected contacts. Refer to KiCad for copper fills, clearances and drill data. HBM stays inside U1.</div></aside></div>
+<footer><span class="tag">331 components &nbsp; / &nbsp; 180 nets &nbsp; / &nbsp; 24 copper layers</span><span class="muted">Serial and control traces are projected together. Line widths are enlarged for readability.</span></footer></main>
+<script id="data" type="application/json">@@BOARD@@</script>
+<script>
+const $=id=>document.getElementById(id),board=JSON.parse($('data').textContent),canvas=$('pcb'),g=canvas.getContext('2d'),
+parts=board.components,byRef=Object.fromEntries(parts.map(p=>[p.ref,p])),nets=Object.keys(board.net_counts);
+let side='F',ref='U1',net='',scale=1,cx=0,cy=0,base=1,w,h,pan=null;
+const rounded=x=>Math.round(x*100)/100;
+function fill(id,items){for(const [v,t] of items)$(id).add(new Option(t,v))}
+fill('ref',parts.map(p=>[p.ref,p.ref+'   /   '+p.value]));
+fill('net',[['','All connections'],...nets.map(n=>[n,n])]);
+function frame(x=0,y=0,z=1){cx=x;cy=y;scale=Math.min(45,Math.max(1,z));draw()}
+function focusBox(left,top,right,bottom){frame((left+right)/2,(top+bottom)/2,Math.min(w/(right-left+7),h/(bottom-top+7))/base*.9)}
+function update(){
+ const p=byRef[ref];$('ref').value=ref;$('net').value=net;
+ for(const b of document.querySelectorAll('[data-side]'))b.setAttribute('aria-pressed',String(b.dataset.side===side));
+ $('part').textContent=ref+'   /   '+p.group;$('desc').textContent=p.value.replaceAll('_',' ');
+ $('side').textContent=(p.side==='B'?'Rear':'Front')+'   /   '+p.pads.length.toLocaleString('en-US');
+ $('pos').textContent=rounded(p.x)+',  '+rounded(p.y)+' mm';$('body').textContent=p.w+' × '+p.h+' mm';
+ const tags=[...new Set(p.pads.map(q=>q[1]))];$('nets').replaceChildren();
+ for(const n of tags.slice(0,8)){const b=document.createElement('button');b.textContent=n;b.onclick=()=>setNet(n);b.setAttribute('aria-pressed',String(net===n));$('nets').appendChild(b)}
+ $('netinfo').textContent=net?board.net_counts[net]+' terminals   /   '+board.traces.filter(t=>t[0]===net).length+' segments   /   '+board.zones.filter(z=>z[0]===net).length+' planes':tags.length+' nets on '+ref+(tags.length>8?'. First eight shown below.':'.');
+ draw()
+}
+function choose(r,move=true){ref=r;net='';side=byRef[r].side;if(move){cx=cy=0;scale=1}update()}
+function setNet(n){net=n;if(n)side='S';update()}
+function draw(){
+ const ratio=Math.min(window.devicePixelRatio||1,2);
+ w=canvas.clientWidth;h=canvas.clientHeight;if(!w||!h)return;
+ canvas.width=w*ratio;canvas.height=h*ratio;g.scale(ratio,ratio);base=Math.min((w-26)/180,(h-34)/240);
+ const s=base*scale;g.translate(w/2-cx*s,h/2-cy*s);g.scale(s,s);
+ function box(x,y,a,b,fill,line,lw=1){if(fill){g.fillStyle=fill;g.fillRect(x-a/2,y-b/2,a,b)}if(line){g.strokeStyle=line;g.lineWidth=lw/s;g.strokeRect(x-a/2,y-b/2,a,b)}}
+ box(0,0,180,240,'#fcfcfc','#111',1.6);
+ for(const p of parts){
+  if(side!=='S'&&side!==p.side)continue;
+  const hit=p.ref===ref&&!net,active=net&&p.pads.some(q=>q[1]===net);
+  if(side==='S'&&p.side==='B'&&!active)continue;
+  box(p.x,p.y,p.w,p.h,hit?'#111':(side==='S'?'#f5f5f5':p.ref[0]==='U'?'#cacaca':'#e3e3e3'),active?'#222':'#888',active?1.5:.7);
+ }
+ for(const [n,l,width,x,y,a,b] of board.traces){
+  if(side==='B'||(side==='F'&&l!==0))continue;
+  if(net===n)continue;g.lineWidth=Math.max(.6/s,width);g.strokeStyle=net?'#dedede':(l===0?'#555':'#bababa');
+  g.beginPath();g.moveTo(x,y);g.lineTo(a,b);g.stroke()
+ }
+ for(const [n,l,width,x,y,a,b] of board.traces)if(n===net){
+  g.lineWidth=Math.max(2.6/s,width);g.strokeStyle='#111';g.beginPath();g.moveTo(x,y);g.lineTo(a,b);g.stroke()
+ }
+ for(const p of parts){
+  if(side!=='S'&&p.side!==side)continue;
+  const lit=p.ref===ref&&!net;
+  for(const [k,n,x,y,sx,sy] of p.pads){
+   if(net&&n!==net)continue;
+   if(!net&&side==='S'&&p.side==='B')continue;
+   const r=Math.max(sx/2,(net?2.8:.6)/s);
+   g.fillStyle=net?'#000':lit?'#888':'#777';g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill()
+  }
+  if(!net&&(side!=='S'||p.side==='F')&&p.w*s>34&&p.h*s>18){
+   let size=Math.min(14,p.w*s/4.2);if(p.ref==='U1'&&side==='F')size=21;
+   box(p.x,p.y,(size*.65*p.ref.length+5)/s,(size+3)/s,lit?'#111':'#f8f8f8');
+   g.font='bold '+(size/s)+'px monospace';g.textAlign='center';g.textBaseline='middle';g.fillStyle=lit?'white':'#111';g.fillText(p.ref,p.x,p.y)
+  }
+ }
+ for(const [x,y,d] of board.fixings){g.lineWidth=.9/s;g.fillStyle='white';g.strokeStyle='#444';g.beginPath();g.arc(x,y,d/2,0,7);g.fill();g.stroke()}
+}
+function zoom(f,x=w/2,y=h/2){let z=Math.max(1,Math.min(scale*f,45));let shift=1/(base*scale)-1/(base*z);frame(cx+(x-w/2)*shift,cy+(y-h/2)*shift,z)}
+$('ref').onchange=()=>choose($('ref').value);$('net').onchange=()=>setNet($('net').value);
+document.querySelectorAll('[data-side]').forEach(b=>b.onclick=()=>{side=b.dataset.side;net='';ref=side==='B'?'U20':'U1';frame();update()});
+document.querySelectorAll('[data-ref]').forEach(b=>b.onclick=()=>choose(b.dataset.ref));
+$('plus').onclick=()=>zoom(1.7);$('minus').onclick=()=>zoom(1/1.7);$('home').onclick=()=>frame();$('clear').onclick=()=>choose(ref);
+$('fitPart').onclick=()=>{const p=byRef[ref];focusBox(p.x-p.w/2,p.y-p.h/2,p.x+p.w/2,p.y+p.h/2)};
+$('fitNet').onclick=()=>{if(!net)setNet(byRef[ref].pads[0][1]);const points=parts.flatMap(p=>p.pads.filter(q=>q[1]===net).map(q=>[q[2],q[3]])).concat(board.traces.filter(t=>t[0]===net).flatMap(t=>[[t[3],t[4]],[t[5],t[6]]]));const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);focusBox(Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys))};
+canvas.onwheel=e=>{e.preventDefault();zoom(e.deltaY<0?1.15:1/1.15,e.offsetX,e.offsetY)};
+canvas.onpointerdown=e=>{pan=[e.offsetX,e.offsetY,cx,cy];canvas.setPointerCapture(e.pointerId)};
+canvas.onpointermove=e=>{if(pan)frame(pan[2]-(e.offsetX-pan[0])/(base*scale),pan[3]-(e.offsetY-pan[1])/(base*scale),scale)};
+canvas.onpointerup=e=>{if(pan&&Math.hypot(e.offsetX-pan[0],e.offsetY-pan[1])<4){
+ let x=cx+(e.offsetX-w/2)/(base*scale),y=cy+(e.offsetY-h/2)/(base*scale);
+ const p=parts.find(p=>(side==='S'?p.side==='F':side===p.side)&&Math.abs(p.x-x)<=p.w/2&&Math.abs(p.y-y)<=p.h/2);if(p)choose(p.ref,false)
+}pan=null};canvas.onpointercancel=()=>{pan=null};
+new ResizeObserver(draw).observe(canvas);update();
+</script></body></html>

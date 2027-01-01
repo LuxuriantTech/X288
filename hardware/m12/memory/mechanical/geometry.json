@@ -1,0 +1,46 @@
+{
+  "M12": {
+    "envelopes": 54,
+    "pairs_checked": 1431,
+    "overlapping_volumes": 0,
+    "logic_dies": 4,
+    "hbm_stacks": 12,
+    "die_minimum_gap_mm": 1.0,
+    "logic_area_per_die_mm2": 400,
+    "interposer_rectangle_mm2": 4900,
+    "board_bounds_mm": [
+      180,
+      240,
+      16.7
+    ],
+    "substrate_mm": [
+      100,
+      100
+    ],
+    "plate_to_regulator_gap_mm": 14.0,
+    "max_north_or_south_edge_per_PHY_mm": 10.0,
+    "max_side_edge_per_PHY_mm": 20.0
+  },
+  "M20": {
+    "envelopes": 70,
+    "pairs_checked": 2415,
+    "overlapping_volumes": 0,
+    "logic_dies": 4,
+    "hbm_stacks": 20,
+    "die_minimum_gap_mm": 1.0,
+    "logic_area_per_die_mm2": 775,
+    "interposer_rectangle_mm2": 8064,
+    "board_bounds_mm": [
+      180,
+      240,
+      16.7
+    ],
+    "substrate_mm": [
+      124,
+      132
+    ],
+    "plate_to_regulator_gap_mm": 2.0,
+    "max_north_or_south_edge_per_PHY_mm": 12.5,
+    "max_side_edge_per_PHY_mm": 10.333333333333334
+  }
+}

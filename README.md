@@ -1,6 +1,18 @@
-# Ardoise X288 · v2.5.0
+# Ardoise X288
 
-X288 is an open research project for running and training language models efficiently. This release measures CUDA software on one RTX 4070 Ti. The [hardware proposal](hardware/README.md) remains a simulation and design study.
+X288 studies efficient language model inference and full training. The hardware project and CUDA experiments have separate evidence and version histories.
+
+## M12 R1 | Hardware engineering preview
+
+[47-page design review](hardware/m12/X288-M12-R1-EN.pdf) · [Hardware files and test guide](hardware/m12/README.md) · [KiCad project](hardware/m12/board/kicad/M12.kicad_pro) · [STEP assembly](hardware/m12/mechanical/M12-integrated.step) · [Carrier explorer](hardware/m12/Explore-M12.html)
+
+The proposed M12 targets 576 GB of local memory with four compute dies and twelve HBM4E stacks. R1 includes a 24-layer carrier routed against a modeled pinout, a provisional N2 floorplan and an executable twelve-bank RTL subset. KiCad matched all 7,335 contacts across 37 sheets. Two HBM interfaces consume all the available width on one die edge. No foundry sign-off, working board or fabricated GPU exists. **Do not manufacture, connect or energize the design.**
+
+[Earlier hardware studies](hardware/README.md) · [R1 release assets](https://github.com/LuxuriantTech/X288/releases/tag/m12-r1)
+
+## v2.5.0 | Software on an RTX 4070 Ti
+
+The following measurements are CUDA software results from one RTX 4070 Ti. They do not predict M12 performance.
 
 [Release and downloads](https://github.com/LuxuriantTech/X288/releases/tag/v2.5.0) · [Engineering report](release25/X288-v2.5.0-EN.pdf) · [Interactive results](https://github.com/LuxuriantTech/X288/releases/download/v2.5.0/X288-v2.5.0-Demo.html) · [Detailed evidence](release25/README.md) · [Reproduce](release25/REPRODUCE.md)
 

@@ -1,0 +1,12 @@
+Ardoise X288 M12 R1
+Copyright 2027 LuxuriantTech and the X288 contributors.
+
+Apache License 2.0 applies to original project software and SystemVerilog RTL.
+The electrical and mechanical models and engineering documents are published
+for study. No separate open hardware license, production authorization,
+foundry rights, vendor IP or manufacturing guarantee is provided.
+No third-party part is claimed to be available or qualified for X288.
+
+IBM Plex font files and subsets are subject to the SIL Open Font License 1.1.
+See memory/docs/IBM-Plex-OFL.txt. The memory study retains its own NOTICE.
+External articles and product marks remain with their respective owners.

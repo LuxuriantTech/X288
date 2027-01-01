@@ -1,0 +1,71 @@
+ref,kind,x,y,bottom,width,depth,height,role,quadrant
+PCB,board,0,0,0,180,240,3.2,Unrouted carrier envelope,-1
+KNW,clearance,-82,112,3.2,8,8,9,Mount exclusion volume only,-1
+KSW,clearance,-82,-112,3.2,8,8,9,Mount exclusion volume only,-1
+VRW,power,-76,0,3.2,16,126,11,Point-of-load power zone,-1
+DCW,power,-36,85,3.2,64,16,10,Intermediate conversion zone,-1
+LINKW,io,-39,-84,3.2,64,14,9,Scale-up connector zone,-1
+AUXW,io,-55,-105,3.2,28,14,7,Service and clock reserve,-1
+KNE,clearance,82,112,3.2,8,8,9,Mount exclusion volume only,-1
+KSE,clearance,82,-112,3.2,8,8,9,Mount exclusion volume only,-1
+VRE,power,76,0,3.2,16,126,11,Point-of-load power zone,-1
+DCE,power,36,85,3.2,64,16,10,Intermediate conversion zone,-1
+LINKE,io,39,-84,3.2,64,14,9,Scale-up connector zone,-1
+AUXE,io,55,-105,3.2,28,14,7,Service and clock reserve,-1
+ENTRY,power,0,106,3.2,50,16,10,48 V feed reservation,-1
+PROT,power,-55,104,3.2,36,18,8,Protection and sequencing,-1
+MGT,io,55,104,3.2,36,18,6,Management and telemetry,-1
+HOST,io,0,-105,3.2,70,16,9,PCIe x16 host reservation,-1
+BGA,mount,0,0,3.2,124,132,0.9,Package standoff envelope,-1
+SUB,substrate,0,0,4.1,124,132,2.6,Organic substrate allocation,-1
+JOIN,mount,0,0,6.7,84,96,0.2,Interposer joint allowance,-1
+INT,interposer,0,0,6.9,84,96,0.5,Interconnect area reservation,-1
+Q0,logic,-13.5,16.5,7.4,25,31,1,Compute layout A with local HBM controllers,0
+H00,memory,-6.5,39,7.4,12,12,1,HBM stack envelope including its base die,0
+H01,memory,-19.5,39,7.4,12,12,1,HBM stack envelope including its base die,0
+H02,memory,-33,6.5,7.4,12,12,1,HBM stack envelope including its base die,0
+H03,memory,-33,19.5,7.4,12,12,1,HBM stack envelope including its base die,0
+H04,memory,-33,32.5,7.4,12,12,1,HBM stack envelope including its base die,0
+Q1,logic,13.5,16.5,7.4,25,31,1,Compute layout B with local HBM controllers,1
+H05,memory,6.5,39,7.4,12,12,1,HBM stack envelope including its base die,1
+H06,memory,19.5,39,7.4,12,12,1,HBM stack envelope including its base die,1
+H07,memory,33,6.5,7.4,12,12,1,HBM stack envelope including its base die,1
+H08,memory,33,19.5,7.4,12,12,1,HBM stack envelope including its base die,1
+H09,memory,33,32.5,7.4,12,12,1,HBM stack envelope including its base die,1
+Q2,logic,-13.5,-16.5,7.4,25,31,1,Compute layout B with local HBM controllers,2
+H10,memory,-6.5,-39,7.4,12,12,1,HBM stack envelope including its base die,2
+H11,memory,-19.5,-39,7.4,12,12,1,HBM stack envelope including its base die,2
+H12,memory,-33,-6.5,7.4,12,12,1,HBM stack envelope including its base die,2
+H13,memory,-33,-19.5,7.4,12,12,1,HBM stack envelope including its base die,2
+H14,memory,-33,-32.5,7.4,12,12,1,HBM stack envelope including its base die,2
+Q3,logic,13.5,-16.5,7.4,25,31,1,Compute layout A with local HBM controllers,3
+H15,memory,6.5,-39,7.4,12,12,1,HBM stack envelope including its base die,3
+H16,memory,19.5,-39,7.4,12,12,1,HBM stack envelope including its base die,3
+H17,memory,33,-6.5,7.4,12,12,1,HBM stack envelope including its base die,3
+H18,memory,33,-19.5,7.4,12,12,1,HBM stack envelope including its base die,3
+H19,memory,33,-32.5,7.4,12,12,1,HBM stack envelope including its base die,3
+TQ0,interface,-13.5,16.5,8.4,25,31,0.3,Thermal interface allowance,0
+TH00,interface,-6.5,39,8.4,12,12,0.3,Thermal interface allowance,0
+TH01,interface,-19.5,39,8.4,12,12,0.3,Thermal interface allowance,0
+TH02,interface,-33,6.5,8.4,12,12,0.3,Thermal interface allowance,0
+TH03,interface,-33,19.5,8.4,12,12,0.3,Thermal interface allowance,0
+TH04,interface,-33,32.5,8.4,12,12,0.3,Thermal interface allowance,0
+TQ1,interface,13.5,16.5,8.4,25,31,0.3,Thermal interface allowance,1
+TH05,interface,6.5,39,8.4,12,12,0.3,Thermal interface allowance,1
+TH06,interface,19.5,39,8.4,12,12,0.3,Thermal interface allowance,1
+TH07,interface,33,6.5,8.4,12,12,0.3,Thermal interface allowance,1
+TH08,interface,33,19.5,8.4,12,12,0.3,Thermal interface allowance,1
+TH09,interface,33,32.5,8.4,12,12,0.3,Thermal interface allowance,1
+TQ2,interface,-13.5,-16.5,8.4,25,31,0.3,Thermal interface allowance,2
+TH10,interface,-6.5,-39,8.4,12,12,0.3,Thermal interface allowance,2
+TH11,interface,-19.5,-39,8.4,12,12,0.3,Thermal interface allowance,2
+TH12,interface,-33,-6.5,8.4,12,12,0.3,Thermal interface allowance,2
+TH13,interface,-33,-19.5,8.4,12,12,0.3,Thermal interface allowance,2
+TH14,interface,-33,-32.5,8.4,12,12,0.3,Thermal interface allowance,2
+TQ3,interface,13.5,-16.5,8.4,25,31,0.3,Thermal interface allowance,3
+TH15,interface,6.5,-39,8.4,12,12,0.3,Thermal interface allowance,3
+TH16,interface,19.5,-39,8.4,12,12,0.3,Thermal interface allowance,3
+TH17,interface,33,-6.5,8.4,12,12,0.3,Thermal interface allowance,3
+TH18,interface,33,-19.5,8.4,12,12,0.3,Thermal interface allowance,3
+TH19,interface,33,-32.5,8.4,12,12,0.3,Thermal interface allowance,3
+PLATE,cooler,0,0,8.7,132,140,8,Cold plate envelope without fittings,-1

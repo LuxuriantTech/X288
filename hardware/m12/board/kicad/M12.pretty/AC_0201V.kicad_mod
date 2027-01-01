@@ -1,0 +1,11 @@
+(footprint "AC_0201V"
+(version 20260206) (generator "ardoise")
+(layer "F.Cu")
+(property "Reference" "REF**" (at 0 0) (layer "F.Fab") (hide yes) (uuid "06436df4-9d14-5c9d-83b3-a4d8b6b58d8e") (effects (font (size 0.6 0.6) (thickness 0.1))))
+(property "Value" "AC_0201V" (at 0 1) (layer "F.Fab") (hide yes) (uuid "155da47f-9577-5fcc-b799-b67a5e25ed4a") (effects (font (size 0.6 0.6) (thickness 0.1))))
+(attr smd)
+(fp_rect (start -0.2 -0.48) (end 0.2 0.48) (stroke (width 0.05) (type solid)) (fill no) (layer "F.Fab") (uuid "15403e87-5dd1-5bc9-a171-ee1a81d9b3bd"))
+(fp_rect (start -0.3 -0.58) (end 0.3 0.58) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd") (uuid "2743f5b4-1314-5cfa-80bb-bd6e20281687"))
+(pad "1" smd rect (at 0 -0.28) (size 0.32 0.32) (layers "F.Cu" "F.Mask" "F.Paste")  (uuid "3a206f87-0f75-5bd2-b6ad-59c8c4879949"))
+(pad "2" smd rect (at 0 0.28) (size 0.32 0.32) (layers "F.Cu" "F.Mask" "F.Paste")  (uuid "25ea9cb9-f1da-5098-b8d4-73e7cb6b68f4"))
+)

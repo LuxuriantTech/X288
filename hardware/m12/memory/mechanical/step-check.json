@@ -1,0 +1,14 @@
+{
+  "M12": {
+    "valid_solids": 54,
+    "root_boxes_matching": 54,
+    "named_products": 54,
+    "units": "millimetres"
+  },
+  "M20": {
+    "valid_solids": 70,
+    "root_boxes_matching": 70,
+    "named_products": 70,
+    "units": "millimetres"
+  }
+}

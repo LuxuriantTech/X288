@@ -1,0 +1,21 @@
+{
+  "dies": 4,
+  "clusters_per_die": 8,
+  "cores_per_cluster": 8,
+  "cores": 256,
+  "warp_threads": 32,
+  "schedulers_per_core": 4,
+  "fp32_lanes": 32768,
+  "matrix_pipes": 512,
+  "bf16_mac_slots_per_tick": 524288,
+  "registers_MiB": 64,
+  "shared_MiB": 32,
+  "L2_MiB": 128,
+  "selected_SRAM_MiB": 224,
+  "L2_slices_per_die": 64,
+  "L2_read_ceiling_TBps": 58.9824,
+  "target_area_per_die_mm2": 400,
+  "data_signals_per_die": 6144,
+  "channel_count": 384,
+  "mean_area_per_core_including_uncore_mm2": 6.25
+}
