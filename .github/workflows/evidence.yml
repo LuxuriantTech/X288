@@ -31,5 +31,9 @@ jobs:
         run: python3 -B -S release24/audit240.py
       - name: Test v2.4.0 replay, admission, cache and training
         run: python3 -B -S -m unittest discover -s release24 -v
+      - name: Verify v2.5.0 independent prompts, calibration, API and full training
+        run: python3 -B -S release25/audit250.py
+      - name: Exercise v2.5.0 host tests and negative cases
+        run: python3 -B -S -m unittest discover -s release25 -v
       - name: Verify the source manifest
         run: python3 -B -S audit.py --manifest

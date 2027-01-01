@@ -1,0 +1,270 @@
+{
+  "calibrate": {
+    "phase": "calibrate",
+    "started": "2027-01-01T01:20:37.680+00:00",
+    "finished": "2027-01-01T01:20:43.121+00:00",
+    "preflight": [
+      {
+        "utc": "2027-01-01T01:20:25.152+00:00",
+        "busy_pct": 6.0,
+        "watts": 44.9,
+        "free_mib": 10950.0,
+        "celsius": 41.84,
+        "game": false
+      },
+      {
+        "utc": "2027-01-01T01:20:27.621+00:00",
+        "busy_pct": 9.0,
+        "watts": 44.19,
+        "free_mib": 10877.0,
+        "celsius": 41.95,
+        "game": false
+      },
+      {
+        "utc": "2027-01-01T01:20:30.236+00:00",
+        "busy_pct": 2.0,
+        "watts": 43.66,
+        "free_mib": 10886.0,
+        "celsius": 42.11,
+        "game": false
+      },
+      {
+        "utc": "2027-01-01T01:20:32.715+00:00",
+        "busy_pct": 2.0,
+        "watts": 43.5,
+        "free_mib": 10886.0,
+        "celsius": 42.28,
+        "game": false
+      },
+      {
+        "utc": "2027-01-01T01:20:35.145+00:00",
+        "busy_pct": 2.0,
+        "watts": 42.65,
+        "free_mib": 10882.0,
+        "celsius": 42.41,
+        "game": false
+      },
+      {
+        "utc": "2027-01-01T01:20:37.603+00:00",
+        "busy_pct": 3.0,
+        "watts": 42.77,
+        "free_mib": 10895.0,
+        "celsius": 42.63,
+        "game": false
+      }
+    ],
+    "criteria": {
+      "samples": 6,
+      "spacing_s": 2.0,
+      "max_gpu_pct": 12,
+      "min_free_mib": 8500,
+      "max_w": 65.0
+    },
+    "checks": 8,
+    "detected": false,
+    "interrupted": false,
+    "watch_count": 2,
+    "shipping_check": true
+  },
+  "inference": {
+    "phase": "inference",
+    "started": "2027-01-01T01:49:54.024+00:00",
+    "finished": "2027-01-01T01:58:22.224+00:00",
+    "preflight": [
+      {
+        "utc": "2027-01-01T01:49:41.400+00:00",
+        "busy_pct": 7.0,
+        "watts": 44.3,
+        "free_mib": 10820.0,
+        "celsius": 40.77,
+        "game": false
+      },
+      {
+        "utc": "2027-01-01T01:49:43.884+00:00",
+        "busy_pct": 12.0,
+        "watts": 45.16,
+        "free_mib": 10819.0,
+        "celsius": 40.55,
+        "game": false
+      },
+      {
+        "utc": "2027-01-01T01:49:46.432+00:00",
+        "busy_pct": 11.0,
+        "watts": 46.28,
+        "free_mib": 10790.0,
+        "celsius": 40.3,
+        "game": false
+      },
+      {
+        "utc": "2027-01-01T01:49:48.928+00:00",
+        "busy_pct": 9.0,
+        "watts": 44.03,
+        "free_mib": 10795.0,
+        "celsius": 39.94,
+        "game": false
+      },
+      {
+        "utc": "2027-01-01T01:49:51.435+00:00",
+        "busy_pct": 11.0,
+        "watts": 44.73,
+        "free_mib": 10795.0,
+        "celsius": 39.75,
+        "game": false
+      },
+      {
+        "utc": "2027-01-01T01:49:53.913+00:00",
+        "busy_pct": 6.0,
+        "watts": 43.62,
+        "free_mib": 10795.0,
+        "celsius": 39.42,
+        "game": false
+      }
+    ],
+    "criteria": {
+      "samples": 6,
+      "spacing_s": 2.0,
+      "max_gpu_pct": 12,
+      "min_free_mib": 8500,
+      "max_w": 65.0
+    },
+    "checks": 261,
+    "detected": false,
+    "interrupted": false,
+    "watch_count": 3,
+    "shipping_check": true
+  },
+  "training": {
+    "phase": "training",
+    "started": "2027-01-01T01:44:15.273+00:00",
+    "finished": "2027-01-01T01:45:00.012+00:00",
+    "preflight": [
+      {
+        "utc": "2027-01-01T01:44:03.172+00:00",
+        "busy_pct": 5.0,
+        "watts": 43.59,
+        "free_mib": 10971.0,
+        "celsius": 40.46,
+        "game": false
+      },
+      {
+        "utc": "2027-01-01T01:44:05.583+00:00",
+        "busy_pct": 8.0,
+        "watts": 43.97,
+        "free_mib": 10966.0,
+        "celsius": 40.6,
+        "game": false
+      },
+      {
+        "utc": "2027-01-01T01:44:07.979+00:00",
+        "busy_pct": 3.0,
+        "watts": 43.49,
+        "free_mib": 10994.0,
+        "celsius": 40.66,
+        "game": false
+      },
+      {
+        "utc": "2027-01-01T01:44:10.403+00:00",
+        "busy_pct": 4.0,
+        "watts": 43.43,
+        "free_mib": 10992.0,
+        "celsius": 40.82,
+        "game": false
+      },
+      {
+        "utc": "2027-01-01T01:44:12.816+00:00",
+        "busy_pct": 6.0,
+        "watts": 43.42,
+        "free_mib": 10973.0,
+        "celsius": 40.96,
+        "game": false
+      },
+      {
+        "utc": "2027-01-01T01:44:15.202+00:00",
+        "busy_pct": 5.0,
+        "watts": 43.33,
+        "free_mib": 10973.0,
+        "celsius": 41.04,
+        "game": false
+      }
+    ],
+    "criteria": {
+      "samples": 6,
+      "spacing_s": 2.0,
+      "max_gpu_pct": 12,
+      "min_free_mib": 8500,
+      "max_w": 65.0
+    },
+    "checks": 36,
+    "detected": false,
+    "interrupted": false,
+    "watch_count": 3,
+    "shipping_check": true
+  },
+  "extended": {
+    "phase": "extended",
+    "started": "2027-01-01T01:45:15.920+00:00",
+    "finished": "2027-01-01T01:46:17.263+00:00",
+    "preflight": [
+      {
+        "utc": "2027-01-01T01:45:03.751+00:00",
+        "busy_pct": 10.0,
+        "watts": 44.77,
+        "free_mib": 10930.0,
+        "celsius": 42.66,
+        "game": false
+      },
+      {
+        "utc": "2027-01-01T01:45:06.181+00:00",
+        "busy_pct": 9.0,
+        "watts": 44.44,
+        "free_mib": 10904.0,
+        "celsius": 41.95,
+        "game": false
+      },
+      {
+        "utc": "2027-01-01T01:45:08.594+00:00",
+        "busy_pct": 9.0,
+        "watts": 44.21,
+        "free_mib": 10904.0,
+        "celsius": 41.45,
+        "game": false
+      },
+      {
+        "utc": "2027-01-01T01:45:11.008+00:00",
+        "busy_pct": 5.0,
+        "watts": 44.07,
+        "free_mib": 10950.0,
+        "celsius": 41.01,
+        "game": false
+      },
+      {
+        "utc": "2027-01-01T01:45:13.414+00:00",
+        "busy_pct": 6.0,
+        "watts": 44.43,
+        "free_mib": 10942.0,
+        "celsius": 40.68,
+        "game": false
+      },
+      {
+        "utc": "2027-01-01T01:45:15.843+00:00",
+        "busy_pct": 5.0,
+        "watts": 44.41,
+        "free_mib": 10924.0,
+        "celsius": 40.36,
+        "game": false
+      }
+    ],
+    "criteria": {
+      "samples": 6,
+      "spacing_s": 2.0,
+      "max_gpu_pct": 12,
+      "min_free_mib": 8500,
+      "max_w": 65.0
+    },
+    "checks": 44,
+    "detected": false,
+    "interrupted": false,
+    "watch_count": 3,
+    "shipping_check": true
+  }
+}

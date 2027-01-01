@@ -1,10 +1,61 @@
-# Ardoise X288 · v2.4.0
+# Ardoise X288 · v2.5.0
 
 X288 is an open research project for running and training language models efficiently. This release measures CUDA software on one RTX 4070 Ti. The [hardware proposal](hardware/README.md) remains a simulation and design study.
 
+[Release and downloads](https://github.com/LuxuriantTech/X288/releases/tag/v2.5.0) · [Engineering report](release25/X288-v2.5.0-EN.pdf) · [Interactive results](https://github.com/LuxuriantTech/X288/releases/download/v2.5.0/X288-v2.5.0-Demo.html) · [Detailed evidence](release25/README.md) · [Reproduce](release25/REPRODUCE.md)
+
+## How do independent long requests perform?
+
+Each request starts at position zero. The two versions share a resident Qwen3-8B model, 4-bit transformer weights, a K16/V8 cache format and a budget of 48 output IDs. There is no cross-request prefix reuse. All 52 prompts reached the 48-ID limit before a stop marker. All 208 timed responses (9,984 output IDs) matched the 52 fresh scalar controls. This tests greedy token identity on these inputs. It does not evaluate answer quality.
+
+| Task | Input IDs | First token, ms | Time change | Decode rate | Stream rate | J/output ID |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Structured | 1,024 | 240.49 → 241.23 | +0.31% | +0.03% | -0.08% | -1.05% |
+| Structured | 2,048 | 471.46 → 459.09 | -2.62% | +5.73% | +4.35% | -2.62% |
+| Source | 2,048 | 484.53 → 479.28 | -1.08% | +3.00% | +2.21% | -2.21% |
+| Review | 4,096 | 958.97 → 921.39 | -3.92% | +9.31% | +6.09% | -3.63% |
+| Review | 8,192 | 1,963.15 → 1,923.54 | -2.02% | +13.20% | +5.11% | -4.01% |
+
+Values run from v2.4 to v2.5. Lower time and energy are better. Higher throughput is better. The stream includes prefill, generation and gaps within a timed window. The decode rate excludes the first ID. Board energy covers a whole window and excludes host power.
+
+![First-token time changes with paired 95% intervals](release25/first-token.svg)
+
+At 4,096 input IDs, first-token time changed by -3.92%. The paired 95% interval was -7.14% to -0.84%. The interval lies below zero. After dropping the three families with the largest time savings, the change was -0.36%. At 8,192 input IDs, first-token time changed by -2.02%. The paired 95% interval was -2.90% to -1.07%. The interval lies below zero. After dropping the three families with the largest time savings, the change was -1.05%.
+
+The new prefill path assigns one warp to each query or key head and processes four adjacent activation elements together. This run held 4 additional immutable matrices in 272 MiB of GPU memory. The decoder writes keys and values directly into the cache. Synthetic preflight measurements selected a grouped attention layout for 11 of 12 length and width combinations. The proposal and acceptance rules stay fixed.
+
+## Training a decoder from scratch
+
+| Updates | Median time, s | Speed ratio | Faster pairs | Median GPU J | Paired energy change | Final loss, nats/byte |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 640 | 3.603 → 3.392 | 1.0605× | 4/4 | 646.9 → 620.3 | -2.84% | 2.36705 → 2.36715 |
+| 1,280 | 6.392 → 6.133 | 1.0455× | 4/4 | 1,219.2 → 1,168.4 | -4.03% | 1.85107 → 1.84215 |
+
+Every run updates all 7,626,880 parameters of a separate byte decoder from a new initialization through a reloaded checkpoint. D runs the v2.4 pipeline. E batches validation, combines transfers and changes checkpoint loading. The optimizer, update graph, examples and validation schedule stay fixed. Reported speed ratios are medians of four paired D/E times at each budget. Energy changes use the same pairs. These are complete run times. They cannot isolate gradient compute or predict the cost of training Qwen3-8B.
+
+Across eight pairs, 2 had identical final weight digests, 2 had identical optimizer moment digests and 2 had identical training loss traces. Both budgets met the final loss tolerance of +0.05 nats per byte. The largest paired increase was +0.0020893 nats per byte. Peak allocation rose from 295 to 627 MiB in the longer runs. All four longer pairs reached 2.0 nats per byte, with a median time ratio of 1.0248×.
+
+The comparison covers one RTX 4070 Ti, six long review families and two rounds. It supports no claim about physical X288 silicon, MLPerf, Blackwell or Vera Rubin.
+
+## Run the checks
+
+Use Python 3.12 or 3.14 at the repository root. The offline audit requires no installed packages, model weights or GPU.
+
+~~~sh
+python -B -S audit.py --manifest
+python -B -S release25/audit250.py
+python -B -S -m unittest discover -s release25
+~~~
+
+The [local chat service](release25/serve25.py) now accepts up to 8,192 formatted input tokens. The [guide](release25/REPRODUCE.md) covers setup, GPU measurement, loopback HTTP calls and validation. The [training code](release25/training25.py) runs a separate experiment.
+
+The two historical holdout and peer environments have outstanding GitHub dependency alerts. Their pinned requirements remain for provenance. Neither environment is required for the offline audit.
+
+## v2.4.0 | Earlier measurements
+
 [Release and downloads](https://github.com/LuxuriantTech/X288/releases/tag/v2.4.0) · [Engineering report](release24/X288-v2.4.0-EN.pdf) · [Interactive results](https://github.com/LuxuriantTech/X288/releases/download/v2.4.0/X288-v2.4.0-Demo.html) · [Evidence and methods](release24/README.md) · [Reproduce the measurements](release24/REPRODUCE.md)
 
-## What changed since v2.3?
+### What changed from v2.3 to v2.4?
 
 **Independent prompts.** For the 16 structured tasks at 2,048 input tokens, mean time to the first token changed from 466.39 to 463.48 ms (-0.62%). Throughput for the complete stream changed by -0.66% and board energy per generated token by -0.28%. Across eight code excerpts of the same length, first-token latency changed by -0.47%. The decoder is unchanged. At 2,048 tokens the paired 95% interval for the structured tasks runs from -2.35% to +0.90%. The interval includes zero, and the result changes sign when the three largest savings are removed. A general speedup at this length is unproven.
 
@@ -18,7 +69,7 @@ All 752 timed responses across the new inference experiments matched their scala
 
 ![First-token latency changes by length. Open dots indicate intervals including zero.](release24/first-token.svg)
 
-### Try it
+### Run v2.4
 
 Run these checks at the repository root with Python 3.12 or 3.14. Both work offline without weights, PyTorch or a GPU.
 
@@ -29,7 +80,7 @@ python -B -S release24/audit240.py
 
 For inference, follow the [v2.4 setup and chat guide](release24/REPRODUCE.md). The new [local API](release24/serve24.py) uses the independent prompt path. The [document cache](release24/DOCUMENTS.md) is a separate single-session experiment. The [training code](release24/TRAINING.md) includes paired baselines, checkpoints and held-out losses.
 
-## Do the earlier short-prompt gains carry over?
+### Did v2.3 gains carry over in the v2.4 study?
 
 The original 12.41% decode gain concerned **v2.3 versus the v2.2 W4 policy** on 64 short prompts. In the new quiet-start repeat at 2,048 tokens, that comparison yielded +4.53% for structured inputs, +5.49% for code and +2.82% with alternating arms per request. The [length-by-length table](release24/README.md#repeating-the-earlier-comparison) keeps that question separate from the new prefill results.
 
