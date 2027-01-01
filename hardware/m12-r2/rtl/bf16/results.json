@@ -1,0 +1,52 @@
+{
+  "seed": 2881632,
+  "cycles": 46104,
+  "inputs": {
+    "directed": 23,
+    "raw": 16000,
+    "cancellation": 16384,
+    "alignment": 9216,
+    "boundaries": 4116
+  },
+  "checked": 45736,
+  "reset_cancelled": 3,
+  "flag_histogram": {
+    "0": 20229,
+    "1": 22409,
+    "3": 48,
+    "5": 2674,
+    "8": 376
+  },
+  "source_sha256_lf": {
+    "m12_bf16_mac.v": "104598741b0e308bd3920ad65ea32b4b9453cc149ab3cd1483b09636a410ddae",
+    "tb_bf16.sv": "3ca9edc6bc8272e85fec05108fa52e1ae5f8626bd315b109f4992a92ec125fd4",
+    "bf16_oracle.py": "373c1462363eb260dfd1ba3d8a83233585cdc863c33e2d0d3cec39eb4aac0794",
+    "verify.py": "e271b27bb57529f8fbd2f38dbe6cb903819f1d4fccebbe61de98fdb7f0ac2a18",
+    "audit.py": "ec5726297b5373afadf25d305212df6cf5c97e9f19188b4894a130d0bd916a28"
+  },
+  "vectors_sha256": "1f379fe06d4f2fa41c6fcd40a2a2255e277d702b47c90baf4914972dee50ea13",
+  "pass_log": "PASS cycles=46104 checked=45736",
+  "mutations_rejected": [
+    "round_half_up",
+    "drop_sticky",
+    "ignore_invalid"
+  ],
+  "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)",
+  "synthesis": {
+    "version": "Yosys 0.72",
+    "command": "read_verilog m12_bf16_mac.v; synth -top m12_bf16_mac -noabc; check -assert; stat",
+    "structural_problems": 0,
+    "primitives": {
+      "$_AND_": 612,
+      "$_DFF_P_": 87,
+      "$_MUX_": 431,
+      "$_NOT_": 145,
+      "$_OR_": 346,
+      "$_SDFF_PN0_": 1,
+      "$_SDFF_PP0_": 117,
+      "$_SDFF_PP1_": 1,
+      "$_XOR_": 335
+    },
+    "generic_cells": 2075
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "revision": "M12-R2",
+  "source": "X288-M12",
+  "die_mm": [
+    22,
+    20
+  ],
+  "die_gap_mm": 2,
+  "interposer_mm": [
+    74,
+    70
+  ],
+  "package_mm": [
+    100,
+    100
+  ],
+  "stack_mm": [
+    12,
+    12
+  ],
+  "host_die": "Q2",
+  "masks": [
+    "A",
+    "B",
+    "B",
+    "A"
+  ],
+  "rotation_deg": [
+    0,
+    0,
+    180,
+    180
+  ],
+  "dies": 4,
+  "clusters_per_die": 8,
+  "cores_per_cluster": 8,
+  "aggregate_cores": 256,
+  "accum_bytes_per_core": 4096,
+  "bank_count_per_core": 190,
+  "stack_count": 12,
+  "HBM_channels": 384,
+  "HBM_DQ_per_die": 6144,
+  "aggregate_BF16_MAC_slots": 524288
+}

@@ -1,0 +1,23 @@
+{
+  "streams": {
+    "1": {
+      "issue_cycles": 1024,
+      "operations": 256
+    },
+    "2": {
+      "issue_cycles": 1024,
+      "operations": 512
+    },
+    "3": {
+      "issue_cycles": 1024,
+      "operations": 768
+    },
+    "4": {
+      "issue_cycles": 1024,
+      "operations": 1024
+    }
+  },
+  "cycles": 12871,
+  "checked": 6656,
+  "flushed": 3
+}

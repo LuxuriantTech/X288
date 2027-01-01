@@ -1,0 +1,131 @@
+   Number of cells:               2399
+   Number of cells:               3617
+     gt2_6t_and2_x2_w31_lvt         20
+     gt2_6t_and3_x1_w31_lvt         16
+     gt2_6t_ao21_x1_w31_lvt         13
+     gt2_6t_ao31_x1_w31_lvt          2
+     gt2_6t_ao32_x1_w31_lvt          1
+     gt2_6t_aoi211_x1_w31_lvt       20
+     gt2_6t_aoi21_x1_w31_lvt       508
+     gt2_6t_aoi22_x1_w31_lvt         6
+     gt2_6t_aoi31_x1_w31_lvt        10
+     gt2_6t_aoi32_x1_w31_lvt         1
+     gt2_6t_buf_x1_w31_lvt           3
+     gt2_6t_dffasync_x1_w31_lvt    345
+     gt2_6t_inv_x1_w31_lvt         485
+     gt2_6t_nand2_x1_w31_lvt       182
+     gt2_6t_nand3_x1_w31_lvt        94
+     gt2_6t_nor2_x1_w31_lvt        448
+     gt2_6t_nor3_x1_w31_lvt        160
+     gt2_6t_oa211_x1_w31_lvt         1
+     gt2_6t_oa21_x1_w31_lvt         29
+     gt2_6t_oai211_x1_w31_lvt        6
+     gt2_6t_oai21_x1_w31_lvt       232
+     gt2_6t_oai22_x1_w31_lvt        99
+     gt2_6t_oai31_x1_w31_lvt         3
+     gt2_6t_or2_x2_w31_lvt          30
+     gt2_6t_or3_x1_w31_lvt           6
+     gt2_6t_tiehigh_w31_lvt        690
+     gt2_6t_xnor2_x1_w31_lvt        58
+     gt2_6t_xor2_x1_w31_lvt        149
+   Chip area for module '\m12_feedback': 129.112704
+Yosys 0.33 (git sha1 2584903a060)
+OpenROAD 26Q4-5229-g4460b8d2ae 
+[WARNING STA-1171] $GT/lib/gt2_6t_w31_lvt_tt_0p7v25c.lib line 58, default_fanout_load is 0.0.
+ time 1ps
+ capacitance 1pF
+[WARNING IFP-0028] Core area lower left (1.000, 1.000) snapped to (1.008, 1.008).
+[INFO IFP-0101] Core BBox: (  1.008  1.008 ) ( 17.934 17.856 ) um
+[INFO IFP-0105] Number of instances:                   3617
+Design area 129 um^2 45% utilization.
+[INFO GPL-0006] Number of instances:              3617
+[WARNING GPL-0302] Target density 0.6500 is too low for the available free area.
+Design area 129 um^2 45% utilization.
+worst slack max -272.13
+worst slack min -13.37
+[WARNING STA-2403] propagated activity limited to 1/slew on some pins, e.g. buf_2880_00001_0/Y.
+[WARNING STA-2403] propagated activity limited to 1/slew on some pins, e.g. buf_5760_00001_0/Y.
+[WARNING STA-2403] propagated activity limited to 1/slew on some pins, e.g. buf_5760_00010_0/Y.
+[WARNING STA-2403] propagated activity limited to 1/slew on some pins, e.g. buf_5760_00011_0/Y.
+[WARNING STA-2403] propagated activity limited to 1/slew on some pins, e.g. buf_8640_00001_0/Y.
+[WARNING STA-2403] propagated activity limited to 1/slew on some pins, e.g. buf_8640_00010_0/Y.
+[WARNING STA-2403] propagated activity limited to 1/slew on some pins, e.g. buf_8640_00011_0/Y.
+[WARNING STA-2403] propagated activity limited to 1/slew on some pins, e.g. buf_8640_00100_0/Y.
+[WARNING STA-2403] propagated activity limited to 1/slew on some pins, e.g. buf_8640_00101_0/Y.
+[WARNING STA-2403] propagated activity limited to 1/slew on some pins, e.g. buf_8640_00110_0/Y.
+[WARNING STA-2403] propagated activity limited to 1/slew on some pins, e.g. buf_8640_00111_0/Y.
+[WARNING STA-2403] propagated activity limited to 1/slew on some pins, e.g. buf_11520_00001_0/Y.
+[WARNING STA-2403] propagated activity limited to 1/slew on some pins, e.g. buf_11520_00010_0/Y.
+[WARNING STA-2403] propagated activity limited to 1/slew on some pins, e.g. buf_11520_00011_0/Y.
+[WARNING STA-2403] propagated activity limited to 1/slew on some pins, e.g. buf_11520_00100_0/Y.
+[WARNING STA-2403] propagated activity limited to 1/slew on some pins, e.g. buf_11520_00101_0/Y.
+[WARNING STA-2403] propagated activity limited to 1/slew on some pins, e.g. buf_11520_00110_0/Y.
+[WARNING STA-2403] propagated activity limited to 1/slew on some pins, e.g. buf_11520_00111_0/Y.
+[WARNING STA-2403] propagated activity limited to 1/slew on some pins, e.g. buf_11520_01000_0/Y.
+[WARNING STA-2403] propagated activity limited to 1/slew on some pins, e.g. buf_11520_01001_0/Y.
+[WARNING STA-2403] propagated activity limited to 1/slew on some pins, e.g. buf_11520_01010_0/Y.
+[WARNING STA-2403] propagated activity limited to 1/slew on some pins, e.g. buf_11520_01011_0/Y.
+[WARNING STA-2403] propagated activity limited to 1/slew on some pins, e.g. buf_11520_01100_0/Y.
+[WARNING STA-2403] propagated activity limited to 1/slew on some pins, e.g. buf_11520_01101_0/Y.
+[WARNING STA-2403] propagated activity limited to 1/slew on some pins, e.g. buf_11520_01110_0/Y.
+[WARNING STA-2403] propagated activity limited to 1/slew on some pins, e.g. buf_11520_01111_0/Y.
+[INFO CTS-0018]     Created 21 clock buffers.
+[INFO GRT-0111] Final number of vias: 9585
+Total           115490         12149           10.52%             0 /  0 /  0
+Total           115490         12165           10.53%             0 /  0 /  0
+Design area 134 um^2 47% utilization.
+  67.03 setup skew
+worst slack max 39.29
+worst slack min 7.97
+tns max 0.00
+tns min 0.00
+M1       1948.38um    38%
+M2       2194.08um    43%
+M3        752.64um    14%
+M4         62.16um     1%
+M5         87.78um     1%
+M6         22.68um     0%
+M7          9.66um     0%
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V1
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V1
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V2
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V2
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V3
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V3
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V4
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V4
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V5
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V5
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V6
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V6
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V7
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V7
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V8
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V8
+[INFO DRT-0199]   Number of violations = 1992.
+Total wire length = 5261 um.
+Total number of vias = 24340.
+[INFO DRT-0199]   Number of violations = 253.
+Total wire length = 5184 um.
+Total number of vias = 22748.
+[INFO DRT-0199]   Number of violations = 195.
+Total wire length = 5169 um.
+Total number of vias = 22498.
+[INFO DRT-0199]   Number of violations = 8.
+Total wire length = 5164 um.
+Total number of vias = 22422.
+[INFO DRT-0199]   Number of violations = 0.
+Total wire length = 5163 um.
+Total number of vias = 22429.
+Total wire length = 5163 um.
+Total number of vias = 22429.
+ROUTED 1
+M1        848.49um    16%
+M2       2470.28um    48%
+M3       1606.88um    31%
+M4         70.67um     1%
+M5         93.54um     1%
+M6         25.21um     0%
+M7         30.21um     0%
+ROUTED_HASH fcfc5c28970398059d67b4bdacc8360db20440d212ec02afb19df49eb75ea5f1
+NETLIST_HASH 561f813883062966da7588185807257bd3eab5f6d0afe9456c81bda5b77688e9

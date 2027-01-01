@@ -28,3 +28,6 @@ hardware/p06/IBM-Plex-OFL.txt.
 Product names identify the equipment and software used or compared.
 This independent project does not claim affiliation with NVIDIA, MLCommons,
 OpenAI, Qwen or the maintainers of the comparison engines.
+
+M12 R2 includes research implementation data and the corresponding licenses
+and notices in hardware/m12-r2/NOTICE. GT2N is an academic kit.

@@ -1,0 +1,34 @@
+[35% utilization, 1.5 um core border, 10 ps hold pass]
+[INFO GPL-0023] Placement target density:       0.6500
+[INFO RSZ-0032] Inserted 193 hold buffers.
+ROUTED 1
+worst slack max 42.012
+worst slack min -5.006
+DIEAREA ( 0 0 ) ( 44436 44352 ) ;
+COMPONENTS 3847 ;
+[35% utilization, 1.5 um core border, 20 ps hold pass]
+[INFO GPL-0023] Placement target density:       0.6500
+[INFO RSZ-0032] Inserted 585 hold buffers.
+ROUTED 1
+worst slack max 36.212
+worst slack min -6.366
+DIEAREA ( 0 0 ) ( 44436 44352 ) ;
+COMPONENTS 4239 ;
+[35% utilization, 1.5 um core border, two 10 ps hold passes]
+[INFO GPL-0023] Placement target density:       0.6500
+[INFO RSZ-0032] Inserted 193 hold buffers.
+[INFO RSZ-0032] Inserted 51 hold buffers.
+ROUTED 1
+worst slack max 35.640
+worst slack min 3.626
+DIEAREA ( 0 0 ) ( 44436 44352 ) ;
+COMPONENTS 3898 ;
+[45% utilization, 1.0 um core border, two 10 ps hold passes]
+[INFO GPL-0023] Placement target density:       0.7000
+[INFO RSZ-0032] Inserted 174 hold buffers.
+[INFO RSZ-0032] Inserted 8 hold buffers.
+ROUTED 1
+worst slack max 42.175
+worst slack min 5.352
+DIEAREA ( 0 0 ) ( 37884 37728 ) ;
+COMPONENTS 3835 ;

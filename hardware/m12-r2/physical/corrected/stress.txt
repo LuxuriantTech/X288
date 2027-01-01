@@ -1,0 +1,15 @@
+SENSITIVITY 0.01
+worst slack max 229.882
+worst slack min -6.823
+tns max 0.00
+tns min -22.82
+SENSITIVITY 0.03
+worst slack max 204.876
+worst slack min -7.704
+tns max 0.00
+tns min -44.65
+SENSITIVITY 0.05
+worst slack max 179.871
+worst slack min -8.585
+tns max 0.00
+tns min -106.62

@@ -1,0 +1,34 @@
+OpenROAD 26Q4-5229-g4460b8d2ae 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+[WARNING STA-1171] $GT/lib/gt2_6t_w31_lvt_tt_0p7v25c.lib line 58, default_fanout_load is 0.0.
+worst slack max 39.289
+worst slack min 7.975
+PAIR reg_reg
+Startpoint                           Endpoint                                Slack
+---------------------------------------------------------------------------------
+_5871_/Q (gt2_6t_dffasync_x1_w31_lvt) _5912_/D (gt2_6t_dffasync_x1_w31_lvt)   10.457
+_5899_/Q (gt2_6t_dffasync_x1_w31_lvt) _5917_/D (gt2_6t_dffasync_x1_w31_lvt)   39.289
+
+PAIR in_reg
+Startpoint                           Endpoint                                Slack
+---------------------------------------------------------------------------------
+a[10] (input)                        _5967_/D (gt2_6t_dffasync_x1_w31_lvt)    7.975
+stream_id[0] (input)                 _6017_/D (gt2_6t_dffasync_x1_w31_lvt)  404.058
+
+PAIR reg_out
+Startpoint                           Endpoint                                Slack
+---------------------------------------------------------------------------------
+_5943_/Q (m12_feedback)              result[30] (output)                    59.375
+_5945_/Q (m12_feedback)              out_valid (output)                    614.001
+
+PAIR in_out
+Startpoint                           Endpoint                                Slack
+---------------------------------------------------------------------------------
+reset (input)                        in_ready (output)                      70.939
+stream_id[1] (input)                 in_ready (output)                     485.086
+
+FAILING max 0
+FAILING min 0

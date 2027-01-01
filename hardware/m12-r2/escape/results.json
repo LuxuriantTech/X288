@@ -1,0 +1,1491 @@
+{
+  "column_shifts_H1": [
+    {
+      "fits_300um_trial": false,
+      "forward_columns": 0,
+      "outer_unused_columns": 20,
+      "stack_field_rim_um": -500
+    },
+    {
+      "fits_300um_trial": false,
+      "forward_columns": 12,
+      "outer_unused_columns": 8,
+      "stack_field_rim_um": 40
+    },
+    {
+      "fits_300um_trial": false,
+      "forward_columns": 15,
+      "outer_unused_columns": 5,
+      "stack_field_rim_um": 175
+    },
+    {
+      "fits_300um_trial": true,
+      "forward_columns": 18,
+      "outer_unused_columns": 2,
+      "stack_field_rim_um": 310
+    },
+    {
+      "fits_300um_trial": true,
+      "forward_columns": 20,
+      "outer_unused_columns": 0,
+      "stack_field_rim_um": 400
+    },
+    {
+      "fits_300um_trial": false,
+      "forward_columns": 21,
+      "outer_unused_columns": -1,
+      "stack_field_rim_um": 445
+    }
+  ],
+  "disposition": "Interposer geometry experiment only. No production pinout or electrical qualification.",
+  "inputs": {
+    "host_owner": "Q2",
+    "matched_phys": 12,
+    "matched_stacks": 12,
+    "min_logic_field_rim_um": 300.0
+  },
+  "module": {
+    "inter_corridor_checks": 66,
+    "local_pairs_checked": 46080,
+    "minimum_corridor_gap_um": 2000.0,
+    "minimum_corridor_to_interposer_edge_um": 6100,
+    "nets": 30720,
+    "one_end_site_classes": {
+      "AUX": 6144,
+      "DQ": 24576,
+      "EXCLUDED": 9600,
+      "POWER": 24000,
+      "RETURN": 24000,
+      "SPARE": 7680
+    },
+    "planar_lengths_um": {
+      "8089.0": 15360,
+      "8283.0": 15360
+    },
+    "planar_segments": 92160,
+    "planar_sum_mm": 251473.92,
+    "routed_tracks_per_layer": 7680,
+    "signal_layers": 4,
+    "sites_both_ends": 192000
+  },
+  "per_stack": [
+    {
+      "adjacent_column_center_bound_um": 7.0,
+      "corridor_box_um": [
+        -11000,
+        18900,
+        -2000,
+        28900
+      ],
+      "die": "Q0",
+      "example_DQ0_channel0_um": [
+        [
+          -10077.5,
+          20497.5
+        ],
+        [
+          -10089.5,
+          20497.5
+        ],
+        [
+          -10089.5,
+          28562.5
+        ],
+        [
+          -10077.5,
+          28562.5
+        ]
+      ],
+      "intra_column_min_center_um": 7.0,
+      "local_net_pairs_checked": 3840,
+      "logic_um": [
+        -6500,
+        19800
+      ],
+      "logic_window_um": [
+        -11000,
+        18900,
+        -2000,
+        20700
+      ],
+      "max_length_um": 8283.0,
+      "memory_field_um": [
+        -6500,
+        28000
+      ],
+      "memory_rim_um": 1500,
+      "memory_shift_columns": 0,
+      "min_length_um": 8089.0,
+      "min_pad_edge_gap_um": 21,
+      "min_trace_edge_gap_um": 4.0,
+      "min_trace_via_edge_bound_um": 5.5,
+      "nets": 2560,
+      "planar_lengths_um": {
+        "8089.0": 1280,
+        "8283.0": 1280
+      },
+      "port": "H0",
+      "sites_per_end": {
+        "AUX": 512,
+        "DQ": 2048,
+        "EXCLUDED": 800,
+        "POWER": 2000,
+        "RETURN": 2000,
+        "SPARE": 640
+      },
+      "skew_span_um": 194.0,
+      "stack": "H00",
+      "stack_um": [
+        -6500,
+        28000
+      ],
+      "stack_window_um": [
+        -11000,
+        27100,
+        -2000,
+        28900
+      ],
+      "tracks_per_layer": {
+        "1": 640,
+        "2": 640,
+        "3": 640,
+        "4": 640
+      }
+    },
+    {
+      "adjacent_column_center_bound_um": 7.0,
+      "corridor_box_um": [
+        -22810,
+        18900,
+        -13000,
+        28900
+      ],
+      "die": "Q0",
+      "example_DQ0_channel0_um": [
+        [
+          -21077.5,
+          20497.5
+        ],
+        [
+          -21089.5,
+          20497.5
+        ],
+        [
+          -21089.5,
+          28562.5
+        ],
+        [
+          -21077.5,
+          28562.5
+        ]
+      ],
+      "intra_column_min_center_um": 7.0,
+      "local_net_pairs_checked": 3840,
+      "logic_um": [
+        -17500,
+        19800
+      ],
+      "logic_window_um": [
+        -22000,
+        18900,
+        -13000,
+        20700
+      ],
+      "max_length_um": 8283.0,
+      "memory_field_um": [
+        -18310,
+        28000
+      ],
+      "memory_rim_um": 310,
+      "memory_shift_columns": 18,
+      "min_length_um": 8089.0,
+      "min_pad_edge_gap_um": 21,
+      "min_trace_edge_gap_um": 4.0,
+      "min_trace_via_edge_bound_um": 5.5,
+      "nets": 2560,
+      "planar_lengths_um": {
+        "8089.0": 1280,
+        "8283.0": 1280
+      },
+      "port": "H1",
+      "sites_per_end": {
+        "AUX": 512,
+        "DQ": 2048,
+        "EXCLUDED": 800,
+        "POWER": 2000,
+        "RETURN": 2000,
+        "SPARE": 640
+      },
+      "skew_span_um": 194.0,
+      "stack": "H01",
+      "stack_um": [
+        -19500,
+        28000
+      ],
+      "stack_window_um": [
+        -22810,
+        27100,
+        -13810,
+        28900
+      ],
+      "tracks_per_layer": {
+        "1": 640,
+        "2": 640,
+        "3": 640,
+        "4": 640
+      }
+    },
+    {
+      "adjacent_column_center_bound_um": 7.0,
+      "corridor_box_um": [
+        -30900,
+        3500,
+        -20900,
+        12500
+      ],
+      "die": "Q0",
+      "example_DQ0_channel0_um": [
+        [
+          -22497.5,
+          4422.5
+        ],
+        [
+          -22497.5,
+          4410.5
+        ],
+        [
+          -30562.5,
+          4410.5
+        ],
+        [
+          -30562.5,
+          4422.5
+        ]
+      ],
+      "intra_column_min_center_um": 7.0,
+      "local_net_pairs_checked": 3840,
+      "logic_um": [
+        -21800,
+        8000
+      ],
+      "logic_window_um": [
+        -22700,
+        3500,
+        -20900,
+        12500
+      ],
+      "max_length_um": 8283.0,
+      "memory_field_um": [
+        -30000,
+        8000
+      ],
+      "memory_rim_um": 1500,
+      "memory_shift_columns": 0,
+      "min_length_um": 8089.0,
+      "min_pad_edge_gap_um": 21,
+      "min_trace_edge_gap_um": 4.0,
+      "min_trace_via_edge_bound_um": 5.5,
+      "nets": 2560,
+      "planar_lengths_um": {
+        "8089.0": 1280,
+        "8283.0": 1280
+      },
+      "port": "H2",
+      "sites_per_end": {
+        "AUX": 512,
+        "DQ": 2048,
+        "EXCLUDED": 800,
+        "POWER": 2000,
+        "RETURN": 2000,
+        "SPARE": 640
+      },
+      "skew_span_um": 194.0,
+      "stack": "H02",
+      "stack_um": [
+        -30000,
+        8000
+      ],
+      "stack_window_um": [
+        -30900,
+        3500,
+        -29100,
+        12500
+      ],
+      "tracks_per_layer": {
+        "1": 640,
+        "2": 640,
+        "3": 640,
+        "4": 640
+      }
+    },
+    {
+      "adjacent_column_center_bound_um": 7.0,
+      "corridor_box_um": [
+        2000,
+        18900,
+        11000,
+        28900
+      ],
+      "die": "Q1",
+      "example_DQ0_channel0_um": [
+        [
+          10077.5,
+          20497.5
+        ],
+        [
+          10089.5,
+          20497.5
+        ],
+        [
+          10089.5,
+          28562.5
+        ],
+        [
+          10077.5,
+          28562.5
+        ]
+      ],
+      "intra_column_min_center_um": 7.0,
+      "local_net_pairs_checked": 3840,
+      "logic_um": [
+        6500,
+        19800
+      ],
+      "logic_window_um": [
+        2000,
+        18900,
+        11000,
+        20700
+      ],
+      "max_length_um": 8283.0,
+      "memory_field_um": [
+        6500,
+        28000
+      ],
+      "memory_rim_um": 1500,
+      "memory_shift_columns": 0,
+      "min_length_um": 8089.0,
+      "min_pad_edge_gap_um": 21,
+      "min_trace_edge_gap_um": 4.0,
+      "min_trace_via_edge_bound_um": 5.5,
+      "nets": 2560,
+      "planar_lengths_um": {
+        "8089.0": 1280,
+        "8283.0": 1280
+      },
+      "port": "H0",
+      "sites_per_end": {
+        "AUX": 512,
+        "DQ": 2048,
+        "EXCLUDED": 800,
+        "POWER": 2000,
+        "RETURN": 2000,
+        "SPARE": 640
+      },
+      "skew_span_um": 194.0,
+      "stack": "H03",
+      "stack_um": [
+        6500,
+        28000
+      ],
+      "stack_window_um": [
+        2000,
+        27100,
+        11000,
+        28900
+      ],
+      "tracks_per_layer": {
+        "1": 640,
+        "2": 640,
+        "3": 640,
+        "4": 640
+      }
+    },
+    {
+      "adjacent_column_center_bound_um": 7.0,
+      "corridor_box_um": [
+        13000,
+        18900,
+        22810,
+        28900
+      ],
+      "die": "Q1",
+      "example_DQ0_channel0_um": [
+        [
+          21077.5,
+          20497.5
+        ],
+        [
+          21089.5,
+          20497.5
+        ],
+        [
+          21089.5,
+          28562.5
+        ],
+        [
+          21077.5,
+          28562.5
+        ]
+      ],
+      "intra_column_min_center_um": 7.0,
+      "local_net_pairs_checked": 3840,
+      "logic_um": [
+        17500,
+        19800
+      ],
+      "logic_window_um": [
+        13000,
+        18900,
+        22000,
+        20700
+      ],
+      "max_length_um": 8283.0,
+      "memory_field_um": [
+        18310,
+        28000
+      ],
+      "memory_rim_um": 310,
+      "memory_shift_columns": 18,
+      "min_length_um": 8089.0,
+      "min_pad_edge_gap_um": 21,
+      "min_trace_edge_gap_um": 4.0,
+      "min_trace_via_edge_bound_um": 5.5,
+      "nets": 2560,
+      "planar_lengths_um": {
+        "8089.0": 1280,
+        "8283.0": 1280
+      },
+      "port": "H1",
+      "sites_per_end": {
+        "AUX": 512,
+        "DQ": 2048,
+        "EXCLUDED": 800,
+        "POWER": 2000,
+        "RETURN": 2000,
+        "SPARE": 640
+      },
+      "skew_span_um": 194.0,
+      "stack": "H04",
+      "stack_um": [
+        19500,
+        28000
+      ],
+      "stack_window_um": [
+        13810,
+        27100,
+        22810,
+        28900
+      ],
+      "tracks_per_layer": {
+        "1": 640,
+        "2": 640,
+        "3": 640,
+        "4": 640
+      }
+    },
+    {
+      "adjacent_column_center_bound_um": 7.0,
+      "corridor_box_um": [
+        20900,
+        3500,
+        30900,
+        12500
+      ],
+      "die": "Q1",
+      "example_DQ0_channel0_um": [
+        [
+          22497.5,
+          4422.5
+        ],
+        [
+          22497.5,
+          4410.5
+        ],
+        [
+          30562.5,
+          4410.5
+        ],
+        [
+          30562.5,
+          4422.5
+        ]
+      ],
+      "intra_column_min_center_um": 7.0,
+      "local_net_pairs_checked": 3840,
+      "logic_um": [
+        21800,
+        8000
+      ],
+      "logic_window_um": [
+        20900,
+        3500,
+        22700,
+        12500
+      ],
+      "max_length_um": 8283.0,
+      "memory_field_um": [
+        30000,
+        8000
+      ],
+      "memory_rim_um": 1500,
+      "memory_shift_columns": 0,
+      "min_length_um": 8089.0,
+      "min_pad_edge_gap_um": 21,
+      "min_trace_edge_gap_um": 4.0,
+      "min_trace_via_edge_bound_um": 5.5,
+      "nets": 2560,
+      "planar_lengths_um": {
+        "8089.0": 1280,
+        "8283.0": 1280
+      },
+      "port": "H2",
+      "sites_per_end": {
+        "AUX": 512,
+        "DQ": 2048,
+        "EXCLUDED": 800,
+        "POWER": 2000,
+        "RETURN": 2000,
+        "SPARE": 640
+      },
+      "skew_span_um": 194.0,
+      "stack": "H05",
+      "stack_um": [
+        30000,
+        8000
+      ],
+      "stack_window_um": [
+        29100,
+        3500,
+        30900,
+        12500
+      ],
+      "tracks_per_layer": {
+        "1": 640,
+        "2": 640,
+        "3": 640,
+        "4": 640
+      }
+    },
+    {
+      "adjacent_column_center_bound_um": 7.0,
+      "corridor_box_um": [
+        -11000,
+        -28900,
+        -2000,
+        -18900
+      ],
+      "die": "Q2",
+      "example_DQ0_channel0_um": [
+        [
+          -10077.5,
+          -20497.5
+        ],
+        [
+          -10089.5,
+          -20497.5
+        ],
+        [
+          -10089.5,
+          -28562.5
+        ],
+        [
+          -10077.5,
+          -28562.5
+        ]
+      ],
+      "intra_column_min_center_um": 7.0,
+      "local_net_pairs_checked": 3840,
+      "logic_um": [
+        -6500,
+        -19800
+      ],
+      "logic_window_um": [
+        -11000,
+        -20700,
+        -2000,
+        -18900
+      ],
+      "max_length_um": 8283.0,
+      "memory_field_um": [
+        -6500,
+        -28000
+      ],
+      "memory_rim_um": 1500,
+      "memory_shift_columns": 0,
+      "min_length_um": 8089.0,
+      "min_pad_edge_gap_um": 21,
+      "min_trace_edge_gap_um": 4.0,
+      "min_trace_via_edge_bound_um": 5.5,
+      "nets": 2560,
+      "planar_lengths_um": {
+        "8089.0": 1280,
+        "8283.0": 1280
+      },
+      "port": "H0",
+      "sites_per_end": {
+        "AUX": 512,
+        "DQ": 2048,
+        "EXCLUDED": 800,
+        "POWER": 2000,
+        "RETURN": 2000,
+        "SPARE": 640
+      },
+      "skew_span_um": 194.0,
+      "stack": "H06",
+      "stack_um": [
+        -6500,
+        -28000
+      ],
+      "stack_window_um": [
+        -11000,
+        -28900,
+        -2000,
+        -27100
+      ],
+      "tracks_per_layer": {
+        "1": 640,
+        "2": 640,
+        "3": 640,
+        "4": 640
+      }
+    },
+    {
+      "adjacent_column_center_bound_um": 7.0,
+      "corridor_box_um": [
+        -22810,
+        -28900,
+        -13000,
+        -18900
+      ],
+      "die": "Q2",
+      "example_DQ0_channel0_um": [
+        [
+          -21077.5,
+          -20497.5
+        ],
+        [
+          -21089.5,
+          -20497.5
+        ],
+        [
+          -21089.5,
+          -28562.5
+        ],
+        [
+          -21077.5,
+          -28562.5
+        ]
+      ],
+      "intra_column_min_center_um": 7.0,
+      "local_net_pairs_checked": 3840,
+      "logic_um": [
+        -17500,
+        -19800
+      ],
+      "logic_window_um": [
+        -22000,
+        -20700,
+        -13000,
+        -18900
+      ],
+      "max_length_um": 8283.0,
+      "memory_field_um": [
+        -18310,
+        -28000
+      ],
+      "memory_rim_um": 310,
+      "memory_shift_columns": 18,
+      "min_length_um": 8089.0,
+      "min_pad_edge_gap_um": 21,
+      "min_trace_edge_gap_um": 4.0,
+      "min_trace_via_edge_bound_um": 5.5,
+      "nets": 2560,
+      "planar_lengths_um": {
+        "8089.0": 1280,
+        "8283.0": 1280
+      },
+      "port": "H1",
+      "sites_per_end": {
+        "AUX": 512,
+        "DQ": 2048,
+        "EXCLUDED": 800,
+        "POWER": 2000,
+        "RETURN": 2000,
+        "SPARE": 640
+      },
+      "skew_span_um": 194.0,
+      "stack": "H07",
+      "stack_um": [
+        -19500,
+        -28000
+      ],
+      "stack_window_um": [
+        -22810,
+        -28900,
+        -13810,
+        -27100
+      ],
+      "tracks_per_layer": {
+        "1": 640,
+        "2": 640,
+        "3": 640,
+        "4": 640
+      }
+    },
+    {
+      "adjacent_column_center_bound_um": 7.0,
+      "corridor_box_um": [
+        -30900,
+        -12500,
+        -20900,
+        -3500
+      ],
+      "die": "Q2",
+      "example_DQ0_channel0_um": [
+        [
+          -22497.5,
+          -4422.5
+        ],
+        [
+          -22497.5,
+          -4410.5
+        ],
+        [
+          -30562.5,
+          -4410.5
+        ],
+        [
+          -30562.5,
+          -4422.5
+        ]
+      ],
+      "intra_column_min_center_um": 7.0,
+      "local_net_pairs_checked": 3840,
+      "logic_um": [
+        -21800,
+        -8000
+      ],
+      "logic_window_um": [
+        -22700,
+        -12500,
+        -20900,
+        -3500
+      ],
+      "max_length_um": 8283.0,
+      "memory_field_um": [
+        -30000,
+        -8000
+      ],
+      "memory_rim_um": 1500,
+      "memory_shift_columns": 0,
+      "min_length_um": 8089.0,
+      "min_pad_edge_gap_um": 21,
+      "min_trace_edge_gap_um": 4.0,
+      "min_trace_via_edge_bound_um": 5.5,
+      "nets": 2560,
+      "planar_lengths_um": {
+        "8089.0": 1280,
+        "8283.0": 1280
+      },
+      "port": "H2",
+      "sites_per_end": {
+        "AUX": 512,
+        "DQ": 2048,
+        "EXCLUDED": 800,
+        "POWER": 2000,
+        "RETURN": 2000,
+        "SPARE": 640
+      },
+      "skew_span_um": 194.0,
+      "stack": "H08",
+      "stack_um": [
+        -30000,
+        -8000
+      ],
+      "stack_window_um": [
+        -30900,
+        -12500,
+        -29100,
+        -3500
+      ],
+      "tracks_per_layer": {
+        "1": 640,
+        "2": 640,
+        "3": 640,
+        "4": 640
+      }
+    },
+    {
+      "adjacent_column_center_bound_um": 7.0,
+      "corridor_box_um": [
+        2000,
+        -28900,
+        11000,
+        -18900
+      ],
+      "die": "Q3",
+      "example_DQ0_channel0_um": [
+        [
+          10077.5,
+          -20497.5
+        ],
+        [
+          10089.5,
+          -20497.5
+        ],
+        [
+          10089.5,
+          -28562.5
+        ],
+        [
+          10077.5,
+          -28562.5
+        ]
+      ],
+      "intra_column_min_center_um": 7.0,
+      "local_net_pairs_checked": 3840,
+      "logic_um": [
+        6500,
+        -19800
+      ],
+      "logic_window_um": [
+        2000,
+        -20700,
+        11000,
+        -18900
+      ],
+      "max_length_um": 8283.0,
+      "memory_field_um": [
+        6500,
+        -28000
+      ],
+      "memory_rim_um": 1500,
+      "memory_shift_columns": 0,
+      "min_length_um": 8089.0,
+      "min_pad_edge_gap_um": 21,
+      "min_trace_edge_gap_um": 4.0,
+      "min_trace_via_edge_bound_um": 5.5,
+      "nets": 2560,
+      "planar_lengths_um": {
+        "8089.0": 1280,
+        "8283.0": 1280
+      },
+      "port": "H0",
+      "sites_per_end": {
+        "AUX": 512,
+        "DQ": 2048,
+        "EXCLUDED": 800,
+        "POWER": 2000,
+        "RETURN": 2000,
+        "SPARE": 640
+      },
+      "skew_span_um": 194.0,
+      "stack": "H09",
+      "stack_um": [
+        6500,
+        -28000
+      ],
+      "stack_window_um": [
+        2000,
+        -28900,
+        11000,
+        -27100
+      ],
+      "tracks_per_layer": {
+        "1": 640,
+        "2": 640,
+        "3": 640,
+        "4": 640
+      }
+    },
+    {
+      "adjacent_column_center_bound_um": 7.0,
+      "corridor_box_um": [
+        13000,
+        -28900,
+        22810,
+        -18900
+      ],
+      "die": "Q3",
+      "example_DQ0_channel0_um": [
+        [
+          21077.5,
+          -20497.5
+        ],
+        [
+          21089.5,
+          -20497.5
+        ],
+        [
+          21089.5,
+          -28562.5
+        ],
+        [
+          21077.5,
+          -28562.5
+        ]
+      ],
+      "intra_column_min_center_um": 7.0,
+      "local_net_pairs_checked": 3840,
+      "logic_um": [
+        17500,
+        -19800
+      ],
+      "logic_window_um": [
+        13000,
+        -20700,
+        22000,
+        -18900
+      ],
+      "max_length_um": 8283.0,
+      "memory_field_um": [
+        18310,
+        -28000
+      ],
+      "memory_rim_um": 310,
+      "memory_shift_columns": 18,
+      "min_length_um": 8089.0,
+      "min_pad_edge_gap_um": 21,
+      "min_trace_edge_gap_um": 4.0,
+      "min_trace_via_edge_bound_um": 5.5,
+      "nets": 2560,
+      "planar_lengths_um": {
+        "8089.0": 1280,
+        "8283.0": 1280
+      },
+      "port": "H1",
+      "sites_per_end": {
+        "AUX": 512,
+        "DQ": 2048,
+        "EXCLUDED": 800,
+        "POWER": 2000,
+        "RETURN": 2000,
+        "SPARE": 640
+      },
+      "skew_span_um": 194.0,
+      "stack": "H10",
+      "stack_um": [
+        19500,
+        -28000
+      ],
+      "stack_window_um": [
+        13810,
+        -28900,
+        22810,
+        -27100
+      ],
+      "tracks_per_layer": {
+        "1": 640,
+        "2": 640,
+        "3": 640,
+        "4": 640
+      }
+    },
+    {
+      "adjacent_column_center_bound_um": 7.0,
+      "corridor_box_um": [
+        20900,
+        -12500,
+        30900,
+        -3500
+      ],
+      "die": "Q3",
+      "example_DQ0_channel0_um": [
+        [
+          22497.5,
+          -4422.5
+        ],
+        [
+          22497.5,
+          -4410.5
+        ],
+        [
+          30562.5,
+          -4410.5
+        ],
+        [
+          30562.5,
+          -4422.5
+        ]
+      ],
+      "intra_column_min_center_um": 7.0,
+      "local_net_pairs_checked": 3840,
+      "logic_um": [
+        21800,
+        -8000
+      ],
+      "logic_window_um": [
+        20900,
+        -12500,
+        22700,
+        -3500
+      ],
+      "max_length_um": 8283.0,
+      "memory_field_um": [
+        30000,
+        -8000
+      ],
+      "memory_rim_um": 1500,
+      "memory_shift_columns": 0,
+      "min_length_um": 8089.0,
+      "min_pad_edge_gap_um": 21,
+      "min_trace_edge_gap_um": 4.0,
+      "min_trace_via_edge_bound_um": 5.5,
+      "nets": 2560,
+      "planar_lengths_um": {
+        "8089.0": 1280,
+        "8283.0": 1280
+      },
+      "port": "H2",
+      "sites_per_end": {
+        "AUX": 512,
+        "DQ": 2048,
+        "EXCLUDED": 800,
+        "POWER": 2000,
+        "RETURN": 2000,
+        "SPARE": 640
+      },
+      "skew_span_um": 194.0,
+      "stack": "H11",
+      "stack_um": [
+        30000,
+        -8000
+      ],
+      "stack_window_um": [
+        29100,
+        -12500,
+        30900,
+        -3500
+      ],
+      "tracks_per_layer": {
+        "1": 640,
+        "2": 640,
+        "3": 640,
+        "4": 640
+      }
+    }
+  ],
+  "previous_H1": {
+    "H1_stacks": [
+      {
+        "adjacent_column_center_bound_um": 7.0,
+        "corridor_box_um": [
+          -22675,
+          18900,
+          -13000,
+          28900
+        ],
+        "die": "Q0",
+        "example_DQ0_channel0_um": [
+          [
+            -21077.5,
+            20497.5
+          ],
+          [
+            -21089.5,
+            20497.5
+          ],
+          [
+            -21089.5,
+            28562.5
+          ],
+          [
+            -21077.5,
+            28562.5
+          ]
+        ],
+        "intra_column_min_center_um": 7.0,
+        "local_net_pairs_checked": 3840,
+        "logic_um": [
+          -17500,
+          19800
+        ],
+        "logic_window_um": [
+          -22000,
+          18900,
+          -13000,
+          20700
+        ],
+        "max_length_um": 8283.0,
+        "memory_field_um": [
+          -18175,
+          28000
+        ],
+        "memory_rim_um": 175,
+        "memory_shift_columns": 15,
+        "min_length_um": 8089.0,
+        "min_pad_edge_gap_um": 21,
+        "min_trace_edge_gap_um": 4.0,
+        "min_trace_via_edge_bound_um": 5.5,
+        "nets": 2560,
+        "planar_lengths_um": {
+          "8089.0": 1280,
+          "8283.0": 1280
+        },
+        "port": "H1",
+        "sites_per_end": {
+          "AUX": 512,
+          "DQ": 2048,
+          "EXCLUDED": 800,
+          "POWER": 2000,
+          "RETURN": 2000,
+          "SPARE": 640
+        },
+        "skew_span_um": 194.0,
+        "stack": "H01",
+        "stack_um": [
+          -19500,
+          28000
+        ],
+        "stack_window_um": [
+          -22675,
+          27100,
+          -13675,
+          28900
+        ],
+        "tracks_per_layer": {
+          "1": 640,
+          "2": 640,
+          "3": 640,
+          "4": 640
+        }
+      },
+      {
+        "adjacent_column_center_bound_um": 7.0,
+        "corridor_box_um": [
+          13000,
+          18900,
+          22675,
+          28900
+        ],
+        "die": "Q1",
+        "example_DQ0_channel0_um": [
+          [
+            21077.5,
+            20497.5
+          ],
+          [
+            21089.5,
+            20497.5
+          ],
+          [
+            21089.5,
+            28562.5
+          ],
+          [
+            21077.5,
+            28562.5
+          ]
+        ],
+        "intra_column_min_center_um": 7.0,
+        "local_net_pairs_checked": 3840,
+        "logic_um": [
+          17500,
+          19800
+        ],
+        "logic_window_um": [
+          13000,
+          18900,
+          22000,
+          20700
+        ],
+        "max_length_um": 8283.0,
+        "memory_field_um": [
+          18175,
+          28000
+        ],
+        "memory_rim_um": 175,
+        "memory_shift_columns": 15,
+        "min_length_um": 8089.0,
+        "min_pad_edge_gap_um": 21,
+        "min_trace_edge_gap_um": 4.0,
+        "min_trace_via_edge_bound_um": 5.5,
+        "nets": 2560,
+        "planar_lengths_um": {
+          "8089.0": 1280,
+          "8283.0": 1280
+        },
+        "port": "H1",
+        "sites_per_end": {
+          "AUX": 512,
+          "DQ": 2048,
+          "EXCLUDED": 800,
+          "POWER": 2000,
+          "RETURN": 2000,
+          "SPARE": 640
+        },
+        "skew_span_um": 194.0,
+        "stack": "H04",
+        "stack_um": [
+          19500,
+          28000
+        ],
+        "stack_window_um": [
+          13675,
+          27100,
+          22675,
+          28900
+        ],
+        "tracks_per_layer": {
+          "1": 640,
+          "2": 640,
+          "3": 640,
+          "4": 640
+        }
+      },
+      {
+        "adjacent_column_center_bound_um": 7.0,
+        "corridor_box_um": [
+          -22675,
+          -28900,
+          -13000,
+          -18900
+        ],
+        "die": "Q2",
+        "example_DQ0_channel0_um": [
+          [
+            -21077.5,
+            -20497.5
+          ],
+          [
+            -21089.5,
+            -20497.5
+          ],
+          [
+            -21089.5,
+            -28562.5
+          ],
+          [
+            -21077.5,
+            -28562.5
+          ]
+        ],
+        "intra_column_min_center_um": 7.0,
+        "local_net_pairs_checked": 3840,
+        "logic_um": [
+          -17500,
+          -19800
+        ],
+        "logic_window_um": [
+          -22000,
+          -20700,
+          -13000,
+          -18900
+        ],
+        "max_length_um": 8283.0,
+        "memory_field_um": [
+          -18175,
+          -28000
+        ],
+        "memory_rim_um": 175,
+        "memory_shift_columns": 15,
+        "min_length_um": 8089.0,
+        "min_pad_edge_gap_um": 21,
+        "min_trace_edge_gap_um": 4.0,
+        "min_trace_via_edge_bound_um": 5.5,
+        "nets": 2560,
+        "planar_lengths_um": {
+          "8089.0": 1280,
+          "8283.0": 1280
+        },
+        "port": "H1",
+        "sites_per_end": {
+          "AUX": 512,
+          "DQ": 2048,
+          "EXCLUDED": 800,
+          "POWER": 2000,
+          "RETURN": 2000,
+          "SPARE": 640
+        },
+        "skew_span_um": 194.0,
+        "stack": "H07",
+        "stack_um": [
+          -19500,
+          -28000
+        ],
+        "stack_window_um": [
+          -22675,
+          -28900,
+          -13675,
+          -27100
+        ],
+        "tracks_per_layer": {
+          "1": 640,
+          "2": 640,
+          "3": 640,
+          "4": 640
+        }
+      },
+      {
+        "adjacent_column_center_bound_um": 7.0,
+        "corridor_box_um": [
+          13000,
+          -28900,
+          22675,
+          -18900
+        ],
+        "die": "Q3",
+        "example_DQ0_channel0_um": [
+          [
+            21077.5,
+            -20497.5
+          ],
+          [
+            21089.5,
+            -20497.5
+          ],
+          [
+            21089.5,
+            -28562.5
+          ],
+          [
+            21077.5,
+            -28562.5
+          ]
+        ],
+        "intra_column_min_center_um": 7.0,
+        "local_net_pairs_checked": 3840,
+        "logic_um": [
+          17500,
+          -19800
+        ],
+        "logic_window_um": [
+          13000,
+          -20700,
+          22000,
+          -18900
+        ],
+        "max_length_um": 8283.0,
+        "memory_field_um": [
+          18175,
+          -28000
+        ],
+        "memory_rim_um": 175,
+        "memory_shift_columns": 15,
+        "min_length_um": 8089.0,
+        "min_pad_edge_gap_um": 21,
+        "min_trace_edge_gap_um": 4.0,
+        "min_trace_via_edge_bound_um": 5.5,
+        "nets": 2560,
+        "planar_lengths_um": {
+          "8089.0": 1280,
+          "8283.0": 1280
+        },
+        "port": "H1",
+        "sites_per_end": {
+          "AUX": 512,
+          "DQ": 2048,
+          "EXCLUDED": 800,
+          "POWER": 2000,
+          "RETURN": 2000,
+          "SPARE": 640
+        },
+        "skew_span_um": 194.0,
+        "stack": "H10",
+        "stack_um": [
+          19500,
+          -28000
+        ],
+        "stack_window_um": [
+          13675,
+          -28900,
+          22675,
+          -27100
+        ],
+        "tracks_per_layer": {
+          "1": 640,
+          "2": 640,
+          "3": 640,
+          "4": 640
+        }
+      }
+    ],
+    "full_module_routes": 30720,
+    "minimum_corridor_gap_um": 2000.0,
+    "shift_columns": 15
+  },
+  "selected_H1_shift_columns": 18,
+  "sensitivity": [
+    {
+      "clear_um": 3,
+      "deficit_per_stack": 0,
+      "fixed_assignment_fits": true,
+      "fixed_offsets_spacing_margin_um": 1,
+      "layers": 4,
+      "repack_upper_bound": 2560,
+      "via_um": 10,
+      "width_um": 3
+    },
+    {
+      "clear_um": 3,
+      "deficit_per_stack": 640,
+      "fixed_assignment_fits": false,
+      "fixed_offsets_spacing_margin_um": 1,
+      "layers": 3,
+      "repack_upper_bound": 1920,
+      "via_um": 10,
+      "width_um": 3
+    },
+    {
+      "clear_um": 3,
+      "deficit_per_stack": 0,
+      "fixed_assignment_fits": true,
+      "fixed_offsets_spacing_margin_um": 1,
+      "layers": 5,
+      "repack_upper_bound": 3200,
+      "via_um": 10,
+      "width_um": 3
+    },
+    {
+      "clear_um": 3,
+      "deficit_per_stack": 0,
+      "fixed_assignment_fits": true,
+      "fixed_offsets_spacing_margin_um": 0,
+      "layers": 4,
+      "repack_upper_bound": 2560,
+      "via_um": 10,
+      "width_um": 4
+    },
+    {
+      "clear_um": 4,
+      "deficit_per_stack": 0,
+      "fixed_assignment_fits": true,
+      "fixed_offsets_spacing_margin_um": 0,
+      "layers": 4,
+      "repack_upper_bound": 2560,
+      "via_um": 10,
+      "width_um": 3
+    },
+    {
+      "clear_um": 5,
+      "deficit_per_stack": 1280,
+      "fixed_assignment_fits": false,
+      "fixed_offsets_spacing_margin_um": -1,
+      "layers": 4,
+      "repack_upper_bound": 1280,
+      "via_um": 10,
+      "width_um": 3
+    },
+    {
+      "clear_um": 3,
+      "deficit_per_stack": 0,
+      "fixed_assignment_fits": false,
+      "fixed_offsets_spacing_margin_um": -0.5,
+      "layers": 4,
+      "repack_upper_bound": 2560,
+      "via_um": 16,
+      "width_um": 3
+    },
+    {
+      "clear_um": 3,
+      "deficit_per_stack": 1280,
+      "fixed_assignment_fits": false,
+      "fixed_offsets_spacing_margin_um": -2.5,
+      "layers": 4,
+      "repack_upper_bound": 1280,
+      "via_um": 20,
+      "width_um": 3
+    }
+  ]
+}

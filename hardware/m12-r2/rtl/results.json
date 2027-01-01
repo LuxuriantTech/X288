@@ -1,0 +1,293 @@
+{
+  "cores": 64,
+  "groups": 3,
+  "capacity_bytes": 144000000000,
+  "group_bytes": 48000000000,
+  "seed": 2886403,
+  "source_sha256_lf": {
+    "m12_chiplet.v": "8dedff9644f6e320a35993fe33dfb7fc8b0d949d788576898555193877e28b28",
+    "tb_chiplet.sv": "e79e9d533ddb43dec6f44416971cd271ec381bb496071ceb5288b747fd0a87ce",
+    "oracle.py": "b7b25fcfac1ad82cb8a3770067bcf1cd530ad6e3d318bdae77442a3bf8a6c825",
+    "verify.py": "6c57dac7223662c16e562f3727ba4075ecaff1a803a4bf9aedd14ceb9c6d66ec",
+    "audit.py": "4b0e08328585f82990119bdb6810efb5818fc51590bf7a1551df3d14db6ec067"
+  },
+  "stimulus_sha256": "5d8fa5c5f155f72e19d054b974ff5938fab7b23f25b9bb53c092ad62bca83812",
+  "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)",
+  "cpu": {
+    "reset": {
+      "base": 0,
+      "beats": 4,
+      "status": 0,
+      "failed_mask": "0000000000000000",
+      "cpu_sha256": "089ab7f7c6a3462fea7585d712c5a0c887f578d93e71478ed9f5d0a03e4126de"
+    },
+    "ideal": {
+      "base": 0,
+      "beats": 8,
+      "status": 0,
+      "failed_mask": "0000000000000000",
+      "cpu_sha256": "3fba66ac2feab625006bf64c0df16da3a2bcd39ca5b4a5a5aaee79dcf3ea9c03"
+    },
+    "stall": {
+      "base": 0,
+      "beats": 8,
+      "status": 0,
+      "failed_mask": "0000000000000000",
+      "cpu_sha256": "3fba66ac2feab625006bf64c0df16da3a2bcd39ca5b4a5a5aaee79dcf3ea9c03"
+    },
+    "rotation_1": {
+      "base": 256,
+      "beats": 1,
+      "status": 0,
+      "failed_mask": "0000000000000000",
+      "cpu_sha256": "dce7628c975464c917d88511be29e0bd47262ef685fb287b2cc3b19cd616ed46"
+    },
+    "rotation_2": {
+      "base": 512,
+      "beats": 13,
+      "status": 0,
+      "failed_mask": "0000000000000000",
+      "cpu_sha256": "af6979f670129b856398c4702915df0c40925be2de5a08f5b9bd20299faa2d83"
+    },
+    "last_frame": {
+      "base": 143999983616,
+      "beats": 31,
+      "status": 0,
+      "failed_mask": "0000000000000000",
+      "cpu_sha256": "70ecdf9266530564a24fbe0d9eacecabf333d9a8a8a336cdafbaefb4bab4217b"
+    },
+    "faults": {
+      "base": 143999983616,
+      "beats": 7,
+      "status": 2,
+      "failed_mask": "8000000080000020",
+      "cpu_sha256": "9d0cbd1d245a8dcec02cb08acc6f05cbb4c3afa2fbc264e0b7beeede7d170bbc"
+    },
+    "unaligned": {
+      "base": 8,
+      "beats": 8,
+      "status": 1,
+      "failed_mask": "0000000000000000",
+      "cpu_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "zero": {
+      "base": 0,
+      "beats": 0,
+      "status": 1,
+      "failed_mask": "0000000000000000",
+      "cpu_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "tail_overrun": {
+      "base": 143999983872,
+      "beats": 1,
+      "status": 1,
+      "failed_mask": "0000000000000000",
+      "cpu_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "outside": {
+      "base": 144000000000,
+      "beats": 8,
+      "status": 1,
+      "failed_mask": "0000000000000000",
+      "cpu_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "wrap": {
+      "base": 274877906688,
+      "beats": 31,
+      "status": 1,
+      "failed_mask": "0000000000000000",
+      "cpu_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  },
+  "simulation": {
+    "reset": {
+      "id": 0,
+      "cycles": 1,
+      "reads": 2,
+      "writes": 0,
+      "peak": 2,
+      "stalls": 1,
+      "waits": 0,
+      "replies": 0,
+      "parity_faults": 0,
+      "bank_faults": 0
+    },
+    "ideal": {
+      "id": 1,
+      "cycles": 397,
+      "reads": 512,
+      "writes": 64,
+      "peak": 3,
+      "stalls": 0,
+      "waits": 0,
+      "replies": 576,
+      "parity_faults": 0,
+      "bank_faults": 0
+    },
+    "stall": {
+      "id": 2,
+      "cycles": 817,
+      "reads": 512,
+      "writes": 64,
+      "peak": 3,
+      "stalls": 275,
+      "waits": 832,
+      "replies": 576,
+      "parity_faults": 0,
+      "bank_faults": 0
+    },
+    "rotation_1": {
+      "id": 3,
+      "cycles": 220,
+      "reads": 64,
+      "writes": 64,
+      "peak": 2,
+      "stalls": 95,
+      "waits": 191,
+      "replies": 128,
+      "parity_faults": 0,
+      "bank_faults": 0
+    },
+    "rotation_2": {
+      "id": 4,
+      "cycles": 1183,
+      "reads": 832,
+      "writes": 64,
+      "peak": 3,
+      "stalls": 343,
+      "waits": 1319,
+      "replies": 896,
+      "parity_faults": 0,
+      "bank_faults": 0
+    },
+    "last_frame": {
+      "id": 5,
+      "cycles": 2656,
+      "reads": 1984,
+      "writes": 64,
+      "peak": 3,
+      "stalls": 715,
+      "waits": 3082,
+      "replies": 2048,
+      "parity_faults": 0,
+      "bank_faults": 0
+    },
+    "faults": {
+      "id": 6,
+      "cycles": 657,
+      "reads": 437,
+      "writes": 62,
+      "peak": 3,
+      "stalls": 149,
+      "waits": 749,
+      "replies": 499,
+      "parity_faults": 1,
+      "bank_faults": 2
+    },
+    "unaligned": {
+      "id": 7,
+      "cycles": 0,
+      "reads": 0,
+      "writes": 0,
+      "peak": 0,
+      "stalls": 0,
+      "waits": 0,
+      "replies": 0,
+      "parity_faults": 0,
+      "bank_faults": 0
+    },
+    "zero": {
+      "id": 8,
+      "cycles": 0,
+      "reads": 0,
+      "writes": 0,
+      "peak": 0,
+      "stalls": 0,
+      "waits": 0,
+      "replies": 0,
+      "parity_faults": 0,
+      "bank_faults": 0
+    },
+    "tail_overrun": {
+      "id": 9,
+      "cycles": 0,
+      "reads": 0,
+      "writes": 0,
+      "peak": 0,
+      "stalls": 0,
+      "waits": 0,
+      "replies": 0,
+      "parity_faults": 0,
+      "bank_faults": 0
+    },
+    "outside": {
+      "id": 10,
+      "cycles": 0,
+      "reads": 0,
+      "writes": 0,
+      "peak": 0,
+      "stalls": 0,
+      "waits": 0,
+      "replies": 0,
+      "parity_faults": 0,
+      "bank_faults": 0
+    },
+    "wrap": {
+      "id": 11,
+      "cycles": 0,
+      "reads": 0,
+      "writes": 0,
+      "peak": 0,
+      "stalls": 0,
+      "waits": 0,
+      "replies": 0,
+      "parity_faults": 0,
+      "bank_faults": 0
+    }
+  },
+  "pass_log": [
+    "PASS id=0 cycles=1 reads=2 writes=0 peak=2 stalls=1 waits=0 replies=0 parity_faults=0 bank_faults=0",
+    "PASS id=1 cycles=397 reads=512 writes=64 peak=3 stalls=0 waits=0 replies=576 parity_faults=0 bank_faults=0",
+    "PASS id=2 cycles=817 reads=512 writes=64 peak=3 stalls=275 waits=832 replies=576 parity_faults=0 bank_faults=0",
+    "PASS id=3 cycles=220 reads=64 writes=64 peak=2 stalls=95 waits=191 replies=128 parity_faults=0 bank_faults=0",
+    "PASS id=4 cycles=1183 reads=832 writes=64 peak=3 stalls=343 waits=1319 replies=896 parity_faults=0 bank_faults=0",
+    "PASS id=5 cycles=2656 reads=1984 writes=64 peak=3 stalls=715 waits=3082 replies=2048 parity_faults=0 bank_faults=0",
+    "PASS id=6 cycles=657 reads=437 writes=62 peak=3 stalls=149 waits=749 replies=499 parity_faults=1 bank_faults=2",
+    "PASS id=7 cycles=0 reads=0 writes=0 peak=0 stalls=0 waits=0 replies=0 parity_faults=0 bank_faults=0",
+    "PASS id=8 cycles=0 reads=0 writes=0 peak=0 stalls=0 waits=0 replies=0 parity_faults=0 bank_faults=0",
+    "PASS id=9 cycles=0 reads=0 writes=0 peak=0 stalls=0 waits=0 replies=0 parity_faults=0 bank_faults=0",
+    "PASS id=10 cycles=0 reads=0 writes=0 peak=0 stalls=0 waits=0 replies=0 parity_faults=0 bank_faults=0",
+    "PASS id=11 cycles=0 reads=0 writes=0 peak=0 stalls=0 waits=0 replies=0 parity_faults=0 bank_faults=0"
+  ],
+  "mutations_rejected": {
+    "subtract": "CPU mismatch",
+    "bad_request_parity": "request integrity",
+    "ignore_reply_parity": "completion stability"
+  },
+  "synthesis": {
+    "command": "read_verilog m12_chiplet.v; synth -top m12_chiplet -noabc; check -assert; tee -o stat.json stat -json",
+    "version": "Yosys 0.72",
+    "instances": {
+      "m12_core": 64,
+      "m12_group": 3
+    },
+    "structural_problems": 0,
+    "primitives": {
+      "$_AND_": 41708,
+      "$_DFF_P_": 320,
+      "$_MUX_": 5621,
+      "$_NOT_": 2341,
+      "$_OR_": 23154,
+      "$_SDFFE_PP0P_": 7021,
+      "$_SDFFE_PP1P_": 192,
+      "$_SDFF_PP0_": 3,
+      "$_XOR_": 26239
+    },
+    "generic_cells": 106599,
+    "local_primitives": {
+      "m12_chiplet": 4103,
+      "m12_group": 6816,
+      "m12_core": 1282
+    }
+  }
+}

@@ -1,0 +1,220 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="624" viewBox="0 0 1160 624">
+<title>Q2 HBM attachment and peak directed load, 6,144 read packets</title>
+<rect width="1160" height="624" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#111">
+<text x="34" y="36" text-anchor="start" font-size="24" font-weight="700">Q2    /    Where HBM reads compete</text>
+<text x="1126" y="35" text-anchor="end" font-size="16" font-weight="400">96 channels   ×   64 tiles   ×   64 bytes</text>
+<line x1="34" y1="56" x2="1126" y2="56" stroke="#111" stroke-width="2"/>
+<line x1="580" y1="76" x2="580" y2="565" stroke="#aaa" stroke-width="1"/>
+<text x="51" y="96" text-anchor="start" font-size="21" font-weight="700">One tap per stack</text>
+<text x="530" y="96" text-anchor="end" font-size="18" font-weight="700">1,800 ticks</text>
+<line x1="155" y1="463" x2="456" y2="463" stroke="#aaa" stroke-width="1"/>
+<line x1="155" y1="463" x2="155" y2="162" stroke="#aaa" stroke-width="1"/>
+<line x1="155" y1="420" x2="456" y2="420" stroke="#aaa" stroke-width="1"/>
+<line x1="198" y1="463" x2="198" y2="162" stroke="#aaa" stroke-width="1"/>
+<line x1="155" y1="377" x2="456" y2="377" stroke="#aaa" stroke-width="1"/>
+<line x1="241" y1="463" x2="241" y2="162" stroke="#aaa" stroke-width="1"/>
+<line x1="155" y1="334" x2="456" y2="334" stroke="#aaa" stroke-width="1"/>
+<line x1="284" y1="463" x2="284" y2="162" stroke="#aaa" stroke-width="1"/>
+<line x1="155" y1="291" x2="456" y2="291" stroke="#aaa" stroke-width="1"/>
+<line x1="327" y1="463" x2="327" y2="162" stroke="#aaa" stroke-width="1"/>
+<line x1="155" y1="248" x2="456" y2="248" stroke="#aaa" stroke-width="1"/>
+<line x1="370" y1="463" x2="370" y2="162" stroke="#aaa" stroke-width="1"/>
+<line x1="155" y1="205" x2="456" y2="205" stroke="#aaa" stroke-width="1"/>
+<line x1="413" y1="463" x2="413" y2="162" stroke="#aaa" stroke-width="1"/>
+<line x1="155" y1="162" x2="456" y2="162" stroke="#aaa" stroke-width="1"/>
+<line x1="456" y1="463" x2="456" y2="162" stroke="#aaa" stroke-width="1"/>
+<circle cx="155" cy="463" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="155" cy="420" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="155" cy="377" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="155" cy="334" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="155" cy="291" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="155" cy="248" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="155" cy="205" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="155" cy="162" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="198" cy="463" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="198" cy="420" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="198" cy="377" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="198" cy="334" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="198" cy="291" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="198" cy="248" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="198" cy="205" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="198" cy="162" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="241" cy="463" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="241" cy="420" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="241" cy="377" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="241" cy="334" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="241" cy="291" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="241" cy="248" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="241" cy="205" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="241" cy="162" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="284" cy="463" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="284" cy="420" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="284" cy="377" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="284" cy="334" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="284" cy="291" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="284" cy="248" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="284" cy="205" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="284" cy="162" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="327" cy="463" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="327" cy="420" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="327" cy="377" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="327" cy="334" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="327" cy="291" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="327" cy="248" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="327" cy="205" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="327" cy="162" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="370" cy="463" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="370" cy="420" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="370" cy="377" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="370" cy="334" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="370" cy="291" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="370" cy="248" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="370" cy="205" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="370" cy="162" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="413" cy="463" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="413" cy="420" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="413" cy="377" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="413" cy="334" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="413" cy="291" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="413" cy="248" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="413" cy="205" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="413" cy="162" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="456" cy="463" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="456" cy="420" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="456" cy="377" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="456" cy="334" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="456" cy="291" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="456" cy="248" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="456" cy="205" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="456" cy="162" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<text x="477" y="339" text-anchor="start" font-size="14" font-weight="400">DX</text>
+<text x="284" y="141" text-anchor="middle" font-size="14" font-weight="400">DY</text>
+<text x="135" y="425" text-anchor="end" font-size="14" font-weight="400">HOST</text>
+<rect x="406" y="456" width="14" height="14" fill="#111"/>
+<text x="413" y="493" text-anchor="middle" font-size="14" font-weight="700">H0</text>
+<rect x="191" y="456" width="14" height="14" fill="#111"/>
+<text x="198" y="493" text-anchor="middle" font-size="14" font-weight="700">H1</text>
+<rect x="148" y="241" width="14" height="14" fill="#111"/>
+<text x="135" y="253" text-anchor="end" font-size="14" font-weight="700">H2</text>
+<line x1="162" y1="248" x2="177" y2="248" stroke="#111" stroke-width="5"/>
+<path d="M 175 240 l 13 8 l -13 8 Z"/>
+<text x="51" y="532" text-anchor="start" font-size="16" font-weight="700">Peak edge    (0, 5) to (1, 5)</text>
+<text x="51" y="558" text-anchor="start" font-size="16" font-weight="400">1,792 transfers in 1,800 ticks     /     99.6% busy</text>
+<text x="619" y="96" text-anchor="start" font-size="21" font-weight="700">Four taps per stack</text>
+<text x="1098" y="96" text-anchor="end" font-size="18" font-weight="700">1,550 ticks</text>
+<line x1="723" y1="463" x2="1024" y2="463" stroke="#aaa" stroke-width="1"/>
+<line x1="723" y1="463" x2="723" y2="162" stroke="#aaa" stroke-width="1"/>
+<line x1="723" y1="420" x2="1024" y2="420" stroke="#aaa" stroke-width="1"/>
+<line x1="766" y1="463" x2="766" y2="162" stroke="#aaa" stroke-width="1"/>
+<line x1="723" y1="377" x2="1024" y2="377" stroke="#aaa" stroke-width="1"/>
+<line x1="809" y1="463" x2="809" y2="162" stroke="#aaa" stroke-width="1"/>
+<line x1="723" y1="334" x2="1024" y2="334" stroke="#aaa" stroke-width="1"/>
+<line x1="852" y1="463" x2="852" y2="162" stroke="#aaa" stroke-width="1"/>
+<line x1="723" y1="291" x2="1024" y2="291" stroke="#aaa" stroke-width="1"/>
+<line x1="895" y1="463" x2="895" y2="162" stroke="#aaa" stroke-width="1"/>
+<line x1="723" y1="248" x2="1024" y2="248" stroke="#aaa" stroke-width="1"/>
+<line x1="938" y1="463" x2="938" y2="162" stroke="#aaa" stroke-width="1"/>
+<line x1="723" y1="205" x2="1024" y2="205" stroke="#aaa" stroke-width="1"/>
+<line x1="981" y1="463" x2="981" y2="162" stroke="#aaa" stroke-width="1"/>
+<line x1="723" y1="162" x2="1024" y2="162" stroke="#aaa" stroke-width="1"/>
+<line x1="1024" y1="463" x2="1024" y2="162" stroke="#aaa" stroke-width="1"/>
+<circle cx="723" cy="463" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="723" cy="420" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="723" cy="377" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="723" cy="334" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="723" cy="291" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="723" cy="248" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="723" cy="205" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="723" cy="162" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="766" cy="463" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="766" cy="420" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="766" cy="377" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="766" cy="334" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="766" cy="291" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="766" cy="248" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="766" cy="205" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="766" cy="162" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="809" cy="463" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="809" cy="420" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="809" cy="377" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="809" cy="334" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="809" cy="291" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="809" cy="248" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="809" cy="205" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="809" cy="162" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="852" cy="463" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="852" cy="420" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="852" cy="377" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="852" cy="334" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="852" cy="291" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="852" cy="248" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="852" cy="205" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="852" cy="162" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="895" cy="463" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="895" cy="420" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="895" cy="377" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="895" cy="334" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="895" cy="291" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="895" cy="248" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="895" cy="205" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="895" cy="162" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="938" cy="463" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="938" cy="420" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="938" cy="377" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="938" cy="334" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="938" cy="291" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="938" cy="248" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="938" cy="205" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="938" cy="162" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="981" cy="463" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="981" cy="420" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="981" cy="377" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="981" cy="334" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="981" cy="291" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="981" cy="248" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="981" cy="205" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="981" cy="162" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="1024" cy="463" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="1024" cy="420" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="1024" cy="377" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="1024" cy="334" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="1024" cy="291" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="1024" cy="248" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="1024" cy="205" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<circle cx="1024" cy="162" r="5" stroke="#111" fill="white" stroke-width="1.5"/>
+<text x="1045" y="339" text-anchor="start" font-size="14" font-weight="400">DX</text>
+<text x="852" y="141" text-anchor="middle" font-size="14" font-weight="400">DY</text>
+<text x="703" y="425" text-anchor="end" font-size="14" font-weight="400">HOST</text>
+<rect x="888" y="456" width="14" height="14" fill="#111"/>
+<text x="895" y="493" text-anchor="middle" font-size="14" font-weight="700">H0</text>
+<rect x="931" y="456" width="14" height="14" fill="#111"/>
+<text x="938" y="493" text-anchor="middle" font-size="14" font-weight="700">H0</text>
+<rect x="974" y="456" width="14" height="14" fill="#111"/>
+<text x="981" y="493" text-anchor="middle" font-size="14" font-weight="700">H0</text>
+<rect x="1017" y="456" width="14" height="14" fill="#111"/>
+<text x="1024" y="493" text-anchor="middle" font-size="14" font-weight="700">H0</text>
+<rect x="716" y="456" width="14" height="14" fill="#111"/>
+<text x="723" y="493" text-anchor="middle" font-size="14" font-weight="700">H1</text>
+<rect x="759" y="456" width="14" height="14" fill="#111"/>
+<text x="766" y="493" text-anchor="middle" font-size="14" font-weight="700">H1</text>
+<rect x="802" y="456" width="14" height="14" fill="#111"/>
+<text x="809" y="493" text-anchor="middle" font-size="14" font-weight="700">H1</text>
+<rect x="845" y="456" width="14" height="14" fill="#111"/>
+<text x="852" y="493" text-anchor="middle" font-size="14" font-weight="700">H1</text>
+<rect x="716" y="284" width="14" height="14" fill="#111"/>
+<text x="703" y="296" text-anchor="end" font-size="14" font-weight="700">H2</text>
+<rect x="716" y="241" width="14" height="14" fill="#111"/>
+<text x="703" y="253" text-anchor="end" font-size="14" font-weight="700">H2</text>
+<rect x="716" y="198" width="14" height="14" fill="#111"/>
+<text x="703" y="210" text-anchor="end" font-size="14" font-weight="700">H2</text>
+<rect x="716" y="155" width="14" height="14" fill="#111"/>
+<text x="703" y="167" text-anchor="end" font-size="14" font-weight="700">H2</text>
+<line x1="888" y1="463" x2="873" y2="463" stroke="#111" stroke-width="5"/>
+<path d="M 875 455 l -13 8 l 13 8 Z"/>
+<text x="619" y="532" text-anchor="start" font-size="16" font-weight="700">Peak edge    (4, 0) to (3, 0)</text>
+<text x="619" y="558" text-anchor="start" font-size="16" font-weight="400">1,024 transfers in 1,550 ticks     /     66.1% busy</text>
+<line x1="34" y1="578" x2="1126" y2="578" stroke="#aaa" stroke-width="1"/>
+<text x="34" y="605" text-anchor="start" font-size="14" font-weight="400">Squares mark HBM taps. Arrows mark the busiest direction. The southwest router is (0, 0).</text>
+<text x="1126" y="605" text-anchor="end" font-size="14" font-weight="400">Synthetic read traffic   /   logical sites</text>
+</g></svg>

@@ -1,0 +1,93 @@
+
+[ Trial  fast ]
+Design area 5934 um^2 32% utilization.
+Design area 6048 um^2 33% utilization.
+worst slack max -2262.67
+worst slack min -11.38
+[INFO RSZ-0032] Inserted 2496 hold buffers.
+Total          6466730       1235796           19.11%             0 /  0 /  0
+Design area 6179 um^2 33% utilization.
+worst slack max -2202.27
+worst slack min -274.37
+tns max -5457237.50
+tns min -464027.28
+
+[ Trial  lane ]
+Design area 102 um^2 32% utilization.
+Design area 102 um^2 32% utilization.
+worst slack max -4.39
+worst slack min -12.94
+[INFO RSZ-0032] Inserted 345 hold buffers.
+Total           142658         11453            8.03%             0 /  0 /  0
+Design area 109 um^2 35% utilization.
+worst slack max -14.61
+worst slack min 3.39
+tns max -14.61
+tns min 0.00
+[INFO DRT-0199]   Number of violations = 1820.
+[INFO DRT-0199]   Number of violations = 219.
+[INFO DRT-0199]   Number of violations = 187.
+[INFO DRT-0199]   Number of violations = 9.
+[INFO DRT-0199]   Number of violations = 0.
+
+[ Trial  lane2 ]
+Design area 88 um^2 32% utilization.
+Design area 88 um^2 32% utilization.
+worst slack max -300.88
+worst slack min -12.99
+[INFO RSZ-0032] Inserted 326 hold buffers.
+Total           125382          8709            6.95%             0 /  0 /  0
+Design area 95 um^2 35% utilization.
+worst slack max -7.25
+worst slack min -1.65
+tns max -7.25
+tns min -2.98
+[INFO DRT-0199]   Number of violations = 1177.
+[INFO DRT-0199]   Number of violations = 129.
+[INFO DRT-0199]   Number of violations = 111.
+[INFO DRT-0199]   Number of violations = 3.
+[INFO DRT-0199]   Number of violations = 1.
+[INFO DRT-0199]   Number of violations = 1.
+[INFO DRT-0199]   Number of violations = 0.
+
+[ Trial  lane3 ]
+Design area 88 um^2 38% utilization.
+Design area 88 um^2 38% utilization.
+worst slack max -271.83
+worst slack min -13.01
+[INFO RSZ-0032] Inserted 528 hold buffers.
+[ERROR RSZ-0060] Max buffer count reached.
+
+[ Trial  relaxed ]
+worst slack max 633.96
+worst slack min -250.73
+[INFO RSZ-0032] Inserted 24825 hold buffers.
+Total          4723254        937748           19.85%            14 / 35 / 411
+[ERROR GRT-0116] Global routing finished with congestion. Check the congestion regions in the DRC Viewer.
+
+[ Trial  spread ]
+Total          4723254        936078           19.82%             7 /  8 / 155
+[ERROR GRT-0116] Global routing finished with congestion. Check the congestion regions in the DRC Viewer.
+
+[ Trial  ports ]
+[INFO RSZ-0027] Inserted 198 gt2_6t_buf_x1_w31_lvt input buffers.
+worst slack max 633.96
+worst slack min -245.76
+[INFO RSZ-0032] Inserted 12455 hold buffers.
+Total          4732070        895202           18.92%             0 /  0 /  0
+Design area 4738 um^2 35% utilization.
+worst slack max 412.81
+worst slack min -20.40
+tns max 0.00
+tns min -70.07
+
+[ Trial  finish ]
+worst slack max 412.81
+worst slack min -20.40
+[INFO RSZ-0032] Inserted 40 hold buffers.
+Total          4732070        895229           18.92%             0 /  0 /  0
+Design area 4739 um^2 35% utilization.
+worst slack max 412.81
+worst slack min 5.08
+tns max 0.00
+tns min 0.00

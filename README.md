@@ -2,7 +2,17 @@
 
 X288 studies efficient language model inference and full training. The hardware project and CUDA experiments have separate evidence and version histories.
 
-## M12 R1 | Hardware engineering preview
+## M12 R2 | Chiplet engineering preview
+
+[14-page design review](hardware/m12-r2/X288-M12-R2-EN.pdf) · [Design files and reproduction](hardware/m12-r2/README.md) · [Download R2](https://github.com/LuxuriantTech/X288/releases/tag/m12-r2) · [Timing evidence](hardware/m12-r2/physical/README.md)
+
+Four 22 × 20 mm compute die reservations and twelve 48 GB stack targets fit a 74 × 70 mm interposer in this model. The two 9 mm HBM PHYs have 2 mm of shared width in reserve when their centers can move. The side PHY limits uniform growth to 0.4 mm with the centers fixed.
+
+[![Compute die plan, memory interfaces and tile details](hardware/m12-r2/die/floorplan.svg)](hardware/m12-r2/die/README.md)
+
+The academic GT2N experiments route a reduced 64-engine INT8 circuit and two BF16 variants. The compact four-stream feedback circuit meets a 1 ns constraint in one nominal library. The 1 GHz INT8 trial fails timing. The 3.5 ns buffered trial still has 6,638 router violations. The full chiplet remains an abstract drawing with estimated memory banks and unqualified hard IP. **No production N2 implementation or X288 silicon exists. Do not fabricate or power the design.**
+
+## M12 R1 | Earlier carrier study
 
 [47-page design review](hardware/m12/X288-M12-R1-EN.pdf) · [Hardware files and test guide](hardware/m12/README.md) · [KiCad project](hardware/m12/board/kicad/M12.kicad_pro) · [STEP assembly](hardware/m12/mechanical/M12-integrated.step) · [Carrier explorer](hardware/m12/Explore-M12.html)
 

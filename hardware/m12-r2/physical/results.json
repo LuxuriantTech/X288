@@ -1,0 +1,397 @@
+{
+  "lane": {
+    "placement": {
+      "components": 3008,
+      "pins": 104,
+      "nets": 3089,
+      "width_um": 18.858,
+      "height_um": 18.864,
+      "rows": 109,
+      "sequential": 206,
+      "single_terminal": 43,
+      "nets_with_geometry": 3046,
+      "occupied_cell_area_um2": 95.83056
+    },
+    "mapped_cells": 2605,
+    "mapped_um2": 87.895584,
+    "clock_buffers": 14,
+    "setup_ps": 37.36,
+    "hold_ps": 1.81,
+    "skew_ps": 62.7,
+    "tns_setup_ps": 0.0,
+    "tns_hold_ps": 0.0,
+    "route_length_um": 3543,
+    "route_vias": 16359,
+    "routed": 1,
+    "rule_history": [
+      1244,
+      164,
+      150,
+      3,
+      1,
+      1,
+      0
+    ],
+    "skipped_enclosure": [
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "V7",
+      "V8"
+    ],
+    "reloaded": {
+      "min": {
+        "worst_ps": 1.806,
+        "failing_paths": 0
+      },
+      "max": {
+        "worst_ps": 37.101,
+        "failing_paths": 0
+      }
+    },
+    "drc_markers": 0,
+    "drc_by_type": {},
+    "drc_by_layer": {},
+    "period_ps": 1000,
+    "extracted": {
+      "unloaded_outputs": 27,
+      "dummy_outputs": 2,
+      "setup_ps": 38.913,
+      "hold_ps": 1.131,
+      "failing_setup": 0,
+      "failing_hold": 0
+    },
+    "cell_delay_sensitivity": {
+      "0.01": {
+        "setup_ps": 30.603,
+        "setup_tns_ps": 0.0,
+        "hold_ps": 0.441,
+        "hold_tns_ps": 0.0
+      },
+      "0.03": {
+        "setup_ps": 13.984,
+        "setup_tns_ps": 0.0,
+        "hold_ps": -0.937,
+        "hold_tns_ps": -1.33
+      },
+      "0.05": {
+        "setup_ps": -2.634,
+        "setup_tns_ps": -3.23,
+        "hold_ps": -2.316,
+        "hold_tns_ps": -4.04
+      }
+    }
+  },
+  "chiplet": {
+    "placement": {
+      "components": 140252,
+      "pins": 633,
+      "nets": 140262,
+      "width_um": 119.112,
+      "height_um": 119.088,
+      "rows": 805,
+      "sequential": 7536,
+      "single_terminal": 0,
+      "nets_with_geometry": 140262,
+      "occupied_cell_area_um2": 4508.251776,
+      "hotspot": {
+        "dbu_bounds": [
+          72670,
+          212824,
+          112718,
+          233712
+        ],
+        "origins": 2482,
+        "hold_origins": 135,
+        "all_hold_origins": 4232
+      }
+    },
+    "mapped_cells": 133174,
+    "mapped_um2": 4316.209632,
+    "clock_buffers": 559,
+    "setup_ps": -2196.15,
+    "hold_ps": -213.05,
+    "skew_ps": 112.17,
+    "tns_setup_ps": -5073861.5,
+    "tns_hold_ps": -267774.09,
+    "route_length_um": 362971,
+    "route_vias": 952432,
+    "routed": 1,
+    "rule_history": [
+      81227,
+      11191,
+      10024,
+      386,
+      6,
+      3,
+      3,
+      0
+    ],
+    "skipped_enclosure": [
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "V7",
+      "V8"
+    ],
+    "reloaded": {
+      "min": {
+        "worst_ps": -213.048,
+        "failing_paths": 3460
+      },
+      "max": {
+        "worst_ps": -2196.153,
+        "failing_paths": 7713
+      }
+    },
+    "drc_markers": 0,
+    "drc_by_type": {},
+    "drc_by_layer": {},
+    "period_ps": 1000,
+    "extracted": {
+      "unloaded_outputs": 0,
+      "dummy_outputs": 242,
+      "setup_ps": -2320.667,
+      "hold_ps": -214.982,
+      "failing_setup": 7733,
+      "failing_hold": 2738
+    },
+    "cell_delay_sensitivity": {
+      "0.01": {
+        "setup_ps": -2333.65,
+        "setup_tns_ps": -6358522.5,
+        "hold_ps": -216.892,
+        "hold_tns_ps": -209685.36
+      },
+      "0.03": {
+        "setup_ps": -2359.617,
+        "setup_tns_ps": -6496703.5,
+        "hold_ps": -220.713,
+        "hold_tns_ps": -222879.92
+      },
+      "0.05": {
+        "setup_ps": -2385.583,
+        "setup_tns_ps": -6634889.5,
+        "hold_ps": -224.534,
+        "hold_tns_ps": -236634.47
+      }
+    }
+  },
+  "corrected": {
+    "placement": {
+      "components": 152945,
+      "pins": 633,
+      "nets": 152955,
+      "width_um": 119.112,
+      "height_um": 119.088,
+      "rows": 805,
+      "sequential": 7536,
+      "single_terminal": 0,
+      "nets_with_geometry": 152955,
+      "occupied_cell_area_um2": 4738.553568,
+      "hotspot": {
+        "dbu_bounds": [
+          72670,
+          212824,
+          112718,
+          233712
+        ],
+        "origins": 8538,
+        "hold_origins": 6183,
+        "all_hold_origins": 16727
+      }
+    },
+    "mapped_cells": 133174,
+    "mapped_um2": 4316.209632,
+    "clock_buffers": 559,
+    "setup_ps": 412.81,
+    "hold_ps": 5.08,
+    "skew_ps": 104.74,
+    "tns_setup_ps": 0.0,
+    "tns_hold_ps": 0.0,
+    "route_length_um": 384078,
+    "route_vias": 1048336,
+    "routed": 1,
+    "rule_history": [
+      107295,
+      27789,
+      25596,
+      14438,
+      13380,
+      12964,
+      12543,
+      12200,
+      11734,
+      11378,
+      9317,
+      8214,
+      7797,
+      7297,
+      6797,
+      6638
+    ],
+    "skipped_enclosure": [
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "V7",
+      "V8"
+    ],
+    "reloaded": {
+      "min": {
+        "worst_ps": 5.08,
+        "failing_paths": 0
+      },
+      "max": {
+        "worst_ps": 412.806,
+        "failing_paths": 0
+      }
+    },
+    "drc_markers": 6638,
+    "drc_by_type": {
+      "Corner Spacing": 1649,
+      "Cut Short": 44,
+      "Cut Spacing": 2,
+      "Lef58EolKeepOut": 3166,
+      "Metal Spacing": 488,
+      "Rect Only": 8,
+      "Short": 1281
+    },
+    "drc_by_layer": {
+      "M1": 565,
+      "M2": 2978,
+      "M3": 1885,
+      "M4": 491,
+      "M5": 292,
+      "M6": 109,
+      "M7": 168,
+      "M8": 80,
+      "M9": 24,
+      "V1": 2,
+      "V2": 41,
+      "V3": 3
+    },
+    "period_ps": 3500,
+    "extracted": {
+      "unloaded_outputs": 0,
+      "dummy_outputs": 242,
+      "setup_ps": 242.383,
+      "hold_ps": -6.382,
+      "failing_setup": 0,
+      "failing_hold": 6
+    },
+    "cell_delay_sensitivity": {
+      "0.01": {
+        "setup_ps": 229.882,
+        "setup_tns_ps": 0.0,
+        "hold_ps": -6.823,
+        "hold_tns_ps": -22.82
+      },
+      "0.03": {
+        "setup_ps": 204.876,
+        "setup_tns_ps": 0.0,
+        "hold_ps": -7.704,
+        "hold_tns_ps": -44.65
+      },
+      "0.05": {
+        "setup_ps": 179.871,
+        "setup_tns_ps": 0.0,
+        "hold_ps": -8.585,
+        "hold_tns_ps": -106.62
+      }
+    }
+  },
+  "feedback": {
+    "placement": {
+      "components": 3835,
+      "pins": 77,
+      "nets": 3870,
+      "width_um": 18.942,
+      "height_um": 18.864,
+      "rows": 117,
+      "sequential": 345,
+      "single_terminal": 1,
+      "nets_with_geometry": 3869,
+      "occupied_cell_area_um2": 133.866432
+    },
+    "mapped_cells": 3617,
+    "mapped_um2": 129.112704,
+    "clock_buffers": 21,
+    "setup_ps": 39.29,
+    "hold_ps": 7.97,
+    "skew_ps": 67.03,
+    "tns_setup_ps": 0.0,
+    "tns_hold_ps": 0.0,
+    "route_length_um": 5163,
+    "route_vias": 22429,
+    "routed": 1,
+    "rule_history": [
+      1992,
+      253,
+      195,
+      8,
+      0
+    ],
+    "skipped_enclosure": [
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "V7",
+      "V8"
+    ],
+    "reloaded": {
+      "min": {
+        "worst_ps": 7.975,
+        "failing_paths": 0
+      },
+      "max": {
+        "worst_ps": 39.289,
+        "failing_paths": 0
+      }
+    },
+    "drc_markers": 0,
+    "drc_by_type": {},
+    "drc_by_layer": {},
+    "period_ps": 1000,
+    "extracted": {
+      "unloaded_outputs": 1,
+      "dummy_outputs": 2,
+      "setup_ps": 42.175,
+      "hold_ps": 5.352,
+      "failing_setup": 0,
+      "failing_hold": 0
+    },
+    "cell_delay_sensitivity": {
+      "0.01": {
+        "setup_ps": 34.303,
+        "setup_tns_ps": 0.0,
+        "hold_ps": 4.991,
+        "hold_tns_ps": 0.0
+      },
+      "0.03": {
+        "setup_ps": 18.448,
+        "setup_tns_ps": 0.0,
+        "hold_ps": 4.268,
+        "hold_tns_ps": 0.0
+      },
+      "0.05": {
+        "setup_ps": 2.026,
+        "setup_tns_ps": 0.0,
+        "hold_ps": 3.333,
+        "hold_tns_ps": 0.0
+      }
+    }
+  }
+}

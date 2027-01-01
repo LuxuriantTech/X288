@@ -1,0 +1,64 @@
+OpenROAD 26Q4-5229-g4460b8d2ae 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+[INFO ODB-0227] LEF file: $GT/techlib/gt2_tech.lef, created 51 layers, 19 vias
+[INFO ODB-0227] LEF file: $GT/lef/gt2_6t_w31_lvt.lef, created 72 library cells
+[WARNING STA-1171] $GT/lib/gt2_6t_w31_lvt_tt_0p7v25c.lib line 58, default_fanout_load is 0.0.
+[INFO ODB-0127] Reading DEF file: rcview.def
+[INFO ODB-0128] Design: m12_bf16_mac
+[INFO ODB-0130]     Created 104 pins.
+[INFO ODB-0131]     Created 3008 components and 14757 component-terminals.
+[INFO ODB-0132]     Created 2 special nets and 6016 connections.
+[INFO ODB-0133]     Created 3089 nets and 8739 connections.
+[INFO ODB-0134] Finished DEF file: rcview.def
+[INFO RCX-0431] Defined process_corner nominal with ext_model_index 0
+[INFO RCX-0029] Defined extraction corner nominal
+[WARNING RCX-0514] The ext_model_file option is deprecated. Use set_extraction_rules_file command instead.
+[INFO RCX-0435] Reading extraction model file $GT/rcx_patterns.rules ...
+[INFO RCX-0436] RC segment generation m12_bf16_mac (max_merge_res 50.0) ...
+[INFO RCX-0040] Final 23542 rc segments
+[INFO RCX-0439] Coupling Cap extraction m12_bf16_mac ...
+[INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded.
+[INFO RCX-0442] 57% of 13981 wires extracted
+[INFO RCX-0442] 100% of 13981 wires extracted
+[INFO RCX-0045] Extract 3089 nets, 26588 rsegs, 26588 caps, 24770 ccs
+[INFO RCX-0443] 3089 nets finished
+Found 29 unannotated drivers.
+ _4890_/Y
+ _4891_/Y
+ _4892_/Y
+ _4893_/Y
+ _4894_/Y
+ _4895_/Y
+ _4896_/Y
+ _4897_/Y
+ _4898_/Y
+ _4899_/Y
+ _4900_/Y
+ _4901_/Y
+ _4902_/Y
+ _4903_/Y
+ _4904_/Y
+ _4905_/Y
+ _4906_/Y
+ _4907_/Y
+ _4908_/Y
+ _4909_/Y
+ _4910_/Y
+ _4911_/Y
+ _4912_/Y
+ _4913_/Y
+ _4914_/Y
+ _4915_/Y
+ _4916_/Y
+ clkload0/Y
+ clkload1/Y
+Found 0 partially unannotated drivers.
+worst slack max 38.913
+worst slack min 1.131
+tns max 0.00
+tns min 0.00
+FAILING max 0
+FAILING min 0

@@ -1,0 +1,11 @@
+read_verilog m12_bf16_mac.v
+hierarchy -check -top m12_bf16_mac
+synth -top m12_bf16_mac -noabc
+dfflibmap -liberty cells.lib
+abc -liberty cells.lib -script +strash;dc2;map,-a
+flatten
+hilomap -hicell gt2_6t_tiehigh_w31_lvt Y -locell gt2_6t_tielow_w31_lvt Y
+opt_clean -purge
+insbuf -buf gt2_6t_buf_x1_w31_lvt A Y
+stat -liberty cells.lib
+write_verilog -noattr -noexpr -nohex -nodec mapped.v

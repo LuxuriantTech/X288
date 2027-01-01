@@ -1,0 +1,9 @@
+die_width_mm,interposer_width_mm,die_gap_x_mm,side_gap_mm,stack_width_mm,rim_x_mm,rim_y_mm,minimum_axis_clearance_mm,error,contained_no_overlap,reference_clearances,edge_pair_spare_mm,retiled_margin_mm2
+22,74,2,1,12,1.0,1.0,1.0,,True,True,2,0.342349027
+22,70,2,1,12,-1.0,1.0,1.0,H02 outside INT,False,False,2,0.342349027
+21,70,2,1,12,0.0,1.0,1.0,,True,False,1,0.144849027
+20,70,2,1,12,1.0,1.0,1.0,,True,True,0,-0.052650973
+21,70,1,0.5,12,1.0,1.0,0.5,,True,False,1,0.144849027
+22,70,1,0.5,12,0.0,1.0,0.5,,True,False,2,0.342349027
+22,70,2,1,10,1.0,1.0,1.0,,True,True,2,0.342349027
+21,72,2,1,12,1.0,1.0,1.0,,True,True,1,0.144849027

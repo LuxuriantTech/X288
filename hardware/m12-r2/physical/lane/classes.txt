@@ -1,0 +1,33 @@
+OpenROAD 26Q4-5229-g4460b8d2ae 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+[WARNING STA-1171] $GT/lib/gt2_6t_w31_lvt_tt_0p7v25c.lib line 58, default_fanout_load is 0.0.
+worst slack max 37.101
+worst slack min 1.806
+PAIR reg_reg
+Startpoint                           Endpoint                                Slack
+---------------------------------------------------------------------------------
+_4418_/Q (gt2_6t_dffasync_x1_w31_lvt) _4295_/D (gt2_6t_dffasync_x1_w31_lvt)    1.806
+_4381_/Q (gt2_6t_dffasync_x1_w31_lvt) _4309_/D (gt2_6t_dffasync_x1_w31_lvt)   37.101
+
+PAIR in_reg
+Startpoint                           Endpoint                                Slack
+---------------------------------------------------------------------------------
+c[19] (input)                        _4441_/D (gt2_6t_dffasync_x1_w31_lvt)   13.859
+b[1] (input)                         _4410_/D (gt2_6t_dffasync_x1_w31_lvt)  435.477
+
+PAIR reg_out
+Startpoint                           Endpoint                                Slack
+---------------------------------------------------------------------------------
+_4307_/Q (m12_bf16_mac)              flags[1] (output)                      42.301
+_4319_/Q (m12_bf16_mac)              result[10] (output)                   704.268
+
+PAIR in_out
+Startpoint                           Endpoint                                Slack
+---------------------------------------------------------------------------------
+No paths found.
+
+FAILING max 0
+FAILING min 0
