@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="868" viewBox="0 0 1240 868" role="img" aria-labelledby="title details">
+<title id="title">X288 M12 R5 with eight cores and a shared SRAM</title>
+<desc id="details">Training and inference streams feed a dispatcher. Eight BF16 and INT8 cores plus a host port access eight data and parity pairs. Separate positive and ground meshes connect to all sixteen physical macros.</desc>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto-start-reverse"><path d="M0,0 L6,3 L0,6" fill="none" stroke="#151515"/></marker></defs>
+<rect width="1240" height="868" fill="#fff"/>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#151515">
+<text x="38" y="49" text-anchor="start" font-weight="700" font-size="24" fill="#151515">X288   /   M12 R5</text>
+<text x="1202" y="49" text-anchor="end" font-weight="600" font-size="16" fill="#151515">COMPUTE BLOCK     /     IHP SG13G2     /     130 nm</text>
+<line x1="38" y1="67" x2="1202" y2="67" stroke="#151515" stroke-width="2.4"/>
+<rect x="38" y="94" width="452" height="70" stroke="#161616" stroke-width="1.6" fill="#f6f6f6"/>
+<text x="264.0" y="126.0" text-anchor="middle" font-weight="700" font-size="20" fill="#151515">Training descriptors</text>
+<text x="264.0" y="149.0" text-anchor="middle" font-weight="400" font-size="17" fill="#151515">Forward pass, gradients and updates</text>
+<rect x="519" y="94" width="453" height="70" stroke="#161616" stroke-width="1.6" fill="#f6f6f6"/>
+<text x="745.5" y="126.0" text-anchor="middle" font-weight="700" font-size="20" fill="#151515">Inference descriptors</text>
+<text x="745.5" y="149.0" text-anchor="middle" font-weight="400" font-size="17" fill="#151515">Integer or floating-point scores</text>
+<path d="M264 164 V203" stroke="#151515" stroke-width="1.9" fill="none" marker-end="url(#arrow)"/>
+<path d="M746 164 V203" stroke="#151515" stroke-width="1.9" fill="none" marker-end="url(#arrow)"/>
+<rect x="38" y="205" width="934" height="70" stroke="#161616" stroke-width="1.6" fill="#171717"/>
+<text x="505.0" y="237.0" text-anchor="middle" font-weight="700" font-size="22" fill="#fff">Two-stream dispatcher</text>
+<text x="505.0" y="260.0" text-anchor="middle" font-weight="400" font-size="18" fill="#fff">Two 80-bit inputs, independent barriers and up to 32 live contexts</text>
+<rect x="1005" y="94" width="197" height="72" stroke="#161616" stroke-width="1.6" fill="#f6f6f6"/>
+<text x="1103.5" y="127.0" text-anchor="middle" font-weight="700" font-size="20" fill="#151515">Host port</text>
+<text x="1103.5" y="150.0" text-anchor="middle" font-weight="400" font-size="17" fill="#151515">32 bits per word</text>
+<path d="M1104 169 V457" stroke="#151515" stroke-width="1.9" fill="none" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<text x="1127" y="295" text-anchor="start" font-weight="600" font-size="16" fill="#151515">Input</text>
+<text x="1127" y="318" text-anchor="start" font-weight="600" font-size="16" fill="#151515">Output</text>
+<path d="M92 275 V309" stroke="#151515" stroke-width="1.9" fill="none" marker-end="url(#arrow)"/>
+<rect x="38" y="311" width="108" height="109" stroke="#161616" stroke-width="1.6" fill="#fff"/>
+<text x="92" y="338" text-anchor="middle" font-weight="700" font-size="19" fill="#151515">Core 0</text>
+<text x="92" y="362" text-anchor="middle" font-weight="400" font-size="16" fill="#151515">BF16</text>
+<text x="92" y="383" text-anchor="middle" font-weight="400" font-size="16" fill="#151515">INT8 × 2</text>
+<text x="92" y="405" text-anchor="middle" font-weight="400" font-size="15" fill="#151515">4 slots</text>
+<path d="M92 423 V457" stroke="#151515" stroke-width="1.9" fill="none" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<path d="M210 275 V309" stroke="#151515" stroke-width="1.9" fill="none" marker-end="url(#arrow)"/>
+<rect x="156" y="311" width="108" height="109" stroke="#161616" stroke-width="1.6" fill="#fff"/>
+<text x="210" y="338" text-anchor="middle" font-weight="700" font-size="19" fill="#151515">Core 1</text>
+<text x="210" y="362" text-anchor="middle" font-weight="400" font-size="16" fill="#151515">BF16</text>
+<text x="210" y="383" text-anchor="middle" font-weight="400" font-size="16" fill="#151515">INT8 × 2</text>
+<text x="210" y="405" text-anchor="middle" font-weight="400" font-size="15" fill="#151515">4 slots</text>
+<path d="M210 423 V457" stroke="#151515" stroke-width="1.9" fill="none" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<path d="M328 275 V309" stroke="#151515" stroke-width="1.9" fill="none" marker-end="url(#arrow)"/>
+<rect x="274" y="311" width="108" height="109" stroke="#161616" stroke-width="1.6" fill="#fff"/>
+<text x="328" y="338" text-anchor="middle" font-weight="700" font-size="19" fill="#151515">Core 2</text>
+<text x="328" y="362" text-anchor="middle" font-weight="400" font-size="16" fill="#151515">BF16</text>
+<text x="328" y="383" text-anchor="middle" font-weight="400" font-size="16" fill="#151515">INT8 × 2</text>
+<text x="328" y="405" text-anchor="middle" font-weight="400" font-size="15" fill="#151515">4 slots</text>
+<path d="M328 423 V457" stroke="#151515" stroke-width="1.9" fill="none" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<path d="M446 275 V309" stroke="#151515" stroke-width="1.9" fill="none" marker-end="url(#arrow)"/>
+<rect x="392" y="311" width="108" height="109" stroke="#161616" stroke-width="1.6" fill="#fff"/>
+<text x="446" y="338" text-anchor="middle" font-weight="700" font-size="19" fill="#151515">Core 3</text>
+<text x="446" y="362" text-anchor="middle" font-weight="400" font-size="16" fill="#151515">BF16</text>
+<text x="446" y="383" text-anchor="middle" font-weight="400" font-size="16" fill="#151515">INT8 × 2</text>
+<text x="446" y="405" text-anchor="middle" font-weight="400" font-size="15" fill="#151515">4 slots</text>
+<path d="M446 423 V457" stroke="#151515" stroke-width="1.9" fill="none" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<path d="M564 275 V309" stroke="#151515" stroke-width="1.9" fill="none" marker-end="url(#arrow)"/>
+<rect x="510" y="311" width="108" height="109" stroke="#161616" stroke-width="1.6" fill="#fff"/>
+<text x="564" y="338" text-anchor="middle" font-weight="700" font-size="19" fill="#151515">Core 4</text>
+<text x="564" y="362" text-anchor="middle" font-weight="400" font-size="16" fill="#151515">BF16</text>
+<text x="564" y="383" text-anchor="middle" font-weight="400" font-size="16" fill="#151515">INT8 × 2</text>
+<text x="564" y="405" text-anchor="middle" font-weight="400" font-size="15" fill="#151515">4 slots</text>
+<path d="M564 423 V457" stroke="#151515" stroke-width="1.9" fill="none" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<path d="M682 275 V309" stroke="#151515" stroke-width="1.9" fill="none" marker-end="url(#arrow)"/>
+<rect x="628" y="311" width="108" height="109" stroke="#161616" stroke-width="1.6" fill="#fff"/>
+<text x="682" y="338" text-anchor="middle" font-weight="700" font-size="19" fill="#151515">Core 5</text>
+<text x="682" y="362" text-anchor="middle" font-weight="400" font-size="16" fill="#151515">BF16</text>
+<text x="682" y="383" text-anchor="middle" font-weight="400" font-size="16" fill="#151515">INT8 × 2</text>
+<text x="682" y="405" text-anchor="middle" font-weight="400" font-size="15" fill="#151515">4 slots</text>
+<path d="M682 423 V457" stroke="#151515" stroke-width="1.9" fill="none" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<path d="M800 275 V309" stroke="#151515" stroke-width="1.9" fill="none" marker-end="url(#arrow)"/>
+<rect x="746" y="311" width="108" height="109" stroke="#161616" stroke-width="1.6" fill="#fff"/>
+<text x="800" y="338" text-anchor="middle" font-weight="700" font-size="19" fill="#151515">Core 6</text>
+<text x="800" y="362" text-anchor="middle" font-weight="400" font-size="16" fill="#151515">BF16</text>
+<text x="800" y="383" text-anchor="middle" font-weight="400" font-size="16" fill="#151515">INT8 × 2</text>
+<text x="800" y="405" text-anchor="middle" font-weight="400" font-size="15" fill="#151515">4 slots</text>
+<path d="M800 423 V457" stroke="#151515" stroke-width="1.9" fill="none" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<path d="M918 275 V309" stroke="#151515" stroke-width="1.9" fill="none" marker-end="url(#arrow)"/>
+<rect x="864" y="311" width="108" height="109" stroke="#161616" stroke-width="1.6" fill="#fff"/>
+<text x="918" y="338" text-anchor="middle" font-weight="700" font-size="19" fill="#151515">Core 7</text>
+<text x="918" y="362" text-anchor="middle" font-weight="400" font-size="16" fill="#151515">BF16</text>
+<text x="918" y="383" text-anchor="middle" font-weight="400" font-size="16" fill="#151515">INT8 × 2</text>
+<text x="918" y="405" text-anchor="middle" font-weight="400" font-size="15" fill="#151515">4 slots</text>
+<path d="M918 423 V457" stroke="#151515" stroke-width="1.9" fill="none" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<rect x="38" y="460" width="1164" height="70" stroke="#161616" stroke-width="1.6" fill="#171717"/>
+<text x="620.0" y="492.0" text-anchor="middle" font-weight="700" font-size="22" fill="#fff">Shared SRAM interconnect</text>
+<text x="620.0" y="515.0" text-anchor="middle" font-weight="400" font-size="18" fill="#fff">Nine clients, eight rotating arbiters and one access per bank per cycle</text>
+<path d="M105 533 V570" stroke="#151515" stroke-width="1.9" fill="none" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<rect x="38" y="573" width="134" height="40" stroke="#161616" stroke-width="1.6" fill="#dedede"/>
+<text x="105.0" y="599.0" text-anchor="middle" font-weight="700" font-size="18" fill="#151515">Bank 0</text>
+<rect x="38" y="613" width="134" height="64" stroke="#161616" stroke-width="1.6" fill="#fff"/>
+<text x="105.0" y="642.0" text-anchor="middle" font-weight="700" font-size="18" fill="#151515">512 × 32</text>
+<text x="105.0" y="665.0" text-anchor="middle" font-weight="400" font-size="16" fill="#151515">Data bits</text>
+<rect x="38" y="677" width="134" height="64" stroke="#161616" stroke-width="1.6" fill="#fff"/>
+<text x="105.0" y="706.0" text-anchor="middle" font-weight="700" font-size="18" fill="#151515">512 × 8</text>
+<text x="105.0" y="729.0" text-anchor="middle" font-weight="400" font-size="16" fill="#151515">Parity bits</text>
+<line x1="88" y1="741" x2="88" y2="766" stroke="#151515" stroke-width="1.5"/>
+<circle cx="88" cy="766" r="4"/>
+<line x1="122" y1="741" x2="122" y2="783" stroke="#151515" stroke-width="1.5"/>
+<circle cx="122" cy="783" r="4"/>
+<path d="M252 533 V570" stroke="#151515" stroke-width="1.9" fill="none" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<rect x="185" y="573" width="134" height="40" stroke="#161616" stroke-width="1.6" fill="#dedede"/>
+<text x="252.0" y="599.0" text-anchor="middle" font-weight="700" font-size="18" fill="#151515">Bank 1</text>
+<rect x="185" y="613" width="134" height="64" stroke="#161616" stroke-width="1.6" fill="#fff"/>
+<text x="252.0" y="642.0" text-anchor="middle" font-weight="700" font-size="18" fill="#151515">512 × 32</text>
+<text x="252.0" y="665.0" text-anchor="middle" font-weight="400" font-size="16" fill="#151515">Data bits</text>
+<rect x="185" y="677" width="134" height="64" stroke="#161616" stroke-width="1.6" fill="#fff"/>
+<text x="252.0" y="706.0" text-anchor="middle" font-weight="700" font-size="18" fill="#151515">512 × 8</text>
+<text x="252.0" y="729.0" text-anchor="middle" font-weight="400" font-size="16" fill="#151515">Parity bits</text>
+<line x1="235" y1="741" x2="235" y2="766" stroke="#151515" stroke-width="1.5"/>
+<circle cx="235" cy="766" r="4"/>
+<line x1="269" y1="741" x2="269" y2="783" stroke="#151515" stroke-width="1.5"/>
+<circle cx="269" cy="783" r="4"/>
+<path d="M399 533 V570" stroke="#151515" stroke-width="1.9" fill="none" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<rect x="332" y="573" width="134" height="40" stroke="#161616" stroke-width="1.6" fill="#dedede"/>
+<text x="399.0" y="599.0" text-anchor="middle" font-weight="700" font-size="18" fill="#151515">Bank 2</text>
+<rect x="332" y="613" width="134" height="64" stroke="#161616" stroke-width="1.6" fill="#fff"/>
+<text x="399.0" y="642.0" text-anchor="middle" font-weight="700" font-size="18" fill="#151515">512 × 32</text>
+<text x="399.0" y="665.0" text-anchor="middle" font-weight="400" font-size="16" fill="#151515">Data bits</text>
+<rect x="332" y="677" width="134" height="64" stroke="#161616" stroke-width="1.6" fill="#fff"/>
+<text x="399.0" y="706.0" text-anchor="middle" font-weight="700" font-size="18" fill="#151515">512 × 8</text>
+<text x="399.0" y="729.0" text-anchor="middle" font-weight="400" font-size="16" fill="#151515">Parity bits</text>
+<line x1="382" y1="741" x2="382" y2="766" stroke="#151515" stroke-width="1.5"/>
+<circle cx="382" cy="766" r="4"/>
+<line x1="416" y1="741" x2="416" y2="783" stroke="#151515" stroke-width="1.5"/>
+<circle cx="416" cy="783" r="4"/>
+<path d="M546 533 V570" stroke="#151515" stroke-width="1.9" fill="none" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<rect x="479" y="573" width="134" height="40" stroke="#161616" stroke-width="1.6" fill="#dedede"/>
+<text x="546.0" y="599.0" text-anchor="middle" font-weight="700" font-size="18" fill="#151515">Bank 3</text>
+<rect x="479" y="613" width="134" height="64" stroke="#161616" stroke-width="1.6" fill="#fff"/>
+<text x="546.0" y="642.0" text-anchor="middle" font-weight="700" font-size="18" fill="#151515">512 × 32</text>
+<text x="546.0" y="665.0" text-anchor="middle" font-weight="400" font-size="16" fill="#151515">Data bits</text>
+<rect x="479" y="677" width="134" height="64" stroke="#161616" stroke-width="1.6" fill="#fff"/>
+<text x="546.0" y="706.0" text-anchor="middle" font-weight="700" font-size="18" fill="#151515">512 × 8</text>
+<text x="546.0" y="729.0" text-anchor="middle" font-weight="400" font-size="16" fill="#151515">Parity bits</text>
+<line x1="529" y1="741" x2="529" y2="766" stroke="#151515" stroke-width="1.5"/>
+<circle cx="529" cy="766" r="4"/>
+<line x1="563" y1="741" x2="563" y2="783" stroke="#151515" stroke-width="1.5"/>
+<circle cx="563" cy="783" r="4"/>
+<path d="M693 533 V570" stroke="#151515" stroke-width="1.9" fill="none" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<rect x="626" y="573" width="134" height="40" stroke="#161616" stroke-width="1.6" fill="#dedede"/>
+<text x="693.0" y="599.0" text-anchor="middle" font-weight="700" font-size="18" fill="#151515">Bank 4</text>
+<rect x="626" y="613" width="134" height="64" stroke="#161616" stroke-width="1.6" fill="#fff"/>
+<text x="693.0" y="642.0" text-anchor="middle" font-weight="700" font-size="18" fill="#151515">512 × 32</text>
+<text x="693.0" y="665.0" text-anchor="middle" font-weight="400" font-size="16" fill="#151515">Data bits</text>
+<rect x="626" y="677" width="134" height="64" stroke="#161616" stroke-width="1.6" fill="#fff"/>
+<text x="693.0" y="706.0" text-anchor="middle" font-weight="700" font-size="18" fill="#151515">512 × 8</text>
+<text x="693.0" y="729.0" text-anchor="middle" font-weight="400" font-size="16" fill="#151515">Parity bits</text>
+<line x1="676" y1="741" x2="676" y2="766" stroke="#151515" stroke-width="1.5"/>
+<circle cx="676" cy="766" r="4"/>
+<line x1="710" y1="741" x2="710" y2="783" stroke="#151515" stroke-width="1.5"/>
+<circle cx="710" cy="783" r="4"/>
+<path d="M840 533 V570" stroke="#151515" stroke-width="1.9" fill="none" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<rect x="773" y="573" width="134" height="40" stroke="#161616" stroke-width="1.6" fill="#dedede"/>
+<text x="840.0" y="599.0" text-anchor="middle" font-weight="700" font-size="18" fill="#151515">Bank 5</text>
+<rect x="773" y="613" width="134" height="64" stroke="#161616" stroke-width="1.6" fill="#fff"/>
+<text x="840.0" y="642.0" text-anchor="middle" font-weight="700" font-size="18" fill="#151515">512 × 32</text>
+<text x="840.0" y="665.0" text-anchor="middle" font-weight="400" font-size="16" fill="#151515">Data bits</text>
+<rect x="773" y="677" width="134" height="64" stroke="#161616" stroke-width="1.6" fill="#fff"/>
+<text x="840.0" y="706.0" text-anchor="middle" font-weight="700" font-size="18" fill="#151515">512 × 8</text>
+<text x="840.0" y="729.0" text-anchor="middle" font-weight="400" font-size="16" fill="#151515">Parity bits</text>
+<line x1="823" y1="741" x2="823" y2="766" stroke="#151515" stroke-width="1.5"/>
+<circle cx="823" cy="766" r="4"/>
+<line x1="857" y1="741" x2="857" y2="783" stroke="#151515" stroke-width="1.5"/>
+<circle cx="857" cy="783" r="4"/>
+<path d="M987 533 V570" stroke="#151515" stroke-width="1.9" fill="none" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<rect x="920" y="573" width="134" height="40" stroke="#161616" stroke-width="1.6" fill="#dedede"/>
+<text x="987.0" y="599.0" text-anchor="middle" font-weight="700" font-size="18" fill="#151515">Bank 6</text>
+<rect x="920" y="613" width="134" height="64" stroke="#161616" stroke-width="1.6" fill="#fff"/>
+<text x="987.0" y="642.0" text-anchor="middle" font-weight="700" font-size="18" fill="#151515">512 × 32</text>
+<text x="987.0" y="665.0" text-anchor="middle" font-weight="400" font-size="16" fill="#151515">Data bits</text>
+<rect x="920" y="677" width="134" height="64" stroke="#161616" stroke-width="1.6" fill="#fff"/>
+<text x="987.0" y="706.0" text-anchor="middle" font-weight="700" font-size="18" fill="#151515">512 × 8</text>
+<text x="987.0" y="729.0" text-anchor="middle" font-weight="400" font-size="16" fill="#151515">Parity bits</text>
+<line x1="970" y1="741" x2="970" y2="766" stroke="#151515" stroke-width="1.5"/>
+<circle cx="970" cy="766" r="4"/>
+<line x1="1004" y1="741" x2="1004" y2="783" stroke="#151515" stroke-width="1.5"/>
+<circle cx="1004" cy="783" r="4"/>
+<path d="M1134 533 V570" stroke="#151515" stroke-width="1.9" fill="none" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<rect x="1067" y="573" width="134" height="40" stroke="#161616" stroke-width="1.6" fill="#dedede"/>
+<text x="1134.0" y="599.0" text-anchor="middle" font-weight="700" font-size="18" fill="#151515">Bank 7</text>
+<rect x="1067" y="613" width="134" height="64" stroke="#161616" stroke-width="1.6" fill="#fff"/>
+<text x="1134.0" y="642.0" text-anchor="middle" font-weight="700" font-size="18" fill="#151515">512 × 32</text>
+<text x="1134.0" y="665.0" text-anchor="middle" font-weight="400" font-size="16" fill="#151515">Data bits</text>
+<rect x="1067" y="677" width="134" height="64" stroke="#161616" stroke-width="1.6" fill="#fff"/>
+<text x="1134.0" y="706.0" text-anchor="middle" font-weight="700" font-size="18" fill="#151515">512 × 8</text>
+<text x="1134.0" y="729.0" text-anchor="middle" font-weight="400" font-size="16" fill="#151515">Parity bits</text>
+<line x1="1117" y1="741" x2="1117" y2="766" stroke="#151515" stroke-width="1.5"/>
+<circle cx="1117" cy="766" r="4"/>
+<line x1="1151" y1="741" x2="1151" y2="783" stroke="#151515" stroke-width="1.5"/>
+<circle cx="1151" cy="783" r="4"/>
+<line x1="88" y1="766" x2="1153" y2="766" stroke="#151515" stroke-width="3"/>
+<line x1="88" y1="783" x2="1153" y2="783" stroke="#151515" stroke-width="3"/>
+<text x="38" y="831" text-anchor="start" font-weight="700" font-size="18" fill="#151515">VDD  /  VDDARRAY     +     VSS</text>
+<text x="1202" y="831" text-anchor="end" font-weight="600" font-size="18" fill="#151515">16 hard macros     /     16 KiB data     /     4 KiB parity</text>
+</g>
+</svg>

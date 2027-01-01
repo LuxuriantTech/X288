@@ -1,0 +1,1031 @@
+OpenROAD 26Q4-5229-g4460b8d2ae 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+[INFO DRT-0149] Reading tech and libs.
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer Cont
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer Via1
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer Via1
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer Via2
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer Via3
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer Via4
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer TopVia1
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer TopVia1
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer TopVia2
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer TopVia2
+
+Units:                1000
+Number of layers:     15
+Number of macros:     86
+Number of vias:       88
+Number of viarulegen: 6
+
+[INFO DRT-0150] Reading design.
+
+Design:                   m12_sram
+Die area:                 ( 0 0 ) ( 2040000 1100000 )
+Number of track patterns: 14
+Number of DEF vias:       0
+Number of components:     13127
+Number of terminals:      742
+Number of snets:          2
+Number of nets:           13844
+
+[WARNING DRT-0418] Term banks\[0\].u_parity/A_DIN[4] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[0\].u_parity/A_BM[4] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[0\].u_parity/A_BIST_BM[4] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[0\].u_parity/A_BIST_BM[3] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[0\].u_parity/A_BIST_DIN[2] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[0\].u_parity/A_BM[5] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[0\].u_parity/A_BIST_BM[5] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[0\].u_parity/A_DIN[1] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[0\].u_parity/A_BIST_DIN[1] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[0\].u_parity/A_BIST_BM[6] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[0\].u_parity/A_DOUT[1] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[0\].u_parity/A_DIN[0] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[0\].u_parity/A_BIST_DIN[7] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[0\].u_parity/A_BIST_DIN[0] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[0\].u_parity/A_BM[0] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[0\].u_parity/A_DOUT[0] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[0\].u_parity/A_BIST_ADDR[0] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[0\].u_parity/A_BIST_ADDR[1] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[0\].u_parity/A_BIST_ADDR[2] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[0\].u_parity/A_ADDR[7] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[0\].u_parity/A_BIST_ADDR[7] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[0\].u_parity/A_ADDR[8] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[0\].u_parity/A_BIST_ADDR[8] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[0\].u_parity/A_DLY has no pins on routing grid
+[WARNING DRT-0418] Term banks\[0\].u_parity/A_BIST_CLK has no pins on routing grid
+[WARNING DRT-0418] Term banks\[0\].u_parity/A_BIST_REN has no pins on routing grid
+[WARNING DRT-0418] Term banks\[0\].u_parity/A_BIST_WEN has no pins on routing grid
+[WARNING DRT-0418] Term banks\[0\].u_parity/A_BIST_MEN has no pins on routing grid
+[WARNING DRT-0418] Term banks\[1\].u_parity/A_DIN[3] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[1\].u_parity/A_BIST_DIN[4] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[1\].u_parity/A_BIST_DIN[3] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[1\].u_parity/A_BM[3] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[1\].u_parity/A_DOUT[3] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[1\].u_parity/A_DIN[5] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[1\].u_parity/A_DIN[2] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[1\].u_parity/A_BIST_DIN[5] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[1\].u_parity/A_BM[2] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[1\].u_parity/A_BIST_BM[2] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[1\].u_parity/A_DOUT[5] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[1\].u_parity/A_DIN[6] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[1\].u_parity/A_BIST_DIN[6] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[1\].u_parity/A_BM[6] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[1\].u_parity/A_BM[1] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[1\].u_parity/A_BIST_BM[1] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[1\].u_parity/A_DOUT[6] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[1\].u_parity/A_DIN[7] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[1\].u_parity/A_BM[7] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[1\].u_parity/A_BIST_BM[7] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[1\].u_parity/A_BIST_BM[0] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[1\].u_parity/A_ADDR[0] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[1\].u_parity/A_ADDR[1] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[1\].u_parity/A_ADDR[2] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[1\].u_parity/A_ADDR[3] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[1\].u_parity/A_BIST_ADDR[3] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[1\].u_parity/A_ADDR[4] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[1\].u_parity/A_BIST_ADDR[4] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[1\].u_parity/A_BIST_ADDR[5] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[1\].u_parity/A_ADDR[6] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[1\].u_parity/A_BIST_ADDR[6] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[1\].u_parity/A_REN has no pins on routing grid
+[WARNING DRT-0418] Term banks\[1\].u_parity/A_WEN has no pins on routing grid
+[WARNING DRT-0418] Term banks\[1\].u_parity/A_MEN has no pins on routing grid
+[WARNING DRT-0418] Term banks\[1\].u_parity/A_BIST_EN has no pins on routing grid
+[WARNING DRT-0418] Term banks\[2\].u_parity/A_DIN[4] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[2\].u_parity/A_BM[4] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[2\].u_parity/A_BIST_BM[4] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[2\].u_parity/A_BIST_BM[3] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[2\].u_parity/A_BIST_DIN[2] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[2\].u_parity/A_BM[5] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[2\].u_parity/A_BIST_BM[5] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[2\].u_parity/A_DIN[1] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[2\].u_parity/A_BIST_DIN[1] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[2\].u_parity/A_BIST_BM[6] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[2\].u_parity/A_DOUT[1] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[2\].u_parity/A_DIN[0] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[2\].u_parity/A_BIST_DIN[7] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[2\].u_parity/A_BIST_DIN[0] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[2\].u_parity/A_BM[0] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[2\].u_parity/A_DOUT[0] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[2\].u_parity/A_BIST_ADDR[0] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[2\].u_parity/A_BIST_ADDR[1] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[2\].u_parity/A_BIST_ADDR[2] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[2\].u_parity/A_ADDR[7] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[2\].u_parity/A_BIST_ADDR[7] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[2\].u_parity/A_ADDR[8] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[2\].u_parity/A_BIST_ADDR[8] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[2\].u_parity/A_DLY has no pins on routing grid
+[WARNING DRT-0418] Term banks\[2\].u_parity/A_BIST_CLK has no pins on routing grid
+[WARNING DRT-0418] Term banks\[2\].u_parity/A_BIST_REN has no pins on routing grid
+[WARNING DRT-0418] Term banks\[2\].u_parity/A_BIST_WEN has no pins on routing grid
+[WARNING DRT-0418] Term banks\[2\].u_parity/A_BIST_MEN has no pins on routing grid
+[WARNING DRT-0418] Term banks\[3\].u_parity/A_DIN[3] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[3\].u_parity/A_BIST_DIN[4] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[3\].u_parity/A_BIST_DIN[3] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[3\].u_parity/A_BM[3] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[3\].u_parity/A_DOUT[3] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[3\].u_parity/A_DIN[5] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[3\].u_parity/A_DIN[2] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[3\].u_parity/A_BIST_DIN[5] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[3\].u_parity/A_BM[2] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[3\].u_parity/A_BIST_BM[2] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[3\].u_parity/A_DOUT[5] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[3\].u_parity/A_DIN[6] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[3\].u_parity/A_BIST_DIN[6] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[3\].u_parity/A_BM[6] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[3\].u_parity/A_BM[1] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[3\].u_parity/A_BIST_BM[1] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[3\].u_parity/A_DOUT[6] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[3\].u_parity/A_DIN[7] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[3\].u_parity/A_BM[7] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[3\].u_parity/A_BIST_BM[7] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[3\].u_parity/A_BIST_BM[0] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[3\].u_parity/A_ADDR[0] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[3\].u_parity/A_ADDR[1] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[3\].u_parity/A_ADDR[2] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[3\].u_parity/A_ADDR[3] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[3\].u_parity/A_BIST_ADDR[3] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[3\].u_parity/A_ADDR[4] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[3\].u_parity/A_BIST_ADDR[4] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[3\].u_parity/A_BIST_ADDR[5] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[3\].u_parity/A_ADDR[6] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[3\].u_parity/A_BIST_ADDR[6] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[3\].u_parity/A_REN has no pins on routing grid
+[WARNING DRT-0418] Term banks\[3\].u_parity/A_WEN has no pins on routing grid
+[WARNING DRT-0418] Term banks\[3\].u_parity/A_MEN has no pins on routing grid
+[WARNING DRT-0418] Term banks\[3\].u_parity/A_BIST_EN has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_BIST_DIN[16] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_BIST_DIN[15] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_BIST_BM[16] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_BIST_BM[15] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_DIN[17] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_DIN[14] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_BM[18] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_BM[13] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_BIST_BM[18] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_BIST_BM[13] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_DOUT[18] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_DOUT[13] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_DIN[19] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_DIN[12] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_BIST_DIN[19] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_BIST_DIN[12] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_BM[20] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_BM[11] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_BIST_BM[20] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_BIST_BM[11] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_DOUT[20] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_DOUT[11] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_BIST_DIN[21] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_BIST_DIN[10] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_DIN[22] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_DIN[9] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_BM[22] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_BM[9] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_DOUT[22] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_DOUT[9] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_BM[23] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_BM[8] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_BIST_BM[23] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_BIST_BM[8] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_DIN[24] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_DIN[7] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_BIST_DIN[24] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_BIST_DIN[7] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_BM[25] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_BM[6] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_BIST_BM[25] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_BIST_BM[6] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_DOUT[25] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_DOUT[6] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_DIN[26] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_DIN[5] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_BIST_DIN[26] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_BIST_DIN[5] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_DIN[27] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_DIN[4] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_BM[27] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_BM[4] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_DOUT[27] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_DOUT[4] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_BIST_DIN[28] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_BIST_DIN[3] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_BIST_BM[28] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_BIST_BM[3] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_DIN[29] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_DIN[2] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_BM[30] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_BM[1] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_BIST_BM[30] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_BIST_BM[1] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_DOUT[30] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_DOUT[1] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_DIN[31] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_DIN[0] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_BIST_DIN[31] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_BIST_DIN[0] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_BIST_ADDR[0] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_BIST_ADDR[1] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_ADDR[3] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_ADDR[6] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_BIST_ADDR[6] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_ADDR[7] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_BIST_ADDR[7] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_CLK has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_MEN has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_DLY has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_BIST_CLK has no pins on routing grid
+[WARNING DRT-0418] Term banks\[4\].u_data/A_BIST_MEN has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_DIN[16] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_DIN[15] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_BM[16] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_BM[15] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_DOUT[16] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_DOUT[15] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_BM[17] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_BM[14] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_BIST_BM[17] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_BIST_BM[14] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_DIN[18] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_DIN[13] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_BIST_DIN[18] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_BIST_DIN[13] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_BM[19] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_BM[12] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_BIST_BM[19] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_BIST_BM[12] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_DOUT[19] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_DOUT[12] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_DIN[20] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_DIN[11] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_BIST_DIN[20] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_BIST_DIN[11] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_DIN[21] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_DIN[10] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_BM[21] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_BM[10] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_DOUT[21] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_DOUT[10] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_BIST_DIN[22] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_BIST_DIN[9] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_BIST_BM[22] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_BIST_BM[9] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_DIN[23] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_DIN[8] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_BM[24] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_BM[7] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_BIST_BM[24] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_BIST_BM[7] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_DOUT[24] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_DOUT[7] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_DIN[25] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_DIN[6] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_BIST_DIN[25] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_BIST_DIN[6] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_BM[26] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_BM[5] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_BIST_BM[26] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_BIST_BM[5] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_DOUT[26] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_DOUT[5] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_BIST_DIN[27] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_BIST_DIN[4] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_DIN[28] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_DIN[3] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_BM[28] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_BM[3] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_DOUT[28] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_DOUT[3] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_BM[29] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_BM[2] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_BIST_BM[29] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_BIST_BM[2] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_DIN[30] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_DIN[1] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_BIST_DIN[30] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_BIST_DIN[1] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_BM[31] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_BM[0] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_BIST_BM[31] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_BIST_BM[0] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_DOUT[31] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_DOUT[0] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_ADDR[0] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_ADDR[1] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_ADDR[2] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_BIST_ADDR[2] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_ADDR[4] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_BIST_ADDR[4] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_ADDR[5] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_BIST_ADDR[5] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_ADDR[8] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_BIST_ADDR[8] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_REN has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_WEN has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_BIST_EN has no pins on routing grid
+[WARNING DRT-0418] Term banks\[5\].u_data/A_BIST_WEN has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_BIST_DIN[16] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_BIST_DIN[15] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_BIST_BM[16] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_BIST_BM[15] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_DIN[17] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_DIN[14] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_BM[18] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_BM[13] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_BIST_BM[18] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_BIST_BM[13] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_DOUT[18] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_DOUT[13] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_DIN[19] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_DIN[12] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_BIST_DIN[19] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_BIST_DIN[12] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_BM[20] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_BM[11] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_BIST_BM[20] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_BIST_BM[11] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_DOUT[20] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_DOUT[11] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_BIST_DIN[21] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_BIST_DIN[10] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_DIN[22] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_DIN[9] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_BM[22] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_BM[9] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_DOUT[22] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_DOUT[9] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_BM[23] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_BM[8] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_BIST_BM[23] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_BIST_BM[8] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_DIN[24] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_DIN[7] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_BIST_DIN[24] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_BIST_DIN[7] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_BM[25] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_BM[6] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_BIST_BM[25] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_BIST_BM[6] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_DOUT[25] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_DOUT[6] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_DIN[26] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_DIN[5] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_BIST_DIN[26] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_BIST_DIN[5] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_DIN[27] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_DIN[4] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_BM[27] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_BM[4] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_DOUT[27] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_DOUT[4] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_BIST_DIN[28] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_BIST_DIN[3] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_BIST_BM[28] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_BIST_BM[3] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_DIN[29] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_DIN[2] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_BM[30] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_BM[1] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_BIST_BM[30] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_BIST_BM[1] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_DOUT[30] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_DOUT[1] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_DIN[31] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_DIN[0] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_BIST_DIN[31] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_BIST_DIN[0] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_BIST_ADDR[0] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_BIST_ADDR[1] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_ADDR[3] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_ADDR[6] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_BIST_ADDR[6] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_ADDR[7] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_BIST_ADDR[7] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_CLK has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_MEN has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_DLY has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_BIST_CLK has no pins on routing grid
+[WARNING DRT-0418] Term banks\[6\].u_data/A_BIST_MEN has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_DIN[16] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_DIN[15] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_BM[16] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_BM[15] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_DOUT[16] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_DOUT[15] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_BM[17] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_BM[14] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_BIST_BM[17] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_BIST_BM[14] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_DIN[18] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_DIN[13] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_BIST_DIN[18] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_BIST_DIN[13] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_BM[19] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_BM[12] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_BIST_BM[19] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_BIST_BM[12] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_DOUT[19] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_DOUT[12] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_DIN[20] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_DIN[11] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_BIST_DIN[20] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_BIST_DIN[11] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_DIN[21] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_DIN[10] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_BM[21] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_BM[10] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_DOUT[21] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_DOUT[10] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_BIST_DIN[22] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_BIST_DIN[9] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_BIST_BM[22] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_BIST_BM[9] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_DIN[23] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_DIN[8] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_BM[24] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_BM[7] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_BIST_BM[24] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_BIST_BM[7] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_DOUT[24] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_DOUT[7] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_DIN[25] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_DIN[6] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_BIST_DIN[25] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_BIST_DIN[6] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_BM[26] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_BM[5] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_BIST_BM[26] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_BIST_BM[5] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_DOUT[26] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_DOUT[5] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_BIST_DIN[27] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_BIST_DIN[4] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_DIN[28] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_DIN[3] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_BM[28] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_BM[3] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_DOUT[28] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_DOUT[3] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_BM[29] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_BM[2] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_BIST_BM[29] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_BIST_BM[2] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_DIN[30] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_DIN[1] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_BIST_DIN[30] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_BIST_DIN[1] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_BM[31] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_BM[0] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_BIST_BM[31] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_BIST_BM[0] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_DOUT[31] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_DOUT[0] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_ADDR[0] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_ADDR[1] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_ADDR[2] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_BIST_ADDR[2] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_ADDR[4] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_BIST_ADDR[4] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_ADDR[5] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_BIST_ADDR[5] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_ADDR[8] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_BIST_ADDR[8] has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_REN has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_WEN has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_BIST_EN has no pins on routing grid
+[WARNING DRT-0418] Term banks\[7\].u_data/A_BIST_WEN has no pins on routing grid
+[INFO DRT-0167] List of default vias:
+  Layer Via2
+    default via: Via2_YX
+  Layer Via3
+    default via: Via3_XY
+  Layer Via4
+    default via: Via4_YX
+  Layer TopVia1
+    default via: TopVia1EWNS
+  Layer TopVia2
+    default via: TopVia2EWNS
+[INFO DRT-0162] Library cell analysis.
+[INFO DRT-0163] Instance analysis.
+[INFO DRT-0164] Number of unique instances = 67.
+[INFO DRT-0168] Init region query.
+[INFO DRT-0024]   Complete GatPoly.
+[INFO DRT-0024]   Complete Cont.
+[INFO DRT-0024]   Complete Metal1.
+[INFO DRT-0024]   Complete Via1.
+[INFO DRT-0024]   Complete Metal2.
+[INFO DRT-0024]   Complete Via2.
+[INFO DRT-0024]   Complete Metal3.
+[INFO DRT-0024]   Complete Via3.
+[INFO DRT-0024]   Complete Metal4.
+[INFO DRT-0024]   Complete Via4.
+[INFO DRT-0024]   Complete Metal5.
+[INFO DRT-0024]   Complete TopVia1.
+[INFO DRT-0024]   Complete TopMetal1.
+[INFO DRT-0024]   Complete TopVia2.
+[INFO DRT-0024]   Complete TopMetal2.
+[INFO DRT-0033] GatPoly shape region query size = 0.
+[INFO DRT-0033] Cont shape region query size = 0.
+[INFO DRT-0033] Metal1 shape region query size = 262930.
+[INFO DRT-0033] Via1 shape region query size = 26762.
+[INFO DRT-0033] Metal2 shape region query size = 28256.
+[INFO DRT-0033] Via2 shape region query size = 26762.
+[INFO DRT-0033] Metal3 shape region query size = 9164.
+[INFO DRT-0033] Via3 shape region query size = 26762.
+[INFO DRT-0033] Metal4 shape region query size = 18508.
+[INFO DRT-0033] Via4 shape region query size = 148874.
+[INFO DRT-0033] Metal5 shape region query size = 21772.
+[INFO DRT-0033] TopVia1 shape region query size = 12900.
+[INFO DRT-0033] TopMetal1 shape region query size = 6666.
+[INFO DRT-0033] TopVia2 shape region query size = 1116.
+[INFO DRT-0033] TopMetal2 shape region query size = 994.
+[INFO DRT-0165] Start pin access.
+[INFO DRT-0076]   Complete 1000 pins.
+[INFO DRT-0078]   Complete 1354 pins.
+[INFO DRT-0081]   Complete 59 unique inst patterns.
+[INFO DRT-0084]   Complete 7506 groups.
+#scanned instances     = 13127
+#unique  instances     = 67
+#stdCellGenAp          = 2442
+#stdCellValidPlanarAp  = 0
+#stdCellValidViaAp     = 1903
+#stdCellPinNoAp        = 0
+#stdCellPinCnt         = 39269
+#instTermValidViaApCnt = 0
+#macroGenAp            = 3998
+#macroValidPlanarAp    = 3060
+#macroValidViaAp       = 0
+#macroNoAp             = 0
+[INFO DRT-0166] Complete pin access.
+[INFO DRT-0267] cpu time = 00:00:04, elapsed time = 00:00:02, memory = 175.00 (MB), peak = 174.68 (MB)
+[INFO DRT-0156] guideIn read 100000 guides.
+
+[INFO DRT-0157] Number of guides:     124027
+
+[INFO DRT-0169] Post process guides.
+[INFO DRT-0176] GCELLGRID X 0 DO 283 STEP 7200 ;
+[INFO DRT-0177] GCELLGRID Y 0 DO 152 STEP 7200 ;
+[INFO DRT-0026]   Complete 100000 origin guides.
+[INFO DRT-0028]   Complete GatPoly.
+[INFO DRT-0028]   Complete Cont.
+[INFO DRT-0028]   Complete Metal1.
+[INFO DRT-0028]   Complete Via1.
+[INFO DRT-0028]   Complete Metal2.
+[INFO DRT-0028]   Complete Via2.
+[INFO DRT-0028]   Complete Metal3.
+[INFO DRT-0028]   Complete Via3.
+[INFO DRT-0028]   Complete Metal4.
+[INFO DRT-0028]   Complete Via4.
+[INFO DRT-0028]   Complete Metal5.
+[INFO DRT-0028]   Complete TopVia1.
+[INFO DRT-0028]   Complete TopMetal1.
+[INFO DRT-0028]   Complete TopVia2.
+[INFO DRT-0028]   Complete TopMetal2.
+[INFO DRT-0178] Init guide query.
+[INFO DRT-0035]   Complete GatPoly (guide).
+[INFO DRT-0035]   Complete Cont (guide).
+[INFO DRT-0035]   Complete Metal1 (guide).
+[INFO DRT-0035]   Complete Via1 (guide).
+[INFO DRT-0035]   Complete Metal2 (guide).
+[INFO DRT-0035]   Complete Via2 (guide).
+[INFO DRT-0035]   Complete Metal3 (guide).
+[INFO DRT-0035]   Complete Via3 (guide).
+[INFO DRT-0035]   Complete Metal4 (guide).
+[INFO DRT-0035]   Complete Via4 (guide).
+[INFO DRT-0035]   Complete Metal5 (guide).
+[INFO DRT-0035]   Complete TopVia1 (guide).
+[INFO DRT-0035]   Complete TopMetal1 (guide).
+[INFO DRT-0035]   Complete TopVia2 (guide).
+[INFO DRT-0035]   Complete TopMetal2 (guide).
+[INFO DRT-0036] GatPoly guide region query size = 0.
+[INFO DRT-0036] Cont guide region query size = 0.
+[INFO DRT-0036] Metal1 guide region query size = 35434.
+[INFO DRT-0036] Via1 guide region query size = 0.
+[INFO DRT-0036] Metal2 guide region query size = 36557.
+[INFO DRT-0036] Via2 guide region query size = 0.
+[INFO DRT-0036] Metal3 guide region query size = 21355.
+[INFO DRT-0036] Via3 guide region query size = 0.
+[INFO DRT-0036] Metal4 guide region query size = 4296.
+[INFO DRT-0036] Via4 guide region query size = 0.
+[INFO DRT-0036] Metal5 guide region query size = 1662.
+[INFO DRT-0036] TopVia1 guide region query size = 0.
+[INFO DRT-0036] TopMetal1 guide region query size = 0.
+[INFO DRT-0036] TopVia2 guide region query size = 0.
+[INFO DRT-0036] TopMetal2 guide region query size = 0.
+[INFO DRT-0179] Init gr pin query.
+[INFO DRT-0267] cpu time = 00:00:00, elapsed time = 00:00:00, memory = 214.48 (MB), peak = 214.18 (MB)
+[INFO DRT-0245] skipped writing guide updates to database.
+[INFO DRT-0181] Start track assignment.
+[INFO DRT-0184] Done with 40853 vertical wires in 6 frboxes and 58451 horizontal wires in 4 frboxes.
+[INFO DRT-0186] Done with 18251 vertical wires in 6 frboxes and 10791 horizontal wires in 4 frboxes.
+[INFO DRT-0182] Complete track assignment.
+[INFO DRT-0267] cpu time = 00:00:06, elapsed time = 00:00:04, memory = 626.01 (MB), peak = 625.62 (MB)
+[INFO DRT-0187] Start routing data preparation.
+[INFO DRT-0267] cpu time = 00:00:00, elapsed time = 00:00:00, memory = 626.64 (MB), peak = 626.37 (MB)
+[INFO DRT-0194] Start detail routing.
+[INFO DRT-0195] Start 0th optimization iteration.
+    Completing 10% with 0 violations.
+    elapsed time = 00:00:07, memory = 504.22 (MB).
+    Completing 20% with 0 violations.
+    elapsed time = 00:00:36, memory = 407.76 (MB).
+    Completing 30% with 5479 violations.
+    elapsed time = 00:00:40, memory = 390.35 (MB).
+    Completing 40% with 5479 violations.
+    elapsed time = 00:01:05, memory = 465.31 (MB).
+    Completing 50% with 5479 violations.
+    elapsed time = 00:01:18, memory = 410.91 (MB).
+    Completing 60% with 10887 violations.
+    elapsed time = 00:01:30, memory = 430.70 (MB).
+    Completing 70% with 10887 violations.
+    elapsed time = 00:02:00, memory = 430.80 (MB).
+    Completing 80% with 15484 violations.
+    elapsed time = 00:02:03, memory = 415.22 (MB).
+    Completing 90% with 15484 violations.
+    elapsed time = 00:02:30, memory = 454.51 (MB).
+    Completing 100% with 20025 violations.
+    elapsed time = 00:02:41, memory = 397.27 (MB).
+[INFO DRT-0199]   Number of violations = 23007.
+Viol/Layer      Metal1   Via1 Metal2   Via2 Metal3   Via3 Metal4   Via4 Metal5
+Metal Spacing        0      0   3123      0    266      0     97      0     55
+Recheck             17      0   1177      0   1261      0    330      0    197
+Short                0     11  11593     58   4156     19    417      3    227
+[INFO DRT-0267] cpu time = 00:04:55, elapsed time = 00:02:41, memory = 503.04 (MB), peak = 758.76 (MB)
+Total wire length = 2139559 um.
+Total wire length on LAYER Metal1 = 0 um.
+Total wire length on LAYER Metal2 = 565116 um.
+Total wire length on LAYER Metal3 = 817191 um.
+Total wire length on LAYER Metal4 = 352431 um.
+Total wire length on LAYER Metal5 = 404821 um.
+Total wire length on LAYER TopMetal1 = 0 um.
+Total wire length on LAYER TopMetal2 = 0 um.
+Total number of vias = 112853.
+Up-via summary (total 112853):
+
+--------------------
+   GatPoly         0
+    Metal1     39521
+    Metal2     54076
+    Metal3     14115
+    Metal4      5141
+    Metal5         0
+ TopMetal1         0
+--------------------
+          112853
+
+
+[INFO DRT-0195] Start 1st optimization iteration.
+    Completing 10% with 23007 violations.
+    elapsed time = 00:00:06, memory = 490.23 (MB).
+    Completing 20% with 23007 violations.
+    elapsed time = 00:00:36, memory = 495.97 (MB).
+    Completing 30% with 20789 violations.
+    elapsed time = 00:00:37, memory = 446.27 (MB).
+    Completing 40% with 20789 violations.
+    elapsed time = 00:01:04, memory = 475.37 (MB).
+    Completing 50% with 20789 violations.
+    elapsed time = 00:01:19, memory = 460.05 (MB).
+    Completing 60% with 19281 violations.
+    elapsed time = 00:01:24, memory = 476.70 (MB).
+    Completing 70% with 19281 violations.
+    elapsed time = 00:01:47, memory = 455.37 (MB).
+    Completing 80% with 17506 violations.
+    elapsed time = 00:01:48, memory = 455.37 (MB).
+    Completing 90% with 17506 violations.
+    elapsed time = 00:02:09, memory = 486.39 (MB).
+    Completing 100% with 15538 violations.
+    elapsed time = 00:02:19, memory = 477.96 (MB).
+[INFO DRT-0199]   Number of violations = 15538.
+Viol/Layer      Metal2 Metal3 Metal4 Metal5
+Metal Spacing     3592     82     68      3
+NS Metal             2      0      0      0
+Short            10173   1332    219     67
+[INFO DRT-0267] cpu time = 00:04:20, elapsed time = 00:02:19, memory = 524.91 (MB), peak = 761.38 (MB)
+Total wire length = 2135374 um.
+Total wire length on LAYER Metal1 = 0 um.
+Total wire length on LAYER Metal2 = 556494 um.
+Total wire length on LAYER Metal3 = 814853 um.
+Total wire length on LAYER Metal4 = 359027 um.
+Total wire length on LAYER Metal5 = 404998 um.
+Total wire length on LAYER TopMetal1 = 0 um.
+Total wire length on LAYER TopMetal2 = 0 um.
+Total number of vias = 113461.
+Up-via summary (total 113461):
+
+--------------------
+   GatPoly         0
+    Metal1     39509
+    Metal2     53618
+    Metal3     14888
+    Metal4      5446
+    Metal5         0
+ TopMetal1         0
+--------------------
+          113461
+
+
+[INFO DRT-0195] Start 2nd optimization iteration.
+    Completing 10% with 15538 violations.
+    elapsed time = 00:00:04, memory = 539.41 (MB).
+    Completing 20% with 15538 violations.
+    elapsed time = 00:00:26, memory = 532.42 (MB).
+    Completing 30% with 15173 violations.
+    elapsed time = 00:00:36, memory = 487.88 (MB).
+    Completing 40% with 15173 violations.
+    elapsed time = 00:01:03, memory = 515.91 (MB).
+    Completing 50% with 15173 violations.
+    elapsed time = 00:01:13, memory = 478.77 (MB).
+    Completing 60% with 14827 violations.
+    elapsed time = 00:01:21, memory = 520.16 (MB).
+    Completing 70% with 14827 violations.
+    elapsed time = 00:01:42, memory = 528.70 (MB).
+    Completing 80% with 14391 violations.
+    elapsed time = 00:01:43, memory = 486.23 (MB).
+    Completing 90% with 14391 violations.
+    elapsed time = 00:02:09, memory = 526.31 (MB).
+    Completing 100% with 14135 violations.
+    elapsed time = 00:02:15, memory = 499.51 (MB).
+[INFO DRT-0199]   Number of violations = 14135.
+Viol/Layer      Metal2 Metal3 Metal4 Metal5
+Metal Spacing     3230     71     79      7
+NS Metal             3      0      0      0
+Short             9306   1165    210     64
+[INFO DRT-0267] cpu time = 00:04:05, elapsed time = 00:02:16, memory = 526.04 (MB), peak = 761.55 (MB)
+Total wire length = 2133194 um.
+Total wire length on LAYER Metal1 = 0 um.
+Total wire length on LAYER Metal2 = 554895 um.
+Total wire length on LAYER Metal3 = 813901 um.
+Total wire length on LAYER Metal4 = 359832 um.
+Total wire length on LAYER Metal5 = 404564 um.
+Total wire length on LAYER TopMetal1 = 0 um.
+Total wire length on LAYER TopMetal2 = 0 um.
+Total number of vias = 112640.
+Up-via summary (total 112640):
+
+--------------------
+   GatPoly         0
+    Metal1     39557
+    Metal2     53185
+    Metal3     14658
+    Metal4      5240
+    Metal5         0
+ TopMetal1         0
+--------------------
+          112640
+
+
+[INFO DRT-0195] Start 3rd optimization iteration.
+    Completing 10% with 14135 violations.
+    elapsed time = 00:00:03, memory = 577.08 (MB).
+    Completing 20% with 14135 violations.
+    elapsed time = 00:00:16, memory = 538.68 (MB).
+    Completing 30% with 10774 violations.
+    elapsed time = 00:00:18, memory = 516.04 (MB).
+    Completing 40% with 10774 violations.
+    elapsed time = 00:00:31, memory = 545.54 (MB).
+    Completing 50% with 10774 violations.
+    elapsed time = 00:00:39, memory = 571.63 (MB).
+    Completing 60% with 7288 violations.
+    elapsed time = 00:00:48, memory = 569.68 (MB).
+    Completing 70% with 7288 violations.
+    elapsed time = 00:01:03, memory = 545.54 (MB).
+    Completing 80% with 4402 violations.
+    elapsed time = 00:01:05, memory = 523.54 (MB).
+    Completing 90% with 4402 violations.
+    elapsed time = 00:01:20, memory = 534.91 (MB).
+    Completing 100% with 1418 violations.
+    elapsed time = 00:01:22, memory = 536.71 (MB).
+[INFO DRT-0199]   Number of violations = 1418.
+Viol/Layer      Metal2 Metal3 Metal4 Metal5
+Metal Spacing      479     31     17      1
+Short              745     62     56     27
+[INFO DRT-0267] cpu time = 00:02:26, elapsed time = 00:01:23, memory = 599.85 (MB), peak = 761.55 (MB)
+Total wire length = 2133309 um.
+Total wire length on LAYER Metal1 = 0 um.
+Total wire length on LAYER Metal2 = 504156 um.
+Total wire length on LAYER Metal3 = 798108 um.
+Total wire length on LAYER Metal4 = 407181 um.
+Total wire length on LAYER Metal5 = 423862 um.
+Total wire length on LAYER TopMetal1 = 0 um.
+Total wire length on LAYER TopMetal2 = 0 um.
+Total number of vias = 119066.
+Up-via summary (total 119066):
+
+--------------------
+   GatPoly         0
+    Metal1     39548
+    Metal2     53271
+    Metal3     18961
+    Metal4      7286
+    Metal5         0
+ TopMetal1         0
+--------------------
+          119066
+
+
+[INFO DRT-0195] Start 4th optimization iteration.
+    Completing 10% with 1418 violations.
+    elapsed time = 00:00:00, memory = 615.72 (MB).
+    Completing 20% with 1418 violations.
+    elapsed time = 00:00:03, memory = 620.26 (MB).
+    Completing 30% with 1129 violations.
+    elapsed time = 00:00:03, memory = 599.26 (MB).
+    Completing 40% with 1129 violations.
+    elapsed time = 00:00:07, memory = 593.95 (MB).
+    Completing 50% with 1129 violations.
+    elapsed time = 00:00:08, memory = 595.99 (MB).
+    Completing 60% with 708 violations.
+    elapsed time = 00:00:15, memory = 548.85 (MB).
+    Completing 70% with 708 violations.
+    elapsed time = 00:00:17, memory = 576.60 (MB).
+    Completing 80% with 479 violations.
+    elapsed time = 00:00:19, memory = 548.09 (MB).
+    Completing 90% with 479 violations.
+    elapsed time = 00:00:20, memory = 552.85 (MB).
+    Completing 100% with 197 violations.
+    elapsed time = 00:00:20, memory = 544.85 (MB).
+[INFO DRT-0199]   Number of violations = 197.
+Viol/Layer      Metal2 Metal3 Metal4
+Metal Spacing       68      1      0
+Short              124      3      1
+[INFO DRT-0267] cpu time = 00:00:33, elapsed time = 00:00:21, memory = 575.80 (MB), peak = 761.55 (MB)
+Total wire length = 2133312 um.
+Total wire length on LAYER Metal1 = 0 um.
+Total wire length on LAYER Metal2 = 502757 um.
+Total wire length on LAYER Metal3 = 797788 um.
+Total wire length on LAYER Metal4 = 408455 um.
+Total wire length on LAYER Metal5 = 424310 um.
+Total wire length on LAYER TopMetal1 = 0 um.
+Total wire length on LAYER TopMetal2 = 0 um.
+Total number of vias = 119115.
+Up-via summary (total 119115):
+
+--------------------
+   GatPoly         0
+    Metal1     39548
+    Metal2     53222
+    Metal3     19018
+    Metal4      7327
+    Metal5         0
+ TopMetal1         0
+--------------------
+          119115
+
+
+[INFO DRT-0195] Start 5th optimization iteration.
+    Completing 10% with 197 violations.
+    elapsed time = 00:00:00, memory = 579.13 (MB).
+    Completing 20% with 197 violations.
+    elapsed time = 00:00:00, memory = 579.13 (MB).
+    Completing 30% with 129 violations.
+    elapsed time = 00:00:02, memory = 579.63 (MB).
+    Completing 40% with 129 violations.
+    elapsed time = 00:00:02, memory = 580.63 (MB).
+    Completing 50% with 129 violations.
+    elapsed time = 00:00:02, memory = 580.63 (MB).
+    Completing 60% with 42 violations.
+    elapsed time = 00:00:03, memory = 580.63 (MB).
+    Completing 70% with 42 violations.
+    elapsed time = 00:00:03, memory = 580.63 (MB).
+    Completing 80% with 34 violations.
+    elapsed time = 00:00:03, memory = 580.63 (MB).
+    Completing 90% with 34 violations.
+    elapsed time = 00:00:03, memory = 580.63 (MB).
+    Completing 100% with 25 violations.
+    elapsed time = 00:00:04, memory = 580.63 (MB).
+[INFO DRT-0199]   Number of violations = 25.
+Viol/Layer      Metal2 Metal3
+Metal Spacing       11      4
+Short               10      0
+[INFO DRT-0267] cpu time = 00:00:05, elapsed time = 00:00:04, memory = 583.69 (MB), peak = 761.55 (MB)
+Total wire length = 2133367 um.
+Total wire length on LAYER Metal1 = 0 um.
+Total wire length on LAYER Metal2 = 502483 um.
+Total wire length on LAYER Metal3 = 797710 um.
+Total wire length on LAYER Metal4 = 408700 um.
+Total wire length on LAYER Metal5 = 424472 um.
+Total wire length on LAYER TopMetal1 = 0 um.
+Total wire length on LAYER TopMetal2 = 0 um.
+Total number of vias = 119183.
+Up-via summary (total 119183):
+
+--------------------
+   GatPoly         0
+    Metal1     39548
+    Metal2     53244
+    Metal3     19042
+    Metal4      7349
+    Metal5         0
+ TopMetal1         0
+--------------------
+          119183
+
+
+[INFO DRT-0195] Start 6th guides tiles iteration.
+    Completing 10% with 25 violations.
+    elapsed time = 00:00:00, memory = 583.69 (MB).
+    Completing 30% with 25 violations.
+    elapsed time = 00:00:00, memory = 583.69 (MB).
+    Completing 50% with 25 violations.
+    elapsed time = 00:00:00, memory = 583.69 (MB).
+    Completing 60% with 4 violations.
+    elapsed time = 00:00:00, memory = 583.69 (MB).
+    Completing 80% with 4 violations.
+    elapsed time = 00:00:00, memory = 583.69 (MB).
+    Completing 100% with 2 violations.
+    elapsed time = 00:00:00, memory = 583.69 (MB).
+[INFO DRT-0199]   Number of violations = 2.
+Viol/Layer      Metal2
+Metal Spacing        2
+[INFO DRT-0267] cpu time = 00:00:00, elapsed time = 00:00:00, memory = 715.61 (MB), peak = 761.55 (MB)
+Total wire length = 2133380 um.
+Total wire length on LAYER Metal1 = 0 um.
+Total wire length on LAYER Metal2 = 502463 um.
+Total wire length on LAYER Metal3 = 797709 um.
+Total wire length on LAYER Metal4 = 408720 um.
+Total wire length on LAYER Metal5 = 424487 um.
+Total wire length on LAYER TopMetal1 = 0 um.
+Total wire length on LAYER TopMetal2 = 0 um.
+Total number of vias = 119196.
+Up-via summary (total 119196):
+
+--------------------
+   GatPoly         0
+    Metal1     39548
+    Metal2     53251
+    Metal3     19046
+    Metal4      7351
+    Metal5         0
+ TopMetal1         0
+--------------------
+          119196
+
+
+[INFO DRT-0195] Start 7th guides tiles iteration.
+    Completing 100% with 0 violations.
+    elapsed time = 00:00:00, memory = 715.61 (MB).
+[INFO DRT-0199]   Number of violations = 0.
+[INFO DRT-0267] cpu time = 00:00:00, elapsed time = 00:00:00, memory = 721.42 (MB), peak = 761.55 (MB)
+Total wire length = 2133380 um.
+Total wire length on LAYER Metal1 = 0 um.
+Total wire length on LAYER Metal2 = 502475 um.
+Total wire length on LAYER Metal3 = 797708 um.
+Total wire length on LAYER Metal4 = 408709 um.
+Total wire length on LAYER Metal5 = 424487 um.
+Total wire length on LAYER TopMetal1 = 0 um.
+Total wire length on LAYER TopMetal2 = 0 um.
+Total number of vias = 119192.
+Up-via summary (total 119192):
+
+--------------------
+   GatPoly         0
+    Metal1     39548
+    Metal2     53249
+    Metal3     19044
+    Metal4      7351
+    Metal5         0
+ TopMetal1         0
+--------------------
+          119192
+
+
+[INFO DRT-0198] Complete detail routing.
+Total wire length = 2133380 um.
+Total wire length on LAYER Metal1 = 0 um.
+Total wire length on LAYER Metal2 = 502475 um.
+Total wire length on LAYER Metal3 = 797708 um.
+Total wire length on LAYER Metal4 = 408709 um.
+Total wire length on LAYER Metal5 = 424487 um.
+Total wire length on LAYER TopMetal1 = 0 um.
+Total wire length on LAYER TopMetal2 = 0 um.
+Total number of vias = 119192.
+Up-via summary (total 119192):
+
+--------------------
+   GatPoly         0
+    Metal1     39548
+    Metal2     53249
+    Metal3     19044
+    Metal4      7351
+    Metal5         0
+ TopMetal1         0
+--------------------
+          119192
+
+
+[INFO DRT-0267] cpu time = 00:16:27, elapsed time = 00:09:07, memory = 721.48 (MB), peak = 761.55 (MB)
+
+[INFO DRT-0180] Post processing.
+[INFO DRT-0501] Runtime: 554.90s
+ROUTED 1
+[INFO GRT-0279] Detailed route wire length by layer:
+Layer    Wire length  Percentage
+--------------------------------
+Metal2  502197.47um    23%
+Metal3  797708.94um    37%
+Metal4  408709.15um    19%
+Metal5  424487.23um    19%
+--------------------------------

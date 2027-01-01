@@ -1,0 +1,810 @@
+OpenROAD 26Q4-5229-g4460b8d2ae 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+[INFO DRT-0149] Reading tech and libs.
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer Cont
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer Via1
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer Via1
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer Via2
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer Via3
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer Via4
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer TopVia1
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer TopVia1
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer TopVia2
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer TopVia2
+
+Units:                1000
+Number of layers:     15
+Number of macros:     86
+Number of vias:       88
+Number of viarulegen: 6
+
+[INFO DRT-0150] Reading design.
+
+Design:                   m12_dispatch
+Die area:                 ( 0 0 ) ( 2920000 2800000 )
+Number of track patterns: 14
+Number of DEF vias:       0
+Number of components:     131884
+Number of terminals:      256
+Number of snets:          2
+Number of nets:           132186
+
+[WARNING DRT-0418] Term cluster.storage.banks\[0\].u_parity/A_DIN[3] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[0\].u_parity/A_BIST_DIN[4] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[0\].u_parity/A_BIST_DIN[3] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[0\].u_parity/A_BM[3] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[0\].u_parity/A_DOUT[4] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[0\].u_parity/A_DOUT[3] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[0\].u_parity/A_DIN[5] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[0\].u_parity/A_DIN[2] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[0\].u_parity/A_BIST_DIN[5] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[0\].u_parity/A_BM[5] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[0\].u_parity/A_BM[2] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[0\].u_parity/A_DOUT[5] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[0\].u_parity/A_DOUT[2] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[0\].u_parity/A_DIN[6] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[0\].u_parity/A_DIN[1] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[0\].u_parity/A_BM[6] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[0\].u_parity/A_BM[1] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[0\].u_parity/A_BIST_BM[1] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[0\].u_parity/A_DOUT[6] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[0\].u_parity/A_DIN[7] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[0\].u_parity/A_BM[7] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[0\].u_parity/A_BIST_BM[7] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[0\].u_parity/A_BIST_BM[0] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[0\].u_parity/A_ADDR[0] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[0\].u_parity/A_ADDR[1] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[0\].u_parity/A_ADDR[2] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[0\].u_parity/A_ADDR[3] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[0\].u_parity/A_BIST_ADDR[3] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[0\].u_parity/A_BIST_ADDR[4] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[0\].u_parity/A_ADDR[5] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[0\].u_parity/A_BIST_ADDR[5] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[0\].u_parity/A_ADDR[6] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[0\].u_parity/A_BIST_ADDR[6] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[0\].u_parity/A_REN has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[0\].u_parity/A_WEN has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[0\].u_parity/A_BIST_EN has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[1\].u_parity/A_DIN[4] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[1\].u_parity/A_BIST_DIN[4] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[1\].u_parity/A_BIST_DIN[3] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[1\].u_parity/A_BM[4] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[1\].u_parity/A_DOUT[4] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[1\].u_parity/A_DIN[5] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[1\].u_parity/A_DIN[2] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[1\].u_parity/A_BIST_DIN[2] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[1\].u_parity/A_BM[5] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[1\].u_parity/A_BIST_BM[5] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[1\].u_parity/A_DOUT[2] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[1\].u_parity/A_DIN[1] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[1\].u_parity/A_BIST_DIN[1] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[1\].u_parity/A_BM[6] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[1\].u_parity/A_BM[1] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[1\].u_parity/A_BIST_BM[6] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[1\].u_parity/A_DOUT[1] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[1\].u_parity/A_DIN[0] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[1\].u_parity/A_BM[0] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[1\].u_parity/A_BIST_BM[7] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[1\].u_parity/A_BIST_BM[0] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[1\].u_parity/A_BIST_ADDR[1] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[1\].u_parity/A_ADDR[2] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[1\].u_parity/A_BIST_ADDR[2] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[1\].u_parity/A_ADDR[5] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[1\].u_parity/A_BIST_ADDR[5] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[1\].u_parity/A_ADDR[6] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[1\].u_parity/A_ADDR[7] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[1\].u_parity/A_REN has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[1\].u_parity/A_WEN has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[1\].u_parity/A_DLY has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[1\].u_parity/A_BIST_REN has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[1\].u_parity/A_BIST_WEN has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[2\].u_parity/A_DIN[4] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[2\].u_parity/A_BM[4] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[2\].u_parity/A_BIST_BM[4] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[2\].u_parity/A_BIST_BM[3] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[2\].u_parity/A_BIST_BM[5] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[2\].u_parity/A_BIST_DIN[1] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[2\].u_parity/A_DOUT[1] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[2\].u_parity/A_DIN[0] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[2\].u_parity/A_BIST_DIN[7] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[2\].u_parity/A_BIST_DIN[0] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[2\].u_parity/A_BM[0] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[2\].u_parity/A_DOUT[7] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[2\].u_parity/A_DOUT[0] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[2\].u_parity/A_BIST_ADDR[0] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[2\].u_parity/A_BIST_ADDR[1] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[2\].u_parity/A_BIST_ADDR[2] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[2\].u_parity/A_ADDR[7] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[2\].u_parity/A_BIST_ADDR[7] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[2\].u_parity/A_ADDR[8] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[2\].u_parity/A_BIST_ADDR[8] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[2\].u_parity/A_CLK has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[2\].u_parity/A_DLY has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[2\].u_parity/A_BIST_CLK has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[2\].u_parity/A_BIST_REN has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[2\].u_parity/A_BIST_MEN has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[3\].u_parity/A_DIN[3] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[3\].u_parity/A_BM[3] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[3\].u_parity/A_BIST_BM[4] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[3\].u_parity/A_BIST_BM[3] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[3\].u_parity/A_BIST_DIN[5] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[3\].u_parity/A_BM[2] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[3\].u_parity/A_BIST_BM[2] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[3\].u_parity/A_DIN[6] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[3\].u_parity/A_BIST_DIN[6] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[3\].u_parity/A_BIST_BM[1] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[3\].u_parity/A_DOUT[6] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[3\].u_parity/A_DIN[7] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[3\].u_parity/A_BIST_DIN[7] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[3\].u_parity/A_BIST_DIN[0] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[3\].u_parity/A_BM[7] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[3\].u_parity/A_DOUT[7] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[3\].u_parity/A_ADDR[0] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[3\].u_parity/A_ADDR[1] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[3\].u_parity/A_ADDR[3] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[3\].u_parity/A_BIST_ADDR[3] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[3\].u_parity/A_ADDR[4] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[3\].u_parity/A_BIST_ADDR[4] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[3\].u_parity/A_ADDR[8] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[3\].u_parity/A_BIST_ADDR[8] has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[3\].u_parity/A_CLK has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[3\].u_parity/A_MEN has no pins on routing grid
+[WARNING DRT-0418] Term cluster.storage.banks\[3\].u_parity/A_BIST_MEN has no pins on routing grid
+[INFO DRT-0167] List of default vias:
+  Layer Via2
+    default via: Via2_YX
+  Layer Via3
+    default via: Via3_XY
+  Layer Via4
+    default via: Via4_YX
+  Layer TopVia1
+    default via: TopVia1EWNS
+  Layer TopVia2
+    default via: TopVia2EWNS
+[INFO DRT-0162] Library cell analysis.
+[INFO DRT-0163] Instance analysis.
+  Complete 100000 instances.
+[INFO DRT-0164] Number of unique instances = 91.
+[INFO DRT-0168] Init region query.
+[INFO DRT-0018]   Complete 100000 insts.
+[INFO DRT-0024]   Complete GatPoly.
+[INFO DRT-0024]   Complete Cont.
+[INFO DRT-0024]   Complete Metal1.
+[INFO DRT-0024]   Complete Via1.
+[INFO DRT-0024]   Complete Metal2.
+[INFO DRT-0024]   Complete Via2.
+[INFO DRT-0024]   Complete Metal3.
+[INFO DRT-0024]   Complete Via3.
+[INFO DRT-0024]   Complete Metal4.
+[INFO DRT-0024]   Complete Via4.
+[INFO DRT-0024]   Complete Metal5.
+[INFO DRT-0024]   Complete TopVia1.
+[INFO DRT-0024]   Complete TopMetal1.
+[INFO DRT-0024]   Complete TopVia2.
+[INFO DRT-0024]   Complete TopMetal2.
+[INFO DRT-0033] GatPoly shape region query size = 0.
+[INFO DRT-0033] Cont shape region query size = 0.
+[INFO DRT-0033] Metal1 shape region query size = 2746740.
+[INFO DRT-0033] Via1 shape region query size = 138427.
+[INFO DRT-0033] Metal2 shape region query size = 69916.
+[INFO DRT-0033] Via2 shape region query size = 138427.
+[INFO DRT-0033] Metal3 shape region query size = 51310.
+[INFO DRT-0033] Via3 shape region query size = 138427.
+[INFO DRT-0033] Metal4 shape region query size = 60654.
+[INFO DRT-0033] Via4 shape region query size = 260539.
+[INFO DRT-0033] Metal5 shape region query size = 85017.
+[INFO DRT-0033] TopVia1 shape region query size = 57798.
+[INFO DRT-0033] TopMetal1 shape region query size = 29955.
+[INFO DRT-0033] TopVia2 shape region query size = 3402.
+[INFO DRT-0033] TopMetal2 shape region query size = 3234.
+[INFO DRT-0165] Start pin access.
+[INFO DRT-0076]   Complete 1000 pins.
+[INFO DRT-0076]   Complete 2000 pins.
+[INFO DRT-0078]   Complete 2498 pins.
+[INFO DRT-0081]   Complete 75 unique inst patterns.
+[INFO DRT-0082]   Complete 10000 groups.
+[INFO DRT-0082]   Complete 20000 groups.
+[INFO DRT-0082]   Complete 30000 groups.
+[INFO DRT-0082]   Complete 40000 groups.
+[INFO DRT-0082]   Complete 50000 groups.
+[INFO DRT-0082]   Complete 60000 groups.
+[INFO DRT-0082]   Complete 70000 groups.
+[INFO DRT-0082]   Complete 80000 groups.
+[INFO DRT-0084]   Complete 82009 groups.
+#scanned instances     = 131884
+#unique  instances     = 91
+#stdCellGenAp          = 3318
+#stdCellValidPlanarAp  = 0
+#stdCellValidViaAp     = 2559
+#stdCellPinNoAp        = 0
+#stdCellPinCnt         = 396653
+#instTermValidViaApCnt = 0
+#macroGenAp            = 6426
+#macroValidPlanarAp    = 4856
+#macroValidViaAp       = 0
+#macroNoAp             = 0
+[INFO DRT-0166] Complete pin access.
+[INFO DRT-0267] cpu time = 00:00:21, elapsed time = 00:00:11, memory = 627.26 (MB), peak = 697.99 (MB)
+[INFO DRT-0156] guideIn read 100000 guides.
+[INFO DRT-0156] guideIn read 200000 guides.
+[INFO DRT-0156] guideIn read 300000 guides.
+[INFO DRT-0156] guideIn read 400000 guides.
+[INFO DRT-0156] guideIn read 500000 guides.
+[INFO DRT-0156] guideIn read 600000 guides.
+[INFO DRT-0156] guideIn read 700000 guides.
+[INFO DRT-0156] guideIn read 800000 guides.
+[INFO DRT-0156] guideIn read 900000 guides.
+
+[INFO DRT-0157] Number of guides:     952438
+
+[INFO DRT-0169] Post process guides.
+[INFO DRT-0176] GCELLGRID X 0 DO 405 STEP 7200 ;
+[INFO DRT-0177] GCELLGRID Y 0 DO 388 STEP 7200 ;
+[INFO DRT-0026]   Complete 100000 origin guides.
+[INFO DRT-0026]   Complete 200000 origin guides.
+[INFO DRT-0026]   Complete 300000 origin guides.
+[INFO DRT-0026]   Complete 400000 origin guides.
+[INFO DRT-0026]   Complete 500000 origin guides.
+[INFO DRT-0026]   Complete 600000 origin guides.
+[INFO DRT-0026]   Complete 700000 origin guides.
+[INFO DRT-0026]   Complete 800000 origin guides.
+[INFO DRT-0026]   Complete 900000 origin guides.
+[INFO DRT-0028]   Complete GatPoly.
+[INFO DRT-0028]   Complete Cont.
+[INFO DRT-0028]   Complete Metal1.
+[INFO DRT-0028]   Complete Via1.
+[INFO DRT-0028]   Complete Metal2.
+[INFO DRT-0028]   Complete Via2.
+[INFO DRT-0028]   Complete Metal3.
+[INFO DRT-0028]   Complete Via3.
+[INFO DRT-0028]   Complete Metal4.
+[INFO DRT-0028]   Complete Via4.
+[INFO DRT-0028]   Complete Metal5.
+[INFO DRT-0028]   Complete TopVia1.
+[INFO DRT-0028]   Complete TopMetal1.
+[INFO DRT-0028]   Complete TopVia2.
+[INFO DRT-0028]   Complete TopMetal2.
+  complete 100000 nets.
+[INFO DRT-0178] Init guide query.
+[INFO DRT-0029]   Complete 100000 nets (guide).
+[INFO DRT-0035]   Complete GatPoly (guide).
+[INFO DRT-0035]   Complete Cont (guide).
+[INFO DRT-0035]   Complete Metal1 (guide).
+[INFO DRT-0035]   Complete Via1 (guide).
+[INFO DRT-0035]   Complete Metal2 (guide).
+[INFO DRT-0035]   Complete Via2 (guide).
+[INFO DRT-0035]   Complete Metal3 (guide).
+[INFO DRT-0035]   Complete Via3 (guide).
+[INFO DRT-0035]   Complete Metal4 (guide).
+[INFO DRT-0035]   Complete Via4 (guide).
+[INFO DRT-0035]   Complete Metal5 (guide).
+[INFO DRT-0035]   Complete TopVia1 (guide).
+[INFO DRT-0035]   Complete TopMetal1 (guide).
+[INFO DRT-0035]   Complete TopVia2 (guide).
+[INFO DRT-0035]   Complete TopMetal2 (guide).
+[INFO DRT-0036] GatPoly guide region query size = 0.
+[INFO DRT-0036] Cont guide region query size = 0.
+[INFO DRT-0036] Metal1 guide region query size = 335656.
+[INFO DRT-0036] Via1 guide region query size = 0.
+[INFO DRT-0036] Metal2 guide region query size = 294431.
+[INFO DRT-0036] Via2 guide region query size = 0.
+[INFO DRT-0036] Metal3 guide region query size = 149470.
+[INFO DRT-0036] Via3 guide region query size = 0.
+[INFO DRT-0036] Metal4 guide region query size = 5317.
+[INFO DRT-0036] Via4 guide region query size = 0.
+[INFO DRT-0036] Metal5 guide region query size = 979.
+[INFO DRT-0036] TopVia1 guide region query size = 0.
+[INFO DRT-0036] TopMetal1 guide region query size = 0.
+[INFO DRT-0036] TopVia2 guide region query size = 0.
+[INFO DRT-0036] TopMetal2 guide region query size = 0.
+[INFO DRT-0179] Init gr pin query.
+[INFO DRT-0267] cpu time = 00:00:01, elapsed time = 00:00:01, memory = 980.89 (MB), peak = 981.11 (MB)
+[INFO DRT-0245] skipped writing guide updates to database.
+[INFO DRT-0181] Start track assignment.
+[INFO DRT-0184] Done with 299748 vertical wires in 9 frboxes and 486105 horizontal wires in 8 frboxes.
+[INFO DRT-0186] Done with 109498 vertical wires in 9 frboxes and 61582 horizontal wires in 8 frboxes.
+[INFO DRT-0182] Complete track assignment.
+[INFO DRT-0267] cpu time = 00:00:38, elapsed time = 00:00:23, memory = 1565.55 (MB), peak = 2794.34 (MB)
+[INFO DRT-0187] Start routing data preparation.
+[INFO DRT-0267] cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1567.27 (MB), peak = 2794.34 (MB)
+[INFO DRT-0194] Start detail routing.
+[INFO DRT-0195] Start 0th optimization iteration.
+    Completing 10% with 0 violations.
+    elapsed time = 00:01:04, memory = 1413.57 (MB).
+    Completing 20% with 0 violations.
+    elapsed time = 00:02:55, memory = 1430.71 (MB).
+    Completing 30% with 22142 violations.
+    elapsed time = 00:03:24, memory = 1531.40 (MB).
+    Completing 40% with 22142 violations.
+    elapsed time = 00:05:14, memory = 1538.24 (MB).
+    Completing 50% with 22142 violations.
+    elapsed time = 00:06:26, memory = 1519.58 (MB).
+    Completing 60% with 45427 violations.
+    elapsed time = 00:07:37, memory = 1625.88 (MB).
+    Completing 70% with 45427 violations.
+    elapsed time = 00:09:07, memory = 1623.69 (MB).
+    Completing 80% with 66875 violations.
+    elapsed time = 00:09:48, memory = 1697.00 (MB).
+    Completing 90% with 66875 violations.
+    elapsed time = 00:11:34, memory = 1701.60 (MB).
+    Completing 100% with 89213 violations.
+    elapsed time = 00:12:40, memory = 1652.25 (MB).
+[INFO DRT-0199]   Number of violations = 107828.
+Viol/Layer      Metal1   Via1 Metal2   Via2 Metal3   Via3 Metal4   Via4 Metal5
+Metal Spacing        0      0  17029      0    631      0     59      0     13
+Off Grid             0      0      9      0      0      0      0      0      0
+Recheck            280      0  11574      0   5769      0    704      0    288
+Short                0    223  61220    262   9497     38    149      2     81
+[INFO DRT-0267] cpu time = 00:23:39, elapsed time = 00:12:42, memory = 2106.82 (MB), peak = 2794.34 (MB)
+Total wire length = 8344403 um.
+Total wire length on LAYER Metal1 = 0 um.
+Total wire length on LAYER Metal2 = 3795707 um.
+Total wire length on LAYER Metal3 = 3705136 um.
+Total wire length on LAYER Metal4 = 631453 um.
+Total wire length on LAYER Metal5 = 212106 um.
+Total wire length on LAYER TopMetal1 = 0 um.
+Total wire length on LAYER TopMetal2 = 0 um.
+Total number of vias = 886978.
+Up-via summary (total 886978):
+
+--------------------
+   GatPoly         0
+    Metal1    399756
+    Metal2    445752
+    Metal3     38231
+    Metal4      3239
+    Metal5         0
+ TopMetal1         0
+--------------------
+          886978
+
+
+[INFO DRT-0195] Start 1st optimization iteration.
+    Completing 10% with 107828 violations.
+    elapsed time = 00:00:56, memory = 2021.02 (MB).
+    Completing 20% with 107828 violations.
+    elapsed time = 00:02:31, memory = 2026.14 (MB).
+    Completing 30% with 98742 violations.
+    elapsed time = 00:02:48, memory = 2010.50 (MB).
+    Completing 40% with 98742 violations.
+    elapsed time = 00:04:28, memory = 2018.99 (MB).
+    Completing 50% with 98742 violations.
+    elapsed time = 00:05:16, memory = 2028.12 (MB).
+    Completing 60% with 88754 violations.
+    elapsed time = 00:06:20, memory = 2022.61 (MB).
+    Completing 70% with 88754 violations.
+    elapsed time = 00:07:51, memory = 2056.94 (MB).
+    Completing 80% with 78972 violations.
+    elapsed time = 00:08:25, memory = 2015.65 (MB).
+    Completing 90% with 78972 violations.
+    elapsed time = 00:10:21, memory = 2029.90 (MB).
+    Completing 100% with 68100 violations.
+    elapsed time = 00:11:29, memory = 1997.24 (MB).
+[INFO DRT-0199]   Number of violations = 68106.
+Viol/Layer      Metal1   Via1 Metal2   Via2 Metal3 Metal4 Metal5
+Metal Spacing        0      0  18217      0    208     29      2
+NS Metal             0      0      1      0      0      0      0
+Off Grid             0      0      4      0      0      0      0
+Recheck              1      0     19      0     12      0      0
+Short                0      1  46350      2   3131    117     12
+[INFO DRT-0267] cpu time = 00:21:17, elapsed time = 00:11:32, memory = 2099.67 (MB), peak = 2794.34 (MB)
+Total wire length = 8316720 um.
+Total wire length on LAYER Metal1 = 0 um.
+Total wire length on LAYER Metal2 = 3746925 um.
+Total wire length on LAYER Metal3 = 3696741 um.
+Total wire length on LAYER Metal4 = 660736 um.
+Total wire length on LAYER Metal5 = 212317 um.
+Total wire length on LAYER TopMetal1 = 0 um.
+Total wire length on LAYER TopMetal2 = 0 um.
+Total number of vias = 889324.
+Up-via summary (total 889324):
+
+--------------------
+   GatPoly         0
+    Metal1    399894
+    Metal2    443065
+    Metal3     42987
+    Metal4      3378
+    Metal5         0
+ TopMetal1         0
+--------------------
+          889324
+
+
+[INFO DRT-0195] Start 2nd optimization iteration.
+    Completing 10% with 68106 violations.
+    elapsed time = 00:00:54, memory = 2108.02 (MB).
+    Completing 20% with 68106 violations.
+    elapsed time = 00:02:29, memory = 2122.91 (MB).
+    Completing 30% with 67159 violations.
+    elapsed time = 00:02:56, memory = 2091.65 (MB).
+    Completing 40% with 67159 violations.
+    elapsed time = 00:04:44, memory = 2107.60 (MB).
+    Completing 50% with 67159 violations.
+    elapsed time = 00:05:53, memory = 2091.36 (MB).
+    Completing 60% with 64798 violations.
+    elapsed time = 00:06:47, memory = 2085.54 (MB).
+    Completing 70% with 64798 violations.
+    elapsed time = 00:08:35, memory = 2059.26 (MB).
+    Completing 80% with 62700 violations.
+    elapsed time = 00:09:09, memory = 2091.05 (MB).
+    Completing 90% with 62700 violations.
+    elapsed time = 00:11:15, memory = 2090.36 (MB).
+    Completing 100% with 61462 violations.
+    elapsed time = 00:12:24, memory = 2061.13 (MB).
+[INFO DRT-0199]   Number of violations = 61462.
+Viol/Layer      Metal1 Metal2   Via2 Metal3 Metal4 Metal5
+Cut Spacing          0      0      1      0      0      0
+Metal Spacing        2  16643      0    169     22      1
+NS Metal             0      1      0      0      0      0
+Off Grid             0      7      0      0      0      0
+Recheck              0      1      0      3      0      0
+Short                0  41507      1   2956    142      6
+[INFO DRT-0267] cpu time = 00:22:54, elapsed time = 00:12:27, memory = 2138.11 (MB), peak = 2794.34 (MB)
+Total wire length = 8304867 um.
+Total wire length on LAYER Metal1 = 0 um.
+Total wire length on LAYER Metal2 = 3741483 um.
+Total wire length on LAYER Metal3 = 3693011 um.
+Total wire length on LAYER Metal4 = 658635 um.
+Total wire length on LAYER Metal5 = 211737 um.
+Total wire length on LAYER TopMetal1 = 0 um.
+Total wire length on LAYER TopMetal2 = 0 um.
+Total number of vias = 884745.
+Up-via summary (total 884745):
+
+--------------------
+   GatPoly         0
+    Metal1    399853
+    Metal2    440119
+    Metal3     41593
+    Metal4      3180
+    Metal5         0
+ TopMetal1         0
+--------------------
+          884745
+
+
+[INFO DRT-0195] Start 3rd optimization iteration.
+    Completing 10% with 61462 violations.
+    elapsed time = 00:00:32, memory = 2161.98 (MB).
+    Completing 20% with 61462 violations.
+    elapsed time = 00:01:31, memory = 2156.39 (MB).
+    Completing 30% with 45999 violations.
+    elapsed time = 00:01:47, memory = 2170.21 (MB).
+    Completing 40% with 45999 violations.
+    elapsed time = 00:02:26, memory = 2168.41 (MB).
+    Completing 50% with 45999 violations.
+    elapsed time = 00:02:51, memory = 2139.96 (MB).
+    Completing 60% with 31228 violations.
+    elapsed time = 00:03:16, memory = 2164.76 (MB).
+    Completing 70% with 31228 violations.
+    elapsed time = 00:03:54, memory = 2163.89 (MB).
+    Completing 80% with 16712 violations.
+    elapsed time = 00:04:08, memory = 2160.13 (MB).
+    Completing 90% with 16712 violations.
+    elapsed time = 00:04:42, memory = 2175.19 (MB).
+    Completing 100% with 2674 violations.
+    elapsed time = 00:05:00, memory = 2126.32 (MB).
+[INFO DRT-0199]   Number of violations = 2682.
+Viol/Layer      Metal2   Via2 Metal3 Metal4 Metal5
+Cut Spacing          0      4      0      0      0
+Metal Spacing     1141      0     36     14      0
+Recheck              8      0      0      0      0
+Short             1308      0    137     31      3
+[INFO DRT-0267] cpu time = 00:09:14, elapsed time = 00:05:01, memory = 2096.32 (MB), peak = 2794.34 (MB)
+Total wire length = 8293572 um.
+Total wire length on LAYER Metal1 = 0 um.
+Total wire length on LAYER Metal2 = 3362477 um.
+Total wire length on LAYER Metal3 = 3665138 um.
+Total wire length on LAYER Metal4 = 1018230 um.
+Total wire length on LAYER Metal5 = 247725 um.
+Total wire length on LAYER TopMetal1 = 0 um.
+Total wire length on LAYER TopMetal2 = 0 um.
+Total number of vias = 916850.
+Up-via summary (total 916850):
+
+--------------------
+   GatPoly         0
+    Metal1    399884
+    Metal2    444649
+    Metal3     66211
+    Metal4      6106
+    Metal5         0
+ TopMetal1         0
+--------------------
+          916850
+
+
+[INFO DRT-0195] Start 4th optimization iteration.
+    Completing 10% with 2682 violations.
+    elapsed time = 00:00:00, memory = 2096.32 (MB).
+    Completing 20% with 2682 violations.
+    elapsed time = 00:00:02, memory = 2103.22 (MB).
+    Completing 30% with 2046 violations.
+    elapsed time = 00:00:03, memory = 2091.03 (MB).
+    Completing 40% with 2046 violations.
+    elapsed time = 00:00:05, memory = 2104.88 (MB).
+    Completing 50% with 2046 violations.
+    elapsed time = 00:00:06, memory = 2104.88 (MB).
+    Completing 60% with 1224 violations.
+    elapsed time = 00:00:07, memory = 2104.88 (MB).
+    Completing 70% with 1224 violations.
+    elapsed time = 00:00:09, memory = 2122.74 (MB).
+    Completing 80% with 665 violations.
+    elapsed time = 00:00:10, memory = 2126.76 (MB).
+    Completing 90% with 665 violations.
+    elapsed time = 00:00:13, memory = 2108.91 (MB).
+    Completing 100% with 40 violations.
+    elapsed time = 00:00:14, memory = 2101.20 (MB).
+[INFO DRT-0199]   Number of violations = 40.
+Viol/Layer      Metal2
+Metal Spacing       17
+Short               23
+[INFO DRT-0267] cpu time = 00:00:25, elapsed time = 00:00:14, memory = 2097.20 (MB), peak = 2794.34 (MB)
+Total wire length = 8293120 um.
+Total wire length on LAYER Metal1 = 0 um.
+Total wire length on LAYER Metal2 = 3357945 um.
+Total wire length on LAYER Metal3 = 3664571 um.
+Total wire length on LAYER Metal4 = 1022212 um.
+Total wire length on LAYER Metal5 = 248390 um.
+Total wire length on LAYER TopMetal1 = 0 um.
+Total wire length on LAYER TopMetal2 = 0 um.
+Total number of vias = 916911.
+Up-via summary (total 916911):
+
+--------------------
+   GatPoly         0
+    Metal1    399885
+    Metal2    444526
+    Metal3     66335
+    Metal4      6165
+    Metal5         0
+ TopMetal1         0
+--------------------
+          916911
+
+
+[INFO DRT-0195] Start 5th guides tiles iteration.
+    Completing 10% with 40 violations.
+    elapsed time = 00:00:00, memory = 2091.20 (MB).
+    Completing 20% with 40 violations.
+    elapsed time = 00:00:00, memory = 2091.20 (MB).
+    Completing 30% with 40 violations.
+    elapsed time = 00:00:00, memory = 2091.20 (MB).
+    Completing 40% with 40 violations.
+    elapsed time = 00:00:00, memory = 2091.20 (MB).
+    Completing 50% with 40 violations.
+    elapsed time = 00:00:00, memory = 2091.20 (MB).
+    Completing 60% with 40 violations.
+    elapsed time = 00:00:00, memory = 2091.20 (MB).
+    Completing 70% with 23 violations.
+    elapsed time = 00:00:00, memory = 2091.20 (MB).
+    Completing 80% with 23 violations.
+    elapsed time = 00:00:00, memory = 2091.20 (MB).
+    Completing 90% with 23 violations.
+    elapsed time = 00:00:00, memory = 2091.20 (MB).
+    Completing 100% with 19 violations.
+    elapsed time = 00:00:01, memory = 2091.20 (MB).
+[INFO DRT-0199]   Number of violations = 19.
+Viol/Layer      Metal2
+Metal Spacing        7
+Short               12
+[INFO DRT-0267] cpu time = 00:00:01, elapsed time = 00:00:01, memory = 2091.20 (MB), peak = 2794.34 (MB)
+Total wire length = 8293116 um.
+Total wire length on LAYER Metal1 = 0 um.
+Total wire length on LAYER Metal2 = 3357863 um.
+Total wire length on LAYER Metal3 = 3664577 um.
+Total wire length on LAYER Metal4 = 1022287 um.
+Total wire length on LAYER Metal5 = 248387 um.
+Total wire length on LAYER TopMetal1 = 0 um.
+Total wire length on LAYER TopMetal2 = 0 um.
+Total number of vias = 916904.
+Up-via summary (total 916904):
+
+--------------------
+   GatPoly         0
+    Metal1    399885
+    Metal2    444525
+    Metal3     66331
+    Metal4      6163
+    Metal5         0
+ TopMetal1         0
+--------------------
+          916904
+
+
+[INFO DRT-0195] Start 6th guides tiles iteration.
+    Completing 20% with 19 violations.
+    elapsed time = 00:00:00, memory = 2091.20 (MB).
+    Completing 40% with 19 violations.
+    elapsed time = 00:00:00, memory = 2091.20 (MB).
+    Completing 60% with 19 violations.
+    elapsed time = 00:00:00, memory = 2091.20 (MB).
+    Completing 80% with 18 violations.
+    elapsed time = 00:00:00, memory = 2091.20 (MB).
+    Completing 100% with 18 violations.
+    elapsed time = 00:00:00, memory = 2081.20 (MB).
+[INFO DRT-0199]   Number of violations = 18.
+Viol/Layer      Metal2
+Metal Spacing        8
+Short               10
+[INFO DRT-0267] cpu time = 00:00:01, elapsed time = 00:00:00, memory = 2081.20 (MB), peak = 2794.34 (MB)
+Total wire length = 8293110 um.
+Total wire length on LAYER Metal1 = 0 um.
+Total wire length on LAYER Metal2 = 3357854 um.
+Total wire length on LAYER Metal3 = 3664580 um.
+Total wire length on LAYER Metal4 = 1022288 um.
+Total wire length on LAYER Metal5 = 248386 um.
+Total wire length on LAYER TopMetal1 = 0 um.
+Total wire length on LAYER TopMetal2 = 0 um.
+Total number of vias = 916907.
+Up-via summary (total 916907):
+
+--------------------
+   GatPoly         0
+    Metal1    399885
+    Metal2    444528
+    Metal3     66331
+    Metal4      6163
+    Metal5         0
+ TopMetal1         0
+--------------------
+          916907
+
+
+[INFO DRT-0195] Start 7th guides tiles iteration.
+    Completing 20% with 18 violations.
+    elapsed time = 00:00:00, memory = 2081.20 (MB).
+    Completing 50% with 18 violations.
+    elapsed time = 00:00:00, memory = 2081.20 (MB).
+    Completing 70% with 16 violations.
+    elapsed time = 00:00:00, memory = 2081.20 (MB).
+    Completing 100% with 16 violations.
+    elapsed time = 00:00:00, memory = 2081.20 (MB).
+[INFO DRT-0199]   Number of violations = 16.
+Viol/Layer      Metal2
+Metal Spacing        6
+Short               10
+[INFO DRT-0267] cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2081.20 (MB), peak = 2794.34 (MB)
+Total wire length = 8293109 um.
+Total wire length on LAYER Metal1 = 0 um.
+Total wire length on LAYER Metal2 = 3357859 um.
+Total wire length on LAYER Metal3 = 3664578 um.
+Total wire length on LAYER Metal4 = 1022284 um.
+Total wire length on LAYER Metal5 = 248386 um.
+Total wire length on LAYER TopMetal1 = 0 um.
+Total wire length on LAYER TopMetal2 = 0 um.
+Total number of vias = 916902.
+Up-via summary (total 916902):
+
+--------------------
+   GatPoly         0
+    Metal1    399885
+    Metal2    444525
+    Metal3     66329
+    Metal4      6163
+    Metal5         0
+ TopMetal1         0
+--------------------
+          916902
+
+
+[INFO DRT-0195] Start 8th guides tiles iteration.
+    Completing 50% with 16 violations.
+    elapsed time = 00:00:00, memory = 2081.20 (MB).
+    Completing 100% with 16 violations.
+    elapsed time = 00:00:00, memory = 2081.20 (MB).
+[INFO DRT-0199]   Number of violations = 16.
+Viol/Layer      Metal2
+Metal Spacing        6
+Short               10
+[INFO DRT-0267] cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2081.20 (MB), peak = 2794.34 (MB)
+Total wire length = 8293109 um.
+Total wire length on LAYER Metal1 = 0 um.
+Total wire length on LAYER Metal2 = 3357859 um.
+Total wire length on LAYER Metal3 = 3664578 um.
+Total wire length on LAYER Metal4 = 1022284 um.
+Total wire length on LAYER Metal5 = 248386 um.
+Total wire length on LAYER TopMetal1 = 0 um.
+Total wire length on LAYER TopMetal2 = 0 um.
+Total number of vias = 916902.
+Up-via summary (total 916902):
+
+--------------------
+   GatPoly         0
+    Metal1    399885
+    Metal2    444525
+    Metal3     66329
+    Metal4      6163
+    Metal5         0
+ TopMetal1         0
+--------------------
+          916902
+
+
+[INFO DRT-0195] Start 9th stubborn tiles iteration.
+    Completing 10% with 16 violations.
+    elapsed time = 00:00:02, memory = 2113.91 (MB).
+    Completing 20% with 16 violations.
+    elapsed time = 00:00:03, memory = 2101.08 (MB).
+    Completing 30% with 16 violations.
+    elapsed time = 00:00:05, memory = 2097.08 (MB).
+    Completing 40% with 16 violations.
+    elapsed time = 00:00:07, memory = 2114.31 (MB).
+    Completing 50% with 16 violations.
+    elapsed time = 00:00:08, memory = 2092.12 (MB).
+    Completing 60% with 16 violations.
+    elapsed time = 00:00:11, memory = 2109.66 (MB).
+    Completing 70% with 16 violations.
+    elapsed time = 00:00:14, memory = 2121.96 (MB).
+    Completing 80% with 16 violations.
+    elapsed time = 00:00:17, memory = 2103.75 (MB).
+    Completing 90% with 16 violations.
+    elapsed time = 00:00:20, memory = 2105.39 (MB).
+    Completing 100% with 0 violations.
+    elapsed time = 00:00:22, memory = 2068.69 (MB).
+[INFO DRT-0199]   Number of violations = 0.
+[INFO DRT-0267] cpu time = 00:00:40, elapsed time = 00:00:22, memory = 2074.33 (MB), peak = 2794.34 (MB)
+Total wire length = 8293108 um.
+Total wire length on LAYER Metal1 = 0 um.
+Total wire length on LAYER Metal2 = 3357819 um.
+Total wire length on LAYER Metal3 = 3664567 um.
+Total wire length on LAYER Metal4 = 1022320 um.
+Total wire length on LAYER Metal5 = 248401 um.
+Total wire length on LAYER TopMetal1 = 0 um.
+Total wire length on LAYER TopMetal2 = 0 um.
+Total number of vias = 916906.
+Up-via summary (total 916906):
+
+--------------------
+   GatPoly         0
+    Metal1    399885
+    Metal2    444522
+    Metal3     66330
+    Metal4      6169
+    Metal5         0
+ TopMetal1         0
+--------------------
+          916906
+
+
+[INFO DRT-0198] Complete detail routing.
+Total wire length = 8293108 um.
+Total wire length on LAYER Metal1 = 0 um.
+Total wire length on LAYER Metal2 = 3357819 um.
+Total wire length on LAYER Metal3 = 3664567 um.
+Total wire length on LAYER Metal4 = 1022320 um.
+Total wire length on LAYER Metal5 = 248401 um.
+Total wire length on LAYER TopMetal1 = 0 um.
+Total wire length on LAYER TopMetal2 = 0 um.
+Total number of vias = 916906.
+Up-via summary (total 916906):
+
+--------------------
+   GatPoly         0
+    Metal1    399885
+    Metal2    444522
+    Metal3     66330
+    Metal4      6169
+    Metal5         0
+ TopMetal1         0
+--------------------
+          916906
+
+
+[INFO DRT-0267] cpu time = 01:18:18, elapsed time = 00:42:28, memory = 2074.39 (MB), peak = 2794.34 (MB)
+
+[INFO DRT-0180] Post processing.
+[INFO DRT-0501] Runtime: 2587.72s
+ROUTED 1
+[INFO GRT-0279] Detailed route wire length by layer:
+Layer    Wire length  Percentage
+--------------------------------
+Metal2  3357592.73um    40%
+Metal3  3664567.16um    44%
+Metal4  1022320.66um    12%
+Metal5  248401.56um     2%
+--------------------------------

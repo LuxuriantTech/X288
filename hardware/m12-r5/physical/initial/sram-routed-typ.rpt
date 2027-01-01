@@ -1,0 +1,117 @@
+Startpoint: cluster.storage.banks[6].u_parity
+            (rising edge-triggered flip-flop clocked by core_clk)
+Endpoint: _206364_ (rising edge-triggered flip-flop clocked by core_clk)
+Path Group: core_clk
+Path Type: min
+
+     Delay       Time   Description
+---------------------------------------------------------------
+   0.00000    0.00000   clock core_clk (rise edge)
+   0.83343    0.83343   clock network delay (propagated)
+   0.00000    0.83343 ^ cluster.storage.banks[6].u_parity/A_CLK (RM_IHPSG13_1P_512x8_c3_bm_bist)
+   2.98689    3.82031 v cluster.storage.banks[6].u_parity/A_DOUT[7] (RM_IHPSG13_1P_512x8_c3_bm_bist)
+   0.16235    3.98266 v _107987_/X (sg13g2_xor2_1)
+   0.31814    4.30080 ^ _108007_/Y (sg13g2_nand4_1)
+   0.27995    4.58075 ^ _108008_/X (sg13g2_and2_1)
+   0.10200    4.68275 v _150882_/Y (sg13g2_a22oi_1)
+   0.13361    4.81636 ^ _150886_/Y (sg13g2_nand4_1)
+   0.07645    4.89280 v _176163_/Y (sg13g2_nand2_1)
+   0.04055    4.93336 ^ _176164_/Y (sg13g2_o21ai_1)
+   0.00010    4.93345 ^ _206364_/D (sg13g2_dfrbpq_1)
+              4.93345   data arrival time
+
+   0.00000    0.00000   clock core_clk (rise edge)
+   1.05325    1.05325   clock network delay (propagated)
+   0.08000    1.13325   clock uncertainty
+   0.00000    1.13325   clock reconvergence pessimism
+              1.13325 ^ _206364_/CLK (sg13g2_dfrbpq_1)
+  -0.06081    1.07244   library hold time
+              1.07244   data required time
+---------------------------------------------------------------
+              1.07244   data required time
+             -4.93345   data arrival time
+---------------------------------------------------------------
+              3.86101   slack (MET)
+
+
+Startpoint: cluster.storage.banks[0].u_data
+            (rising edge-triggered flip-flop clocked by core_clk)
+Endpoint: _199545_ (rising edge-triggered flip-flop clocked by core_clk)
+Path Group: core_clk
+Path Type: max
+
+     Delay       Time   Description
+---------------------------------------------------------------
+   0.00000    0.00000   clock core_clk (rise edge)
+   0.93359    0.93359   clock network delay (propagated)
+   0.00000    0.93359 ^ cluster.storage.banks[0].u_data/A_CLK (RM_IHPSG13_1P_512x32_c2_bm_bist)
+   3.89379    4.82738 ^ cluster.storage.banks[0].u_data/A_DOUT[12] (RM_IHPSG13_1P_512x32_c2_bm_bist)
+   0.13942    4.96680 ^ wire24242/X (sg13g2_buf_4)
+   0.13664    5.10344 ^ wire24241/X (sg13g2_buf_4)
+   0.16592    5.26936 ^ wire24240/X (sg13g2_buf_4)
+   0.17886    5.44822 ^ wire24239/X (sg13g2_buf_4)
+   0.16986    5.61808 ^ wire24238/X (sg13g2_buf_4)
+   0.18393    5.80201 ^ wire24237/X (sg13g2_buf_4)
+   0.37949    6.18150 ^ _107562_/X (sg13g2_and2_1)
+   0.70417    6.88566 ^ fanout22749/X (sg13g2_buf_1)
+   0.17495    7.06061 v _109821_/Y (sg13g2_nand2_1)
+   0.09196    7.15258 ^ _109823_/Y (sg13g2_nand4_1)
+   0.13806    7.29064 v _109824_/Y (sg13g2_nor2_1)
+   0.06806    7.35870 ^ _109825_/Y (sg13g2_nand2_1)
+   0.47927    7.83797 v _109826_/Y (sg13g2_nand2_1)
+   0.42926    8.26723 ^ _109827_/Y (sg13g2_inv_1)
+   0.10404    8.37127 v _109828_/Y (sg13g2_nor3_1)
+   0.08118    8.45245 ^ _109829_/Y (sg13g2_nand4_1)
+   0.25798    8.71044 v _109845_/Y (sg13g2_o21ai_1)
+   0.22149    8.93193 v _109846_/Y (sg13g2_nand2b_1)
+   0.21858    9.15051 v _109860_/Y (sg13g2_nand2b_1)
+   0.16849    9.31900 v _109874_/Y (sg13g2_nand2b_1)
+   0.19571    9.51471 v _109888_/Y (sg13g2_nand2b_1)
+   0.18235    9.69705 v _109902_/Y (sg13g2_nand2b_1)
+   0.28150    9.97856 ^ _109917_/Y (sg13g2_nor2_1)
+   0.26110   10.23965 v _109945_/Y (sg13g2_nand3_1)
+   0.20088   10.44053 ^ _109946_/Y (sg13g2_nor2_1)
+   0.07352   10.51405 v _109947_/Y (sg13g2_inv_1)
+   0.07938   10.59343 ^ _109948_/Y (sg13g2_nor2_1)
+   0.06943   10.66286 v _109949_/Y (sg13g2_inv_1)
+   0.11154   10.77440 ^ _109950_/Y (sg13g2_nor2_1)
+   0.08802   10.86242 v _109951_/Y (sg13g2_inv_1)
+   0.18158   11.04400 ^ _109966_/Y (sg13g2_nor2_1)
+   0.07514   11.11914 v _109982_/Y (sg13g2_inv_1)
+   0.04266   11.16180 ^ _109983_/Y (sg13g2_nand2_1)
+   0.20551   11.36731 v _109984_/Y (sg13g2_nand2_1)
+   0.10701   11.47433 ^ _109987_/Y (sg13g2_nor2_1)
+   0.06716   11.54149 v _109988_/Y (sg13g2_nand2_1)
+   0.79244   12.33393 ^ _110025_/Y (sg13g2_nor4_1)
+   0.17695   12.51088 v _141726_/Y (sg13g2_nand2_1)
+   0.06666   12.57754 ^ _141727_/Y (sg13g2_nand2_1)
+   0.17067   12.74821 v _141728_/Y (sg13g2_nand3_1)
+   0.15505   12.90326 ^ _141729_/Y (sg13g2_nand2_1)
+   0.07014   12.97341 v _141730_/Y (sg13g2_nor2_1)
+   0.07912   13.05252 ^ _141731_/Y (sg13g2_inv_1)
+   0.06990   13.12242 v _141741_/Y (sg13g2_o21ai_1)
+   0.26422   13.38664 ^ _141759_/Y (sg13g2_nor4_1)
+   0.19663   13.58327 v _141760_/Y (sg13g2_nand2b_1)
+   0.29568   13.87895 v fanout12000/X (sg13g2_buf_1)
+   0.25835   14.13729 v fanout11999/X (sg13g2_buf_1)
+   0.21972   14.35701 v fanout11997/X (sg13g2_buf_1)
+   0.21962   14.57664 v fanout11995/X (sg13g2_buf_1)
+   0.10058   14.67722 ^ _141869_/Y (sg13g2_nor2_1)
+   0.04492   14.72214 v _141870_/Y (sg13g2_a21oi_1)
+   0.00008   14.72222 v _199545_/D (sg13g2_dfrbpq_1)
+             14.72222   data arrival time
+
+  40.00000   40.00000   clock core_clk (rise edge)
+   1.03601   41.03601   clock network delay (propagated)
+  -0.45000   40.58601   clock uncertainty
+   0.00000   40.58601   clock reconvergence pessimism
+             40.58601 ^ _199545_/CLK (sg13g2_dfrbpq_1)
+  -0.12458   40.46142   library setup time
+             40.46142   data required time
+---------------------------------------------------------------
+             40.46142   data required time
+            -14.72222   data arrival time
+---------------------------------------------------------------
+             25.73920   slack (MET)
+
+

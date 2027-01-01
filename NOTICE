@@ -37,3 +37,7 @@ hardware/m12-r3/NOTICE for academic GT2N and IBM Plex attribution.
 
 M12 R4 adds original shared-memory RTL, workload programs and routed logic
 studies. See hardware/m12-r4/NOTICE for GT2N and IBM Plex attribution.
+
+M12 R5 includes IHP SG13G2 SRAM models and physical cell layouts, UCI
+Optdigits data under CC BY 4.0, and IBM Plex fonts. See hardware/m12-r5/NOTICE
+for attribution, modifications and the applicable licenses.

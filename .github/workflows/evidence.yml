@@ -11,7 +11,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 16
     steps:
       - name: Fetch source without retaining credentials
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -47,5 +47,7 @@ jobs:
         run: python3 -B -S hardware/m12-r3/audit.py --rtl
       - name: Replay R4 shared memory, concurrent programs and optimized logic
         run: python3 -B -S hardware/m12-r4/audit.py --rtl --synth
+      - name: Verify R5 IHP SRAM, power geometry, tiled models and mixed-core RTL
+        run: python3 -B -S hardware/m12-r5/audit.py --rtl
       - name: Verify the source manifest
         run: python3 -B -S audit.py --manifest

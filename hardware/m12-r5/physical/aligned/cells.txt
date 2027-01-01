@@ -1,0 +1,45 @@
+=== m12_dispatch ===
+
+   Number of wires:             104372
+   Number of wire bits:         117731
+   Number of public wires:        1003
+   Number of public wire bits:   12915
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:             115070
+     RM_IHPSG13_1P_512x32_c2_bm_bist      8
+     RM_IHPSG13_1P_512x8_c3_bm_bist      8
+     sg13g2_a21o_1                 512
+     sg13g2_a21oi_1              14624
+     sg13g2_a221oi_1              1026
+     sg13g2_a22oi_1               1836
+     sg13g2_and2_1                1711
+     sg13g2_and3_1                 110
+     sg13g2_and4_2                  71
+     sg13g2_buf_1                   40
+     sg13g2_dfrbpq_1             10663
+     sg13g2_inv_1                 8832
+     sg13g2_mux2_2                1204
+     sg13g2_nand2_1              18290
+     sg13g2_nand2b_1              2176
+     sg13g2_nand3_1               1581
+     sg13g2_nand3b_1                80
+     sg13g2_nand4_1               1552
+     sg13g2_nor2_1               16840
+     sg13g2_nor2b_1               2731
+     sg13g2_nor3_1                1740
+     sg13g2_nor4_1                 572
+     sg13g2_o21ai_1               8921
+     sg13g2_or2_2                  271
+     sg13g2_or3_2                   65
+     sg13g2_or4_2                   18
+     sg13g2_tiehi                10999
+     sg13g2_tielo                  864
+     sg13g2_xnor2_1               4901
+     sg13g2_xor2_1                2824
+
+   Area for cell type \RM_IHPSG13_1P_512x32_c2_bm_bist is unknown!
+   Area for cell type \RM_IHPSG13_1P_512x8_c3_bm_bist is unknown!
+
+   Chip area for module '\m12_dispatch': 1423911.635999

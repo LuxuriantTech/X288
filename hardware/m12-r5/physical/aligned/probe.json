@@ -1,0 +1,165 @@
+{
+  "distinct_supply_components": 2,
+  "geometry": {
+    "125": 57798,
+    "126": 29955,
+    "133": 3402,
+    "134": 3234,
+    "50": 237894,
+    "66": 266393,
+    "67": 94520
+  },
+  "macros": [
+    [
+      "RM_IHPSG13_1P_512x32_c2_bm_bist",
+      "m0 1601000,387340",
+      {
+        "VDD!": 36,
+        "VDDARRAY!": 32,
+        "VSS!": 36
+      }
+    ],
+    [
+      "RM_IHPSG13_1P_512x32_c2_bm_bist",
+      "m0 191000,387340",
+      {
+        "VDD!": 36,
+        "VDDARRAY!": 32,
+        "VSS!": 36
+      }
+    ],
+    [
+      "RM_IHPSG13_1P_512x32_c2_bm_bist",
+      "m0 2306000,387340",
+      {
+        "VDD!": 36,
+        "VDDARRAY!": 32,
+        "VSS!": 36
+      }
+    ],
+    [
+      "RM_IHPSG13_1P_512x32_c2_bm_bist",
+      "m0 896000,387340",
+      {
+        "VDD!": 36,
+        "VDDARRAY!": 32,
+        "VSS!": 36
+      }
+    ],
+    [
+      "RM_IHPSG13_1P_512x32_c2_bm_bist",
+      "r0 1601000,2412000",
+      {
+        "VDD!": 36,
+        "VDDARRAY!": 32,
+        "VSS!": 36
+      }
+    ],
+    [
+      "RM_IHPSG13_1P_512x32_c2_bm_bist",
+      "r0 191000,2412000",
+      {
+        "VDD!": 36,
+        "VDDARRAY!": 32,
+        "VSS!": 36
+      }
+    ],
+    [
+      "RM_IHPSG13_1P_512x32_c2_bm_bist",
+      "r0 2306000,2412000",
+      {
+        "VDD!": 36,
+        "VDDARRAY!": 32,
+        "VSS!": 36
+      }
+    ],
+    [
+      "RM_IHPSG13_1P_512x32_c2_bm_bist",
+      "r0 896000,2412000",
+      {
+        "VDD!": 36,
+        "VDDARRAY!": 32,
+        "VSS!": 36
+      }
+    ],
+    [
+      "RM_IHPSG13_1P_512x8_c3_bm_bist",
+      "m0 1691000,165580",
+      {
+        "VDD!": 20,
+        "VDDARRAY!": 16,
+        "VSS!": 20
+      }
+    ],
+    [
+      "RM_IHPSG13_1P_512x8_c3_bm_bist",
+      "m0 2396000,165580",
+      {
+        "VDD!": 20,
+        "VDDARRAY!": 16,
+        "VSS!": 20
+      }
+    ],
+    [
+      "RM_IHPSG13_1P_512x8_c3_bm_bist",
+      "m0 281000,165580",
+      {
+        "VDD!": 20,
+        "VDDARRAY!": 16,
+        "VSS!": 20
+      }
+    ],
+    [
+      "RM_IHPSG13_1P_512x8_c3_bm_bist",
+      "m0 986000,165580",
+      {
+        "VDD!": 20,
+        "VDDARRAY!": 16,
+        "VSS!": 20
+      }
+    ],
+    [
+      "RM_IHPSG13_1P_512x8_c3_bm_bist",
+      "r0 1691000,2634000",
+      {
+        "VDD!": 20,
+        "VDDARRAY!": 16,
+        "VSS!": 20
+      }
+    ],
+    [
+      "RM_IHPSG13_1P_512x8_c3_bm_bist",
+      "r0 2396000,2634000",
+      {
+        "VDD!": 20,
+        "VDDARRAY!": 16,
+        "VSS!": 20
+      }
+    ],
+    [
+      "RM_IHPSG13_1P_512x8_c3_bm_bist",
+      "r0 281000,2634000",
+      {
+        "VDD!": 20,
+        "VDDARRAY!": 16,
+        "VSS!": 20
+      }
+    ],
+    [
+      "RM_IHPSG13_1P_512x8_c3_bm_bist",
+      "r0 986000,2634000",
+      {
+        "VDD!": 20,
+        "VDDARRAY!": 16,
+        "VSS!": 20
+      }
+    ]
+  ],
+  "pins": {
+    "VDD!": 448,
+    "VDDARRAY!": 384,
+    "VSS!": 448
+  },
+  "sha256": "ce6307639e3095d2dbe2ef52a78fe53c9ccffc3a9e3be86497b898fba44e6c66",
+  "top": "m12_dispatch"
+}

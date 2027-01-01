@@ -1,0 +1,304 @@
+max slew
+
+Pin                                       Limit       Slew      Slack
+---------------------------------------------------------------------
+banks[1].u_data/A_MEN                   0.38000    0.71292   -0.33292 (VIOLATED)
+banks[1].u_parity/A_MEN                 0.38000    0.70435   -0.32435 (VIOLATED)
+banks[4].u_parity/A_DIN[1]              0.38000    0.64174   -0.26174 (VIOLATED)
+
+max fanout
+
+Pin                                   Limit Fanout  Slack
+---------------------------------------------------------
+max_length3969/X                          8     23    -15 (VIOLATED)
+
+max capacitance
+
+Pin                                       Limit        Cap      Slack
+---------------------------------------------------------------------
+fanout2557/X                            0.30000    0.55032   -0.25032 (VIOLATED)
+
+fanout2516/X                            0.30000    0.51379   -0.21379 (VIOLATED)
+
+fanout2368/X                            0.30000    0.49560   -0.19560 (VIOLATED)
+
+banks[1].u_parity/A_DOUT[7]             0.06400    0.21707   -0.15307 (VIOLATED)
+
+banks[1].u_parity/A_DOUT[5]             0.06400    0.20414   -0.14014 (VIOLATED)
+
+banks[2].u_parity/A_DOUT[1]             0.06400    0.20409   -0.14009 (VIOLATED)
+
+banks[5].u_parity/A_DOUT[6]             0.06400    0.20227   -0.13827 (VIOLATED)
+
+banks[2].u_parity/A_DOUT[0]             0.06400    0.20202   -0.13802 (VIOLATED)
+
+banks[5].u_parity/A_DOUT[5]             0.06400    0.19964   -0.13564 (VIOLATED)
+
+fanout2549/X                            0.30000    0.43014   -0.13014 (VIOLATED)
+
+banks[1].u_parity/A_DOUT[4]             0.06400    0.19377   -0.12977 (VIOLATED)
+
+banks[2].u_parity/A_DOUT[2]             0.06400    0.19299   -0.12899 (VIOLATED)
+
+banks[6].u_parity/A_DOUT[1]             0.06400    0.19241   -0.12841 (VIOLATED)
+
+hold5107/X                              0.30000    0.42084   -0.12084 (VIOLATED)
+
+banks[5].u_parity/A_DOUT[7]             0.06400    0.18469   -0.12069 (VIOLATED)
+
+banks[5].u_parity/A_DOUT[4]             0.06400    0.18355   -0.11955 (VIOLATED)
+
+fanout2452/X                            0.30000    0.40814   -0.10814 (VIOLATED)
+
+hold5091/X                              0.30000    0.40694   -0.10694 (VIOLATED)
+
+banks[6].u_parity/A_DOUT[3]             0.06400    0.17026   -0.10626 (VIOLATED)
+
+banks[1].u_parity/A_DOUT[6]             0.06400    0.16986   -0.10586 (VIOLATED)
+
+fanout2460/X                            0.30000    0.40441   -0.10441 (VIOLATED)
+
+banks[0].u_parity/A_DOUT[5]             0.06400    0.16616   -0.10216 (VIOLATED)
+
+banks[2].u_parity/A_DOUT[4]             0.06400    0.16558   -0.10158 (VIOLATED)
+
+fanout2603/X                            0.30000    0.40079   -0.10079 (VIOLATED)
+
+fanout2691/X                            0.30000    0.39893   -0.09893 (VIOLATED)
+
+banks[6].u_parity/A_DOUT[2]             0.06400    0.16208   -0.09808 (VIOLATED)
+
+banks[2].u_parity/A_DOUT[5]             0.06400    0.16157   -0.09757 (VIOLATED)
+
+_15085_/Y                               0.30000    0.39697   -0.09697 (VIOLATED)
+
+fanout2409/X                            0.30000    0.39594   -0.09594 (VIOLATED)
+
+banks[2].u_parity/A_DOUT[3]             0.06400    0.15696   -0.09296 (VIOLATED)
+
+fanout2135/X                            0.30000    0.38885   -0.08885 (VIOLATED)
+
+fanout2245/X                            0.30000    0.38430   -0.08430 (VIOLATED)
+
+hold4699/X                              0.30000    0.38335   -0.08335 (VIOLATED)
+
+banks[1].u_parity/A_DOUT[2]             0.06400    0.14649   -0.08249 (VIOLATED)
+
+fanout2426/X                            0.30000    0.38195   -0.08195 (VIOLATED)
+
+hold4301/X                              0.30000    0.38191   -0.08191 (VIOLATED)
+
+hold5081/X                              0.30000    0.38148   -0.08148 (VIOLATED)
+
+_12654_/Y                               0.30000    0.37992   -0.07992 (VIOLATED)
+
+_15083_/Y                               0.30000    0.37988   -0.07988 (VIOLATED)
+
+hold4844/X                              0.30000    0.37552   -0.07552 (VIOLATED)
+
+banks[1].u_parity/A_DOUT[1]             0.06400    0.13550   -0.07150 (VIOLATED)
+
+hold4202/X                              0.30000    0.37077   -0.07077 (VIOLATED)
+
+banks[5].u_parity/A_DOUT[2]             0.06400    0.13171   -0.06771 (VIOLATED)
+
+banks[6].u_parity/A_DOUT[4]             0.06400    0.12929   -0.06529 (VIOLATED)
+
+fanout2718/X                            0.30000    0.36501   -0.06501 (VIOLATED)
+
+banks[0].u_parity/A_DOUT[2]             0.06400    0.12842   -0.06442 (VIOLATED)
+
+fanout2470/X                            0.30000    0.36306   -0.06306 (VIOLATED)
+
+banks[4].u_parity/A_DOUT[3]             0.06400    0.12682   -0.06282 (VIOLATED)
+
+banks[2].u_parity/A_DOUT[7]             0.06400    0.12621   -0.06221 (VIOLATED)
+
+banks[0].u_parity/A_DOUT[4]             0.06400    0.12522   -0.06122 (VIOLATED)
+
+banks[6].u_parity/A_DOUT[5]             0.06400    0.12482   -0.06082 (VIOLATED)
+
+banks[4].u_parity/A_DOUT[4]             0.06400    0.12378   -0.05978 (VIOLATED)
+
+banks[5].u_parity/A_DOUT[1]             0.06400    0.12241   -0.05841 (VIOLATED)
+
+banks[1].u_parity/A_DOUT[3]             0.06400    0.12184   -0.05784 (VIOLATED)
+
+_15060_/Y                               0.30000    0.35716   -0.05716 (VIOLATED)
+
+banks[3].u_parity/A_DOUT[4]             0.06400    0.12108   -0.05708 (VIOLATED)
+
+banks[6].u_parity/A_DOUT[7]             0.06400    0.11870   -0.05470 (VIOLATED)
+
+banks[3].u_parity/A_DOUT[1]             0.06400    0.11768   -0.05368 (VIOLATED)
+
+hold4712/X                              0.30000    0.35343   -0.05343 (VIOLATED)
+
+banks[6].u_parity/A_DOUT[6]             0.06400    0.11693   -0.05293 (VIOLATED)
+
+banks[1].u_parity/A_DOUT[0]             0.06400    0.11595   -0.05195 (VIOLATED)
+
+banks[5].u_parity/A_DOUT[3]             0.06400    0.11575   -0.05175 (VIOLATED)
+
+fanout2678/X                            0.30000    0.35173   -0.05173 (VIOLATED)
+
+banks[7].u_parity/A_DOUT[6]             0.06400    0.11390   -0.04990 (VIOLATED)
+
+banks[7].u_parity/A_DOUT[4]             0.06400    0.11341   -0.04941 (VIOLATED)
+
+hold4885/X                              0.30000    0.34818   -0.04818 (VIOLATED)
+
+banks[3].u_parity/A_DOUT[6]             0.06400    0.11170   -0.04770 (VIOLATED)
+
+banks[0].u_parity/A_DOUT[3]             0.06400    0.11146   -0.04746 (VIOLATED)
+
+fanout2320/X                            0.30000    0.34692   -0.04692 (VIOLATED)
+
+banks[2].u_parity/A_DOUT[6]             0.06400    0.11082   -0.04682 (VIOLATED)
+
+banks[7].u_parity/A_DOUT[1]             0.06400    0.10992   -0.04592 (VIOLATED)
+
+fanout2709/X                            0.30000    0.34495   -0.04495 (VIOLATED)
+
+banks[7].u_parity/A_DOUT[7]             0.06400    0.10780   -0.04380 (VIOLATED)
+
+banks[4].u_parity/A_DOUT[5]             0.06400    0.10776   -0.04376 (VIOLATED)
+
+fanout2500/X                            0.30000    0.34269   -0.04269 (VIOLATED)
+
+_14658_/Y                               0.30000    0.34134   -0.04134 (VIOLATED)
+
+banks[3].u_parity/A_DOUT[5]             0.06400    0.10503   -0.04103 (VIOLATED)
+
+banks[3].u_parity/A_DOUT[2]             0.06400    0.10469   -0.04069 (VIOLATED)
+
+hold4226/X                              0.30000    0.33933   -0.03933 (VIOLATED)
+
+hold5168/X                              0.30000    0.33904   -0.03904 (VIOLATED)
+
+banks[7].u_parity/A_DOUT[3]             0.06400    0.10206   -0.03806 (VIOLATED)
+
+_11504_/X                               0.30000    0.33688   -0.03688 (VIOLATED)
+
+banks[0].u_parity/A_DOUT[6]             0.06400    0.09979   -0.03579 (VIOLATED)
+
+hold4223/X                              0.30000    0.33539   -0.03539 (VIOLATED)
+
+banks[7].u_parity/A_DOUT[2]             0.06400    0.09878   -0.03478 (VIOLATED)
+
+hold4249/X                              0.30000    0.33377   -0.03377 (VIOLATED)
+
+_11505_/X                               0.30000    0.33316   -0.03316 (VIOLATED)
+
+hold4747/X                              0.30000    0.33303   -0.03303 (VIOLATED)
+
+hold4587/X                              0.30000    0.33120   -0.03120 (VIOLATED)
+
+banks[3].u_parity/A_DOUT[3]             0.06400    0.09484   -0.03084 (VIOLATED)
+
+hold4414/X                              0.30000    0.33020   -0.03020 (VIOLATED)
+
+fanout2524/X                            0.30000    0.32682   -0.02682 (VIOLATED)
+
+hold4255/X                              0.30000    0.32655   -0.02655 (VIOLATED)
+
+hold4210/X                              0.30000    0.32651   -0.02651 (VIOLATED)
+
+banks[4].u_parity/A_DOUT[7]             0.06400    0.09044   -0.02644 (VIOLATED)
+
+banks[0].u_parity/A_DOUT[1]             0.06400    0.08738   -0.02338 (VIOLATED)
+
+banks[4].u_parity/A_DOUT[2]             0.06400    0.08701   -0.02301 (VIOLATED)
+
+hold4652/X                              0.30000    0.32228   -0.02228 (VIOLATED)
+
+hold4889/X                              0.30000    0.32181   -0.02181 (VIOLATED)
+
+fanout2150/X                            0.30000    0.32096   -0.02096 (VIOLATED)
+
+banks[4].u_parity/A_DOUT[1]             0.06400    0.08425   -0.02025 (VIOLATED)
+
+_09407_/Y                               0.30000    0.32011   -0.02011 (VIOLATED)
+
+banks[7].u_data/A_DOUT[18]              0.06400    0.08366   -0.01966 (VIOLATED)
+
+banks[7].u_parity/A_DOUT[5]             0.06400    0.08176   -0.01776 (VIOLATED)
+
+banks[3].u_data/A_DOUT[13]              0.06400    0.07928   -0.01528 (VIOLATED)
+
+_14994_/Y                               0.30000    0.31423   -0.01423 (VIOLATED)
+
+_10778_/Y                               0.30000    0.31418   -0.01418 (VIOLATED)
+
+banks[3].u_data/A_DOUT[12]              0.06400    0.07746   -0.01346 (VIOLATED)
+
+hold4434/X                              0.30000    0.31319   -0.01319 (VIOLATED)
+
+_11516_/X                               0.30000    0.31214   -0.01214 (VIOLATED)
+
+banks[7].u_data/A_DOUT[14]              0.06400    0.07425   -0.01025 (VIOLATED)
+
+banks[7].u_data/A_DOUT[12]              0.06400    0.07423   -0.01023 (VIOLATED)
+
+banks[3].u_data/A_DOUT[8]               0.06400    0.07387   -0.00987 (VIOLATED)
+
+hold4430/X                              0.30000    0.30943   -0.00943 (VIOLATED)
+
+hold4387/X                              0.30000    0.30871   -0.00871 (VIOLATED)
+
+fanout2669/X                            0.30000    0.30863   -0.00863 (VIOLATED)
+
+_11018_/Y                               0.30000    0.30863   -0.00863 (VIOLATED)
+
+banks[3].u_data/A_DOUT[15]              0.06400    0.07247   -0.00847 (VIOLATED)
+
+banks[3].u_parity/A_DOUT[7]             0.06400    0.07194   -0.00794 (VIOLATED)
+
+banks[4].u_parity/A_DOUT[6]             0.06400    0.07113   -0.00713 (VIOLATED)
+
+fanout2342/X                            0.30000    0.30713   -0.00713 (VIOLATED)
+
+banks[3].u_data/A_DOUT[11]              0.06400    0.06988   -0.00588 (VIOLATED)
+
+hold5333/X                              0.30000    0.30562   -0.00562 (VIOLATED)
+
+banks[0].u_parity/A_DOUT[7]             0.06400    0.06961   -0.00561 (VIOLATED)
+
+banks[0].u_data/A_DOUT[26]              0.06400    0.06960   -0.00560 (VIOLATED)
+
+banks[7].u_data/A_DOUT[13]              0.06400    0.06958   -0.00558 (VIOLATED)
+
+_15119_/Y                               0.30000    0.30540   -0.00540 (VIOLATED)
+
+fanout2533/X                            0.30000    0.30526   -0.00526 (VIOLATED)
+
+_14912_/Y                               0.30000    0.30506   -0.00506 (VIOLATED)
+
+banks[7].u_data/A_DOUT[10]              0.06400    0.06905   -0.00505 (VIOLATED)
+
+banks[6].u_data/A_DOUT[1]               0.06400    0.06887   -0.00487 (VIOLATED)
+
+banks[7].u_data/A_DOUT[8]               0.06400    0.06858   -0.00458 (VIOLATED)
+
+hold4402/X                              0.30000    0.30356   -0.00356 (VIOLATED)
+
+fanout2446/X                            0.30000    0.30326   -0.00326 (VIOLATED)
+
+banks[3].u_data/A_DOUT[10]              0.06400    0.06698   -0.00298 (VIOLATED)
+
+_14581_/Y                               0.30000    0.30283   -0.00283 (VIOLATED)
+
+_11497_/Y                               0.30000    0.30224   -0.00224 (VIOLATED)
+
+_15123_/Y                               0.30000    0.30199   -0.00199 (VIOLATED)
+
+banks[3].u_data/A_DOUT[24]              0.06400    0.06591   -0.00191 (VIOLATED)
+
+hold4622/X                              0.30000    0.30148   -0.00148 (VIOLATED)
+
+banks[7].u_data/A_DOUT[7]               0.06400    0.06537   -0.00137 (VIOLATED)
+
+banks[7].u_data/A_DOUT[29]              0.06400    0.06514   -0.00114 (VIOLATED)
+
+banks[3].u_data/A_DOUT[25]              0.06400    0.06509   -0.00109 (VIOLATED)
+

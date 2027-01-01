@@ -1,0 +1,73 @@
+OpenROAD 26Q4-5229-g4460b8d2ae 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+[INFO ODB-0227] LEF file: $IHP/sg13g2_tech.lef, created 19 layers, 70 vias
+[INFO ODB-0227] LEF file: $IHP/sg13g2_stdcell.lef, created 84 library cells
+[INFO ODB-0227] LEF file: $IHP/RM_IHPSG13_1P_512x32_c2_bm_bist.lef, created 1 library cells
+[INFO ODB-0227] LEF file: $IHP/RM_IHPSG13_1P_512x8_c3_bm_bist.lef, created 1 library cells
+[WARNING IFP-0028] Core area lower left (25.000, 25.000) snapped to (25.440, 26.460).
+[INFO IFP-0001] Added 277 rows of 4144 site CoreSite.
+[INFO IFP-0100] Die BBox:  (  0.000  0.000 ) ( 2040.000 1100.000 ) um
+[INFO IFP-0101] Core BBox: ( 25.440 26.460 ) ( 2014.560 1073.520 ) um
+[INFO IFP-0102] Core area:                      2082727.987 um^2
+[INFO IFP-0103] Total instances area:            951408.781 um^2
+[INFO IFP-0104] Effective utilization:                0.457
+[INFO IFP-0105] Number of instances:                   9298
+MEMORY banks\[0\].u_data 78 196 MX
+[INFO MPL-0035] Macro banks\[0\].u_data placed. Bounding box (78.000um, 196.000um), (494.640um, 387.340um). Orientation MX
+MEMORY banks\[0\].u_parity 168 55 MX
+[INFO MPL-0035] Macro banks\[0\].u_parity placed. Bounding box (168.000um, 55.000um), (404.800um, 165.380um). Orientation MX
+MEMORY banks\[1\].u_data 564 196 MX
+[INFO MPL-0035] Macro banks\[1\].u_data placed. Bounding box (564.000um, 196.000um), (980.640um, 387.340um). Orientation MX
+MEMORY banks\[1\].u_parity 654 55 MX
+[INFO MPL-0035] Macro banks\[1\].u_parity placed. Bounding box (654.000um, 55.000um), (890.800um, 165.380um). Orientation MX
+MEMORY banks\[2\].u_data 1050 196 MX
+[INFO MPL-0035] Macro banks\[2\].u_data placed. Bounding box (1050.000um, 196.000um), (1466.640um, 387.340um). Orientation MX
+MEMORY banks\[2\].u_parity 1140 55 MX
+[INFO MPL-0035] Macro banks\[2\].u_parity placed. Bounding box (1140.000um, 55.000um), (1376.800um, 165.380um). Orientation MX
+MEMORY banks\[3\].u_data 1536 196 MX
+[INFO MPL-0035] Macro banks\[3\].u_data placed. Bounding box (1536.000um, 196.000um), (1952.640um, 387.340um). Orientation MX
+MEMORY banks\[3\].u_parity 1626 55 MX
+[INFO MPL-0035] Macro banks\[3\].u_parity placed. Bounding box (1626.000um, 55.000um), (1862.800um, 165.380um). Orientation MX
+MEMORY banks\[4\].u_data 78 712 R0
+[INFO MPL-0035] Macro banks\[4\].u_data placed. Bounding box (78.000um, 712.000um), (494.640um, 903.340um). Orientation R0
+MEMORY banks\[4\].u_parity 168 934 R0
+[INFO MPL-0035] Macro banks\[4\].u_parity placed. Bounding box (168.000um, 934.000um), (404.800um, 1044.380um). Orientation R0
+MEMORY banks\[5\].u_data 564 712 R0
+[INFO MPL-0035] Macro banks\[5\].u_data placed. Bounding box (564.000um, 712.000um), (980.640um, 903.340um). Orientation R0
+MEMORY banks\[5\].u_parity 654 934 R0
+[INFO MPL-0035] Macro banks\[5\].u_parity placed. Bounding box (654.000um, 934.000um), (890.800um, 1044.380um). Orientation R0
+MEMORY banks\[6\].u_data 1050 712 R0
+[INFO MPL-0035] Macro banks\[6\].u_data placed. Bounding box (1050.000um, 712.000um), (1466.640um, 903.340um). Orientation R0
+MEMORY banks\[6\].u_parity 1140 934 R0
+[INFO MPL-0035] Macro banks\[6\].u_parity placed. Bounding box (1140.000um, 934.000um), (1376.800um, 1044.380um). Orientation R0
+MEMORY banks\[7\].u_data 1536 712 R0
+[INFO MPL-0035] Macro banks\[7\].u_data placed. Bounding box (1536.000um, 712.000um), (1952.640um, 903.340um). Orientation R0
+MEMORY banks\[7\].u_parity 1626 934 R0
+[INFO MPL-0035] Macro banks\[7\].u_parity placed. Bounding box (1626.000um, 934.000um), (1862.800um, 1044.380um). Orientation R0
+[INFO ODB-0303] The initial 277 rows (1147888 sites) were cut with 16 shapes for a total of 1017 rows (580476 sites).
+[INFO RSZ-0042] Inserted 794 tie sg13g2_tiehi instances.
+[INFO RSZ-0042] Inserted 864 tie sg13g2_tielo instances.
+[INFO PDN-0001] Inserting grid: core
+[INFO PDN-0001] Inserting grid: memory - banks\[0\].u_data
+[INFO PDN-0001] Inserting grid: memory - banks\[1\].u_data
+[INFO PDN-0001] Inserting grid: memory - banks\[2\].u_data
+[INFO PDN-0001] Inserting grid: memory - banks\[3\].u_data
+[INFO PDN-0001] Inserting grid: memory - banks\[4\].u_data
+[INFO PDN-0001] Inserting grid: memory - banks\[5\].u_data
+[INFO PDN-0001] Inserting grid: memory - banks\[6\].u_data
+[INFO PDN-0001] Inserting grid: memory - banks\[7\].u_data
+[INFO PDN-0001] Inserting grid: memory - banks\[0\].u_parity
+[INFO PDN-0001] Inserting grid: memory - banks\[1\].u_parity
+[INFO PDN-0001] Inserting grid: memory - banks\[2\].u_parity
+[INFO PDN-0001] Inserting grid: memory - banks\[3\].u_parity
+[INFO PDN-0001] Inserting grid: memory - banks\[4\].u_parity
+[INFO PDN-0001] Inserting grid: memory - banks\[5\].u_parity
+[INFO PDN-0001] Inserting grid: memory - banks\[6\].u_parity
+[INFO PDN-0001] Inserting grid: memory - banks\[7\].u_parity
+[INFO PDN-0500] Runtime: 0.95s
+[INFO PSM-0040] All shapes on net VDD are connected.
+[INFO PSM-0040] All shapes on net VSS are connected.
+GRID_COMPLETE

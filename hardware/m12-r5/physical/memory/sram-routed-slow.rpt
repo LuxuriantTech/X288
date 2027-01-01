@@ -1,0 +1,75 @@
+Startpoint: banks[2].u_parity
+            (rising edge-triggered flip-flop clocked by core_clk)
+Endpoint: _15616_ (rising edge-triggered flip-flop clocked by core_clk)
+Path Group: core_clk
+Path Type: min
+
+     Delay       Time   Description
+---------------------------------------------------------------
+   0.00000    0.00000   clock core_clk (rise edge)
+   0.71032    0.71032   clock network delay (propagated)
+   0.00000    0.71032 ^ banks[2].u_parity/A_CLK (RM_IHPSG13_1P_512x8_c3_bm_bist)
+   5.13806    5.84837 v banks[2].u_parity/A_DOUT[2] (RM_IHPSG13_1P_512x8_c3_bm_bist)
+   0.26096    6.10933 v _09103_/X (sg13g2_xor2_1)
+   0.10416    6.21348 ^ _09137_/Y (sg13g2_nand4_1)
+   0.24298    6.45646 ^ _09138_/X (sg13g2_and2_1)
+   0.12751    6.58397 v _11245_/Y (sg13g2_nand2_1)
+   0.09992    6.68388 ^ _11248_/Y (sg13g2_nand4_1)
+   0.10514    6.78903 v _11254_/Y (sg13g2_nor2_1)
+   0.14537    6.93440 ^ _11255_/Y (sg13g2_o21ai_1)
+   0.00028    6.93468 ^ _15616_/D (sg13g2_dfrbpq_1)
+              6.93468   data arrival time
+
+   0.00000    0.00000   clock core_clk (rise edge)
+   0.87008    0.87008   clock network delay (propagated)
+   0.08000    0.95008   clock uncertainty
+   0.00000    0.95008   clock reconvergence pessimism
+              0.95008 ^ _15616_/CLK (sg13g2_dfrbpq_1)
+  -0.10619    0.84389   library hold time
+              0.84389   data required time
+---------------------------------------------------------------
+              0.84389   data required time
+             -6.93468   data arrival time
+---------------------------------------------------------------
+              6.09079   slack (MET)
+
+
+Startpoint: banks[0].u_data
+            (rising edge-triggered flip-flop clocked by core_clk)
+Endpoint: rsp_error[6] (output port clocked by core_clk)
+Path Group: core_clk
+Path Type: max
+
+     Delay       Time   Description
+---------------------------------------------------------------
+   0.00000    0.00000   clock core_clk (rise edge)
+   0.76436    0.76436   clock network delay (propagated)
+   0.00000    0.76436 ^ banks[0].u_data/A_CLK (RM_IHPSG13_1P_512x32_c2_bm_bist)
+   6.58694    7.35130 ^ banks[0].u_data/A_DOUT[26] (RM_IHPSG13_1P_512x32_c2_bm_bist)
+   0.25356    7.60486 ^ _09306_/X (sg13g2_xor2_1)
+   0.31698    7.92183 ^ _09307_/X (sg13g2_xor2_1)
+   0.13335    8.05518 v _09309_/Y (sg13g2_nor2_1)
+   0.47542    8.53060 ^ _09314_/Y (sg13g2_nor3_1)
+   1.73354   10.26415 v _09338_/Y (sg13g2_nand4_1)
+   0.63847   10.90262 v _09339_/X (sg13g2_and2_1)
+   0.47317   11.37579 v fanout2795/X (sg13g2_buf_1)
+   0.16825   11.54404 ^ _11011_/Y (sg13g2_nand2_1)
+   0.26837   11.81241 v _11013_/Y (sg13g2_nand4_1)
+   0.22253   12.03493 ^ _11014_/Y (sg13g2_nor2_1)
+   2.43065   14.46558 v _15060_/Y (sg13g2_o21ai_1)
+   0.27230   14.73789 v rsp_error[6] (out)
+             14.73789   data arrival time
+
+  40.00000   40.00000   clock core_clk (rise edge)
+   0.00000   40.00000   clock network delay (propagated)
+  -0.45000   39.55000   clock uncertainty
+   0.00000   39.55000   clock reconvergence pessimism
+  -2.00000   37.55000   output external delay
+             37.55000   data required time
+---------------------------------------------------------------
+             37.55000   data required time
+            -14.73789   data arrival time
+---------------------------------------------------------------
+             22.81211   slack (MET)
+
+

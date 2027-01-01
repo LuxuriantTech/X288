@@ -1,0 +1,96 @@
+{
+  "ihp_revision": "e73adb4045731ddec21634146d536380057f6a26",
+  "source_sha256": {
+    "m12_sram.v": "f864739cd599adbec4c83275c195200ade38520c023c068c687d05092a2b2ae2",
+    "tb.sv": "a9af56e77e9a98d29bbfe2e186e6e6747aff0fa57aca8d47ea6e092f9338515f",
+    "oracle.py": "e19ab24722d8cc92f010e06e1092385fd68ba1714565217f0c4a79ccb289d5c4",
+    "audit.py": "c5f0be8c35832866690d4af33227b7608e35c92cab62e3f80b61cd788161b14a",
+    "models/provenance.json": "7580eb2c90f59f036e11ad8529442ac11bf4f5134b282ccab95349129c72608c"
+  },
+  "configurations": [
+    {
+      "ports": 5,
+      "xor_bank": 0,
+      "trace_sha256": "c66176a04d0fe1332fbbe5fc7de54764c9bdd7afd0e15e497be6628e297bd7ba",
+      "cycles": 4521,
+      "reads": 6347,
+      "writes": 5790,
+      "retired": 12100,
+      "flushed": 37,
+      "stalled_port_cycles": 2699,
+      "peak_grants": 5,
+      "eight_grant_cycles": 0,
+      "detected": 328,
+      "injections": 344,
+      "undetected_controls": 16,
+      "fairness_grants": 128
+    },
+    {
+      "ports": 5,
+      "xor_bank": 1,
+      "trace_sha256": "066f464203f8f0f1c036747aea64ce711fa82daec69c41eb029e733117bcdd38",
+      "cycles": 4522,
+      "reads": 6376,
+      "writes": 5720,
+      "retired": 12058,
+      "flushed": 38,
+      "stalled_port_cycles": 2730,
+      "peak_grants": 5,
+      "eight_grant_cycles": 0,
+      "detected": 328,
+      "injections": 344,
+      "undetected_controls": 16,
+      "fairness_grants": 128
+    },
+    {
+      "ports": 9,
+      "xor_bank": 0,
+      "trace_sha256": "f16741efda7e14ebfdd5c105455c147b06db3f8ed31615824405b6ad78ee76e0",
+      "cycles": 3626,
+      "reads": 7392,
+      "writes": 6630,
+      "retired": 13968,
+      "flushed": 54,
+      "stalled_port_cycles": 4522,
+      "peak_grants": 8,
+      "eight_grant_cycles": 1024,
+      "detected": 328,
+      "injections": 344,
+      "undetected_controls": 16,
+      "fairness_grants": 224
+    },
+    {
+      "ports": 9,
+      "xor_bank": 1,
+      "trace_sha256": "03ff796c604a1fbedd1df23c2efb8754ea17da2106fe35c92ddcb52836c23bdf",
+      "cycles": 3628,
+      "reads": 7324,
+      "writes": 6648,
+      "retired": 13914,
+      "flushed": 58,
+      "stalled_port_cycles": 4473,
+      "peak_grants": 8,
+      "eight_grant_cycles": 1024,
+      "detected": 328,
+      "injections": 344,
+      "undetected_controls": 16,
+      "fairness_grants": 224
+    }
+  ],
+  "abstract_fairness": {
+    "5": {
+      "cases": 400,
+      "max_bypasses": 4
+    },
+    "9": {
+      "cases": 20736,
+      "max_bypasses": 8
+    }
+  },
+  "rejected_mutants": {
+    "ignore_xor": "parity cycle 2",
+    "fixed_priority": "grant cycle 1028",
+    "discard_stall": "reply cycle 1356",
+    "ignore_parity": "reply cycle 1355"
+  }
+}

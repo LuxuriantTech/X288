@@ -1,0 +1,126 @@
+{
+  "scope": "CPU references only. The full test split is evaluated on CPU.",
+  "stream_sha256": "b2e577c8de432f26e34345962f99d8a803659bdc5750c5c6a5539c162cf13c95",
+  "stream": {
+    "stages": 66,
+    "descriptors": 13064,
+    "terms": 169340,
+    "initialized_words": 3271,
+    "destinations": 1873,
+    "max_address": 3933
+  },
+  "train_ids": [
+    0,
+    11,
+    5,
+    14,
+    3,
+    6,
+    4,
+    2,
+    9,
+    12
+  ],
+  "heldout_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "zero_input_columns": [
+    0,
+    8,
+    16,
+    23,
+    24,
+    31,
+    32,
+    39,
+    40,
+    47,
+    48,
+    56
+  ],
+  "changed_per_update": [
+    1018,
+    1018,
+    1018,
+    1018
+  ],
+  "training": {
+    "initial": {
+      "train": {
+        "samples": 10,
+        "correct": 8,
+        "accuracy": 0.8,
+        "loss": 0.25819982265964325,
+        "ties": 0
+      },
+      "heldout": {
+        "samples": 20,
+        "correct": 17,
+        "accuracy": 0.85,
+        "loss": 0.22189943509214372,
+        "ties": 0
+      }
+    },
+    "final": {
+      "train": {
+        "samples": 10,
+        "correct": 8,
+        "accuracy": 0.8,
+        "loss": 0.21467097606997795,
+        "ties": 0
+      },
+      "heldout": {
+        "samples": 20,
+        "correct": 17,
+        "accuracy": 0.85,
+        "loss": 0.20499578004972402,
+        "ties": 0
+      }
+    },
+    "updates": 4,
+    "parameters": 1210,
+    "changed_parameters": 1018,
+    "batch_loss": [
+      0.2584799289703369,
+      0.24517369270324707,
+      0.23354549407958985,
+      0.22323379516601563
+    ],
+    "final_parameters_sha256": "7098820a057134c85642810240733490576498bfdad66f2ca7969478cf263d03"
+  },
+  "full_test": {
+    "initial": {
+      "samples": 1797,
+      "correct": 1594,
+      "accuracy": 0.8870339454646633,
+      "loss": 0.2245723734207856,
+      "ties": 0
+    },
+    "final": {
+      "samples": 1797,
+      "correct": 1588,
+      "accuracy": 0.8836950473010573,
+      "loss": 0.2076732949883476,
+      "ties": 0
+    }
+  }
+}

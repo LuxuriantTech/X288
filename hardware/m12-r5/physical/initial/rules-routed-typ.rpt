@@ -1,0 +1,179 @@
+max slew
+
+Pin                                       Limit       Slew      Slack
+---------------------------------------------------------------------
+_106228_/A1                             2.50740    2.57734   -0.06994 (VIOLATED)
+_106260_/B                              2.50740    2.57733   -0.06993 (VIOLATED)
+_105845_/B                              2.50740    2.57731   -0.06991 (VIOLATED)
+_105916_/A1                             2.50740    2.57728   -0.06988 (VIOLATED)
+_106023_/B                              2.50740    2.57725   -0.06985 (VIOLATED)
+_106024_/B                              2.50740    2.57714   -0.06974 (VIOLATED)
+_132772_/B                              2.50740    2.57692   -0.06952 (VIOLATED)
+_105840_/Y                              2.50740    2.57637   -0.06897 (VIOLATED)
+
+max fanout
+
+Pin                                   Limit Fanout  Slack
+---------------------------------------------------------
+max_cap25591/X                            8     38    -30 (VIOLATED)
+wire25575/X                               8     37    -29 (VIOLATED)
+wire25579/X                               8     34    -26 (VIOLATED)
+max_length25594/X                         8     33    -25 (VIOLATED)
+max_length25573/X                         8     27    -19 (VIOLATED)
+fanout25595/X                             8     26    -18 (VIOLATED)
+max_length25589/X                         8     25    -17 (VIOLATED)
+fanout25572/X                             8     24    -16 (VIOLATED)
+max_length25588/X                         8     22    -14 (VIOLATED)
+wire25583/X                               8     21    -13 (VIOLATED)
+fanout25593/X                             8     18    -10 (VIOLATED)
+wire25601/X                               8     16     -8 (VIOLATED)
+fanout25574/X                             8     14     -6 (VIOLATED)
+max_length25577/X                         8     13     -5 (VIOLATED)
+max_length25598/X                         8     13     -5 (VIOLATED)
+wire25581/X                               8     13     -5 (VIOLATED)
+wire25592/X                               8     11     -3 (VIOLATED)
+
+max capacitance
+
+Pin                                       Limit        Cap      Slack
+---------------------------------------------------------------------
+cluster.storage.banks[5].u_parity/A_DOUT[3]    0.06400    0.16163   -0.09763 (VIOLATED)
+
+cluster.storage.banks[7].u_parity/A_DOUT[3]    0.06400    0.14647   -0.08247 (VIOLATED)
+
+cluster.storage.banks[1].u_parity/A_DOUT[3]    0.06400    0.13821   -0.07421 (VIOLATED)
+
+cluster.storage.banks[1].u_parity/A_DOUT[2]    0.06400    0.13589   -0.07189 (VIOLATED)
+
+cluster.storage.banks[2].u_parity/A_DOUT[2]    0.06400    0.13564   -0.07164 (VIOLATED)
+
+cluster.storage.banks[5].u_parity/A_DOUT[4]    0.06400    0.13370   -0.06970 (VIOLATED)
+
+cluster.storage.banks[6].u_parity/A_DOUT[2]    0.06400    0.12692   -0.06292 (VIOLATED)
+
+cluster.storage.banks[6].u_parity/A_DOUT[4]    0.06400    0.12691   -0.06291 (VIOLATED)
+
+cluster.storage.banks[2].u_parity/A_DOUT[3]    0.06400    0.12537   -0.06137 (VIOLATED)
+
+cluster.storage.banks[6].u_parity/A_DOUT[1]    0.06400    0.12536   -0.06136 (VIOLATED)
+
+cluster.storage.banks[2].u_parity/A_DOUT[4]    0.06400    0.12497   -0.06097 (VIOLATED)
+
+cluster.storage.banks[1].u_parity/A_DOUT[4]    0.06400    0.12422   -0.06022 (VIOLATED)
+
+cluster.storage.banks[4].u_parity/A_DOUT[3]    0.06400    0.12422   -0.06022 (VIOLATED)
+
+cluster.storage.banks[7].u_parity/A_DOUT[4]    0.06400    0.12266   -0.05866 (VIOLATED)
+
+cluster.storage.banks[3].u_parity/A_DOUT[3]    0.06400    0.12188   -0.05788 (VIOLATED)
+
+cluster.storage.banks[0].u_parity/A_DOUT[5]    0.06400    0.12097   -0.05697 (VIOLATED)
+
+cluster.storage.banks[2].u_parity/A_DOUT[5]    0.06400    0.12046   -0.05646 (VIOLATED)
+
+cluster.storage.banks[7].u_parity/A_DOUT[1]    0.06400    0.11812   -0.05412 (VIOLATED)
+
+cluster.storage.banks[4].u_parity/A_DOUT[6]    0.06400    0.11724   -0.05324 (VIOLATED)
+
+cluster.storage.banks[7].u_parity/A_DOUT[2]    0.06400    0.11531   -0.05131 (VIOLATED)
+
+cluster.storage.banks[5].u_parity/A_DOUT[1]    0.06400    0.11375   -0.04975 (VIOLATED)
+
+cluster.storage.banks[0].u_parity/A_DOUT[4]    0.06400    0.11371   -0.04971 (VIOLATED)
+
+cluster.storage.banks[1].u_parity/A_DOUT[6]    0.06400    0.11300   -0.04900 (VIOLATED)
+
+cluster.storage.banks[7].u_parity/A_DOUT[5]    0.06400    0.11259   -0.04859 (VIOLATED)
+
+cluster.storage.banks[2].u_parity/A_DOUT[0]    0.06400    0.11197   -0.04797 (VIOLATED)
+
+cluster.storage.banks[5].u_parity/A_DOUT[6]    0.06400    0.11164   -0.04764 (VIOLATED)
+
+cluster.storage.banks[6].u_parity/A_DOUT[0]    0.06400    0.11132   -0.04732 (VIOLATED)
+
+cluster.storage.banks[6].u_parity/A_DOUT[3]    0.06400    0.11113   -0.04713 (VIOLATED)
+
+cluster.storage.banks[1].u_parity/A_DOUT[5]    0.06400    0.11095   -0.04695 (VIOLATED)
+
+cluster.storage.banks[5].u_parity/A_DOUT[5]    0.06400    0.10998   -0.04598 (VIOLATED)
+
+cluster.storage.banks[3].u_parity/A_DOUT[4]    0.06400    0.10940   -0.04540 (VIOLATED)
+
+cluster.storage.banks[3].u_parity/A_DOUT[2]    0.06400    0.10927   -0.04527 (VIOLATED)
+
+cluster.storage.banks[3].u_parity/A_DOUT[5]    0.06400    0.10923   -0.04523 (VIOLATED)
+
+cluster.storage.banks[2].u_parity/A_DOUT[1]    0.06400    0.10860   -0.04460 (VIOLATED)
+
+cluster.storage.banks[7].u_parity/A_DOUT[0]    0.06400    0.10785   -0.04385 (VIOLATED)
+
+cluster.storage.banks[6].u_parity/A_DOUT[6]    0.06400    0.10776   -0.04376 (VIOLATED)
+
+fanout25099/X                           0.30000    0.34042   -0.04042 (VIOLATED)
+
+cluster.storage.banks[1].u_parity/A_DOUT[7]    0.06400    0.10259   -0.03859 (VIOLATED)
+
+cluster.storage.banks[1].u_parity/A_DOUT[1]    0.06400    0.10091   -0.03691 (VIOLATED)
+
+cluster.storage.banks[3].u_parity/A_DOUT[1]    0.06400    0.09961   -0.03561 (VIOLATED)
+
+cluster.storage.banks[4].u_parity/A_DOUT[2]    0.06400    0.09890   -0.03490 (VIOLATED)
+
+cluster.storage.banks[0].u_parity/A_DOUT[6]    0.06400    0.09857   -0.03457 (VIOLATED)
+
+cluster.storage.banks[6].u_parity/A_DOUT[5]    0.06400    0.09482   -0.03082 (VIOLATED)
+
+cluster.storage.banks[2].u_parity/A_DOUT[7]    0.06400    0.09372   -0.02972 (VIOLATED)
+
+cluster.storage.banks[5].u_parity/A_DOUT[7]    0.06400    0.09351   -0.02951 (VIOLATED)
+
+cluster.storage.banks[3].u_parity/A_DOUT[0]    0.06400    0.09194   -0.02794 (VIOLATED)
+
+fanout22217/X                           0.30000    0.32384   -0.02384 (VIOLATED)
+
+cluster.storage.banks[2].u_parity/A_DOUT[6]    0.06400    0.08749   -0.02349 (VIOLATED)
+
+cluster.storage.banks[4].u_parity/A_DOUT[5]    0.06400    0.08684   -0.02284 (VIOLATED)
+
+cluster.storage.banks[5].u_parity/A_DOUT[2]    0.06400    0.08388   -0.01988 (VIOLATED)
+
+cluster.storage.banks[4].u_parity/A_DOUT[4]    0.06400    0.08372   -0.01972 (VIOLATED)
+
+cluster.storage.banks[6].u_parity/A_DOUT[7]    0.06400    0.08268   -0.01868 (VIOLATED)
+
+cluster.storage.banks[0].u_parity/A_DOUT[2]    0.06400    0.07974   -0.01574 (VIOLATED)
+
+fanout22208/X                           0.30000    0.31539   -0.01539 (VIOLATED)
+
+cluster.storage.banks[3].u_parity/A_DOUT[7]    0.06400    0.07919   -0.01519 (VIOLATED)
+
+fanout23084/X                           0.30000    0.31512   -0.01512 (VIOLATED)
+
+cluster.storage.banks[4].u_parity/A_DOUT[7]    0.06400    0.07844   -0.01444 (VIOLATED)
+
+cluster.storage.banks[1].u_data/A_DOUT[2]    0.06400    0.07698   -0.01298 (VIOLATED)
+
+cluster.storage.banks[0].u_parity/A_DOUT[1]    0.06400    0.07670   -0.01270 (VIOLATED)
+
+cluster.storage.banks[1].u_data/A_DOUT[0]    0.06400    0.07397   -0.00997 (VIOLATED)
+
+cluster.storage.banks[0].u_parity/A_DOUT[7]    0.06400    0.07308   -0.00908 (VIOLATED)
+
+fanout25215/X                           0.30000    0.30885   -0.00885 (VIOLATED)
+
+cluster.storage.banks[7].u_parity/A_DOUT[7]    0.06400    0.07281   -0.00881 (VIOLATED)
+
+cluster.storage.banks[0].u_data/A_DOUT[11]    0.06400    0.07229   -0.00829 (VIOLATED)
+
+fanout22992/X                           0.30000    0.30538   -0.00538 (VIOLATED)
+
+cluster.storage.banks[1].u_data/A_DOUT[3]    0.06400    0.06920   -0.00520 (VIOLATED)
+
+cluster.storage.banks[2].u_data/A_DOUT[13]    0.06400    0.06746   -0.00346 (VIOLATED)
+
+cluster.storage.banks[4].u_parity/A_DOUT[1]    0.06400    0.06671   -0.00271 (VIOLATED)
+
+cluster.storage.banks[4].u_data/A_DOUT[9]    0.06400    0.06587   -0.00187 (VIOLATED)
+
+cluster.storage.banks[0].u_data/A_DOUT[30]    0.06400    0.06550   -0.00150 (VIOLATED)
+

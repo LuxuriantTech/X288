@@ -1,0 +1,16 @@
+read_verilog -lib -DFUNCTIONAL -DSYNTHESIS RM_IHPSG13_1P_512x32_c2_bm_bist.v RM_IHPSG13_1P_512x8_c3_bm_bist.v
+read_verilog m12_bf16_mac.v m12_core.v m12_quad.v m12_sram.v m12_cluster.v m12_dispatch.v
+hierarchy -check -top m12_dispatch
+synth -flatten -top m12_dispatch -noabc
+dfflibmap -liberty cells.lib
+abc -liberty cells.lib -script +strash;dc2;map,-a
+flatten
+hilomap -hicell sg13g2_tiehi L_HI -locell sg13g2_tielo L_LO
+opt_clean -purge
+read_liberty -lib -ignore_miss_func cells.lib
+check -assert
+insbuf -buf sg13g2_buf_1 A X
+opt_clean -purge
+check -assert
+stat -liberty cells.lib
+write_verilog -noattr -noexpr -nohex -nodec mapped.v

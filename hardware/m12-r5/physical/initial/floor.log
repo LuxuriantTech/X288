@@ -1,0 +1,73 @@
+OpenROAD 26Q4-5229-g4460b8d2ae 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+[INFO ODB-0227] LEF file: $IHP/sg13g2_tech.lef, created 19 layers, 70 vias
+[INFO ODB-0227] LEF file: $IHP/sg13g2_stdcell.lef, created 84 library cells
+[INFO ODB-0227] LEF file: $IHP/RM_IHPSG13_1P_512x32_c2_bm_bist.lef, created 1 library cells
+[INFO ODB-0227] LEF file: $IHP/RM_IHPSG13_1P_512x8_c3_bm_bist.lef, created 1 library cells
+[WARNING IFP-0028] Core area lower left (25.000, 25.000) snapped to (25.440, 26.460).
+[INFO IFP-0001] Added 727 rows of 5978 site CoreSite.
+[INFO IFP-0100] Die BBox:  (  0.000  0.000 ) ( 2920.000 2800.000 ) um
+[INFO IFP-0101] Core BBox: ( 25.440 26.460 ) ( 2894.880 2774.520 ) um
+[INFO IFP-0102] Core area:                      7885393.286 um^2
+[INFO IFP-0103] Total instances area:           2270844.090 um^2
+[INFO IFP-0104] Effective utilization:                0.288
+[INFO IFP-0105] Number of instances:                 115070
+MEMORY cluster.storage.banks\[0\].u_data 191 196 MX
+[INFO MPL-0035] Macro cluster.storage.banks\[0\].u_data placed. Bounding box (191.000um, 196.000um), (607.640um, 387.340um). Orientation MX
+MEMORY cluster.storage.banks\[0\].u_parity 281 55 MX
+[INFO MPL-0035] Macro cluster.storage.banks\[0\].u_parity placed. Bounding box (281.000um, 55.000um), (517.800um, 165.380um). Orientation MX
+MEMORY cluster.storage.banks\[1\].u_data 896 196 MX
+[INFO MPL-0035] Macro cluster.storage.banks\[1\].u_data placed. Bounding box (896.000um, 196.000um), (1312.640um, 387.340um). Orientation MX
+MEMORY cluster.storage.banks\[1\].u_parity 986 55 MX
+[INFO MPL-0035] Macro cluster.storage.banks\[1\].u_parity placed. Bounding box (986.000um, 55.000um), (1222.800um, 165.380um). Orientation MX
+MEMORY cluster.storage.banks\[2\].u_data 1601 196 MX
+[INFO MPL-0035] Macro cluster.storage.banks\[2\].u_data placed. Bounding box (1601.000um, 196.000um), (2017.640um, 387.340um). Orientation MX
+MEMORY cluster.storage.banks\[2\].u_parity 1691 55 MX
+[INFO MPL-0035] Macro cluster.storage.banks\[2\].u_parity placed. Bounding box (1691.000um, 55.000um), (1927.800um, 165.380um). Orientation MX
+MEMORY cluster.storage.banks\[3\].u_data 2306 196 MX
+[INFO MPL-0035] Macro cluster.storage.banks\[3\].u_data placed. Bounding box (2306.000um, 196.000um), (2722.640um, 387.340um). Orientation MX
+MEMORY cluster.storage.banks\[3\].u_parity 2396 55 MX
+[INFO MPL-0035] Macro cluster.storage.banks\[3\].u_parity placed. Bounding box (2396.000um, 55.000um), (2632.800um, 165.380um). Orientation MX
+MEMORY cluster.storage.banks\[4\].u_data 191 2412 R0
+[INFO MPL-0035] Macro cluster.storage.banks\[4\].u_data placed. Bounding box (191.000um, 2412.000um), (607.640um, 2603.340um). Orientation R0
+MEMORY cluster.storage.banks\[4\].u_parity 281 2634 R0
+[INFO MPL-0035] Macro cluster.storage.banks\[4\].u_parity placed. Bounding box (281.000um, 2634.000um), (517.800um, 2744.380um). Orientation R0
+MEMORY cluster.storage.banks\[5\].u_data 896 2412 R0
+[INFO MPL-0035] Macro cluster.storage.banks\[5\].u_data placed. Bounding box (896.000um, 2412.000um), (1312.640um, 2603.340um). Orientation R0
+MEMORY cluster.storage.banks\[5\].u_parity 986 2634 R0
+[INFO MPL-0035] Macro cluster.storage.banks\[5\].u_parity placed. Bounding box (986.000um, 2634.000um), (1222.800um, 2744.380um). Orientation R0
+MEMORY cluster.storage.banks\[6\].u_data 1601 2412 R0
+[INFO MPL-0035] Macro cluster.storage.banks\[6\].u_data placed. Bounding box (1601.000um, 2412.000um), (2017.640um, 2603.340um). Orientation R0
+MEMORY cluster.storage.banks\[6\].u_parity 1691 2634 R0
+[INFO MPL-0035] Macro cluster.storage.banks\[6\].u_parity placed. Bounding box (1691.000um, 2634.000um), (1927.800um, 2744.380um). Orientation R0
+MEMORY cluster.storage.banks\[7\].u_data 2306 2412 R0
+[INFO MPL-0035] Macro cluster.storage.banks\[7\].u_data placed. Bounding box (2306.000um, 2412.000um), (2722.640um, 2603.340um). Orientation R0
+MEMORY cluster.storage.banks\[7\].u_parity 2396 2634 R0
+[INFO MPL-0035] Macro cluster.storage.banks\[7\].u_parity placed. Bounding box (2396.000um, 2634.000um), (2632.800um, 2744.380um). Orientation R0
+[INFO ODB-0303] The initial 727 rows (4346006 sites) were cut with 16 shapes for a total of 1467 rows (3778594 sites).
+[INFO RSZ-0042] Inserted 10999 tie sg13g2_tiehi instances.
+[INFO RSZ-0042] Inserted 864 tie sg13g2_tielo instances.
+[INFO PDN-0001] Inserting grid: core
+[INFO PDN-0001] Inserting grid: memory - cluster.storage.banks\[0\].u_data
+[INFO PDN-0001] Inserting grid: memory - cluster.storage.banks\[1\].u_data
+[INFO PDN-0001] Inserting grid: memory - cluster.storage.banks\[2\].u_data
+[INFO PDN-0001] Inserting grid: memory - cluster.storage.banks\[3\].u_data
+[INFO PDN-0001] Inserting grid: memory - cluster.storage.banks\[4\].u_data
+[INFO PDN-0001] Inserting grid: memory - cluster.storage.banks\[5\].u_data
+[INFO PDN-0001] Inserting grid: memory - cluster.storage.banks\[6\].u_data
+[INFO PDN-0001] Inserting grid: memory - cluster.storage.banks\[7\].u_data
+[INFO PDN-0001] Inserting grid: memory - cluster.storage.banks\[0\].u_parity
+[INFO PDN-0001] Inserting grid: memory - cluster.storage.banks\[1\].u_parity
+[INFO PDN-0001] Inserting grid: memory - cluster.storage.banks\[2\].u_parity
+[INFO PDN-0001] Inserting grid: memory - cluster.storage.banks\[3\].u_parity
+[INFO PDN-0001] Inserting grid: memory - cluster.storage.banks\[4\].u_parity
+[INFO PDN-0001] Inserting grid: memory - cluster.storage.banks\[5\].u_parity
+[INFO PDN-0001] Inserting grid: memory - cluster.storage.banks\[6\].u_parity
+[INFO PDN-0001] Inserting grid: memory - cluster.storage.banks\[7\].u_parity
+[INFO PDN-0500] Runtime: 1.27s
+[INFO PSM-0040] All shapes on net VDD are connected.
+[INFO PSM-0040] All shapes on net VSS are connected.
+GRID_COMPLETE

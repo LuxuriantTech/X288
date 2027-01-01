@@ -2,6 +2,16 @@
 
 X288 studies efficient language model inference and full training. The hardware project and CUDA experiments have separate evidence and version histories.
 
+## M12 R5 | Eight mixed cores, IHP SRAM and power delivery
+
+[15-page design review](hardware/m12-r5/X288-M12-R5-EN.pdf) · [Hardware and tests](hardware/m12-r5/README.md) · [Release files](https://github.com/LuxuriantTech/X288/releases/tag/m12-r5) · [Offline explorer](https://github.com/LuxuriantTech/X288/releases/download/m12-r5/Explore-M12-R5.html) · [GDS layout](https://github.com/LuxuriantTech/X288/releases/download/m12-r5/M12-R5-aligned.gds.gz)
+
+R5 connects **eight mixed BF16/INT8 cores** to eight data arrays and eight parity arrays. The [physical study](hardware/m12-r5/physical/README.md) includes hard SRAM layouts, a shared supply grid and independent connectivity checks from the exported GDS. It uses public IHP SG13G2 process data at 130 nm. The design has no fabrication signoff.
+
+[![R5 dispatcher, eight mixed cores and 16 IHP memory macros](hardware/m12-r5/architecture.svg)](hardware/m12-r5/INTERFACE.md)
+
+On identical resident programs and eight banks, the four-core control takes 61,110 cycles. Eight cores take **39,592 cycles, a 35.21% reduction** in RTL simulation. The integer classifier recognizes 1,676 of 1,797 held-out digits. The [larger training run](hardware/m12-r5/network/README.md) reduces loss but costs six correct CPU classifications. A separate [76,810-parameter network](hardware/m12-r5/stream/README.md) runs in 32 tiles on 15 test images, with transfer cycles included.
+
 ## M12 R4 | Concurrent training and inference on four mixed cores
 
 [12-page design review](hardware/m12-r4/X288-M12-R4-EN.pdf) · [Hardware and tests](hardware/m12-r4/README.md) · [Download R4](https://github.com/LuxuriantTech/X288/releases/tag/m12-r4) · [Offline explorer](https://github.com/LuxuriantTech/X288/releases/download/m12-r4/Explore-M12-R4.html)

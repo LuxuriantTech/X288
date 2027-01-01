@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X288 • M12 R5 | Trace explorer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f5;color:#111;font:16px/1.48 Arial,Helvetica,sans-serif}
+main{width:min(1060px,93%);margin:0 auto 60px}header,.row,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:21px 0 15px;border-bottom:3px solid}header b{font-size:19px;letter-spacing:-.4px}
+code,.mono,button,select,small,label{font:600 12px/1.4 Consolas,"Courier New",monospace;letter-spacing:.025em}small{color:#535353}
+h1{font-size:clamp(35px,5vw,58px);letter-spacing:-.05em;line-height:1.04;margin:32px 0 12px}h2{font-size:26px;letter-spacing:-.035em;margin:4px 0 10px}
+h3{margin:0 0 12px;font-size:17px}p{margin:8px 0;max-width:74ch}p.sub{color:#505050;font-size:15px}
+section{padding:25px;background:white;margin:20px 0;border:1px solid #ccc}
+.controls{display:flex;align-items:end;flex-wrap:wrap;gap:15px;margin-top:18px}select,button{padding:9px 13px;color:#111;border:1px solid #aaa;border-radius:4px;background:white;cursor:pointer;min-height:39px}
+select{display:block;margin-top:5px}button:hover,select:hover{background:#eee}button:focus-visible,select:focus-visible{outline:3px solid #444;outline-offset:3px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);margin:21px 0 24px;gap:20px}
+.metrics>div{border-top:1px solid;padding:11px 0 0}.metrics b{display:block;font-size:clamp(25px,3vw,38px);letter-spacing:-.045em;line-height:1.22}
+.series{display:grid;grid-template-columns:125px 1fr 70px;gap:12px;align-items:center;margin:15px 0;font-size:14px}
+.series b{text-align:right;font-size:14px}.track{background:#eee;height:14px}.track div{height:100%;background:#161616}
+.spaced{margin:20px 0 12px;border-top:1px solid #d5d5d5;padding-top:18px}
+.cols{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:38px;align-items:start}
+#matrix{display:grid;grid-template-columns:repeat(11,1fr);gap:2px;max-width:416px;margin:12px auto}
+#matrix button,#matrix span{min-height:0;display:grid;place-items:center;aspect-ratio:1;border:1px solid transparent;padding:0;border-radius:0;font:500 clamp(10px,1.3vw,13px) Consolas,monospace}
+#matrix button{background:#dadada}#matrix button:disabled{background:#f5f5f5;color:#999;cursor:default}
+#matrix button.ok{background:#161616;color:white}#matrix button.sel{box-shadow:inset 0 0 0 2px white;outline:2px solid #111;z-index:1}
+#matrix button:enabled:hover{border:1px solid #111;box-shadow:inset 0 0 0 1px #fff}
+#sample{display:flex;gap:21px;align-items:center;margin:20px 0}#pixels{width:128px;max-width:46%;image-rendering:pixelated;background:#111;flex:none}#digit{font-size:29px;font-weight:bold;letter-spacing:-.05em}
+#scores .series,#progression .series{grid-template-columns:50px 1fr 56px;margin:5px 0;gap:7px}#scores .track,#progression .track{height:8px;position:relative}#scores .track:after,#progression .track:after{content:'';position:absolute;top:-2px;bottom:-2px;width:1px;left:50%;background:#999}
+#scores .track div,#progression .track div{position:absolute;background:#777}#scores b,#progression b{font:12px monospace}
+.training{border-collapse:collapse;width:100%;font-size:14px;margin:15px 0}.training td,.training th{padding:9px 4px;text-align:right;border-bottom:1px solid #ddd}.training th:first-child,.training td:first-child{text-align:left}
+a{color:inherit}footer{padding-top:10px;font-size:13px;color:#555}
+@media(max-width:770px){.cols{grid-template-columns:1fr;gap:24px}.metrics{gap:10px}.metrics b{font-size:26px}section{padding:16px}.series{grid-template-columns:94px 1fr 58px;gap:7px}.series b{font-size:12px}.series span{font-size:13px}#matrix button,#matrix span{font-size:12px}}
+@media(max-width:460px){.metrics{grid-template-columns:1fr 1fr}.metrics>div:last-child{grid-column:span 2}#matrix button,#matrix span{font-size:10px}.tools{gap:6px}button,select{padding:8px}#digit{font-size:23px}.training{font-size:12px}#sample{gap:13px}}
+</style></head>
+<body><main>
+<header><b>/// &nbsp; ARDOISE &nbsp; / &nbsp; X288</b><span class="mono">M12 &nbsp; / &nbsp; R5 &nbsp; • &nbsp; OFFLINE REPLAY</span></header>
+<h1>Eight cores, four models</h1>
+<p>Inspect the RTL traces from a shared SRAM with eight banks. Change the schedule or memory mapping to see how quickly the same two programs complete.</p>
+<section><small>01 &nbsp; / &nbsp; RESIDENT EXECUTION</small><h2>What changes when the core count doubles?</h2>
+<div class="controls"><label>Schedule<select id="schedule"><option value="parallel">Concurrent</option><option value="serial">Training first</option></select></label>
+<label>Bank selection<select id="bank"><option value="low">Low bits</option><option value="xor">XOR experiment</option></select></label></div>
+<div class="metrics" aria-live="polite"><div><small>FOUR CORES</small><b id="four"></b>cycles</div><div><small>EIGHT CORES</small><b id="eight"></b>cycles</div><div><small>TIME SAVED</small><b id="delta"></b>same work and clock</div></div>
+<div id="bars"></div>
+<div class="cols spaced"><div><h3>Eight-core activity</h3><div id="mix"></div></div><div><h3>How to read these numbers</h3>
+<p class="sub" id="impact"></p><p class="sub">The paired run trains the stripe classifier and scores the first 36 digits. Preload and readback are excluded. Stalls are counted by port, so more than one can occur per clock.</p></div></div></section>
+<section><small>02 &nbsp; / &nbsp; BF16 TRAINING</small><h2>All 217 parameters change</h2>
+<p>Eight updates fit a 16–12–1 network. Test images repeat eight basic stripe patterns with different noise. A separate INT8 model handles handwritten digits.</p>
+<table class="training"><thead><tr><th>Set</th><th>Correct before</th><th>Correct after</th><th>Final loss</th></tr></thead><tbody id="training"></tbody></table>
+<p class="sub">Loss is half the mean squared residual. The testbench reads the final scores. The host checks signs and calculates summary statistics.</p></section>
+<section><small>03 &nbsp; / &nbsp; INT8 INFERENCE</small><h2>Explore all 1,797 handwritten digits</h2>
+<p id="result"></p><div class="cols spaced"><div>
+<h3>Reference label ↓ &nbsp; / &nbsp; Prediction →</h3><div id="matrix"></div>
+<p class="sub">Select a nonempty square to inspect the examples behind it. The dark diagonal contains correct predictions.</p></div>
+<div><div class="tools"><button id="all">All digits</button><button id="miss">Errors only</button><button id="prev" aria-label="Previous digit">←</button><button id="next" aria-label="Next digit">→</button></div>
+<div id="sample"><canvas id="pixels" width="8" height="8" aria-label="Handwritten input"></canvas>
+<div aria-live="polite"><small id="case"></small><div id="digit"></div><div id="progress" class="mono"></div></div></div>
+<h3>Signed scores read back from SRAM</h3><div id="scores"></div><p class="sub">Each bar starts at zero. These are signed integers, not probabilities.</p></div></div></section>
+<section><small>04 &nbsp; / &nbsp; STANDALONE BF16 NETWORK</small>
+<h2>Four updates on real digits</h2>
+<p>This 64–16–10 network uses both halves of SRAM. Four updates use the same ten training examples. They change 1,018 of the 1,210 parameters. Each run produces 13,064 matching stores.</p>
+<h3>Simulated cycles by memory mapping</h3><div id="netbars"></div>
+<p class="sub" id="netsavings"></p>
+<h3>Did the network learn to recognize more digits?</h3>
+<table class="training"><thead><tr><th>Set</th><th>Correct before</th><th>Correct after</th><th>Final loss</th></tr></thead><tbody id="neteval"></tbody></table>
+<p class="sub" id="netscore"></p>
+</section>
+<section><small>05 &nbsp; / &nbsp; STREAMED INFERENCE</small>
+<h2>How do 76,810 parameters fit in 16 KiB?</h2>
+<p>Keep the images and partial scores in SRAM. Load 32 hidden units at a time, then accumulate their contributions to all ten classes. The 32 tiles together cover both layers. The CPU fits the last 10,250 parameters.</p>
+<div class="controls"><label>Bank selection<select id="netbank"><option value="low">Low bits</option><option value="xor">XOR experiment</option></select></label>
+<label>Host transfers<select id="netmode"><option value="">One at a time</option><option value="_burst">Pipelined</option></select></label></div>
+<div class="metrics" aria-live="polite"><div><small>EXECUTION</small><b id="execution"></b>cycles</div><div><small>HOST TRANSFERS</small><b id="transfers"></b>cycles</div><div><small>TOTAL</small><b id="elapsed"></b>cycles</div></div>
+<p class="sub" id="streamtime"></p>
+<div class="cols spaced"><div><h3>Follow the partial scores</h3>
+<label>Test image<select id="sampleid"></select></label>
+<p><label>Tile <output id="tilen"></output> of 32<input id="tile" type="range" min="1" max="32" value="32" style="accent-color:#222;width:100%"></label></p>
+<p id="winning" aria-live="polite"></p>
+<p class="sub">Use the slider to inspect each intermediate SRAM write. Early scores are incomplete. All four schedules produce the same scores at each tile.</p></div>
+<div id="progression"></div></div>
+<p class="sub" id="split"></p></section>
+<footer>Cycle-accurate simulation with IHP SRAM models. No silicon measurements. The low-bit mapping is used in the physical study.<br>
+Images adapted from E. Alpaydin and C. Kaynak, <a href="https://doi.org/10.24432/C50P49">UCI Optical Recognition of Handwritten Digits</a>, 1998, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Pixels are shown on a black background.</footer>
+</main><script>
+"use strict";
+const d=@@JSON@@, el=id=>document.getElementById(id), num=x=>x.toLocaleString("en-US");
+function bar(text,n,max,gray,score=false){
+const v=100*Math.abs(n)/max,pos=score?(n>=0?50:50-v):0;
+return '<div class="series"><span>'+text+'</span><div class="track"><div style="width:'+v+'%;left:'+pos+'%;background:'+gray+'"></div></div><b>'+num(n)+'</b></div>'}
+function show(){
+const key="_"+el("bank").value+"_"+el("schedule").value,a=d.runs["c4"+key],b=d.runs["c8"+key];
+el("four").textContent=num(a.cycles);el("eight").textContent=num(b.cycles);
+el("delta").textContent=(100*(1-b.cycles/a.cycles)).toFixed(2)+"%";
+el("bars").innerHTML=[a,b].map((r,j)=>["Train","Infer"].map((k,i)=>bar((j?8:4)+"C · "+k,r.finished[i],a.cycles,i?"#888":"#151515")).join("")).join("");
+el("mix").innerHTML='<p><b>'+num(b.simultaneous_compute_cycles)+'</b> cycles issuing both kinds of arithmetic</p><p><b>'+num(b.stalls)+'</b> stalled port cycles</p><p><b>'+num(b.cross_core_reads)+'</b> reads after a write from another core</p>';
+const left=d.runs["c8_"+el("bank").value+"_serial"],right=d.runs["c8_"+el("bank").value+"_parallel"];
+el("impact").textContent="Bars show completion cycles from the start of the pair. With eight cores, concurrency saves "+num(left.cycles-right.cycles)+" cycles overall. Training ends "+num(right.finished[0]-left.finished[0])+" cycles later."}
+el("schedule").onchange=el("bank").onchange=show;show();
+for(const name of ["train","heldout"]){const a=d.train.initial[name],b=d.train.final[name];el("training").insertAdjacentHTML("beforeend","<tr><td>"+(name==="train"?"Training":"Test")+"</td><td>"+a.correct+" / "+a.samples+"</td><td>"+b.correct+" / "+b.samples+"</td><td>"+b.loss.toFixed(5)+"</td></tr>")}
+const mlp=d.mlp, test=mlp.cpu_full_test;
+el("netbars").innerHTML=[["c4","4C · Low"],["c8","8C · Low"],["c4_xor","4C · XOR"],["c8_xor","8C · XOR"]].map(([key,title])=>bar(title,mlp[key].cycles,mlp.c4.cycles,key.startsWith("c8")?"#151515":"#888")).join("");
+el("netsavings").textContent="On eight cores, XOR uses "+(100*(1-mlp.c8_xor.cycles/mlp.c8.cycles)).toFixed(2)+"% fewer cycles and saves "+num(mlp.c8.stalls-mlp.c8_xor.stalls)+" waiting port cycles relative to low-bit mapping. The routed design uses low bits.";
+for(const [title,a,b] of [["Training",mlp.result.initial.train,mlp.result.final.train],["RTL test",mlp.result.initial.heldout,mlp.result.final.heldout],["CPU test",test.initial,test.final]]){
+ el("neteval").insertAdjacentHTML("beforeend","<tr><td>"+title+"</td><td>"+num(a.correct)+"/"+num(a.samples)+"</td><td>"+num(b.correct)+"/"+num(b.samples)+"</td><td>"+b.loss.toFixed(5)+"</td></tr>")}
+el("netscore").textContent="Full test loss falls from "+test.initial.loss.toFixed(5)+" to "+test.final.loss.toFixed(5)+", yet six fewer images are correct. The CPU runs all 1,797 examples using the weights read back from SRAM. The RTL runs a subset of 20, which cannot reveal that decline.";
+const ref=d.classifier, win=s=>s.indexOf(Math.max(...s)), digits=d.digits;
+el("result").textContent=num(ref.correct)+" correct ("+(100*ref.accuracy).toFixed(2)+"%). All "+num(ref.descriptors)+" simulated scores match the reference, including the "+(ref.samples-ref.correct)+" misclassified digits.";
+const indices=digits.map((v,i)=>i);let subset=indices,idx=0;
+function inspect(){
+const i=subset[idx], [px,t,s]=digits[i],p=win(s),ctx=el("pixels").getContext("2d");
+for(let j=0;j<64;j++){let v=Math.round(parseInt(px[j],17)*255/16);ctx.fillStyle="rgb("+v+","+v+","+v+")";ctx.fillRect(j%8,Math.floor(j/8),1,1)}
+el("case").textContent="TEST ROW "+num(i+1);el("digit").textContent=t+" → "+p+(p===t?" ✓":" ×");
+el("progress").textContent=num(idx+1)+" of "+num(subset.length);const mx=Math.max(1,...s.map(Math.abs))*2;
+el("scores").innerHTML=s.map((v,j)=>bar((p===j?"▶ ":"")+j,v,mx,p===j?"#111":"#999",true)).join("")}
+function filter(a,b,btn){
+document.querySelectorAll(".sel").forEach(x=>x.classList.remove("sel"));if(btn)btn.classList.add("sel");
+subset=indices.filter(i=>{const [,t,s]=digits[i],p=win(s);return a<0?(a===-1||t!==p):t===a&&p===b});idx=0;inspect()}
+for(let y=-1;y<10;y++)for(let x=-1;x<10;x++){
+const label=x<0||y<0, b=document.createElement(label?"span":"button");
+if(label)b.textContent=Math.max(x,y)<0?"":Math.max(x,y);
+else{const n=ref.confusion[y][x];b.textContent=n||"·";b.disabled=!n;b.className=x===y?"ok":"";
+b.setAttribute("aria-label","True "+y+", predicted "+x+", "+n+" cases");b.onclick=()=>filter(y,x,b)}
+el("matrix").appendChild(b)}
+el("all").onclick=()=>filter(-1);el("miss").onclick=()=>filter(-2);
+el("prev").onclick=()=>{idx=(idx+subset.length-1)%subset.length;inspect()};
+const sr=d.stream, nr=sr.runs;
+function streamtime(){
+ const r=nr[el("netbank").value+el("netmode").value];
+ for(const [id,value] of [["execution",r.execution],["transfers",r.transfers],["elapsed",r.total]])el(id).textContent=num(value);
+ el("streamtime").textContent="Host traffic accounts for "+(100*r.transfers/r.total).toFixed(2)+"% of elapsed cycles. Pipelining saves "+num(nr.low.total-nr.low_burst.total)+" cycles with either bank map. The model excludes external memory delays."}
+el("netmode").onchange=el("netbank").onchange=streamtime;streamtime();
+nr.low.labels.forEach((v,i)=>el("sampleid").add(new Option("Row "+(i+1)+" · Digit "+v,i)));
+function partial(){
+ const k=Number(el("tile").value),i=Number(el("sampleid").value),z=sr.scores[k-1][i],p=win(z);
+ el("tilen").textContent=k;el("winning").textContent=(k===32?"Final prediction":"Current leader")+" · "+p+" ("+(32*k)+" of 1,024 hidden units)";
+ const mx=2*Math.max(...z.map(Math.abs),.001);
+ el("progression").innerHTML=z.map((v,j)=>bar((p===j?"▶ ":"")+j,v,mx,p===j?"#111":"#999",true)).join("")}
+el("sampleid").onchange=el("tile").oninput=partial;partial();
+el("split").textContent="The simulated network gets "+nr.low.correct+" of its first 15 test images right. A separate CPU replay scores "+num(sr.cpu)+" of 1,797. The bars use a common scale within this tile. The training data and model differ from the 217-parameter task.";
+el("next").onclick=()=>{idx=(idx+1)%subset.length;inspect()};inspect();
+</script></body></html>

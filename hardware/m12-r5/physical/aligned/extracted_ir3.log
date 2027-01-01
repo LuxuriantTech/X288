@@ -1,0 +1,54 @@
+OpenROAD 26Q4-5229-g4460b8d2ae 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+SHEET Metal1 0.13500000034084225 WIDTH_NM 160
+SHEET Metal2 0.10300000026004998 WIDTH_NM 200
+SHEET Metal3 0.10300000026004998 WIDTH_NM 200
+SHEET Metal4 0.10300000026004998 WIDTH_NM 200
+SHEET Metal5 0.10300000026004998 WIDTH_NM 200
+SHEET TopMetal1 0.021000000053019902 WIDTH_NM 1640
+SHEET TopMetal2 0.01450000003660898 WIDTH_NM 2000
+[INFO PSM-0040] All shapes on net VDD are connected.
+[INFO PSM-0040] All shapes on net VSS are connected.
+ASSUMED_MACRO_W cluster.storage.banks\[0\].u_data 0.015
+ASSUMED_MACRO_W cluster.storage.banks\[0\].u_parity 0.006
+ASSUMED_MACRO_W cluster.storage.banks\[1\].u_data 0.015
+ASSUMED_MACRO_W cluster.storage.banks\[1\].u_parity 0.006
+ASSUMED_MACRO_W cluster.storage.banks\[2\].u_data 0.015
+ASSUMED_MACRO_W cluster.storage.banks\[2\].u_parity 0.006
+ASSUMED_MACRO_W cluster.storage.banks\[3\].u_data 0.015
+ASSUMED_MACRO_W cluster.storage.banks\[3\].u_parity 0.006
+ASSUMED_MACRO_W cluster.storage.banks\[4\].u_data 0.015
+ASSUMED_MACRO_W cluster.storage.banks\[4\].u_parity 0.006
+ASSUMED_MACRO_W cluster.storage.banks\[5\].u_data 0.015
+ASSUMED_MACRO_W cluster.storage.banks\[5\].u_parity 0.006
+ASSUMED_MACRO_W cluster.storage.banks\[6\].u_data 0.015
+ASSUMED_MACRO_W cluster.storage.banks\[6\].u_parity 0.006
+ASSUMED_MACRO_W cluster.storage.banks\[7\].u_data 0.015
+ASSUMED_MACRO_W cluster.storage.banks\[7\].u_parity 0.006
+[INFO PSM-0040] All shapes on net VDD are connected.
+########## IR report #################
+Net              : VDD
+Corner           : default
+Total power      : 2.01e-01 W
+Supply voltage   : 1.20e+00 V
+Worstcase voltage: 1.20e+00 V
+Average voltage  : 1.20e+00 V
+Average IR drop  : 6.43e-05 V
+Worstcase IR drop: 1.10e-03 V
+Percentage drop  : 0.09 %
+######################################
+[INFO PSM-0040] All shapes on net VSS are connected.
+########## IR report #################
+Net              : VSS
+Corner           : default
+Total power      : 2.01e-01 W
+Supply voltage   : 0.00e+00 V
+Worstcase voltage: 9.66e-04 V
+Average voltage  : 6.48e-05 V
+Average IR drop  : 6.48e-05 V
+Worstcase IR drop: 9.66e-04 V
+Percentage drop  : 0.08 %
+######################################

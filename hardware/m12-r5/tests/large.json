@@ -1,0 +1,306 @@
+{
+  "c4": {
+    "bf16_active_cycles": 122684,
+    "bf16_terms": 169340,
+    "cross_core_reads": 123519,
+    "cycles": 154922,
+    "dot2_active_cycles": 0,
+    "dot2_terms": 0,
+    "eight_bank_cycles": 0,
+    "finished": [
+      154922,
+      0
+    ],
+    "first_issue": [
+      1,
+      null
+    ],
+    "initial_words": 3271,
+    "peak_compute_cores": 4,
+    "peak_occupied_lanes": 16,
+    "per_bank_grants": [
+      44553,
+      44153,
+      44135,
+      44018,
+      48760,
+      44014,
+      43982,
+      44009
+    ],
+    "per_core_arithmetic": [
+      42314,
+      42390,
+      42314,
+      42322
+    ],
+    "per_core_grants": [
+      89338,
+      89544,
+      89338,
+      89404
+    ],
+    "per_core_stalls": [
+      34918,
+      35121,
+      34679,
+      35088
+    ],
+    "readback_words": 1873,
+    "reads": 344560,
+    "simultaneous_compute_cycles": 0,
+    "stalls": 139806,
+    "stimulus_sha256": "38f45799812b1933a767750f470e5c4becf935a13530748e68879fb9e4a5682c",
+    "stores": 13064,
+    "trace_sha256": "5c1ed8992134ab0737f41bcf9b1a536e3d3ce9fd7254c0841c2f97b2ee053bdc"
+  },
+  "c4_xor": {
+    "bf16_active_cycles": 110121,
+    "bf16_terms": 169340,
+    "cross_core_reads": 123513,
+    "cycles": 140768,
+    "dot2_active_cycles": 0,
+    "dot2_terms": 0,
+    "eight_bank_cycles": 0,
+    "finished": [
+      140768,
+      0
+    ],
+    "first_issue": [
+      1,
+      null
+    ],
+    "initial_words": 3271,
+    "peak_compute_cores": 4,
+    "peak_occupied_lanes": 16,
+    "per_bank_grants": [
+      44414,
+      43947,
+      43970,
+      48667,
+      44161,
+      44201,
+      44022,
+      44242
+    ],
+    "per_core_arithmetic": [
+      42280,
+      42356,
+      42382,
+      42322
+    ],
+    "per_core_grants": [
+      89268,
+      89474,
+      89478,
+      89404
+    ],
+    "per_core_stalls": [
+      19298,
+      19418,
+      19272,
+      19605
+    ],
+    "readback_words": 1873,
+    "reads": 344560,
+    "simultaneous_compute_cycles": 0,
+    "stalls": 77593,
+    "stimulus_sha256": "38f45799812b1933a767750f470e5c4becf935a13530748e68879fb9e4a5682c",
+    "stores": 13064,
+    "trace_sha256": "4e516ae05d7b924185556b759466da1aaa9a77234deea00e50eb9041becef215"
+  },
+  "c8": {
+    "bf16_active_cycles": 96798,
+    "bf16_terms": 169340,
+    "cross_core_reads": 143026,
+    "cycles": 112150,
+    "dot2_active_cycles": 0,
+    "dot2_terms": 0,
+    "eight_bank_cycles": 13,
+    "finished": [
+      112150,
+      0
+    ],
+    "first_issue": [
+      1,
+      null
+    ],
+    "initial_words": 3271,
+    "peak_compute_cores": 7,
+    "peak_occupied_lanes": 32,
+    "per_bank_grants": [
+      44553,
+      44153,
+      44135,
+      44018,
+      48760,
+      44014,
+      43982,
+      44009
+    ],
+    "per_core_arithmetic": [
+      21176,
+      21075,
+      21264,
+      21136,
+      21210,
+      21175,
+      21054,
+      21250
+    ],
+    "per_core_grants": [
+      44724,
+      44491,
+      44892,
+      44640,
+      44787,
+      44740,
+      44479,
+      44871
+    ],
+    "per_core_stalls": [
+      50165,
+      49524,
+      50432,
+      50399,
+      49723,
+      50215,
+      49979,
+      49999
+    ],
+    "readback_words": 1873,
+    "reads": 344560,
+    "simultaneous_compute_cycles": 0,
+    "stalls": 400436,
+    "stimulus_sha256": "38f45799812b1933a767750f470e5c4becf935a13530748e68879fb9e4a5682c",
+    "stores": 13064,
+    "trace_sha256": "6938365de257fbf1a773b529440c8cb3affb496c6352384e30ed1e0a839c1924"
+  },
+  "c8_xor": {
+    "bf16_active_cycles": 80679,
+    "bf16_terms": 169340,
+    "cross_core_reads": 143405,
+    "cycles": 92240,
+    "dot2_active_cycles": 0,
+    "dot2_terms": 0,
+    "eight_bank_cycles": 7,
+    "finished": [
+      92240,
+      0
+    ],
+    "first_issue": [
+      1,
+      null
+    ],
+    "initial_words": 3271,
+    "peak_compute_cores": 6,
+    "peak_occupied_lanes": 32,
+    "per_bank_grants": [
+      44414,
+      43947,
+      43970,
+      48667,
+      44161,
+      44201,
+      44022,
+      44242
+    ],
+    "per_core_arithmetic": [
+      21074,
+      21253,
+      21174,
+      21220,
+      20972,
+      21236,
+      21191,
+      21220
+    ],
+    "per_core_grants": [
+      44494,
+      44889,
+      44724,
+      44810,
+      44284,
+      44854,
+      44759,
+      44810
+    ],
+    "per_core_stalls": [
+      30475,
+      29564,
+      29538,
+      30377,
+      30714,
+      29229,
+      29254,
+      30192
+    ],
+    "readback_words": 1873,
+    "reads": 344560,
+    "simultaneous_compute_cycles": 0,
+    "stalls": 239343,
+    "stimulus_sha256": "38f45799812b1933a767750f470e5c4becf935a13530748e68879fb9e4a5682c",
+    "stores": 13064,
+    "trace_sha256": "117fe8542f8aab979bc58e8a0d91e1ff1f5e79a8d3ca52b5304238b7782e72de"
+  },
+  "cpu_full_test": {
+    "final": {
+      "accuracy": 0.8836950473010573,
+      "correct": 1588,
+      "loss": 0.2076732949883476,
+      "samples": 1797,
+      "ties": 0
+    },
+    "initial": {
+      "accuracy": 0.8870339454646633,
+      "correct": 1594,
+      "loss": 0.2245723734207856,
+      "samples": 1797,
+      "ties": 0
+    }
+  },
+  "result": {
+    "batch_loss": [
+      0.2584799289703369,
+      0.24517369270324707,
+      0.23354549407958985,
+      0.22323379516601563
+    ],
+    "changed_parameters": 1018,
+    "final": {
+      "heldout": {
+        "accuracy": 0.85,
+        "correct": 17,
+        "loss": 0.20499578004972402,
+        "samples": 20,
+        "ties": 0
+      },
+      "train": {
+        "accuracy": 0.8,
+        "correct": 8,
+        "loss": 0.21467097606997795,
+        "samples": 10,
+        "ties": 0
+      }
+    },
+    "final_parameters_sha256": "7098820a057134c85642810240733490576498bfdad66f2ca7969478cf263d03",
+    "initial": {
+      "heldout": {
+        "accuracy": 0.85,
+        "correct": 17,
+        "loss": 0.22189943509214372,
+        "samples": 20,
+        "ties": 0
+      },
+      "train": {
+        "accuracy": 0.8,
+        "correct": 8,
+        "loss": 0.25819982265964325,
+        "samples": 10,
+        "ties": 0
+      }
+    },
+    "parameters": 1210,
+    "updates": 4
+  }
+}

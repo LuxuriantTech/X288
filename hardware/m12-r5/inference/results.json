@@ -1,0 +1,537 @@
+{
+  "scope": "Offline CPU reference only. Hardware execution is checked separately.",
+  "dataset": {
+    "doi": "10.24432/C50P49",
+    "sha256": {
+      "optdigits.tra": "e1b683cc211604fe8fd8c4417e6a69f31380e0c61d4af22e93cc21e9257ffedd",
+      "optdigits.tes": "6ebb3d2fee246a4e99363262ddf8a00a3c41bee6014c373ed9d9216ba7f651b8"
+    },
+    "training_class_counts": [
+      376,
+      389,
+      380,
+      389,
+      387,
+      376,
+      377,
+      387,
+      380,
+      382
+    ],
+    "test_class_counts": [
+      178,
+      182,
+      177,
+      183,
+      181,
+      182,
+      181,
+      179,
+      174,
+      180
+    ],
+    "identical_pixel_vectors_across_splits": 0
+  },
+  "model": {
+    "parameters": 650,
+    "training_samples": 3823,
+    "ridge": 1,
+    "bias_input": 64,
+    "quantization_scale": 117.270524023,
+    "weights_sha256": "5e538e8c318d6dbb471b128fe332f89caa76405dfa1b522c892efe7105975582"
+  },
+  "inference": {
+    "samples": 1797,
+    "classes": 10,
+    "correct": 1676,
+    "accuracy": 0.9326655537006121,
+    "ties": 0,
+    "confusion": [
+      [
+        174,
+        0,
+        0,
+        0,
+        1,
+        2,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        153,
+        16,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5,
+        8
+      ],
+      [
+        0,
+        2,
+        168,
+        6,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        170,
+        0,
+        3,
+        0,
+        0,
+        5,
+        3
+      ],
+      [
+        0,
+        2,
+        0,
+        0,
+        176,
+        0,
+        0,
+        1,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        179,
+        0,
+        0,
+        0,
+        3
+      ],
+      [
+        0,
+        2,
+        0,
+        0,
+        1,
+        0,
+        178,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        4,
+        0,
+        165,
+        2,
+        7
+      ],
+      [
+        0,
+        12,
+        0,
+        0,
+        0,
+        4,
+        0,
+        1,
+        142,
+        15
+      ],
+      [
+        0,
+        3,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        3,
+        171
+      ]
+    ],
+    "descriptors": 17970,
+    "terms": 593010,
+    "int8_products_including_padding": 1186020,
+    "stores_le32_sha256": "e1219e7c4e26b51a72b1d38b1ce4e1848cda8f88d3818c6fbc56161c11d01f40"
+  },
+  "controls": {
+    "float64_correct": 1676,
+    "quantization_prediction_changes": 2,
+    "training_majority_class": 1,
+    "majority_correct": 182,
+    "zero_weights_correct": 178,
+    "signed_tie_and_mutation": "passed",
+    "invalid_store_maps_rejected": 4
+  },
+  "batches": [
+    {
+      "batch": 0,
+      "samples": 36,
+      "correct": 35,
+      "ties": 0,
+      "program_sha256": "c20938400d35d9afc755aef498f60323d6d2683790a216d934fcccd946a4f9be"
+    },
+    {
+      "batch": 1,
+      "samples": 36,
+      "correct": 34,
+      "ties": 0,
+      "program_sha256": "964c1c998ce12718fa7af4f068b66c1ecaaa13ebe6196f2b90d8314f733cf9eb"
+    },
+    {
+      "batch": 2,
+      "samples": 36,
+      "correct": 33,
+      "ties": 0,
+      "program_sha256": "2d97865190289bc939866d321c636407701d2a455f7477959aca9bfef346a29d"
+    },
+    {
+      "batch": 3,
+      "samples": 36,
+      "correct": 34,
+      "ties": 0,
+      "program_sha256": "53de621b3f170be8e5dc4f536b65409a5dd124935991962a37c26cc01f6527f3"
+    },
+    {
+      "batch": 4,
+      "samples": 36,
+      "correct": 35,
+      "ties": 0,
+      "program_sha256": "73408b6ef2cdf22e1fc61b3118e3d18ffffa79bf20d62b2086dd5943f50f766c"
+    },
+    {
+      "batch": 5,
+      "samples": 36,
+      "correct": 36,
+      "ties": 0,
+      "program_sha256": "6ef4735b6c09497f56795ff2c3148c6f38d0f0dcbf8722ee71f2aef50ca67592"
+    },
+    {
+      "batch": 6,
+      "samples": 36,
+      "correct": 36,
+      "ties": 0,
+      "program_sha256": "2b454d7e24382fcaed466925b55acd9d372f6c1732a5fbcb669163b25ef72b7d"
+    },
+    {
+      "batch": 7,
+      "samples": 36,
+      "correct": 36,
+      "ties": 0,
+      "program_sha256": "b06a16044a96bb6e2aad272835974a60acff0158d296155bfb5e04a88d818ec0"
+    },
+    {
+      "batch": 8,
+      "samples": 36,
+      "correct": 36,
+      "ties": 0,
+      "program_sha256": "d907ecb9e037a35a11da9bcd84a4fc4e812f86a35a9998def49cf097ebca69f2"
+    },
+    {
+      "batch": 9,
+      "samples": 36,
+      "correct": 36,
+      "ties": 0,
+      "program_sha256": "6eb90170601d5857f30c518c704ca4e5cc491e97fdabfa2afb3934a3dec85963"
+    },
+    {
+      "batch": 10,
+      "samples": 36,
+      "correct": 34,
+      "ties": 0,
+      "program_sha256": "cc23334528b75dfe0b974bd0e1e8a33a61badabda00bb7a71d69915ccf3da44a"
+    },
+    {
+      "batch": 11,
+      "samples": 36,
+      "correct": 33,
+      "ties": 0,
+      "program_sha256": "f9fd560816f6d2e1ca71eef7a4f28596923b1c9bcce0da53748ffa3de6ac331c"
+    },
+    {
+      "batch": 12,
+      "samples": 36,
+      "correct": 29,
+      "ties": 0,
+      "program_sha256": "ce4e89b0dee69f7e4ada7a6901e6f35aa9b9ceb484d550924403cceebdd1ecd1"
+    },
+    {
+      "batch": 13,
+      "samples": 36,
+      "correct": 33,
+      "ties": 0,
+      "program_sha256": "44f4e5a4ecb0aa758b78bc36200cfd1908d2029a90de7ba87d3d1c3f77852392"
+    },
+    {
+      "batch": 14,
+      "samples": 36,
+      "correct": 30,
+      "ties": 0,
+      "program_sha256": "f78cf819767775a76b2f4eec20a28f71b8bbbdbd0c66fb59ff8c391fe237a227"
+    },
+    {
+      "batch": 15,
+      "samples": 36,
+      "correct": 33,
+      "ties": 0,
+      "program_sha256": "2567cf7ee3198c4ea2ff86b4074c322f672f4d2474e20b4acfc1377459b71556"
+    },
+    {
+      "batch": 16,
+      "samples": 36,
+      "correct": 31,
+      "ties": 0,
+      "program_sha256": "647c8b2d39ddeda23535ef2ca9f1b2c87819da37fa0d0b6878d7addf27ff2c79"
+    },
+    {
+      "batch": 17,
+      "samples": 36,
+      "correct": 36,
+      "ties": 0,
+      "program_sha256": "62d8d4b3e202e5153eca14f83ab8d3b0d723ed2897bbf6624f0642ef92676a4d"
+    },
+    {
+      "batch": 18,
+      "samples": 36,
+      "correct": 32,
+      "ties": 0,
+      "program_sha256": "b3257d9e8044f357199deeea4029d8c9eb78325503fcbfdd090ae32ca1adca8c"
+    },
+    {
+      "batch": 19,
+      "samples": 36,
+      "correct": 34,
+      "ties": 0,
+      "program_sha256": "f7e1562ca2ac9b978d92bba9a265e4660284a18efa8012cff3132492c437d177"
+    },
+    {
+      "batch": 20,
+      "samples": 36,
+      "correct": 30,
+      "ties": 0,
+      "program_sha256": "6813ec2322738298ae758f572f35df632104e0e0ba21e89bc6e0bd269d9320b9"
+    },
+    {
+      "batch": 21,
+      "samples": 36,
+      "correct": 36,
+      "ties": 0,
+      "program_sha256": "6559375d762c9a298e1bb2ce890fe837d2b914e1143c0c87983c81e4a3708985"
+    },
+    {
+      "batch": 22,
+      "samples": 36,
+      "correct": 32,
+      "ties": 0,
+      "program_sha256": "bd97e3324d7de8845f549586d78b10b8dc1324b408c192199f920d42019f42c5"
+    },
+    {
+      "batch": 23,
+      "samples": 36,
+      "correct": 33,
+      "ties": 0,
+      "program_sha256": "c8f3ce68e8353012720bf36d8733fe2aff159abc14921eb655a7aa120fa53106"
+    },
+    {
+      "batch": 24,
+      "samples": 36,
+      "correct": 33,
+      "ties": 0,
+      "program_sha256": "5c7fa51c43c088d567a73461377c5ad437bb8cc92f79c2d27ff3ddef0b95a4e5"
+    },
+    {
+      "batch": 25,
+      "samples": 36,
+      "correct": 31,
+      "ties": 0,
+      "program_sha256": "e64521f556723164e4d715adcdf567d2be96549ca9cf4ccb0ed8d77e90fc3894"
+    },
+    {
+      "batch": 26,
+      "samples": 36,
+      "correct": 34,
+      "ties": 0,
+      "program_sha256": "5aa8d16849ed0cc6ad8758f71e03433ad6410b5ec4371b01161f07590bb227c0"
+    },
+    {
+      "batch": 27,
+      "samples": 36,
+      "correct": 30,
+      "ties": 0,
+      "program_sha256": "5fe240c0f0eb80ba68a080b10d11daade08b6641977e47eb71b81be7a80f1ff4"
+    },
+    {
+      "batch": 28,
+      "samples": 36,
+      "correct": 34,
+      "ties": 0,
+      "program_sha256": "6d18c3f44a1e6166a6bc54d063915efbc7678478485d9162be5f830ccbe771a1"
+    },
+    {
+      "batch": 29,
+      "samples": 36,
+      "correct": 36,
+      "ties": 0,
+      "program_sha256": "ddab4e5da15855909194276827ab4f928d7db9acd0666c1eb332410f8b1accbd"
+    },
+    {
+      "batch": 30,
+      "samples": 36,
+      "correct": 35,
+      "ties": 0,
+      "program_sha256": "f84c06565d0b44cac065ddcaa99ece80b6999732babb77afd7c51f014cd82c26"
+    },
+    {
+      "batch": 31,
+      "samples": 36,
+      "correct": 35,
+      "ties": 0,
+      "program_sha256": "a511660f5b5e0a2b6c3b2a43b9b90847e046add708eb4810f31898b72ac3c48b"
+    },
+    {
+      "batch": 32,
+      "samples": 36,
+      "correct": 35,
+      "ties": 0,
+      "program_sha256": "2435ea7ad4468c59c21c34de375543faba63ce61158de26191a932c9180a2692"
+    },
+    {
+      "batch": 33,
+      "samples": 36,
+      "correct": 34,
+      "ties": 0,
+      "program_sha256": "8ac9f435a9f3f7ca2c01fb7293f0f9fdd021c410d0d29e51bbe4114b769683f6"
+    },
+    {
+      "batch": 34,
+      "samples": 36,
+      "correct": 34,
+      "ties": 0,
+      "program_sha256": "003c2986046d507b9a93655b98aec55e71e3fe93bb8f1700d9700c877b011473"
+    },
+    {
+      "batch": 35,
+      "samples": 36,
+      "correct": 33,
+      "ties": 0,
+      "program_sha256": "2bd3319863cf98383e673cefa50318548232a4ca6642bdeaad41c5c309cade09"
+    },
+    {
+      "batch": 36,
+      "samples": 36,
+      "correct": 36,
+      "ties": 0,
+      "program_sha256": "2a0462673ccdd07e782783be8d68ebac925eb2d588bc98df225a2d14c805553d"
+    },
+    {
+      "batch": 37,
+      "samples": 36,
+      "correct": 36,
+      "ties": 0,
+      "program_sha256": "4764d2a7bc601a7391413039e15102bda4fc764fff1cef50ceef3ab8a796b22d"
+    },
+    {
+      "batch": 38,
+      "samples": 36,
+      "correct": 36,
+      "ties": 0,
+      "program_sha256": "e890fda1ac68e81d72762d6e00fbd2d3f9542c5bb27a669b8bb6983cc0a51a86"
+    },
+    {
+      "batch": 39,
+      "samples": 36,
+      "correct": 34,
+      "ties": 0,
+      "program_sha256": "0dae76e44d709a086b42f5501c811ed5863dceb8e9fd9dc0719e5632f0509f48"
+    },
+    {
+      "batch": 40,
+      "samples": 36,
+      "correct": 31,
+      "ties": 0,
+      "program_sha256": "2b0be695c2061d2dfebbd8f2616928566f335e7f55f9f9f080046ec3930a2887"
+    },
+    {
+      "batch": 41,
+      "samples": 36,
+      "correct": 32,
+      "ties": 0,
+      "program_sha256": "3f40f31728defbada0069f26bffda8b43d87be46116ef5c70c0650aff2910630"
+    },
+    {
+      "batch": 42,
+      "samples": 36,
+      "correct": 29,
+      "ties": 0,
+      "program_sha256": "cd336b0fb4a0f2f0ca19f0da0d0424568a655120e310717922574b0f189b342b"
+    },
+    {
+      "batch": 43,
+      "samples": 36,
+      "correct": 31,
+      "ties": 0,
+      "program_sha256": "5912e07609d551cd74f0a5f1030ff0b0e220c2be9b825d8d05a27e7219e31a8f"
+    },
+    {
+      "batch": 44,
+      "samples": 36,
+      "correct": 34,
+      "ties": 0,
+      "program_sha256": "6b3b36de6b99546a4ec6afd8eb7dba0721a65d046feb0514f8ca2065161fa22a"
+    },
+    {
+      "batch": 45,
+      "samples": 36,
+      "correct": 35,
+      "ties": 0,
+      "program_sha256": "4fabf7c0bda878e14263b7f81773f99c7284875ebb5ff2192234e0c560de7d07"
+    },
+    {
+      "batch": 46,
+      "samples": 36,
+      "correct": 31,
+      "ties": 0,
+      "program_sha256": "eb31e7450502c7ecddf3850517502d83cb3c4416a6b11df6bcfe69701fe4ee6b"
+    },
+    {
+      "batch": 47,
+      "samples": 36,
+      "correct": 35,
+      "ties": 0,
+      "program_sha256": "05c8cce8d9de09e7366b76d9388ba12bc59e703a11c3d70e776b7984bb8e7db8"
+    },
+    {
+      "batch": 48,
+      "samples": 36,
+      "correct": 34,
+      "ties": 0,
+      "program_sha256": "3d36bafc5a2b16ec523709771fc43754fdf1bd2619b3e2ceb5b5b7e4a13af8f2"
+    },
+    {
+      "batch": 49,
+      "samples": 33,
+      "correct": 31,
+      "ties": 0,
+      "program_sha256": "f9feaff90bb242a98647490723c4d64f1372ebcb38d6aa9289975f71d2c2738c"
+    }
+  ]
+}

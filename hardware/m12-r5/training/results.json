@@ -1,0 +1,110 @@
+{
+  "scope": "CPU references only. RTL store checks are separate.",
+  "stream_sha256": "67927e6a08a1dbfc78f0ca2870a6d49a48cfa89bad707b174f37e4db4ed3c747",
+  "stream": {
+    "stages": 64,
+    "descriptors": 6808,
+    "terms": 58184,
+    "initialized_words": 1354,
+    "destinations": 739,
+    "max_address": 1875
+  },
+  "training": {
+    "bf16": {
+      "initial": {
+        "train": {
+          "samples": 32,
+          "correct": 19,
+          "accuracy": 0.59375,
+          "loss": 0.4932329589485658
+        },
+        "heldout": {
+          "samples": 32,
+          "correct": 21,
+          "accuracy": 0.65625,
+          "loss": 0.4931407432079489
+        }
+      },
+      "final": {
+        "train": {
+          "samples": 32,
+          "correct": 32,
+          "accuracy": 1.0,
+          "loss": 0.26726452257071537
+        },
+        "heldout": {
+          "samples": 32,
+          "correct": 30,
+          "accuracy": 0.9375,
+          "loss": 0.28527247995574123
+        }
+      },
+      "updates": 8,
+      "parameters": 217,
+      "changed_parameters": 217,
+      "batch_loss": [
+        0.4901580810546875,
+        0.5192432403564453,
+        0.4788236618041992,
+        0.6595439910888672,
+        0.38080787658691406,
+        0.41388916969299316,
+        0.367706298828125,
+        0.4703047275543213
+      ],
+      "final_parameters_sha256": "cfc74cc6d1f2a58031d560cc4cf1f95067f733bd254c6e607416d4db364bf6b5"
+    },
+    "fp32": {
+      "initial": {
+        "train": {
+          "samples": 32,
+          "correct": 19,
+          "accuracy": 0.59375,
+          "loss": 0.4932746740681342
+        },
+        "heldout": {
+          "samples": 32,
+          "correct": 21,
+          "accuracy": 0.65625,
+          "loss": 0.4931475457911061
+        }
+      },
+      "final": {
+        "train": {
+          "samples": 32,
+          "correct": 32,
+          "accuracy": 1.0,
+          "loss": 0.26710257001490906
+        },
+        "heldout": {
+          "samples": 32,
+          "correct": 30,
+          "accuracy": 0.9375,
+          "loss": 0.2849571445937737
+        }
+      },
+      "updates": 8,
+      "parameters": 217,
+      "changed_parameters": 217,
+      "batch_loss": [
+        0.49012288451194763,
+        0.5178581476211548,
+        0.47963947057724,
+        0.6602590680122375,
+        0.3809911012649536,
+        0.41348904371261597,
+        0.36813750863075256,
+        0.4701044261455536
+      ],
+      "final_parameters_sha256": "dce2bf8d394fe40a3ecfc6b55652944f9244416e040e5dd7e15f6d1ac40e2d50"
+    },
+    "max_abs_final_parameter_gap": 0.002537935972213745,
+    "max_abs_final_score_gap": 0.003147527575492859
+  },
+  "initial_finite_differences": {
+    "parameters": 217,
+    "epsilon": 6.103515625e-05,
+    "min_abs_preactivation": 0.0028076171875,
+    "max_abs_error": 0.0
+  }
+}
