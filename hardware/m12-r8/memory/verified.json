@@ -1,0 +1,61 @@
+{
+  "sha256": {
+    "m12_bank.v": "ed973c0620fbcc5a33de4dec46008c9b02a5030cd7896529d66ad38c3a50c692",
+    "tb_bank.sv": "14c7d260140dd7322384e24770dc5dd66af6fbdaee07a91c1db34b5e3ba3761f",
+    "audit.py": "c8f369d27f8e5ec9478a81988f8dd248e72a47194ce2b5dfcc1c5947f27a2559",
+    "models/provenance.json": "7580eb2c90f59f036e11ad8529442ac11bf4f5134b282ccab95349129c72608c"
+  },
+  "seed": "0x28812008",
+  "modes": {
+    "1": {
+      "cycles": 16721,
+      "reads": 10007,
+      "writes": 6336,
+      "resets": 40,
+      "idle": 338,
+      "grants": [
+        5474,
+        5459,
+        5410
+      ],
+      "saturation_grants": [
+        1024,
+        1024,
+        1024
+      ],
+      "max_consecutive_bypasses": [
+        2,
+        2,
+        2
+      ],
+      "priority_mask_cases": 24,
+      "trace_sha256": "8a8012663e0212d64a6f18de223e30ffcc5bc851eea355b8b4632d3cdd27c523",
+      "simulator_result": "PASS m12_bank FAIR=1 cycles=16721"
+    },
+    "0": {
+      "cycles": 16721,
+      "reads": 10055,
+      "writes": 6280,
+      "resets": 40,
+      "idle": 346,
+      "grants": [
+        9694,
+        4551,
+        2090
+      ],
+      "saturation_grants": [
+        3072,
+        0,
+        0
+      ],
+      "max_consecutive_bypasses": [
+        0,
+        3072,
+        3072
+      ],
+      "priority_mask_cases": 8,
+      "trace_sha256": "949d383177f6b45b2d164f17de5518d352a07a2e0d01f4217a28be883f57a5da",
+      "simulator_result": "PASS m12_bank FAIR=0 cycles=16721"
+    }
+  }
+}

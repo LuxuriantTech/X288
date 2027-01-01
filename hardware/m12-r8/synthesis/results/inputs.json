@@ -1,0 +1,16 @@
+{
+  "math/m12_math.sv": "06ba8c954f6a731cf196100ae2869c439c09d5c48bcea09edecc1611b0126a07",
+  "memory/m12_bank.v": "ed973c0620fbcc5a33de4dec46008c9b02a5030cd7896529d66ad38c3a50c692",
+  "memory/models/RM_IHPSG13_1P_512x32_c2_bm_bist.v": "2bec4b86c665f485e795da0321da2d8153947090e93d11555b19f222cbee7ed8",
+  "reference/m12_array.sv": "4886e9b0d192b11a6ac2ada2d513c92ef6b6c3fe4f30a8650f82fe760a5ad16e",
+  "reference/m12_bf16_mac.v": "104598741b0e308bd3920ad65ea32b4b9453cc149ab3cd1483b09636a410ddae",
+  "reference/m12_core.v": "61e721196635f62a69e0b04b9ab3ba1441d2a5bef027da798898c3ed5804ea59",
+  "rtl/m12_dma.sv": "e582a65c661610facf11125c6a1dd94a96235faefb42f7bf17b20b8d8f2f5003",
+  "rtl/m12_quant.sv": "b7ea40165b3b6082c20296534061e6b56678cd0299d3894f84910980199316b3",
+  "rtl/m12_transformer.sv": "2008deca63d897e838b1249d57ce6e08cd29ca83609bbaa1e7ac28ece7960b64",
+  "synthesis/check.tcl": "f81f589abe377306537f3dd97aa030ed629bf653df77c91d6c44d10ccd732347",
+  "synthesis/core.tcl": "4c2ef644728127bf3ba818b126b04828f11909025717cf08ab21585c1dc045a4",
+  "synthesis/legal.tcl": "afecb07cd8d3c8324839080970003faa611c9b1d62fd9d02a6c71d60d868dba4",
+  "synthesis/map.ys": "42a0aafec12ff70d79c26f1840b2d98af89a423668ffef9b7b81a1be24bb9203",
+  "synthesis/top.tcl": "306b680d1b3212bef765e1d8dbd7adb622c83d19958dd82ea23cc1b706626b24"
+}

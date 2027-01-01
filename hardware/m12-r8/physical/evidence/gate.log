@@ -1,0 +1,2 @@
+PASS m12_bank FAIR=1 cycles=16721
+tb_gate.sv:61: $finish called at 16721000 (10ps)

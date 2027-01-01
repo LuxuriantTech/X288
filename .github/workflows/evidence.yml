@@ -47,11 +47,68 @@ jobs:
         run: python3 -B -S hardware/m12-r3/audit.py --rtl
       - name: Replay R4 shared memory, concurrent programs and optimized logic
         run: python3 -B -S hardware/m12-r4/audit.py --rtl --synth
+      - name: Verify the source manifest
+        run: python3 -B -S audit.py --manifest
+
+  r5_and_r6:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Fetch source without retaining credentials
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install Icarus and Yosys for the M12 hardware tests
+        run: |
+          sudo apt-get -q update
+          sudo apt-get -q install --no-install-recommends -y iverilog yosys
       - name: Verify R5 IHP SRAM, power geometry, tiled models and mixed-core RTL
         run: python3 -B -S hardware/m12-r5/audit.py --rtl
       - name: Verify R6 fabric, matched RTL tiles, Colab captures and model evidence
         run: python3 -B -S hardware/m12-r6/audit.py --rtl
+
+  r7:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Fetch source without retaining credentials
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install Icarus and Yosys for the M12 hardware tests
+        run: |
+          sudo apt-get -q update
+          sudo apt-get -q install --no-install-recommends -y iverilog yosys
       - name: Replay M12 R7 transfers, 256-core Transformer and independent contexts
         run: python3 -B -S hardware/m12-r7/audit.py --rtl
-      - name: Verify the source manifest
-        run: python3 -B -S audit.py --manifest
+
+  r8:
+    name: R8 SRAM and Transformer replay
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Fetch X288 without retaining credentials
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: x288
+          persist-credentials: false
+      - name: Fetch the pinned Icarus Verilog 13.0 source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: steveicarus/iverilog
+          ref: dfeee909ed9f20b4870dd93423156c0170c0e1ff
+          path: simulator
+          persist-credentials: false
+      - name: Build Icarus in the temporary runner directory
+        working-directory: simulator
+        run: |
+          sudo apt-get -q update
+          sudo apt-get -q install --no-install-recommends -y autoconf bison flex gperf libfl-dev build-essential
+          sh autoconf.sh
+          ./configure --prefix="$RUNNER_TEMP/ivl13" CXXFLAGS="-O2" CFLAGS="-O2"
+          make -j2
+          make install
+          echo "$RUNNER_TEMP/ivl13/bin" >> "$GITHUB_PATH"
+      - name: Replay both R8 variants and verify placement and routed bank evidence
+        working-directory: x288
+        run: python3 -B -S hardware/m12-r8/audit.py --full

@@ -2,6 +2,16 @@
 
 X288 studies efficient language model inference and full training. The hardware project and CUDA experiments have separate evidence and version histories.
 
+## M12 R8 | Arbitrated SRAM and physical synthesis
+
+[14-page design review](hardware/m12-r8/X288-M12-R8-EN.pdf) · [Hardware and tests](hardware/m12-r8/README.md) · [Cycle measurements](hardware/m12-r8/X288-M12-R8-cycles.csv) · [Offline bank explorer](https://github.com/LuxuriantTech/X288/releases/download/m12-r8/Explore-M12-R8.html) · [Release files](https://github.com/LuxuriantTech/X288/releases/tag/m12-r8)
+
+A complete forward block now runs through **32 single-port SRAMs** with independent three-client arbitration. With overlapping input, eight row engines cut simulated time from **4,446 to 1,522 clocks** compared with one engine on the same R8 architecture. Both variants return the same values. R7 used idealized storage and different side logic, and took 1,161 clocks.
+
+[![R8 placement of 256 repeated core tiles and 32 SRAMs](hardware/m12-r8/synthesis/results/floorplan.svg)](hardware/m12-r8/synthesis/README.md)
+
+The [placed hierarchy](hardware/m12-r8/synthesis/README.md) uses IHP SG13G2 at 130 nm. It contains 1,869,248 mapped standard cells and 32 memory macros. A separate [single-bank implementation](hardware/m12-r8/physical/README.md) reached detailed routing and timing extraction. Full-block routing, timing, power and manufacturing validation remain open.
+
 ## M12 R7 | A full Transformer block on 256 simulated cores
 
 [14-page design review](hardware/m12-r7/X288-M12-R7-EN.pdf) · [Hardware and tests](hardware/m12-r7/README.md) · [Cycle measurements](hardware/m12-r7/X288-M12-R7-cycles.csv) · [Offline explorer](https://github.com/LuxuriantTech/X288/releases/download/m12-r7/Explore-M12-R7.html) · [Release files](https://github.com/LuxuriantTech/X288/releases/tag/m12-r7)

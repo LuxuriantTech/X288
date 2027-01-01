@@ -1,0 +1,28 @@
+OpenROAD 26Q4-5229-g4460b8d2ae
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+[INFO RCX-0431] Defined process_corner nominal with ext_model_index 0
+[INFO RCX-0029] Defined extraction corner nominal
+[WARNING RCX-0514] The ext_model_file option is deprecated. Use set_extraction_rules_file command instead.
+[INFO RCX-0435] Reading extraction model file PLATFORM/IHP_rcx_patterns.rules ...
+[INFO RCX-0436] RC segment generation m12_bank (max_merge_res 50.0) ...
+[INFO RCX-0040] Final 1877 rc segments
+[INFO RCX-0439] Coupling Cap extraction m12_bank ...
+[INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded.
+[INFO RCX-0442] 52% of 3769 wires extracted
+[INFO RCX-0442] 100% of 3769 wires extracted
+[INFO RCX-0045] Extract 664 nets, 2541 rsegs, 2541 caps, 3568 ccs
+[INFO RCX-0443] 664 nets finished
+Found 0 unannotated drivers.
+Found 0 partially unannotated drivers.
+SRAM_OUTS 32
+worst slack max 3.74886
+tns max 0.00000
+FAILURES max 0
+worst slack min 0.16986
+tns min 0.00000
+FAILURES min 0
+ELECTRICAL_BYTES 0
+COMPLETE typ

@@ -1,0 +1,62 @@
+Startpoint: _505_ (rising edge-triggered flip-flop clocked by core_clk)
+Endpoint: rsp_valid[1] (output port clocked by core_clk)
+Path Group: core_clk
+Path Type: min
+
+Fanout        Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------------
+                                0.00000    0.00000   clock core_clk (rise edge)
+                                0.13013    0.13013   clock network delay (propagated)
+                     0.01194    0.00000    0.13013 ^ _505_/CLK (sg13g2_dfrbpq_1)
+     1    0.00260    0.01296    0.10615    0.23627 v _505_/Q (sg13g2_dfrbpq_1)
+                                                     owner[1] (net)
+                     0.01296    0.00010    0.23637 v _463_/B_N (sg13g2_nor2b_1)
+     1    0.03939    0.08985    0.09760    0.33397 v _463_/Y (sg13g2_nor2b_1)
+                                                     rsp_valid[1] (net)
+                     0.12010    0.00365    0.33762 v rsp_valid[1] (out)
+                                           0.33762   data arrival time
+
+                                0.00000    0.00000   clock core_clk (rise edge)
+                                0.00000    0.00000   clock network delay (propagated)
+                                0.08000    0.08000   clock uncertainty
+                                0.00000    0.08000   clock reconvergence pessimism
+                                0.15000    0.23000   output external delay
+                                           0.23000   data required time
+-----------------------------------------------------------------------------------------
+                                           0.23000   data required time
+                                          -0.33762   data arrival time
+-----------------------------------------------------------------------------------------
+                                           0.10762   slack (MET)
+
+
+Startpoint: u_sram (rising edge-triggered flip-flop clocked by core_clk)
+Endpoint: rsp_data[26] (output port clocked by core_clk)
+Path Group: core_clk
+Path Type: max
+
+Fanout        Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------------
+                                0.00000    0.00000   clock core_clk (rise edge)
+                                0.13117    0.13117   clock network delay (propagated)
+                     0.01500    0.00000    0.13117 ^ u_sram/A_CLK (RM_IHPSG13_1P_512x32_c2_bm_bist)
+     1    0.02275    0.03465    2.36462    2.49579 ^ u_sram/A_DOUT[26] (RM_IHPSG13_1P_512x32_c2_bm_bist)
+                                                     dout[26] (net)
+                     0.02599    0.00138    2.49717 ^ _492_/B_N (sg13g2_nor2b_1)
+     1    0.06737    0.35665    0.28781    2.78497 ^ _492_/Y (sg13g2_nor2b_1)
+                                                     rsp_data[26] (net)
+                     0.47638    0.01241    2.79738 ^ rsp_data[26] (out)
+                                           2.79738   data arrival time
+
+                               10.00000   10.00000   clock core_clk (rise edge)
+                                0.00000   10.00000   clock network delay (propagated)
+                               -0.25000    9.75000   clock uncertainty
+                                0.00000    9.75000   clock reconvergence pessimism
+                               -1.50000    8.25000   output external delay
+                                           8.25000   data required time
+-----------------------------------------------------------------------------------------
+                                           8.25000   data required time
+                                          -2.79738   data arrival time
+-----------------------------------------------------------------------------------------
+                                           5.45262   slack (MET)
+
+

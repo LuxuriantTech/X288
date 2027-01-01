@@ -1,0 +1,23 @@
+{
+  "PARALLEL_0": {
+    "flipflops": 201994,
+    "sram_macros": 32,
+    "stdcell_liberty_um2": 23953403.8674,
+    "stdcell_plus_sram_um2": 26504440.5906,
+    "stdcells": 1789395
+  },
+  "PARALLEL_1": {
+    "flipflops": 208217,
+    "sram_macros": 32,
+    "stdcell_liberty_um2": 24891002.2116,
+    "stdcell_plus_sram_um2": 27442038.9348,
+    "stdcells": 1869248
+  },
+  "eight_minus_one": {
+    "flipflops": 6223,
+    "sram_macros": 0,
+    "stdcell_liberty_um2": 937598.3442,
+    "stdcell_plus_sram_um2": 937598.3442,
+    "stdcells": 79853
+  }
+}

@@ -1,0 +1,26 @@
+OpenROAD 26Q4-5229-g4460b8d2ae
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+[INFO ODB-0227] LEF file: PLATFORM/sg13g2_tech.lef, created 19 layers, 70 vias
+[INFO ODB-0227] LEF file: PLATFORM/sg13g2_stdcell.lef, created 84 library cells
+[INFO ODB-0227] LEF file: PLATFORM/RM_IHPSG13_1P_512x32_c2_bm_bist.lef, created 1 library cells
+[WARNING IFP-0028] Core area lower left (25.000, 25.000) snapped to (25.440, 26.460).
+[INFO IFP-0001] Added 80 rows of 1019 site CoreSite.
+[INFO IFP-0100] Die BBox:  (  0.000  0.000 ) ( 540.000 355.000 ) um
+[INFO IFP-0101] Core BBox: ( 25.440 26.460 ) ( 514.560 328.860 ) um
+[INFO IFP-0102] Core area:                       147909.888 um^2
+[INFO IFP-0103] Total instances area:             82849.738 um^2
+[INFO IFP-0104] Effective utilization:                0.560
+[INFO IFP-0105] Number of instances:                    357
+[INFO MPL-0035] Macro u_sram placed. Bounding box (61.440um, 112.440um), (478.080um, 303.780um). Orientation R0
+[INFO ODB-0303] The initial 80 rows (81520 sites) were cut with 1 shapes for a total of 137 rows (29650 sites).
+[INFO RSZ-0042] Inserted 39 tie sg13g2_tiehi instances.
+[INFO RSZ-0042] Inserted 78 tie sg13g2_tielo instances.
+[INFO PDN-0001] Inserting grid: core
+[INFO PDN-0001] Inserting grid: memory - u_sram
+[INFO PDN-0500] Runtime: 0.10s
+[INFO PSM-0040] All shapes on net VDD are connected.
+[INFO PSM-0040] All shapes on net VSS are connected.
+GRID_COMPLETE

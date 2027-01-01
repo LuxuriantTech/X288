@@ -1,0 +1,30 @@
+{
+  "distinct_supply_components": 2,
+  "geometry": {
+    "125": 1446,
+    "126": 616,
+    "133": 168,
+    "134": 126,
+    "50": 8041,
+    "66": 14709,
+    "67": 1917
+  },
+  "macros": [
+    [
+      "RM_IHPSG13_1P_512x32_c2_bm_bist",
+      "r0 61440,112440",
+      {
+        "VDD!": 36,
+        "VDDARRAY!": 32,
+        "VSS!": 36
+      }
+    ]
+  ],
+  "pins": {
+    "VDD!": 36,
+    "VDDARRAY!": 32,
+    "VSS!": 36
+  },
+  "sha256": "d8e2b40a3bfdc4db2339322d2b5fbadfbff27e210ef868d4961cdd617791a3e7",
+  "top": "m12_bank"
+}

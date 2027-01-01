@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X288 M12 R8 | SRAM transaction explorer</title>
+<style>
+*{box-sizing:border-box}body{max-width:1180px;margin:auto;padding:20px clamp(14px,4vw,48px);font:16px/1.48 system-ui,sans-serif;background:#fff;color:#141414}
+nav,header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer,.label,small,code{font:13px/1.5 ui-monospace,monospace}
+header,footer{padding:10px 0;border-block:1.6px solid}
+h1{font-size:clamp(34px,5vw,56px);letter-spacing:-.05em;line-height:1.08;margin:26px 0 12px}
+h2{font-size:23px;margin:6px 0 10px;letter-spacing:-.03em}p{margin:0 0 16px;max-width:78ch}.lede{font-size:17px}
+section{padding:18px 0 12px;border-top:2px solid;margin-top:22px}
+select,button,input{font:inherit;color:inherit;background:#fff;border:1px solid #444;padding:6px 10px;max-width:100%;cursor:pointer}
+label{display:flex;align-items:center;gap:8px;font-weight:600;flex-wrap:wrap}
+button:hover,button[aria-pressed=true]{color:white;background:#151515}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px double;outline-offset:3px}
+#counts{display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0;gap:10px}
+#counts div{background:#eee;padding:13px}#counts b{display:block;font:600 clamp(20px,3vw,34px)/1.2 system-ui;font-variant-numeric:tabular-nums}
+#heat{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin:16px 0}
+#heat button{font:14px ui-monospace,monospace;padding:10px 0;background:#f5f5f5;border:1px solid #e8e8e8}
+#heat button span{display:block;margin-top:8px;font-weight:bold}
+#heat .single{background:#ccc;border-color:#ccc}
+#heat .contested{background:#161616;color:white;border-color:#161616}
+#heat button[aria-pressed=true]{outline:2px solid #151515;outline-offset:1px}
+#heat button:hover{border:1px dashed #000;color:#444;background:#fff}
+#heat .contested:hover{border:1px dashed white;background:#333;color:#fff}
+#inspect{padding:14px;background:#f3f3f3;min-height:90px;border-left:3px solid;margin-top:8px}
+nav{margin:18px 0 10px;justify-content:flex-start;font-size:14px}
+input[type=range]{accent-color:#151515;width:100%;padding:0;margin:13px 0 5px}
+input[type=number]{width:6.3em;font-variant-numeric:tabular-nums}
+#track{display:flex;width:100%;height:22px;margin-top:12px}#track div{background:#aaa;border-right:1px solid white}#track .here{background:#141414}
+.grid{display:grid;grid-template-columns:1.12fr 1fr;gap:26px}svg{width:100%;height:auto}.grid>*{min-width:0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}th,td{text-align:right;border-bottom:1px solid #bbb;padding:8px 4px}th:first-child,td:first-child{text-align:left}
+footer{margin-top:24px}
+@media(max-width:750px){.grid{grid-template-columns:1fr;gap:0}#counts{grid-template-columns:repeat(2,1fr)}#heat{grid-template-columns:repeat(4,1fr)}}
+</style>
+<header><strong>/// &nbsp; ARDOISE &nbsp; / &nbsp; X288</strong><span>M12 R8 &nbsp; / &nbsp; DIGITAL DESIGN</span></header>
+<main><h1>Inside a single SRAM clock</h1>
+<p class="lede">Replay the requests made by a 256-core Transformer block. Move through the trace, stop at a conflict and select a bank to see which request won. Each bank can grant one access per clock.</p>
+<div class="row"><label>Run <select id="config">
+<option value="0">Eight units • overlap</option><option value="1">Eight units • serial input</option>
+<option value="2">Eight units • stalls</option><option value="3">One unit • overlap</option><option value="4">One unit • serial input</option></select></label>
+<small>CAPTURED RTL &nbsp; / &nbsp; SEED 288</small></div>
+<div id="counts"></div>
+<section><div class="row"><div><div class="label">01 &nbsp; / &nbsp; SCHEDULE</div><h2 id="phase"></h2></div>
+<label>Clock <input type="number" id="step" min="1" value="1"></label></div>
+<div id="track"></div>
+<input aria-label="Clock slider" type="range" min="1" id="slider" value="1">
+<nav><button id="prev">−1 clock</button><button id="next">+1 clock</button><button id="conflict">Next conflict</button><button id="triple">Next three-way conflict</button></nav>
+<small id="status"></small>
+<div id="heat" aria-label="32 banks"></div>
+<small>White = idle &nbsp; / &nbsp; Grey = one source &nbsp; / &nbsp; Black = competing sources &nbsp; / &nbsp; Letter = grant</small>
+<div id="inspect" aria-live="polite"></div></section>
+<div class="grid"><section><div class="label">02 &nbsp; / &nbsp; THREE REQUESTERS</div><h2>One grant per bank</h2>
+<p>A reads activations or writes results. B reads the other operand. D loads the input or the weights. Losing sources retain their requests. Priority advances after every grant.</p>
+<p>Black cells count local conflicts. Different banks can simultaneously serve separate clients. The wire values and writeback order are preserved in the downloadable traces.</p>
+<table><thead><tr><th>Operation</th><th>Accesses</th></tr></thead><tbody id="traffic"></tbody></table>
+</section>
+<section><div class="label">03 &nbsp; / &nbsp; PHYSICAL STUDY</div><h2>Where the banks sit</h2>@@MAP@@
+<p>OpenROAD placed the hierarchy on IHP SG13G2 at 130 nm. Only a separate one-bank design completed routing and timing extraction. The full block has no verified clock frequency.</p>
+</section></div></main>
+<footer><span>Digital replay · No external requests</span><span>One untrained block · Eight tokens</span></footer>
+<script>
+"use strict";
+const data=@@DATA@@;
+const el=id=>document.getElementById(id);
+const fmt=x=>x.toLocaleString("en-US");
+const names=["First RMSNorm","Query","Key","Value","Scores","Causal softmax","Context","Output projection","First residual","Second RMSNorm","Hidden 1","Hidden 2","ReLU","Down projection","Final residual","Readback"];
+let run,clk,selected=0;
+const bit=(x,b)=>(x>>>b)&1;
+const req=(row,b)=>[0,1,2].filter(j=>bit(row[4+j],b));
+const src=["A","B","D"];
+function show(v,focusBank=false){
+ clk=Math.min(run.cycles,Math.max(1,Math.floor(+v)||1));
+ el("slider").value=el("step").value=clk;
+ let start=1,title="";
+ el("track").innerHTML=Object.values(run.phase_clocks).map((count,i)=>{
+  const active=clk>=start&&clk<start+count;
+  if(active)title=names[i]+" • "+fmt(count)+" clocks";
+  start+=count;
+  return '<div title="'+names[i]+': '+count+' clocks" class="'+(active?"here":"")+'" style="width:'+100*count/run.cycles+'%"></div>';
+ }).join("");
+ el("phase").textContent=title;
+ const r=run.bus[clk]||Array(10).fill(0);
+ let html="",n=0,c=0;
+ for(let b=0;b<32;b++){
+  const q=req(r,b),p=src.findIndex((v,j)=>bit(r[j+7],b));
+  n+=q.length>0;c+=q.length>=2;
+  html+='<button type="button" class="'+(q.length>1?"contested":q.length?"single":"")+'" data-b="'+b+'" aria-pressed="'+(b===selected)+'">'+String(b).padStart(2,"0")+'<span>'+(src[p]||"·")+'</span></button>';
+  if(selected===b){
+   const desc=q.map(j=>src[j]+(j===2||j===0&&r[0]?" writes":" reads")+" row "+r[1+j]+(j===p?" (granted)":" (waiting)"));
+   el("inspect").textContent="Bank "+b+" at clock "+fmt(clk)+". "+(desc.length?desc.join(". ")+".":"No request at this clock.");
+  }
+ }
+ el("status").textContent=fmt(clk)+" of "+fmt(run.cycles)+" clocks · "+n+" active banks · "+c+" contested banks";
+ el("heat").innerHTML=html;
+ if(focusBank)el("heat").children[selected].focus();
+}
+function jump(count){
+ for(let delta=1;delta<=run.cycles;delta++){
+  const tick=(clk+delta-1)%run.cycles+1,r=run.bus[tick];
+  if(!r)continue;
+  for(let b=0;b<32;b++)if(req(r,b).length>=count){selected=b;show(tick);return}
+ }
+}
+function init(){
+ run=data[+el("config").value];clk=0;selected=0;
+ const p=run.ports;el("step").max=el("slider").max=run.cycles;
+ el("counts").innerHTML=[[run.cycles,"block clocks"],[p.two_way,"two-way conflicts"],[p.three_way,"three-way conflicts"],[p.max_wait,"max grant bypasses"]].map(x=>"<div><b>"+fmt(x[0])+"</b><small>"+x[1]+"</small></div>").join("");
+ el("traffic").innerHTML=[["Input writes",p.scatter],["A reads",p.read_a],["B reads",p.read_b],["Result writes",p.writeback]].map(x=>"<tr><td>"+x[0]+"</td><td>"+fmt(x[1])+"</td></tr>").join("");
+ el("triple").disabled=!p.three_way; jump(p.three_way?3:2);
+}
+el("config").addEventListener("change",init);
+el("slider").addEventListener("input",e=>show(e.target.value));
+el("step").addEventListener("change",e=>show(e.target.value));
+el("prev").onclick=()=>show(clk-1);el("next").onclick=()=>show(clk+1);
+el("conflict").onclick=()=>jump(2);el("triple").onclick=()=>jump(3);
+el("heat").addEventListener("click",e=>{const b=e.target.closest("button");if(b){selected=+b.dataset.b;show(clk,true)}});
+init();
+</script>
+</html>

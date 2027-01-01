@@ -1,0 +1,69 @@
+Startpoint: req_wdata[49] (input port clocked by core_clk)
+Endpoint: u_sram (rising edge-triggered flip-flop clocked by core_clk)
+Path Group: core_clk
+Path Type: min
+
+Fanout        Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------------
+                                0.00000    0.00000   clock core_clk (rise edge)
+                                0.00000    0.00000   clock network delay (propagated)
+                                0.40000    0.40000 ^ input external delay
+     1    0.01332    0.10000    0.00000    0.40000 ^ req_wdata[49] (in)
+                                                     req_wdata[49] (net)
+                     0.07569    0.00046    0.40046 ^ _403_/A1 (sg13g2_o21ai_1)
+     1    0.00643    0.08182    0.13445    0.53491 v _403_/Y (sg13g2_o21ai_1)
+                                                     _106_ (net)
+                     0.08182    0.00040    0.53531 v _405_/A1 (sg13g2_a21oi_1)
+     1    0.00427    0.06410    0.12637    0.66168 ^ _405_/Y (sg13g2_a21oi_1)
+                                                     din[17] (net)
+                     0.06410    0.00012    0.66179 ^ hold174/A (sg13g2_dlygate4sd3_1)
+     1    0.00603    0.07307    0.59294    1.25473 ^ hold174/X (sg13g2_dlygate4sd3_1)
+                                                     net173 (net)
+                     0.09743    0.00015    1.25488 ^ u_sram/A_DIN[17] (RM_IHPSG13_1P_512x32_c2_bm_bist)
+                                           1.25488   data arrival time
+
+                                0.00000    0.00000   clock core_clk (rise edge)
+                                0.27820    0.27820   clock network delay (propagated)
+                                0.08000    0.35820   clock uncertainty
+                                0.00000    0.35820   clock reconvergence pessimism
+                                           0.35820 ^ u_sram/A_CLK (RM_IHPSG13_1P_512x32_c2_bm_bist)
+                                0.83576    1.19396   library hold time
+                                           1.19396   data required time
+-----------------------------------------------------------------------------------------
+                                           1.19396   data required time
+                                          -1.25488   data arrival time
+-----------------------------------------------------------------------------------------
+                                           0.06092   slack (MET)
+
+
+Startpoint: u_sram (rising edge-triggered flip-flop clocked by core_clk)
+Endpoint: rsp_data[26] (output port clocked by core_clk)
+Path Group: core_clk
+Path Type: max
+
+Fanout        Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------------
+                                0.00000    0.00000   clock core_clk (rise edge)
+                                0.27820    0.27820   clock network delay (propagated)
+                     0.03383    0.00000    0.27820 ^ u_sram/A_CLK (RM_IHPSG13_1P_512x32_c2_bm_bist)
+     1    0.02239    0.09077    6.44386    6.72206 ^ u_sram/A_DOUT[26] (RM_IHPSG13_1P_512x32_c2_bm_bist)
+                                                     dout[26] (net)
+                     0.06808    0.00134    6.72340 ^ _492_/B_N (sg13g2_nor2b_1)
+     1    0.06737    0.87046    0.73214    7.45554 ^ _492_/Y (sg13g2_nor2b_1)
+                                                     rsp_data[26] (net)
+                     1.16095    0.01244    7.46798 ^ rsp_data[26] (out)
+                                           7.46798   data arrival time
+
+                               10.00000   10.00000   clock core_clk (rise edge)
+                                0.00000   10.00000   clock network delay (propagated)
+                               -0.25000    9.75000   clock uncertainty
+                                0.00000    9.75000   clock reconvergence pessimism
+                               -1.50000    8.25000   output external delay
+                                           8.25000   data required time
+-----------------------------------------------------------------------------------------
+                                           8.25000   data required time
+                                          -7.46798   data arrival time
+-----------------------------------------------------------------------------------------
+                                           0.78202   slack (MET)
+
+

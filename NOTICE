@@ -50,3 +50,7 @@ attribution, upstream revisions and licenses.
 M12 R7 includes IHP SG13G2 memory models in the receiver comparison and
 IBM Plex fonts in the design review. See hardware/m12-r7/NOTICE for
 attribution, upstream revisions and licenses.
+
+M12 R8 includes IHP SG13G2 SRAM models, a study GDS with IHP SRAM
+and standard-cell masters, and IBM Plex fonts. See hardware/m12-r8/NOTICE
+for licenses and attribution.

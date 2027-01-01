@@ -1,0 +1,33 @@
+{
+  "schema": "x288.r8.math.v1",
+  "sources": {
+    "math/m12_math.sv": "06ba8c954f6a731cf196100ae2869c439c09d5c48bcea09edecc1611b0126a07",
+    "math/tb.sv": "02c8a9809e89df367224919fde8d37ff3ca1dd81e0b35a3c76acafdb00fff3d6",
+    "math/audit.py": "d617b4857e61984ee1e0ee34478251bd3ae3d66d0d9bc0b0b4b13fa5d8318472",
+    "reference/block.py": "50a78e7f02ba16fd550149550c41548c27555bbe389a8acccda2d26189f6c862"
+  },
+  "cases": {
+    "fixture": 288,
+    "constant": 256,
+    "isolated": 256,
+    "half": 128,
+    "near": 224,
+    "mask": 40,
+    "gap": 259,
+    "random": 1024,
+    "cancel": 120,
+    "recover": 120
+  },
+  "endpoint_checks": 32512,
+  "transactions": 2715,
+  "completed": {
+    "rms": 1521,
+    "softmax": 1074
+  },
+  "output_stall_cycles": 10377,
+  "latency_to_valid": {
+    "rms": 70,
+    "softmax": 48
+  },
+  "stream_sha256": "5d492211792eea8d579ff4509fb89c1e8ad392d5da48078a4524198b494c49e1"
+}

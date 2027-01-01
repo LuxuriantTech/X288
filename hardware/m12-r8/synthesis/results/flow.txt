@@ -1,0 +1,62 @@
+[map]
+Warning: Replacing memory \right with list of registers. See m12_transformer.sv:165
+Warning: Replacing memory \left with list of registers. See m12_transformer.sv:164
+Warning: Replacing memory \rowbuf with list of registers. See m12_transformer.sv:136
+Found and reported 0 problems.
+Warning: Found unsupported expression 'SCE*SCD+!SCE*D' in pin attribute of cell 'sg13g2_sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'SCE*SCD+!SCE*D' in pin attribute of cell 'sg13g2_sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'SCE*SCD+!SCE*D' in pin attribute of cell 'sg13g2_sdfrbpq_1' - skipping.
+Warning: Found unsupported expression 'SCE*SCD+!SCE*D' in pin attribute of cell 'sg13g2_sdfrbpq_2' - skipping.
+   Area for cell type \m12_core is unknown!
+   Chip area for module '\m12_array': 214989.579000
+   Area for cell type \RM_IHPSG13_1P_512x32_c2_bm_bist is unknown!
+   Chip area for module '\m12_bank': 3129.764400
+   Chip area for module '\m12_bf16_mac': 28028.359800
+   Area for cell type \m12_bf16_mac is unknown!
+   Chip area for module '\m12_core': 59195.480400
+   Chip area for module '\m12_dma': 12807.244800
+   Chip area for module '\m12_math': 105572.829600
+   Chip area for module '\m12_quant': 10798.855200
+   Area for cell type \m12_array is unknown!
+   Area for cell type \m12_bank is unknown!
+   Area for cell type \m12_math is unknown!
+   Area for cell type \m12_quant is unknown!
+   Area for cell type \m12_dma is unknown!
+   Chip area for module '\m12_transformer': 698040.466200
+   Chip area for top module '\m12_transformer': 24891002.211600
+Yosys 0.33 (git sha1 2584903a060)
+
+[core]
+OpenROAD 26Q4-5229-g4460b8d2ae
+[INFO PPL-0002] Number of I/O             84
+[INFO GPL-1018] Final HPWL (um): 122180.54
+[INFO DPL-0006] Core area: 182891.52 um^2
+[INFO DPL-0007] Movable instances area: 87225.47 um^2
+[INFO DPL-0008] Fixed instances area within core: 0.00 um^2
+[INFO DPL-0009] Utilization: 47.7%
+legalized HPWL         135830.0 u
+Design area 87225 um^2 48% utilization.
+
+[top]
+OpenROAD 26Q4-5229-g4460b8d2ae
+[WARNING ORD-2011] LEF master m12_core has no liberty cell.
+Placed 256 core tiles and 32 SRAMs
+[INFO ODB-0303] The initial 2112 rows (39536640 sites) were cut with 288 shapes for a total of 35616 rows (6970496 sites).
+[INFO PPL-0002] Number of I/O             75
+[INFO GPL-1018] Final HPWL (um): 45724427.22
+
+[legal]
+OpenROAD 26Q4-5229-g4460b8d2ae
+[INFO DPL-0006] Core area: 71735279.62 um^2
+[INFO DPL-0007] Movable instances area: 2561807.61 um^2
+[INFO DPL-0008] Fixed instances area within core: 55168056.12 um^2
+[INFO DPL-0009] Utilization: 80.5%
+Diamond Move Success:         243904 (100.00%)
+Diamond Move Failure:              0
+Total Placement Failures:          0
+legalized HPWL       46278802.4 u
+
+[check]
+OpenROAD 26Q4-5229-g4460b8d2ae
+Design area 57729863 um^2 80% utilization.
+Top placement checked

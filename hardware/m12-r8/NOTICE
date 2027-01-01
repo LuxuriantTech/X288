@@ -1,0 +1,23 @@
+Ardoise X288 M12 R8
+Copyright 2027 LuxuriantTech and the X288 contributors.
+
+Original X288 software and RTL are released under the Apache License 2.0
+in LICENSE. The R5 core notices are preserved under reference/. The R7
+untrained numerical reference and the original core array are included
+for reproducible tests. No endorsement or manufacturing approval is implied.
+
+IHP Open PDK, SG13G2
+Copyright 2023 and 2025 IHP PDK Authors and respective contributors.
+https://github.com/IHP-GmbH/IHP-Open-PDK
+Revision e73adb4045731ddec21634146d536380057f6a26
+The memory/models sources retain their original notices and Apache License 2.0.
+The routed bank layout in physical/evidence/m12_bank.gds.gz includes the
+corresponding standard-cell and SRAM masters with original X288 placement,
+interconnect and power grid. See memory/models/LICENSE and physical/sources.json.
+Technology and platform inputs for replay are listed in physical/README.md
+and synthesis/README.md. These materials are research demonstrations.
+
+IBM Plex
+Copyright 2017 IBM Corp. with Reserved Font Name "Plex".
+The fonts and their embedded subsets are subject to the SIL Open Font
+License 1.1 at fonts/IBM-Plex-OFL.txt.

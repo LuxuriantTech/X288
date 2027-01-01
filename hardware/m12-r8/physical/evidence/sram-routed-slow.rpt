@@ -1,0 +1,56 @@
+Startpoint: u_sram (rising edge-triggered flip-flop clocked by core_clk)
+Endpoint: rsp_data[16] (output port clocked by core_clk)
+Path Group: core_clk
+Path Type: min
+
+     Delay       Time   Description
+---------------------------------------------------------------
+   0.00000    0.00000   clock core_clk (rise edge)
+   0.27468    0.27468   clock network delay (propagated)
+   0.00000    0.27468 ^ u_sram/A_CLK (RM_IHPSG13_1P_512x32_c2_bm_bist)
+   6.29107    6.56575 v u_sram/A_DOUT[16] (RM_IHPSG13_1P_512x32_c2_bm_bist)
+   0.24233    6.80807 v _482_/Y (sg13g2_nor2b_1)
+   0.00457    6.81264 v rsp_data[16] (out)
+              6.81264   data arrival time
+
+   0.00000    0.00000   clock core_clk (rise edge)
+   0.00000    0.00000   clock network delay (propagated)
+   0.08000    0.08000   clock uncertainty
+   0.00000    0.08000   clock reconvergence pessimism
+   0.15000    0.23000   output external delay
+              0.23000   data required time
+---------------------------------------------------------------
+              0.23000   data required time
+             -6.81264   data arrival time
+---------------------------------------------------------------
+              6.58264   slack (MET)
+
+
+Startpoint: u_sram (rising edge-triggered flip-flop clocked by core_clk)
+Endpoint: rsp_data[26] (output port clocked by core_clk)
+Path Group: core_clk
+Path Type: max
+
+     Delay       Time   Description
+---------------------------------------------------------------
+   0.00000    0.00000   clock core_clk (rise edge)
+   0.27820    0.27820   clock network delay (propagated)
+   0.00000    0.27820 ^ u_sram/A_CLK (RM_IHPSG13_1P_512x32_c2_bm_bist)
+   6.44386    6.72206 ^ u_sram/A_DOUT[26] (RM_IHPSG13_1P_512x32_c2_bm_bist)
+   0.73348    7.45554 ^ _492_/Y (sg13g2_nor2b_1)
+   0.01244    7.46798 ^ rsp_data[26] (out)
+              7.46798   data arrival time
+
+  10.00000   10.00000   clock core_clk (rise edge)
+   0.00000   10.00000   clock network delay (propagated)
+  -0.25000    9.75000   clock uncertainty
+   0.00000    9.75000   clock reconvergence pessimism
+  -1.50000    8.25000   output external delay
+              8.25000   data required time
+---------------------------------------------------------------
+              8.25000   data required time
+             -7.46798   data arrival time
+---------------------------------------------------------------
+              0.78202   slack (MET)
+
+

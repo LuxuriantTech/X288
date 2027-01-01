@@ -1,0 +1,380 @@
+OpenROAD 26Q4-5229-g4460b8d2ae
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+Found 1 macro blocks.
+[INFO PPL-0001] Number of available slots 1958
+[INFO PPL-0002] Number of I/O             169
+[INFO PPL-0003] Number of I/O w/sink      169
+[INFO PPL-0004] Number of I/O w/o sink    0
+[INFO PPL-0005] Slots per section         200
+[INFO PPL-0008] Successfully assigned pins to sections.
+[INFO PPL-0012] I/O nets HPWL: 36873.74 um.
+[INFO GPL-0001] ---- Initialize GPL Main Data Structures
+[INFO GPL-0002] DBU: 1000
+[INFO GPL-0003] SiteSize: (  0.480  3.780 ) um
+[INFO GPL-0004] CoreBBox: ( 25.440 26.460 ) ( 514.560 328.860 ) um
+[INFO GPL-0016] Core area:                  147909.888 um^2
+[INFO GPL-0036] Movable instances area:       4421.693 um^2
+[INFO GPL-0037] Total instances area:        86316.451 um^2
+[INFO GPL-0035] Pin density area adjust:       792.765 um^2
+[INFO GPL-0032] ---- Initialize Region: Top-level
+[INFO GPL-0006] Number of instances:               361
+[INFO GPL-0007] Movable instances:                 356
+[INFO GPL-0008] Fixed instances:                     1
+[INFO GPL-0009] Dummy instances:                     4
+[INFO GPL-0010] Number of nets:                    519
+[INFO GPL-0011] Number of pins:                   1281
+[INFO GPL-0012] Die BBox:       (  0.000  0.000 ) ( 540.000 355.000 ) um
+[INFO GPL-0013] Placement BBox: ( 25.440 26.460 ) ( 514.560 328.860 ) um
+[INFO GPL-0014] Region name: top-level.
+[INFO GPL-0015] Region area:                147909.888 um^2
+[INFO GPL-0017] Fixed instances area:        94112.928 um^2
+[INFO GPL-0018] Movable instances area:       5214.458 um^2
+[INFO GPL-0019] Utilization:                     9.693 %
+[INFO GPL-0020] Standard cells area:          5214.458 um^2
+[INFO GPL-0021] Large instances area:            0.000 um^2
+[INFO GPL-0005] ---- Execute Conjugate Gradient Initial Placement.
+[INFO GPL-0051] Source of initial instance position counters:
+	Odb location = 111	Core center = 245	Region center = 0
+[InitialPlace]  Iter: 1 conjugate gradient residual: 0.00000000 HPWL: 175991580
+[InitialPlace]  Iter: 2 conjugate gradient residual: 0.00000000 HPWL: 136242550
+[InitialPlace]  Iter: 3 conjugate gradient residual: 0.00000000 HPWL: 133478480
+[InitialPlace]  Iter: 4 conjugate gradient residual: 0.00000000 HPWL: 133109353
+[InitialPlace]  Iter: 5 conjugate gradient residual: 0.00000000 HPWL: 133046246
+[INFO GPL-0033] ---- Initialize Nesterov Region: Top-level
+[INFO GPL-0023] Placement target density:       0.4600
+[INFO GPL-0024] Movable insts average area:     14.647 um^2
+[INFO GPL-0025] Ideal bin area:                 31.842 um^2
+[INFO GPL-0026] Ideal bin count:                  4645
+[INFO GPL-0027] Total bin area:             147909.888 um^2
+[INFO GPL-0028] Bin count (X, Y):          64 ,     64
+[INFO GPL-0029] Bin size (W * H):       7.643 *  4.725 um
+[INFO GPL-0030] Number of bins:                   4096
+[INFO GPL-0084] ---- Execute Nesterov Global Placement.
+[INFO GPL-0031] HPWL: Half-Perimeter Wirelength
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+        0 |   0.7246 |  2.521126e+04 |   +0.00% |  5.61e-14 |
+       10 |   0.6919 |  2.541047e+04 |   +0.79% |  9.14e-14 |
+       20 |   0.6916 |  2.540897e+04 |   -0.01% |  1.49e-13 |
+       30 |   0.6917 |  2.540884e+04 |   -0.00% |  2.42e-13 |
+       40 |   0.6917 |  2.540824e+04 |   -0.00% |  3.95e-13 |
+       50 |   0.6917 |  2.540894e+04 |   +0.00% |  6.43e-13 |
+       60 |   0.6917 |  2.540988e+04 |   +0.00% |  1.05e-12 |
+       70 |   0.6917 |  2.541159e+04 |   +0.01% |  1.71e-12 |
+       80 |   0.6917 |  2.541463e+04 |   +0.01% |  2.78e-12 |
+       90 |   0.6916 |  2.541944e+04 |   +0.02% |  4.53e-12 |
+      100 |   0.6915 |  2.542745e+04 |   +0.03% |  7.38e-12 |
+      110 |   0.6914 |  2.543998e+04 |   +0.05% |  1.20e-11 |
+      120 |   0.6909 |  2.545840e+04 |   +0.07% |  1.96e-11 |
+      130 |   0.6898 |  2.548676e+04 |   +0.11% |  3.19e-11 |
+      140 |   0.6873 |  2.552976e+04 |   +0.17% |  5.19e-11 |
+      150 |   0.6840 |  2.557137e+04 |   +0.16% |  8.46e-11 |
+      160 |   0.6811 |  2.560078e+04 |   +0.12% |  1.38e-10 |
+      170 |   0.6747 |  2.564140e+04 |   +0.16% |  2.24e-10 |
+      180 |   0.6655 |  2.564865e+04 |   +0.03% |  3.66e-10 |
+      190 |   0.6550 |  2.565267e+04 |   +0.02% |  5.95e-10 |
+      200 |   0.6374 |  2.562197e+04 |   -0.12% |  9.70e-10 |
+      210 |   0.6225 |  2.565325e+04 |   +0.12% |  1.58e-09 |
+      220 |   0.6109 |  2.577215e+04 |   +0.46% |  2.57e-09 |
+      230 |   0.5827 |  2.584134e+04 |   +0.27% |  4.19e-09 |
+      240 |   0.5491 |  2.578162e+04 |   -0.23% |  6.83e-09 |
+      250 |   0.5032 |  2.566803e+04 |   -0.44% |  1.11e-08 |
+      260 |   0.4630 |  2.562175e+04 |   -0.18% |  1.81e-08 |
+      270 |   0.4218 |  2.571854e+04 |   +0.38% |  2.95e-08 |
+      280 |   0.3807 |  2.570614e+04 |   -0.05% |  4.81e-08 |
+      290 |   0.3371 |  2.587408e+04 |   +0.65% |  7.75e-08 |
+      300 |   0.3026 |  2.594092e+04 |   +0.26% |  1.14e-07 |
+      310 |   0.2613 |  2.601397e+04 |   +0.28% |  1.68e-07 |
+      320 |   0.2157 |  2.614005e+04 |   +0.48% |  2.48e-07 |
+      330 |   0.1748 |  2.622545e+04 |   +0.33% |  3.65e-07 |
+      337 |   0.1490 |  2.630929e+04 |          |  4.98e-07 |
+---------------------------------------------------------------
+[INFO GPL-1001] Global placement finished at iteration 337
+[INFO GPL-1002] Placed Cell Area             5214.4581
+[INFO GPL-1003] Available Free Area         53796.9600
+[INFO GPL-1004] Minimum Feasible Density        0.1000 (cell_area / free_area)
+[INFO GPL-1006]   Suggested Target Densities:
+[INFO GPL-1007]     - For 90% usage of free space: 0.1077
+[INFO GPL-1008]     - For 80% usage of free space: 0.1212
+[INFO GPL-1009]     - For 50% usage of free space: 0.1939
+[INFO GPL-1014] Final placement area: 5214.46 (+0.00%)
+[INFO GPL-1018] Final HPWL (um): 26323.75
+[WARNING RSZ-0065] max wire length less than 1164u increases wire delays.
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |       519
+    final |     +0.6% |       0 |      55 |            40 |         0
+---------------------------------------------------------------------
+[INFO RSZ-0034] Found 38 slew violations.
+[INFO RSZ-0035] Found 3 fanout violations.
+[INFO RSZ-0038] Inserted 55 buffers in 40 nets.
+[INFO RSZ-0504] Runtime: 0.01s
+[INFO DPL-0006] Core area: 147909.89 um^2
+[INFO DPL-0007] Movable instances area: 3590.70 um^2
+[INFO DPL-0008] Fixed instances area within core: 79719.90 um^2
+[INFO DPL-0009] Utilization: 56.3%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5 rows vertically
+	Automatic search window extension enabled.
+	Search window extendable up to the max displacement cap of +/-500 sites, +/-100 rows near walls.
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.
+[INFO DPL-0392] Negotiation cell height distribution (2 unique row-count(s)):
+[INFO DPL-0393]   height 1 row(s): 411 cells
+[INFO DPL-0393]   height 52 row(s): 1 cells
+          |      Total |  Illegal |  Illegal
+Iteration | Violations |    Cells |    Sites
+---------------------------------------------
+        0 |         10 |         4 |         6
+        1 |          0 |         0 |         0
+Negotiation phase 1 converged at iteration 1.
+[INFO DPL-0500] Runtime: 0.00s
+Detailed Placement Analysis
+---------------------------------
+legalizer            negotiation
+total moves                 400
+total displacement       1412.1 u
+average displacement        3.4 u
+max displacement           11.6 u
+original HPWL           27333.9 u
+legalized HPWL          27616.8 u
+delta HPWL                    1 %
+
+[INFO CTS-0050] Root buffer is sg13g2_buf_16.
+[INFO CTS-0051] Sink buffer is sg13g2_buf_16.
+[INFO CTS-0052] The following clock buffers will be used for CTS:
+                    sg13g2_buf_4
+                    sg13g2_buf_8
+                    sg13g2_buf_16
+[INFO CTS-0049] Characterization buffer is sg13g2_buf_16.
+[INFO CTS-0007] Net "clk" found for clock "core_clk".
+[INFO CTS-0011]  Clock net "clk" for macros has 1 sinks.
+[INFO CTS-0011]  Clock net "clk_regs" for registers has 6 sinks.
+[INFO CTS-0008] TritonCTS found 2 clock nets.
+[INFO CTS-0097] Characterization used 3 buffer(s) types.
+[INFO CTS-0201] 1 blockages from hard placement blockages and placed macros will be used.
+[INFO CTS-0027] Generating H-Tree topology for net clk.
+[INFO CTS-0028]  Total number of sinks: 1.
+[INFO CTS-0029]  Macro  sinks will be clustered in groups of up to 4 and with maximum cluster diameter of 833.3 um.
+[INFO CTS-0030]  Number of static layers: 0.
+[INFO CTS-0020]  Wire segment unit: 18900  dbu (18 um).
+[INFO CTS-0023]  Original sink region: [(264050, 112570), (264050, 112570)].
+[INFO CTS-0024]  Normalized sink region: [(13.9709, 5.95608), (13.9709, 5.95608)].
+[INFO CTS-0025]     Width:  0.0000.
+[INFO CTS-0026]     Height: 0.0000.
+ Level 1
+    Direction: Vertical
+    Sinks per sub-region: 1
+    Sub-region size: 0.0000 X 0.0000
+[INFO CTS-0034]     Segment length (rounded): 1.
+[INFO CTS-0038]  Stop criterion found. Sink region hpwl is smaller than max wirelength (1163.621 um) and max number of sinks is 8.
+[INFO CTS-0035]  Number of sinks covered: 1.
+[INFO CTS-0201] 1 blockages from hard placement blockages and placed macros will be used.
+[INFO CTS-0027] Generating H-Tree topology for net clk_regs.
+[INFO CTS-0028]  Total number of sinks: 6.
+[INFO CTS-0060]  Register sinks will be clustered in groups of up to 8 and based on buffer max cap.
+[INFO CTS-0030]  Number of static layers: 0.
+[INFO CTS-0020]  Wire segment unit: 18900  dbu (18 um).
+[INFO CTS-0023]  Original sink region: [(221280, 65940), (281280, 85260)].
+[INFO CTS-0024]  Normalized sink region: [(11.7079, 3.48889), (14.8825, 4.51111)].
+[INFO CTS-0025]     Width:  3.1746.
+[INFO CTS-0026]     Height: 1.0222.
+ Level 1
+    Direction: Horizontal
+    Sinks per sub-region: 3
+    Sub-region size: 1.5873 X 1.0222
+[INFO CTS-0034]     Segment length (rounded): 1.
+[INFO CTS-0038]  Stop criterion found. Sink region hpwl is smaller than max wirelength (1163.621 um) and max number of sinks is 8.
+[INFO CTS-0035]  Number of sinks covered: 6.
+[INFO CTS-0018]     Created 2 clock buffers.
+[INFO CTS-0012]     Minimum number of buffers in the clock path: 2.
+[INFO CTS-0013]     Maximum number of buffers in the clock path: 2.
+[INFO CTS-0015]     Created 2 clock nets.
+[INFO CTS-0016]     Fanout distribution for the current clock = 1:1..
+[INFO CTS-0017]     Max level of the clock tree: 1.
+[INFO CTS-0018]     Created 3 clock buffers.
+[INFO CTS-0012]     Minimum number of buffers in the clock path: 2.
+[INFO CTS-0013]     Maximum number of buffers in the clock path: 2.
+[INFO CTS-0015]     Created 3 clock nets.
+[INFO CTS-0016]     Fanout distribution for the current clock = 3:2..
+[INFO CTS-0017]     Max level of the clock tree: 1.
+[INFO CTS-0124] Clock net "clk"
+[INFO CTS-0125]  Sinks 1
+[INFO CTS-0098] Clock net "clk_regs"
+[INFO CTS-0099]  Sinks 6
+[INFO CTS-0100]  Leaf buffers 0
+[INFO CTS-0101]  Average sink wire length 37.85 um
+[INFO CTS-0102]  Path depth 2 - 2
+[INFO CTS-0207]  Dummy loads inserted 0
+[INFO CTS-0033] Balancing latency for clock core_clk
+[INFO CTS-0036]  inserted 1 delay buffers
+[INFO CTS-0037] Total number of delay buffers: 1
+[INFO CTS-0500] Runtime: 0.37s
+[INFO DPL-0006] Core area: 147909.89 um^2
+[INFO DPL-0007] Movable instances area: 3908.22 um^2
+[INFO DPL-0008] Fixed instances area within core: 79719.90 um^2
+[INFO DPL-0009] Utilization: 56.5%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5 rows vertically
+	Automatic search window extension enabled.
+	Search window extendable up to the max displacement cap of +/-500 sites, +/-100 rows near walls.
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.
+[INFO DPL-0392] Negotiation cell height distribution (2 unique row-count(s)):
+[INFO DPL-0393]   height 1 row(s): 418 cells
+[INFO DPL-0393]   height 52 row(s): 1 cells
+          |      Total |  Illegal |  Illegal
+Iteration | Violations |    Cells |    Sites
+---------------------------------------------
+        0 |         19 |         3 |        16
+        1 |          0 |         0 |         0
+Negotiation phase 1 converged at iteration 1.
+[INFO DPL-0500] Runtime: 0.00s
+Detailed Placement Analysis
+---------------------------------
+legalizer            negotiation
+total moves                 136
+total displacement         65.1 u
+average displacement        0.2 u
+max displacement           14.2 u
+original HPWL           27804.3 u
+legalized HPWL          27826.2 u
+delta HPWL                    0 %
+
+[WARNING RSZ-0065] max wire length less than 1164u increases wire delays.
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |       581
+    final |     +0.0% |       0 |       0 |             0 |         0
+---------------------------------------------------------------------
+[INFO RSZ-0504] Runtime: 0.01s
+[INFO DPL-0006] Core area: 147909.89 um^2
+[INFO DPL-0007] Movable instances area: 3908.22 um^2
+[INFO DPL-0008] Fixed instances area within core: 79719.90 um^2
+[INFO DPL-0009] Utilization: 56.5%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5 rows vertically
+	Automatic search window extension enabled.
+	Search window extendable up to the max displacement cap of +/-500 sites, +/-100 rows near walls.
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.
+[INFO DPL-0392] Negotiation cell height distribution (2 unique row-count(s)):
+[INFO DPL-0393]   height 1 row(s): 418 cells
+[INFO DPL-0393]   height 52 row(s): 1 cells
+[INFO DPL-0500] Runtime: 0.00s
+Detailed Placement Analysis
+---------------------------------
+legalizer            negotiation
+total moves                   0
+total displacement          0.0 u
+average displacement        0.0 u
+max displacement            0.0 u
+original HPWL           27826.2 u
+legalized HPWL          27826.2 u
+delta HPWL                    0 %
+
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove
+[INFO RSZ-0098] No setup violations found
+[INFO RSZ-0505] Runtime: 0.01s
+[INFO RSZ-0046] Found 41 endpoints with hold violations.
+Iteration | Resized | Buffers | Cloned Gates |   Area   |   WNS   |   TNS   | Endpoint
+--------------------------------------------------------------------------------------
+        0 |       0 |       0 |            0 |    +0.0% |  -0.202 |  -4.428 | u_sram/A_DIN[17]
+    final |       0 |      83 |            0 |    +1.6% |   0.190 |   0.000 | u_sram/A_REN
+--------------------------------------------------------------------------------------
+[INFO RSZ-0032] Inserted 83 hold buffers.
+[INFO RSZ-0506] Runtime: 0.01s
+[INFO DPL-0006] Core area: 147909.89 um^2
+[INFO DPL-0007] Movable instances area: 5263.57 um^2
+[INFO DPL-0008] Fixed instances area within core: 79719.90 um^2
+[INFO DPL-0009] Utilization: 57.5%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5 rows vertically
+	Automatic search window extension enabled.
+	Search window extendable up to the max displacement cap of +/-500 sites, +/-100 rows near walls.
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.
+[INFO DPL-0392] Negotiation cell height distribution (2 unique row-count(s)):
+[INFO DPL-0393]   height 1 row(s): 501 cells
+[INFO DPL-0393]   height 52 row(s): 1 cells
+          |      Total |  Illegal |  Illegal
+Iteration | Violations |    Cells |    Sites
+---------------------------------------------
+        0 |        191 |        35 |       141
+        1 |         45 |         9 |        36
+        2 |          0 |         0 |         0
+Negotiation phase 1 converged at iteration 2.
+[INFO DPL-0500] Runtime: 0.00s
+Detailed Placement Analysis
+---------------------------------
+legalizer            negotiation
+total moves                 445
+total displacement        497.8 u
+average displacement        1.0 u
+max displacement           14.0 u
+original HPWL           27980.1 u
+legalized HPWL          28177.5 u
+delta HPWL                    1 %
+
+[INFO PSM-0040] All shapes on net VDD are connected.
+[INFO PSM-0040] All shapes on net VSS are connected.
+Total number of Clock Roots: 2.
+Total number of Buffers Inserted: 5.
+Total number of Clock Subnets: 5.
+Total number of Sinks: 7.
+Cells used:
+  sg13g2_buf_16: 7
+worst slack max 3.77
+worst slack min 0.19
+[INFO GRT-0020] Min routing layer: Metal2
+[INFO GRT-0021] Max routing layer: Metal5
+[INFO GRT-0022] Global adjustment: 0%
+[INFO GRT-0023] Grid origin: (0, 0)
+[INFO GRT-0088] Layer Metal1  Track-Pitch = 0.4200  line-2-Via Pitch: 0.3650
+[INFO GRT-0088] Layer Metal2  Track-Pitch = 0.4800  line-2-Via Pitch: 0.4150
+[INFO GRT-0088] Layer Metal3  Track-Pitch = 0.4200  line-2-Via Pitch: 0.4150
+[INFO GRT-0088] Layer Metal4  Track-Pitch = 0.4800  line-2-Via Pitch: 0.4150
+[INFO GRT-0088] Layer Metal5  Track-Pitch = 0.4200  line-2-Via Pitch: 0.4100
+[INFO GRT-0003] Macros: 1
+[INFO GRT-0004] Blockages: 1602
+[INFO GRT-0019] Found 8 clock nets.
+[INFO GRT-0001] Minimum degree: 2
+[INFO GRT-0002] Maximum degree: 9
+
+[INFO GRT-0053] Routing resources analysis:
+          Routing      Original      Derated      Resource
+Layer     Direction    Resources     Resources    Reduction (%)
+---------------------------------------------------------------
+Metal1     Horizontal          0             0          0.00%
+Metal2     Vertical        27109         23493          13.34%
+Metal3     Horizontal      35581         31329          11.95%
+Metal4     Vertical        27873         23967          14.01%
+Metal5     Horizontal      35238         30970          12.11%
+---------------------------------------------------------------
+
+[INFO GRT-0197] Via related to pin nodes: 2326
+[INFO GRT-0198] Via related Steiner nodes: 7
+[INFO GRT-0199] Via filling finished.
+[INFO GRT-0111] Final number of vias: 3007
+[INFO GRT-0112] Final usage 3D: 12917
+
+[INFO GRT-0096] Final congestion report:
+Layer         Resource        Demand        Usage (%)    Max H / Max V / Total Congestion
+---------------------------------------------------------------------------------------
+Metal1               0             0            0.00%             0 /  0 /  0
+Metal2           23493          1964            8.36%             0 /  0 /  0
+Metal3           31329          1801            5.75%             0 /  0 /  0
+Metal4           23967            86            0.36%             0 /  0 /  0
+Metal5           30970            45            0.15%             0 /  0 /  0
+---------------------------------------------------------------------------------------
+Total           109759          3896            3.55%             0 /  0 /  0
+
+[INFO GRT-0018] Total wirelength: 35712 um
+[INFO GRT-0014] Routed nets: 664
+[INFO GRT-0303] Global routing runtime = 00:00:00, cpu time = 00:00:00
+worst slack max 3.77
+worst slack min 0.21
+GLOBAL_COMPLETE

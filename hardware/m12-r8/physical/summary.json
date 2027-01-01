@@ -1,0 +1,119 @@
+{
+  "clock_ns": 10,
+  "design": "m12_bank",
+  "design_area_um2": 84983,
+  "die_um": [
+    540,
+    355
+  ],
+  "fair": 1,
+  "gate": {
+    "cycles": 16721,
+    "grants": [
+      5474,
+      5459,
+      5410
+    ],
+    "idle": 338,
+    "max_consecutive_bypasses": [
+      2,
+      2,
+      2
+    ],
+    "priority_mask_cases": 24,
+    "reads": 10007,
+    "resets": 40,
+    "saturation_grants": [
+      1024,
+      1024,
+      1024
+    ],
+    "simulator_result": "PASS m12_bank FAIR=1 cycles=16721",
+    "trace_sha256": "8a8012663e0212d64a6f18de223e30ffcc5bc851eea355b8b4632d3cdd27c523",
+    "writes": 6336
+  },
+  "logic": {
+    "cells": 501,
+    "nets": 664,
+    "ports": 169,
+    "terminals": 1214
+  },
+  "macro": {
+    "connected_nets": 188,
+    "functional": 77,
+    "instances": 1,
+    "signal_bits": 188,
+    "tied_high": 33,
+    "tied_low": 78
+  },
+  "mapped_logic_um2": 3129.7644,
+  "power": {
+    "strips": 104,
+    "via_arrays": 648,
+    "via_cuts": 11664
+  },
+  "route": {
+    "drt_length_um": 28946,
+    "drt_markers": [
+      280,
+      109,
+      151,
+      2,
+      2,
+      0
+    ],
+    "vias": 2601
+  },
+  "sha256": {
+    "memory/m12_bank.v": "ed973c0620fbcc5a33de4dec46008c9b02a5030cd7896529d66ad38c3a50c692",
+    "memory/tb_bank.sv": "14c7d260140dd7322384e24770dc5dd66af6fbdaee07a91c1db34b5e3ba3761f",
+    "physical/build.ys": "8da109520f8899cc180419292960f91d8b3e3ecfec4cb9b08dc181c31c3eda85",
+    "physical/corners.tcl": "3a32de703a0db85608d200b7dc8cc5faa5378738bf7838d489b8f7260146442c",
+    "physical/evidence/connections.json": "7c6fa3958786a16c33ccf4c79351b42fcbcf1611070a8bb3388b038ea594627a",
+    "physical/evidence/fast.log": "7d420c6a0f5498ee14987e47f12c9048b96f97073d2b8b9b32e3af99575b6ae4",
+    "physical/evidence/final.sdc.gz": "6e97d00d6265f78199cdeee49cbb08a436cbb5e3b6efd48b50d06de5df3f8a55",
+    "physical/evidence/floor.log": "d39aa40c8d19c635697b12be7fdff6fe071d2e45443f71d6de32994f63256ef6",
+    "physical/evidence/gate.log": "d6eca7cff31d8759e3c8627bb1556c707c857ebced2e945490a2570675b29a93",
+    "physical/evidence/landing.json": "3c522633808a9e685a1deea4a8c4e0750d75ea98490b8125a9c08d95243b22f8",
+    "physical/evidence/m12_bank.gds.gz": "8812b70129f9d4c494b590190b6f0a30c686098bcc84acf472e840ca8ed6acb4",
+    "physical/evidence/m12_bank.json": "8cb429492d3b08c281c119176ec0d923fe19a832910469278a86745b5f409d56",
+    "physical/evidence/mapped.v.gz": "9ee388d7b333987c949b87c0a662e9640304a06eb0b384fe83a26204a82a748a",
+    "physical/evidence/place.log": "8f374cf569371dc5f72c28fa09e533e2e830b7782d8e7cf6e7fc8c62bf29220d",
+    "physical/evidence/probe.json": "2321c54c0a31c88b039057fa22b57c2cc7f5612ebec2d5be36dc5a6ac0cdda8c",
+    "physical/evidence/reload.log": "0b926bfdb192001d890ce9a6d34ee76380e8c5fe3367c3f4ac44164b8a1d56f2",
+    "physical/evidence/route.log": "93ee12495ca3725513683cf8dbec9bed2674f879e2f384036aa2ed5280fc812b",
+    "physical/evidence/routed-fast.rpt": "3da09dfd27157e21960914ebc5e64afd79ce6d222d203438e870690547481fe5",
+    "physical/evidence/routed-slow.rpt": "c6f1194a84020181e579dc4d77f3329fbf4b17a5af183269e74d7885c5aa1151",
+    "physical/evidence/routed-typ.rpt": "cd29a9c9fc675ccb5dda84582bbd9e96a65fd7e5b45504c97de51156f509335d",
+    "physical/evidence/routed.def.gz": "613ceff71ba6a4958611aac6e6960113b4cf45680888de7541889fef03b85216",
+    "physical/evidence/routed.spef.gz": "48afe85d92432bdef9d6517213181320f91776fb8f2f9317de665fc4a6e709d3",
+    "physical/evidence/routed.v.gz": "e68a48125baf89b811883258ae9dfbe978b59a7e362ff029a8a3aa2cfd61b716",
+    "physical/evidence/slow.log": "89d054ceab23d041af84ccdcc7dd0e03767509e694180a1d3eb980e41514b0db",
+    "physical/evidence/sram-routed-fast.rpt": "4dcea70695e1763d717e060d23e78d23a0fe0c4fe0941cfac5a6986844d706d4",
+    "physical/evidence/sram-routed-slow.rpt": "5818d394509cbd1dd6f6f593d7f91881aa9260414d29c6cf6b200421bac8900c",
+    "physical/evidence/sram-routed-typ.rpt": "9267ce4b583c4d42473164e783c9c48febf8616133bd95f3340c62572d1dd5fe",
+    "physical/evidence/synth.log": "d555b1b9412a992c5937a2bb475300e65bc8189edee176b37f051c2147ef8f72",
+    "physical/evidence/typ.log": "86cd9a700ac041ec0fd55215ce75405543ed72282252580c070f98bb0d219c9d",
+    "physical/floor.tcl": "4e17cf3e2708448de1ba1f58eb29c23d06197f34aa645657da0fa1cf1ece28dd",
+    "physical/libraries.tcl": "eca2dc5e1b3b7ff84a594d83ae9ae000bb632f0c7fddcbe27b148193f0a7f913",
+    "physical/place.tcl": "706d474451be174ee53b9d024bfbc13ef99ab00477f5dcf02fef68a6615dcd53",
+    "physical/power.tcl": "e3bcc33edad3942f42ea57d36033bf0a9b969558a1c7a3094e74f3529ea68e71",
+    "physical/reload.tcl": "115ac4de0aa6a8871d51577b756af3b1c7ba1444e72413a222c4ad946e745143",
+    "physical/route.tcl": "9f5cfe015fbb74c0ca84a89ad60e98559b5f8d64c3393946c11344d937adfbc2",
+    "physical/sources.json": "5f5a3f5bd07f6410db814eb23b54a79e3fe2fe25a9af854ea873ed45f493860b"
+  },
+  "timing": {
+    "fast": {
+      "hold_ns": 0.10762,
+      "setup_ns": 5.45262
+    },
+    "slow": {
+      "hold_ns": 0.06092,
+      "setup_ns": 0.78202
+    },
+    "typ": {
+      "hold_ns": 0.16986,
+      "setup_ns": 3.74886
+    }
+  }
+}

@@ -1,0 +1,18 @@
+OpenROAD 26Q4-5229-g4460b8d2ae
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+[INFO ODB-0227] LEF file: PLATFORM/sg13g2_tech.lef, created 19 layers, 70 vias
+[INFO ODB-0227] LEF file: PLATFORM/sg13g2_stdcell.lef, created 84 library cells
+[INFO ODB-0227] LEF file: PLATFORM/RM_IHPSG13_1P_512x32_c2_bm_bist.lef, created 1 library cells
+[INFO ODB-0127] Reading DEF file: routed.def
+[INFO ODB-0128] Design: m12_bank
+[INFO ODB-0130]     Created 171 pins.
+[INFO ODB-0131]     Created 502 components and 2407 component-terminals.
+[INFO ODB-0132]     Created 2 special nets and 1005 connections.
+[INFO ODB-0133]     Created 664 nets and 1402 connections.
+[INFO ODB-0134] Finished DEF file: routed.def
+[INFO ANT-0002] Found 0 net violations.
+[INFO ANT-0001] Found 0 pin violations.
+Design area 84983 um^2 57% utilization.

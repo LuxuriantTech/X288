@@ -1,0 +1,41 @@
+{
+  "core_master": {
+    "components": 6349,
+    "die_um": [
+      453.12,
+      453.6
+    ],
+    "movable": 6349,
+    "occupied_um2": 87225.4656,
+    "pins": 84,
+    "rows": 112
+  },
+  "flipflops": 208217,
+  "leaf_instances": 1869280,
+  "modules": {
+    "m12_array": 1,
+    "m12_bank": 32,
+    "m12_bf16_mac": 256,
+    "m12_core": 256,
+    "m12_dma": 1,
+    "m12_math": 8,
+    "m12_quant": 64,
+    "m12_transformer": 1
+  },
+  "sram_lef_um2": 2551036.7232,
+  "sram_macros": 32,
+  "stdcell_liberty_um2": 24891002.2116,
+  "stdcell_plus_sram_um2": 27442038.9348,
+  "stdcells": 1869248,
+  "top": {
+    "components": 244192,
+    "die_um": [
+      9100.8,
+      8096.76
+    ],
+    "movable": 243904,
+    "occupied_um2": 57729863.7216,
+    "pins": 75,
+    "rows": 35616
+  }
+}
