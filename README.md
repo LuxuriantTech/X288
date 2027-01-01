@@ -2,6 +2,16 @@
 
 X288 studies efficient language model inference and full training. The hardware project and CUDA experiments have separate evidence and version histories.
 
+## M12 R4 | Concurrent training and inference on four mixed cores
+
+[12-page design review](hardware/m12-r4/X288-M12-R4-EN.pdf) · [Hardware and tests](hardware/m12-r4/README.md) · [Download R4](https://github.com/LuxuriantTech/X288/releases/tag/m12-r4) · [Offline explorer](https://github.com/LuxuriantTech/X288/releases/download/m12-r4/Explore-M12-R4.html)
+
+Four BF16/INT8 cores share 16 KiB of banked SRAM. A two-stream hardware dispatcher runs full training of a small XOR network alongside an independent digit classifier. The pair completes in **23,551 simulated cycles versus 24,356 in sequence**. Inference finishes earlier, while training takes 8,521 additional cycles. Eight other matched orderings improve combined throughput by 1.48% to 3.14% on the same inputs.
+
+[![R4 dispatcher and its four mixed cores sharing one four-bank SRAM](hardware/m12-r4/architecture.svg)](hardware/m12-r4/INTERFACE.md)
+
+The [50 RTL runs](hardware/m12-r4/tests/README.md) check every result store. Both complete programs also reproduce the cycle counts and 859 final words in [routed logic simulation](hardware/m12-r4/physical/README.md) with external RAM models. The physical experiment stops at the memory pins. There is no manufactured X288 or measured system speed or energy result.
+
 ## M12 R3 | Registered memory requests and mixed-precision compute
 
 [12-page design review](hardware/m12-r3/X288-M12-R3-EN.pdf) · [Hardware files and reproduction](hardware/m12-r3/README.md) · [Download R3](https://github.com/LuxuriantTech/X288/releases/tag/m12-r3) · [Timing and failed trials](hardware/m12-r3/physical/README.md)

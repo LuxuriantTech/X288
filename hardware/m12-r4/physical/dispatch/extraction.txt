@@ -1,0 +1,340 @@
+OpenROAD 26Q4-5229-g4460b8d2ae 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+[INFO ODB-0227] LEF file: $GT/techlib/gt2_tech.lef, created 51 layers, 19 vias
+[INFO ODB-0227] LEF file: $GT/lef/gt2_6t_w31_lvt.lef, created 72 library cells
+[WARNING STA-1171] $GT/lib/gt2_6t_w31_lvt_tt_0p7v25c.lib line 58, default_fanout_load is 0.0.
+[INFO ODB-0127] Reading DEF file: rcview.def
+[INFO ODB-0128] Design: m12_dispatch
+[INFO ODB-0130]     Created 566 pins.
+[INFO ODB-0131]     Created 75687 components and 372941 component-terminals.
+[INFO ODB-0132]     Created 2 special nets and 151374 connections.
+[INFO ODB-0133]     Created 75950 nets and 221476 connections.
+[INFO ODB-0134] Finished DEF file: rcview.def
+[INFO RCX-0431] Defined process_corner nominal with ext_model_index 0
+[INFO RCX-0029] Defined extraction corner nominal
+[WARNING RCX-0514] The ext_model_file option is deprecated. Use set_extraction_rules_file command instead.
+[INFO RCX-0435] Reading extraction model file $GT/rcx_patterns.rules ...
+[INFO RCX-0436] RC segment generation m12_dispatch (max_merge_res 50.0) ...
+[INFO RCX-0040] Final 731218 rc segments
+[INFO RCX-0439] Coupling Cap extraction m12_dispatch ...
+[INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded.
+[INFO RCX-0442] 55% of 439145 wires extracted
+[INFO RCX-0442] 100% of 439145 wires extracted
+[INFO RCX-0045] Extract 75950 nets, 806967 rsegs, 806967 caps, 892221 ccs
+[INFO RCX-0443] 75950 nets finished
+Found 290 unannotated drivers.
+ _113377_/Y
+ _113378_/Y
+ _113379_/Y
+ _113380_/Y
+ _113381_/Y
+ _113382_/Y
+ _113383_/Y
+ _113384_/Y
+ _113385_/Y
+ _113386_/Y
+ _113387_/Y
+ _113388_/Y
+ _113389_/Y
+ _113390_/Y
+ _113391_/Y
+ _113392_/Y
+ _113393_/Y
+ _113394_/Y
+ _113395_/Y
+ _113396_/Y
+ _113397_/Y
+ _113398_/Y
+ _113399_/Y
+ _113400_/Y
+ _113401_/Y
+ _113402_/Y
+ _113403_/Y
+ _113404_/Y
+ _113405_/Y
+ _113406_/Y
+ _113407_/Y
+ _113408_/Y
+ _113409_/Y
+ _113410_/Y
+ _113411_/Y
+ _113412_/Y
+ _113413_/Y
+ _113414_/Y
+ _113415_/Y
+ _113416_/Y
+ _113417_/Y
+ _113418_/Y
+ _113419_/Y
+ _113420_/Y
+ _113421_/Y
+ _113422_/Y
+ _113423_/Y
+ _113424_/Y
+ _113425_/Y
+ _113426_/Y
+ _113427_/Y
+ _113428_/Y
+ _113429_/Y
+ _113430_/Y
+ _113431_/Y
+ _113432_/Y
+ _113433_/Y
+ _113434_/Y
+ _113435_/Y
+ _113436_/Y
+ _113437_/Y
+ _113438_/Y
+ _113439_/Y
+ _113440_/Y
+ _113441_/Y
+ _113442_/Y
+ _113443_/Y
+ _113444_/Y
+ _113445_/Y
+ _113446_/Y
+ _113447_/Y
+ _113448_/Y
+ _113449_/Y
+ _113450_/Y
+ _113451_/Y
+ _113452_/Y
+ _113453_/Y
+ _113454_/Y
+ _113455_/Y
+ _113456_/Y
+ _113457_/Y
+ _113458_/Y
+ _113459_/Y
+ _113460_/Y
+ _113461_/Y
+ _113462_/Y
+ _113463_/Y
+ _113464_/Y
+ _113465_/Y
+ _113466_/Y
+ _113467_/Y
+ _113468_/Y
+ _113469_/Y
+ _113470_/Y
+ _113471_/Y
+ _113472_/Y
+ _113473_/Y
+ _113474_/Y
+ _113475_/Y
+ _113476_/Y
+ _113477_/Y
+ _113478_/Y
+ _113479_/Y
+ _113480_/Y
+ _113481_/Y
+ _113482_/Y
+ _113483_/Y
+ _113484_/Y
+ _113485_/Y
+ _113486_/Y
+ _113487_/Y
+ _113488_/Y
+ _113489_/Y
+ _113490_/Y
+ _113491_/Y
+ _113492_/Y
+ _113493_/Y
+ _113494_/Y
+ _113495_/Y
+ _113496_/Y
+ _113497_/Y
+ _113498_/Y
+ _113499_/Y
+ _113500_/Y
+ _113501_/Y
+ _113502_/Y
+ _113503_/Y
+ _113504_/Y
+ _113505_/Y
+ _113506_/Y
+ _113507_/Y
+ _113508_/Y
+ _113509_/Y
+ _113510_/Y
+ _113511_/Y
+ _113512_/Y
+ _113513_/Y
+ _113514_/Y
+ _113515_/Y
+ _113516_/Y
+ _113517_/Y
+ _113518_/Y
+ _113519_/Y
+ _113520_/Y
+ _113521_/Y
+ _113522_/Y
+ _113523_/Y
+ _113524_/Y
+ _113525_/Y
+ _113526_/Y
+ _113527_/Y
+ _113528_/Y
+ _113529_/Y
+ _113530_/Y
+ _113531_/Y
+ _113532_/Y
+ _113533_/Y
+ _113534_/Y
+ _113535_/Y
+ _113536_/Y
+ _113537_/Y
+ _113538_/Y
+ _113539_/Y
+ _113540_/Y
+ _113541_/Y
+ _113542_/Y
+ _113543_/Y
+ _113544_/Y
+ _113545_/Y
+ _113546_/Y
+ _113547_/Y
+ _113548_/Y
+ _113549_/Y
+ _113550_/Y
+ _113551_/Y
+ _113552_/Y
+ _113553_/Y
+ _113554_/Y
+ _113555_/Y
+ _113556_/Y
+ _113557_/Y
+ _113558_/Y
+ _113559_/Y
+ _113560_/Y
+ _113561_/Y
+ _113562_/Y
+ _113563_/Y
+ _113564_/Y
+ _113565_/Y
+ _113566_/Y
+ _113567_/Y
+ _113568_/Y
+ _113569_/Y
+ _113570_/Y
+ _113571_/Y
+ _113572_/Y
+ _113573_/Y
+ _113574_/Y
+ _113575_/Y
+ clkload0/Y
+ clkload1/Y
+ clkload10/Y
+ clkload11/Y
+ clkload12/Y
+ clkload13/Y
+ clkload14/Y
+ clkload15/Y
+ clkload16/Y
+ clkload17/Y
+ clkload18/Y
+ clkload19/Y
+ clkload2/Y
+ clkload20/Y
+ clkload21/Y
+ clkload22/Y
+ clkload23/Y
+ clkload24/Y
+ clkload25/Y
+ clkload26/Y
+ clkload27/Y
+ clkload28/Y
+ clkload29/Y
+ clkload3/Y
+ clkload30/Y
+ clkload31/Y
+ clkload32/Y
+ clkload33/Y
+ clkload34/Y
+ clkload35/Y
+ clkload36/Y
+ clkload37/Y
+ clkload38/Y
+ clkload39/Y
+ clkload4/Y
+ clkload40/Y
+ clkload41/Y
+ clkload42/Y
+ clkload43/Y
+ clkload44/Y
+ clkload45/Y
+ clkload46/Y
+ clkload47/Y
+ clkload48/Y
+ clkload49/Y
+ clkload5/Y
+ clkload50/Y
+ clkload51/Y
+ clkload52/Y
+ clkload53/Y
+ clkload54/Y
+ clkload55/Y
+ clkload56/Y
+ clkload57/Y
+ clkload58/Y
+ clkload59/Y
+ clkload6/Y
+ clkload60/Y
+ clkload61/Y
+ clkload62/Y
+ clkload63/Y
+ clkload64/Y
+ clkload65/Y
+ clkload66/Y
+ clkload67/Y
+ clkload68/Y
+ clkload69/Y
+ clkload7/Y
+ clkload70/Y
+ clkload71/Y
+ clkload72/Y
+ clkload73/Y
+ clkload74/Y
+ clkload75/Y
+ clkload76/Y
+ clkload77/Y
+ clkload78/Y
+ clkload79/Y
+ clkload8/Y
+ clkload80/Y
+ clkload81/Y
+ clkload82/Y
+ clkload83/Y
+ clkload84/Y
+ clkload85/Y
+ clkload86/Y
+ clkload87/Y
+ clkload88/Y
+ clkload89/Y
+ clkload9/Y
+ clkload90/Y
+Found 0 partially unannotated drivers.
+worst slack max 406.812
+worst slack min 8.755
+tns max 0.00
+tns min 0.00
+FAILING max 0
+FAILING min 0
+SENSITIVITY 0.01
+worst slack max 394.061
+worst slack min 8.365
+tns max 0.00
+tns min 0.00
+SENSITIVITY 0.03
+worst slack max 368.559
+worst slack min 6.190
+tns max 0.00
+tns min 0.00
+SENSITIVITY 0.05
+worst slack max 343.057
+worst slack min 3.273
+tns max 0.00
+tns min 0.00

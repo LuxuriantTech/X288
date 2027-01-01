@@ -1,0 +1,327 @@
+{
+  "array1": {
+    "variant": "Wide input, original 40 to 150 ps input arrival",
+    "settings": [
+      "set_input_delay -max 150 -clock core_clk $data_inputs",
+      "set_input_delay -min 40 -clock core_clk $data_inputs",
+      "initialize_floorplan -utilization 31 -aspect_ratio 1 -core_space 1.8 -site gt2_6t",
+      "global_placement -density 0.56 -pad_left 1 -pad_right 1",
+      "repair_timing -setup -setup_margin 140 -max_passes 7 -max_iterations 200",
+      "repair_timing -hold -hold_margin 16 -max_buffer_percent 35",
+      "repair_timing -hold -hold_margin 15 -max_buffer_percent 30"
+    ],
+    "overflow": [],
+    "route_markers": [],
+    "errors": [
+      "RSZ-0060"
+    ],
+    "realignment": [],
+    "buffers_added": [
+      20132
+    ],
+    "routed": false
+  },
+  "array2": {
+    "variant": "Input buffers and 23% target utilization with original input delays",
+    "settings": [
+      "set_input_delay -max 150 -clock core_clk $data_inputs",
+      "set_input_delay -min 40 -clock core_clk $data_inputs",
+      "initialize_floorplan -utilization 23 -aspect_ratio 1 -core_space 1.8 -site gt2_6t",
+      "global_placement -density 0.53 -pad_left 1 -pad_right 1",
+      "repair_timing -setup -setup_margin 140 -max_passes 7 -max_iterations 200",
+      "repair_timing -hold -hold_margin 10 -max_buffer_percent 90",
+      "set_placement_padding -instances [get_cells hold*] -left 1 -right 1",
+      "repair_timing -hold -hold_margin 15 -max_buffer_percent 60"
+    ],
+    "overflow": [],
+    "route_markers": [],
+    "errors": [
+      "RSZ-0060"
+    ],
+    "realignment": [],
+    "buffers_added": [
+      53039
+    ],
+    "routed": false
+  },
+  "array3": {
+    "variant": "Rejected configuration, requested max_buffer_percent beyond tool range",
+    "settings": [
+      "set_input_delay -max 150 -clock core_clk $data_inputs",
+      "set_input_delay -min 40 -clock core_clk $data_inputs",
+      "initialize_floorplan -utilization 21 -aspect_ratio 1 -core_space 1.8 -site gt2_6t",
+      "global_placement -density 0.54 -pad_left 1 -pad_right 1",
+      "repair_timing -setup -setup_margin 140 -max_passes 7 -max_iterations 200",
+      "repair_timing -hold -hold_margin 10 -max_buffer_percent 150",
+      "set_placement_padding -instances [get_cells hold*] -left 1 -right 1",
+      "repair_timing -hold -hold_margin 17 -max_buffer_percent 55"
+    ],
+    "overflow": [],
+    "route_markers": [],
+    "errors": [
+      "STA-0576"
+    ],
+    "realignment": [],
+    "buffers_added": [],
+    "routed": false
+  },
+  "array5": {
+    "variant": "21% target utilization with original input delays and 100% buffer limit",
+    "settings": [
+      "set_input_delay -max 150 -clock core_clk $data_inputs",
+      "set_input_delay -min 40 -clock core_clk $data_inputs",
+      "initialize_floorplan -utilization 21 -aspect_ratio 1 -core_space 1.8 -site gt2_6t",
+      "global_placement -density 0.54 -pad_left 1 -pad_right 1",
+      "repair_timing -setup -setup_margin 140 -max_passes 7 -max_iterations 200",
+      "repair_timing -hold -hold_margin 10 -max_buffer_percent 100",
+      "set_placement_padding -instances [get_cells hold*] -left 1 -right 1",
+      "repair_timing -hold -hold_margin 17 -max_buffer_percent 55"
+    ],
+    "overflow": [],
+    "route_markers": [],
+    "errors": [
+      "RSZ-0060"
+    ],
+    "realignment": [],
+    "buffers_added": [
+      57755
+    ],
+    "routed": false
+  },
+  "array4": {
+    "variant": "Wide input, explicit 250 to 500 ps input arrival experiment",
+    "settings": [
+      "set_input_delay -max 500 -clock core_clk $data_inputs",
+      "set_input_delay -min 250 -clock core_clk $data_inputs",
+      "initialize_floorplan -utilization 31 -aspect_ratio 1 -core_space 1.8 -site gt2_6t",
+      "global_placement -density 0.56 -pad_left 1 -pad_right 1",
+      "repair_timing -setup -setup_margin 140 -max_passes 7 -max_iterations 200",
+      "repair_timing -hold -hold_margin 12 -max_buffer_percent 60",
+      "set_placement_padding -instances [get_cells hold*] -left 1 -right 1",
+      "repair_timing -hold -hold_margin 17 -max_buffer_percent 45"
+    ],
+    "overflow": [
+      0,
+      0
+    ],
+    "route_markers": [
+      35642,
+      3489,
+      2924,
+      72,
+      2,
+      1,
+      1,
+      0
+    ],
+    "errors": [],
+    "realignment": [],
+    "buffers_added": [
+      857,
+      2540
+    ],
+    "routed": true,
+    "slack_ps": {
+      "setup": [
+        538.537,
+        532.348,
+        519.971,
+        507.594
+      ],
+      "hold": [
+        -7.532,
+        -8.413,
+        -10.174,
+        -11.936
+      ]
+    },
+    "failed_endpoints": [
+      0,
+      2
+    ]
+  },
+  "array4fix": {
+    "variant": "Wide input repair guided by 5% cell delay shifts",
+    "settings": [
+      "repair_timing -hold -hold_margin 5 -max_buffer_percent 22"
+    ],
+    "overflow": [
+      0
+    ],
+    "route_markers": [
+      3289,
+      139,
+      105,
+      9,
+      0
+    ],
+    "errors": [],
+    "realignment": [
+      "REALIGNED 9, clearing 634 signal wires"
+    ],
+    "buffers_added": [
+      40
+    ],
+    "routed": true,
+    "slack_ps": {
+      "setup": [
+        537.641,
+        531.45,
+        519.067,
+        506.685
+      ],
+      "hold": [
+        8.995,
+        8.258,
+        6.762,
+        5.262
+      ]
+    },
+    "failed_endpoints": [
+      0,
+      0
+    ]
+  },
+  "array6": {
+    "variant": "Hardware two-stream dispatch, original 40 to 150 ps inputs",
+    "settings": [
+      "set_input_delay -max 150 -clock core_clk $data_inputs",
+      "set_input_delay -min 40 -clock core_clk $data_inputs",
+      "initialize_floorplan -utilization 29 -aspect_ratio 1 -core_space 1.8 -site gt2_6t",
+      "global_placement -density 0.56 -pad_left 1 -pad_right 1",
+      "repair_timing -setup -setup_margin 140 -max_passes 7 -max_iterations 200",
+      "repair_timing -hold -hold_margin 12 -max_buffer_percent 85",
+      "set_placement_padding -instances [get_cells hold*] -left 1 -right 1",
+      "repair_timing -hold -hold_margin 16 -max_buffer_percent 44"
+    ],
+    "overflow": [
+      0,
+      0
+    ],
+    "route_markers": [
+      48429,
+      6419,
+      5573,
+      542,
+      99,
+      12,
+      7,
+      7,
+      0
+    ],
+    "errors": [],
+    "realignment": [],
+    "buffers_added": [
+      12859,
+      1979
+    ],
+    "routed": true,
+    "slack_ps": {
+      "setup": [
+        406.945,
+        394.193,
+        368.691,
+        343.188
+      ],
+      "hold": [
+        -28.296,
+        -29.163,
+        -30.898,
+        -32.633
+      ]
+    },
+    "failed_endpoints": [
+      0,
+      10
+    ]
+  },
+  "array7b": {
+    "variant": "Alternate placement anchoring register and clock cells, same logic as array6",
+    "settings": [
+      "global_placement -skip_initial_place -density 0.53 -pad_left 1 -pad_right 1",
+      "repair_timing -hold -hold_margin 17 -max_buffer_percent 22"
+    ],
+    "overflow": [
+      0,
+      0
+    ],
+    "route_markers": [
+      39629,
+      4114,
+      3592,
+      96,
+      12,
+      2,
+      2,
+      0
+    ],
+    "errors": [],
+    "realignment": [],
+    "buffers_added": [
+      2383
+    ],
+    "routed": true,
+    "slack_ps": {
+      "setup": [
+        -42.572,
+        -56.818,
+        -85.312,
+        -113.807
+      ],
+      "hold": [
+        -11.91,
+        -13.202,
+        -15.786,
+        -18.37
+      ]
+    },
+    "failed_endpoints": [
+      10,
+      3
+    ]
+  },
+  "array6fix": {
+    "variant": "Two-stream repair guided by 5% cell delay shifts",
+    "settings": [
+      "repair_timing -hold -hold_margin 5 -max_buffer_percent 22"
+    ],
+    "overflow": [
+      0
+    ],
+    "route_markers": [
+      6271,
+      516,
+      380,
+      68,
+      10,
+      6,
+      0
+    ],
+    "errors": [],
+    "realignment": [
+      "REALIGNED 19, clearing 790 signal wires"
+    ],
+    "buffers_added": [
+      91
+    ],
+    "routed": true,
+    "slack_ps": {
+      "setup": [
+        406.812,
+        394.061,
+        368.559,
+        343.057
+      ],
+      "hold": [
+        8.755,
+        8.365,
+        6.19,
+        3.273
+      ]
+    },
+    "failed_endpoints": [
+      0,
+      0
+    ]
+  }
+}

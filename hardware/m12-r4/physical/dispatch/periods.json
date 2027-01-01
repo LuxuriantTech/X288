@@ -1,0 +1,51 @@
+[
+  {
+    "period_ps": 2850,
+    "setup_ps": 406.812,
+    "hold_ps": 8.755,
+    "setup_failures": 0,
+    "hold_failures": 0
+  },
+  {
+    "period_ps": 2600,
+    "setup_ps": 156.812,
+    "hold_ps": 8.755,
+    "setup_failures": 0,
+    "hold_failures": 0
+  },
+  {
+    "period_ps": 2550,
+    "setup_ps": 106.812,
+    "hold_ps": 8.755,
+    "setup_failures": 0,
+    "hold_failures": 0
+  },
+  {
+    "period_ps": 2500,
+    "setup_ps": 56.812,
+    "hold_ps": 8.755,
+    "setup_failures": 0,
+    "hold_failures": 0
+  },
+  {
+    "period_ps": 2450,
+    "setup_ps": 6.812,
+    "hold_ps": 8.755,
+    "setup_failures": 0,
+    "hold_failures": 0
+  },
+  {
+    "period_ps": 2400,
+    "setup_ps": -43.188,
+    "hold_ps": 8.755,
+    "setup_failures": 21,
+    "hold_failures": 0
+  },
+  {
+    "period_ps": 1000,
+    "setup_ps": -1443.188,
+    "hold_ps": 8.755,
+    "setup_failures": 3580,
+    "hold_failures": 0
+  }
+]

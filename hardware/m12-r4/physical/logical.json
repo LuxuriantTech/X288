@@ -1,0 +1,56 @@
+{
+  "instances": {
+    "m12_bf16_mac": 4,
+    "m12_cluster": 1,
+    "m12_core": 4,
+    "m12_dispatch": 1,
+    "m12_quad": 4,
+    "m12_sram": 1
+  },
+  "outputs": {
+    "parallel": {
+      "cycles": 23551,
+      "readback": 859,
+      "sha256": "913d3174b35f6d526111c4641ddc80c2ecb6ca3ef663a0f7a8a08f28e707e02b"
+    },
+    "serial": {
+      "cycles": 24356,
+      "readback": 859,
+      "sha256": "4b956b9630ea035b325015f7bfee895c009ecc6914ea3614c7551c37bef7a18c"
+    }
+  },
+  "storage": [
+    {
+      "RD_CLK_ENABLE": 1,
+      "RD_PORTS": 1,
+      "SIZE": 1024,
+      "WIDTH": 33,
+      "WR_CLK_ENABLE": 1,
+      "WR_PORTS": 1
+    },
+    {
+      "RD_CLK_ENABLE": 1,
+      "RD_PORTS": 1,
+      "SIZE": 1024,
+      "WIDTH": 33,
+      "WR_CLK_ENABLE": 1,
+      "WR_PORTS": 1
+    },
+    {
+      "RD_CLK_ENABLE": 1,
+      "RD_PORTS": 1,
+      "SIZE": 1024,
+      "WIDTH": 33,
+      "WR_CLK_ENABLE": 1,
+      "WR_PORTS": 1
+    },
+    {
+      "RD_CLK_ENABLE": 1,
+      "RD_PORTS": 1,
+      "SIZE": 1024,
+      "WIDTH": 33,
+      "WR_CLK_ENABLE": 1,
+      "WR_PORTS": 1
+    }
+  ]
+}

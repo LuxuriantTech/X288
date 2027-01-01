@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X288 M12 R4 · Concurrent workloads</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#141414;font:16px/1.49 system-ui,sans-serif;background:#fafafa}
+main{width:min(1100px,93%);margin:0 auto;padding:24px 0 42px}header,.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{border-bottom:3px solid;padding:4px 0 15px}header,.tag,dt,footer{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.04em}
+h1,h2,p{margin:0}h1{font-size:clamp(29px,4vw,47px);line-height:1.04;letter-spacing:-.04em;margin:28px 0 14px}h2{font-size:22px;letter-spacing:-.02em}
+p{color:#393939;max-width:79ch}select,button{padding:9px 13px;border:1px solid #444;font:inherit;color:#181818;background:#fff;border-radius:3px;max-width:100%;cursor:pointer}select:focus-visible,button:focus-visible,input:focus-visible{outline:3px double;outline-offset:3px}
+.fields{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:22px 0 20px}label{display:flex;flex-direction:column;gap:6px;max-width:100%}label span{font-size:13px;font-weight:650}
+.study{display:grid;grid-template-columns: minmax(0, 1fr) minmax(0,1fr);gap:clamp(20px,4vw,54px);margin:26px 0 30px}
+section{border-top:1px solid #151515;padding-top:16px;min-width:0}canvas{width:100%;height:auto;display:block;margin:10px 0 4px}
+.fine{font-size:14px;color:#444;margin:8px 0 16px}.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:17px 0 24px}dl,dd{margin:0}dt{text-transform:uppercase;color:#444}dd{font-variant-numeric:tabular-nums;font-size:clamp(21px,2.4vw,30px);font-weight:620;letter-spacing:-.04em}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #ccc;padding:8px 4px;text-align:right}th{font-size:13px}td:first-child,th:first-child{text-align:left}
+#note{background:#eee;border-left:3px solid #282828;padding:14px;margin:16px 0;font-size:15px;max-width:none}footer{margin-top:28px;border-top:2px solid;padding-top:14px}
+#digit{width:85px;height:119px;border:1px solid #888;image-rendering:pixelated;margin:0}.letters{display:flex;align-items:center;gap:16px;margin:15px 0}
+input[type=range]{width:100%;accent-color:#111;margin:8px 0}output{font-variant-numeric:tabular-nums;font-weight:600}.track{background:white;border:1px solid #ddd;padding:12px;margin:12px 0}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px}.key:before{display:inline-block;width:11px;height:11px;background:#151515;margin:0 6px 0 0;content:""}.key.gray:before{background:#999}.key.empty:before{background:#fff;border:1px solid #222}
+button{font-size:13px}button:hover{background:#151515;color:white}
+@media(max-width:720px){.study{grid-template-columns:1fr}.nums{grid-template-columns:1fr 1fr}.fields>label{flex:1 1 43%}select,button{font-size:13px;padding:8px 5px}table{font-size:12px;overflow-wrap:anywhere}th{font-size:11px}dt{font-size:11px}h2{font-size:19px}}
+</style></head>
+<body><main><header><strong>/// &nbsp; ARDOISE &nbsp; / &nbsp; X288</strong><span>M12 R4 &nbsp; · &nbsp; HARDWARE PREVIEW</span></header>
+<h1>Training and inference on four cores</h1>
+<p>Inspect two independent jobs in a shared 16 KiB SRAM. Each matched pair runs the same 4,029 descriptors on the same simulated hardware. Choose a job order to test the result.</p>
+<div class="fields">
+<label><span>Command interface</span><select id="device"><option value="hw">Two-stream RTL</option><option value="direct">16-lane driver</option></select></label>
+<label><span>Order within stages</span><select id="order"><option value="0">Original order</option></select></label>
+</div>
+<dl class="nums" id="metrics" aria-live="polite"></dl>
+<section><div class="bar"><h2>Arithmetic issue timeline</h2><div class="legend"><span class="key">BF16 training</span><span class="key gray">INT8 inference</span><span class="key empty">Same-cycle issue</span></div></div>
+<div class="track"><div class="bar"><b>Serial</b><span id="sclock" class="tag"></span></div><canvas id="serial" width="1600" height="130" aria-label="Serial operations by cycle"></canvas></div>
+<div class="track"><div class="bar"><b>Concurrent</b><span id="pclock" class="tag"></span></div><canvas id="parallel" width="1600" height="130" aria-label="Concurrent operations by cycle"></canvas></div>
+<p class="fine">Time runs left to right on a common scale. Upper and lower bars count arithmetic issues per interval. Central outlines mark intervals with at least one simultaneous BF16 and INT8 issue.</p>
+<table><thead><tr><th>Mode</th><th>Train finish</th><th>Infer finish</th><th>Port stalls</th><th>Peer reads</th></tr></thead><tbody id="details"></tbody></table>
+<p id="note"></p></section>
+<div class="study"><section><div class="bar"><h2>Training</h2><span class="tag">25 PARAMETERS</span></div>
+<p class="fine">A small ReLU network learns a signed XOR task. The line shows half the mean squared error on the 16 training examples after each full-batch update.</p>
+<canvas id="loss" width="850" height="230" aria-label="Training loss over twelve updates"></canvas>
+<label><span>SGD update</span><input type="range" min="0" max="12" value="12" id="step"></label><output id="train"></output></section>
+<section><div class="bar"><h2>Inference</h2><span class="tag">58 / 60 CORRECT</span></div>
+<p class="fine">The independent frozen classifier assigns a score to each of ten 5 × 7 templates. Inspect each perturbed digit below.</p>
+<div class="letters"><canvas id="digit" width="5" height="7" aria-label="Selected digit"></canvas><div><output id="guess"></output><p class="fine" id="scores"></p><button id="miss" type="button">Next error</button></div></div>
+<label><span>Digit index</span><input type="range" min="0" max="59" value="14" id="index"></label></section></div>
+<footer>RTL SIMULATION &nbsp; / &nbsp; RESIDENT DATA &nbsp; / &nbsp; NO MEASURED DEVICE FREQUENCY, ENERGY OR SYSTEM THROUGHPUT</footer>
+</main><script>
+"use strict";
+const d=@@INPUT@@,$=s=>document.getElementById(s),fmt=n=>n.toLocaleString("en-US");
+for(let i=1;i<=8;i++)$("order").add(new Option("Permutation "+i,String(i)));
+function timeline(name,r,span){
+ const ctx=$(name).getContext("2d");ctx.clearRect(0,0,1600,130);
+ const dx=10*r.cycles/span;
+ r.bins.forEach(([train,infer,same],i)=>{
+  const x=i*dx;ctx.fillStyle="#151515";ctx.fillRect(x,57,dx-.8,-train*160/r.cycles*24);
+  ctx.fillStyle="#999";ctx.fillRect(x,73,dx-.8,infer*160/r.cycles*24);
+  if(same){ctx.strokeStyle="#222";ctx.lineWidth=1.5;ctx.strokeRect(x,60,dx-1.2,10)}
+ });
+}
+function display(){
+ const [s,p]=d.pairs[$("device").value+$("order").value];
+ $("metrics").innerHTML=[["Serial cycles",fmt(s.cycles)],["Concurrent cycles",fmt(p.cycles)],["Fewer cycles",((1-p.cycles/s.cycles)*100).toFixed(2)+"%"],["Simultaneous cycles",fmt(p.overlap)]].map(([label,v])=>"<div><dt>"+label+"</dt><dd>"+v+"</dd></div>").join("");
+ $("sclock").textContent=fmt(s.cycles)+" CYCLES";$("pclock").textContent=fmt(p.cycles)+" CYCLES";
+ timeline("serial",s,s.cycles);timeline("parallel",p,s.cycles);
+ $("details").innerHTML=[s,p].map((r,i)=>"<tr><td>"+(i?"Concurrent":"Serial")+"</td>"+[...r.finished,r.stalls,r.cross].map(x=>"<td>"+fmt(x)+"</td>").join("")+"</tr>").join("");
+ $("note").textContent="The pair finishes "+fmt(s.cycles-p.cycles)+" cycles earlier. Training finishes "+fmt(p.finished[0]-s.finished[0])+" cycles later than in the training-first serial run. Stalls are counted per port and can coincide. A peer read consumes a word last written by a different core.";
+}
+function train(){
+ const i=Number($("step").value),row=d.training[i];
+ $("train").textContent="Step "+i+"  ·  Loss "+row.loss.toFixed(5)+"  ·  "+row.correct+" / 16 correct";
+ const c=$("loss").getContext("2d");c.clearRect(0,0,850,230);c.lineWidth=3;c.beginPath();
+ d.training.forEach((v,j)=>{const x=20+j*67.5,y=219-v.loss*153;j?c.lineTo(x,y):c.moveTo(x,y)});c.stroke();
+ d.training.forEach((v,j)=>{c.beginPath();c.arc(20+j*67.5,219-v.loss*153,j===i?10:4,0,Math.PI*2);c.fill()});
+}
+function infer(){
+ const i=Number($("index").value),[pix,target,z]=d.digits[i],guess=z.indexOf(Math.max(...z));
+ const c=$("digit").getContext("2d");
+ pix.forEach((v,j)=>{const value=Math.round(127.5-v*1.04);c.fillStyle="rgb("+value+","+value+","+value+")";c.fillRect(j%5,Math.floor(j/5),1,1)});
+ $("guess").textContent="#"+i+"  ·  Target "+target+"  ·  Predicted "+guess;
+ $("scores").textContent="Best score "+fmt(z[guess])+"  ·  Target score "+fmt(z[target]);
+}
+$("miss").onclick=()=>{$("index").value=Number($("index").value)<14||Number($("index").value)>=49?14:49;infer()};
+$("device").onchange=$("order").onchange=display;$("step").oninput=train;$("index").oninput=infer;
+display();train();infer();
+</script></body></html>

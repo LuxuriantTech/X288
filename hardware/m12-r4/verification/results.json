@@ -1,0 +1,77 @@
+{
+  "inputs": {
+    "counts": {
+      "bf16_descriptors": 235,
+      "bf16_terms": 3551,
+      "bounds": 16,
+      "dot2_descriptors": 117,
+      "dot2_terms": 2911,
+      "flush_descriptors": 48,
+      "invalid": 16,
+      "mixed": 320,
+      "numeric": 16,
+      "parity": 16,
+      "rounding": 16,
+      "write_reply": 16
+    },
+    "seed": 1477575703,
+    "source_sha256": {
+      "rtl/m12_bf16_mac.v": "104598741b0e308bd3920ad65ea32b4b9453cc149ab3cd1483b09636a410ddae",
+      "rtl/m12_cluster.v": "7601cab1b6662905602e4a7fa7e45005b4db1d4e9f5bad5ffcc8f09db490d28f",
+      "rtl/m12_core.v": "61e721196635f62a69e0b04b9ab3ba1441d2a5bef027da798898c3ed5804ea59",
+      "rtl/m12_quad.v": "620e7ed8e2e35308cdf0bc0481269143ff519523b03f468af9ec4f24df1fc8c1",
+      "rtl/m12_sram.v": "9f7baeedf8f27ab77036d7b489372fca174750a63a2c47ad29652cf2aa2cabb9",
+      "verification/audit.py": "42e5134d644f61f8e24e6f67cebf59be4dadcb4096c7bc99b83e32adf516dade",
+      "verification/reference.py": "4d55932423eb28ec9aafdd9fadc3598352d6d9a1d47fae45a1af354ced0b36f6",
+      "verification/stress.sv": "aaba8d8ef3e6d0ffa5b3a8970f6e750a2c813983a41dbd2200edefdc76ab2fbc"
+    },
+    "vectors_sha256": "aa31643859deb972f96bdb847e6195bf012fadfac08324e9b6ab62e9aed5016e"
+  },
+  "negative_controls": {
+    "bf16_half_up": "store mismatch group=1",
+    "dot2_bias": "store mismatch group=1",
+    "fp32_half_up": "store mismatch group=1",
+    "ignore_memory_error": "completion mismatch group=2",
+    "repeat_store": "unsolicited/duplicate store group=1"
+  },
+  "simulations": [
+    {
+      "accepted": 464,
+      "acks": 384,
+      "cancelled": 48,
+      "cmd_stalls": 19723,
+      "done_stalls": 7494,
+      "flush_acks": 16,
+      "flush_held": 16,
+      "flush_stores": 17,
+      "four_bank_cycles": 60,
+      "full_cycles": 1760,
+      "map": 0,
+      "parity_errors": 16,
+      "reads": 13729,
+      "req_stalls": 13878,
+      "retired": 416,
+      "stores": 385,
+      "write_reply_errors": 16
+    },
+    {
+      "accepted": 464,
+      "acks": 384,
+      "cancelled": 48,
+      "cmd_stalls": 19998,
+      "done_stalls": 7567,
+      "flush_acks": 16,
+      "flush_held": 16,
+      "flush_stores": 17,
+      "four_bank_cycles": 54,
+      "full_cycles": 1870,
+      "map": 1,
+      "parity_errors": 16,
+      "reads": 13736,
+      "req_stalls": 20962,
+      "retired": 416,
+      "stores": 385,
+      "write_reply_errors": 16
+    }
+  ]
+}

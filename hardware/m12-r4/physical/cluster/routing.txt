@@ -1,0 +1,98 @@
+   Number of cells:              41113
+   Number of cells:              56454
+     gt2_6t_and2_x2_w31_lvt        323
+     gt2_6t_and3_x1_w31_lvt        246
+     gt2_6t_ao211_x1_w31_lvt        31
+     gt2_6t_ao21_x1_w31_lvt        370
+     gt2_6t_ao22_x1_w31_lvt         69
+     gt2_6t_ao31_x1_w31_lvt          8
+     gt2_6t_ao32_x1_w31_lvt          1
+     gt2_6t_aoi211_x1_w31_lvt      286
+     gt2_6t_aoi21_x1_w31_lvt      7836
+     gt2_6t_aoi22_x1_w31_lvt      1664
+     gt2_6t_aoi31_x1_w31_lvt       124
+     gt2_6t_aoi32_x1_w31_lvt        71
+     gt2_6t_buf_x1_w31_lvt         225
+     gt2_6t_dffasync_x1_w31_lvt   5198
+     gt2_6t_inv_x1_w31_lvt        5863
+     gt2_6t_mux2_x1_w31_lvt          3
+     gt2_6t_nand2_x1_w31_lvt      3175
+     gt2_6t_nand3_x1_w31_lvt      1867
+     gt2_6t_nor2_x1_w31_lvt       7065
+     gt2_6t_nor3_x1_w31_lvt       1711
+     gt2_6t_oa211_x1_w31_lvt        37
+     gt2_6t_oa21_x1_w31_lvt        429
+     gt2_6t_oa22_x1_w31_lvt          5
+     gt2_6t_oa31_x1_w31_lvt         33
+     gt2_6t_oai211_x1_w31_lvt      319
+     gt2_6t_oai21_x1_w31_lvt      3858
+     gt2_6t_oai22_x1_w31_lvt      1107
+     gt2_6t_oai31_x1_w31_lvt       149
+     gt2_6t_oai32_x1_w31_lvt         2
+     gt2_6t_or2_x2_w31_lvt         364
+     gt2_6t_or3_x1_w31_lvt          52
+     gt2_6t_tiehigh_w31_lvt      10396
+     gt2_6t_tielow_w31_lvt          32
+     gt2_6t_xnor2_x1_w31_lvt       800
+     gt2_6t_xor2_x1_w31_lvt       2735
+   Chip area for module '\m12_cluster': 2023.872480
+Yosys 0.33 (git sha1 2584903a060)
+Design area 2024 um^2 31% utilization.
+Design area 2040 um^2 31% utilization.
+worst slack max 976.37
+worst slack min -4.72
+[INFO RSZ-0032] Inserted 857 hold buffers.
+[INFO RSZ-0032] Inserted 2540 hold buffers.
+Design area 2121 um^2 33% utilization.
+worst slack max 806.50
+worst slack min 12.44
+tns max 0.00
+tns min 0.00
+OpenROAD 26Q4-5229-g4460b8d2ae 
+[WARNING STA-1171] $GT/lib/gt2_6t_w31_lvt_tt_0p7v25c.lib line 58, default_fanout_load is 0.0.
+[INFO RSZ-0032] Inserted 40 hold buffers.
+REALIGNED 9, clearing 634 signal wires
+Total          2127832           323            0.02%             0 /  0 /  0
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V1
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V1
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V2
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V2
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V3
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V3
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V4
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V4
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V5
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V5
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V6
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V6
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V7
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V7
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V8
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V8
+[INFO DRT-0199]   Number of violations = 3289.
+Total wire length = 179691 um.
+Total number of vias = 409421.
+[INFO DRT-0199]   Number of violations = 139.
+Total wire length = 179572 um.
+Total number of vias = 407156.
+[INFO DRT-0199]   Number of violations = 105.
+Total wire length = 179570 um.
+Total number of vias = 407153.
+[INFO DRT-0199]   Number of violations = 9.
+Total wire length = 179569 um.
+Total number of vias = 407058.
+[INFO DRT-0199]   Number of violations = 0.
+Total wire length = 179568 um.
+Total number of vias = 407053.
+Total wire length = 179568 um.
+Total number of vias = 407053.
+ROUTED 1
+M1      28116.35um    15%
+M2      72148.09um    40%
+M3      47787.87um    26%
+M4      20266.99um    11%
+M5       6574.46um     3%
+M6       2796.31um     1%
+M7       1398.60um     0%
+M8         80.86um     0%
+M9          0.15um     0%

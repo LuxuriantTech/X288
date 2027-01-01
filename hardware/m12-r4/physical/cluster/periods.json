@@ -1,0 +1,44 @@
+[
+  {
+    "period_ps": 2850,
+    "setup_ps": 537.641,
+    "hold_ps": 8.995,
+    "setup_failures": 0,
+    "hold_failures": 0
+  },
+  {
+    "period_ps": 2500,
+    "setup_ps": 187.641,
+    "hold_ps": 8.995,
+    "setup_failures": 0,
+    "hold_failures": 0
+  },
+  {
+    "period_ps": 2400,
+    "setup_ps": 87.641,
+    "hold_ps": 8.995,
+    "setup_failures": 0,
+    "hold_failures": 0
+  },
+  {
+    "period_ps": 2350,
+    "setup_ps": 37.641,
+    "hold_ps": 8.995,
+    "setup_failures": 0,
+    "hold_failures": 0
+  },
+  {
+    "period_ps": 2300,
+    "setup_ps": -12.359,
+    "hold_ps": 8.995,
+    "setup_failures": 2,
+    "hold_failures": 0
+  },
+  {
+    "period_ps": 1000,
+    "setup_ps": -1312.359,
+    "hold_ps": 8.995,
+    "setup_failures": 3536,
+    "hold_failures": 0
+  }
+]

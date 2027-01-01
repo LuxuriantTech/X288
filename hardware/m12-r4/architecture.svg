@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="584" viewBox="0 0 1000 584" role="img" aria-labelledby="title desc">
+  <title id="title">X288 M12 R4 shared memory architecture</title>
+  <desc id="desc">The dispatcher accepts a training stream and an independent inference stream. Four mixed cores have four contexts each. Four bank arbiters connect their ports and one host port to a single 16 KiB SRAM with even parity.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3L0 6Z" fill="#222"/></marker>
+    <style>
+      text {font-family:Arial,Helvetica,sans-serif; text-anchor:middle; font-size:18px; fill:#151515}
+      .small {font-size:16px}
+      .heavy {font-size:20px; font-weight:700}
+      .slot {font-size:14px; font-weight:700}
+      .light {fill:#fff}
+      .unit {fill:#f6f6f6;stroke:#222;stroke-width:1.6}
+      .flow,.duplex {stroke:#222;stroke-width:1.8;fill:none;marker-end:url(#arrow)}
+      .duplex {marker-start:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1000" height="584" fill="#fff"/>
+  <g>
+    <rect x="30" y="24" width="456" height="50" class="unit"/>
+    <rect x="514" y="24" width="456" height="50" class="unit"/>
+    <text x="258" y="56" class="heavy">Training (T)   /   80 bits</text>
+    <text x="742" y="56" class="heavy">Inference (I)   /   80 bits</text>
+    <path d="M258 75v26" class="flow"/><path d="M742 75v26" class="flow"/>
+    <rect x="30" y="108" width="940" height="67" fill="#161616"/>
+    <text x="500" y="135" class="light heavy">Two-stream dispatcher</text>
+    <text x="500" y="159" class="light small">Independent stage barriers   /   rotating core selection   /   either stream may borrow idle slots</text>
+    <g transform="translate(30 208)">
+      <rect width="214" height="103" class="unit"/>
+      <text x="107" y="28" class="heavy">Core 0</text>
+      <text x="107" y="55" class="small">BF16 MAC  /  INT8 DOT2</text>
+      <rect x="19" y="67" width="41" height="23" fill="#ddd" stroke="#555"/><text x="39" y="84" class="slot">T0</text>
+      <rect x="64" y="67" width="41" height="23" fill="#ddd" stroke="#555"/><text x="84" y="84" class="slot">T1</text>
+      <rect x="109" y="67" width="41" height="23" fill="#ddd" stroke="#555"/><text x="129" y="84" class="slot">T2</text>
+      <rect x="154" y="67" width="41" height="23" fill="#fff" stroke="#555"/><text x="174" y="84" class="slot">I3</text>
+    </g>
+    <path d="M137 175v25" class="flow"/>
+    <path d="M137 322v22" class="duplex"/>
+    <g transform="translate(272 208)">
+      <rect width="214" height="103" class="unit"/>
+      <text x="107" y="28" class="heavy">Core 1</text>
+      <text x="107" y="55" class="small">BF16 MAC  /  INT8 DOT2</text>
+      <rect x="19" y="67" width="41" height="23" fill="#ddd" stroke="#555"/><text x="39" y="84" class="slot">T0</text>
+      <rect x="64" y="67" width="41" height="23" fill="#ddd" stroke="#555"/><text x="84" y="84" class="slot">T1</text>
+      <rect x="109" y="67" width="41" height="23" fill="#ddd" stroke="#555"/><text x="129" y="84" class="slot">T2</text>
+      <rect x="154" y="67" width="41" height="23" fill="#fff" stroke="#555"/><text x="174" y="84" class="slot">I3</text>
+    </g>
+    <path d="M379 175v25" class="flow"/>
+    <path d="M379 322v22" class="duplex"/>
+    <g transform="translate(514 208)">
+      <rect width="214" height="103" class="unit"/>
+      <text x="107" y="28" class="heavy">Core 2</text>
+      <text x="107" y="55" class="small">BF16 MAC  /  INT8 DOT2</text>
+      <rect x="19" y="67" width="41" height="23" fill="#ddd" stroke="#555"/><text x="39" y="84" class="slot">T0</text>
+      <rect x="64" y="67" width="41" height="23" fill="#ddd" stroke="#555"/><text x="84" y="84" class="slot">T1</text>
+      <rect x="109" y="67" width="41" height="23" fill="#ddd" stroke="#555"/><text x="129" y="84" class="slot">T2</text>
+      <rect x="154" y="67" width="41" height="23" fill="#fff" stroke="#555"/><text x="174" y="84" class="slot">I3</text>
+    </g>
+    <path d="M621 175v25" class="flow"/>
+    <path d="M621 322v22" class="duplex"/>
+    <g transform="translate(756 208)">
+      <rect width="214" height="103" class="unit"/>
+      <text x="107" y="28" class="heavy">Core 3</text>
+      <text x="107" y="55" class="small">BF16 MAC  /  INT8 DOT2</text>
+      <rect x="19" y="67" width="41" height="23" fill="#ddd" stroke="#555"/><text x="39" y="84" class="slot">T0</text>
+      <rect x="64" y="67" width="41" height="23" fill="#ddd" stroke="#555"/><text x="84" y="84" class="slot">T1</text>
+      <rect x="109" y="67" width="41" height="23" fill="#ddd" stroke="#555"/><text x="129" y="84" class="slot">T2</text>
+      <rect x="154" y="67" width="41" height="23" fill="#fff" stroke="#555"/><text x="174" y="84" class="slot">I3</text>
+    </g>
+    <path d="M863 175v25" class="flow"/>
+    <path d="M863 322v22" class="duplex"/>
+    <rect x="30" y="354" width="940" height="56" fill="#161616"/>
+    <text x="500" y="389" class="light heavy">Four compute ports + one host port   /   independent round-robin arbiter per bank</text>
+    <path d="M137 420v22" class="duplex"/>
+    <g transform="translate(30 452)">
+      <rect width="214" height="63" class="unit"/>
+      <text x="107" y="25" class="heavy">Bank 0</text>
+      <text x="107" y="48" class="small">1,024 × (32 + 1) bits</text>
+    </g>
+    <path d="M379 420v22" class="duplex"/>
+    <g transform="translate(272 452)">
+      <rect width="214" height="63" class="unit"/>
+      <text x="107" y="25" class="heavy">Bank 1</text>
+      <text x="107" y="48" class="small">1,024 × (32 + 1) bits</text>
+    </g>
+    <path d="M621 420v22" class="duplex"/>
+    <g transform="translate(514 452)">
+      <rect width="214" height="63" class="unit"/>
+      <text x="107" y="25" class="heavy">Bank 2</text>
+      <text x="107" y="48" class="small">1,024 × (32 + 1) bits</text>
+    </g>
+    <path d="M863 420v22" class="duplex"/>
+    <g transform="translate(756 452)">
+      <rect width="214" height="63" class="unit"/>
+      <text x="107" y="25" class="heavy">Bank 3</text>
+      <text x="107" y="48" class="small">1,024 × (32 + 1) bits</text>
+    </g>
+    <text x="500" y="554">Shared SRAM   /   16 KiB of data + 512 bytes of parity   /   T and I indicate preferred owners</text>
+  </g>
+</svg>

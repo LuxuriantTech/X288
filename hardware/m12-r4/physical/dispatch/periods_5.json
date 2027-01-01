@@ -1,0 +1,23 @@
+[
+  {
+    "period_ps": 2850,
+    "setup_ps": 343.057,
+    "hold_ps": 3.273,
+    "setup_failures": 0,
+    "hold_failures": 0
+  },
+  {
+    "period_ps": 2550,
+    "setup_ps": 43.057,
+    "hold_ps": 3.273,
+    "setup_failures": 0,
+    "hold_failures": 0
+  },
+  {
+    "period_ps": 2500,
+    "setup_ps": -6.943,
+    "hold_ps": 3.273,
+    "setup_failures": 2,
+    "hold_failures": 0
+  }
+]

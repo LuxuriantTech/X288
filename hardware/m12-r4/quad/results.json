@@ -1,0 +1,43 @@
+{
+  "source_sha256_lf": {
+    "rtl/m12_bf16_mac.v": "104598741b0e308bd3920ad65ea32b4b9453cc149ab3cd1483b09636a410ddae",
+    "rtl/m12_core.v": "61e721196635f62a69e0b04b9ab3ba1441d2a5bef027da798898c3ed5804ea59",
+    "rtl/m12_quad.v": "620e7ed8e2e35308cdf0bc0481269143ff519523b03f468af9ec4f24df1fc8c1",
+    "quad/tb_quad.sv": "6bebeede842c0c6e9417aad73bb46799791e654950f0a84874e72fca1cc3d01d",
+    "quad/audit.py": "ee408a5f64023efb33c852db00286a62e3c2d0f1564ee0a61cd82d85584710f7"
+  },
+  "coverage": {
+    "descriptors": 44,
+    "resets": 5,
+    "reads": 593,
+    "writes": 25,
+    "stalls": 552,
+    "delayed": 620,
+    "refills": 56,
+    "cycles": 4057
+  },
+  "negative_controls": {
+    "truncate_span": "invalid descriptor issued",
+    "allow_dot_relu": "invalid descriptor issued",
+    "round_ties_up": "group 3 data",
+    "truncate_operand": "group 3 data",
+    "drop_negate": "group 3 data",
+    "drop_relu": "group 4 data",
+    "open_negative_zero_gate": "group 4 data",
+    "reject_inexact": "group 5 codes",
+    "ignore_mem_error": "group 8 codes",
+    "overrun_port": "port overrun",
+    "forget_stall": "stalled request changed",
+    "drop_completion": "stalled completion changed"
+  },
+  "generic_netlist_coverage": {
+    "descriptors": 44,
+    "resets": 5,
+    "reads": 593,
+    "writes": 25,
+    "stalls": 552,
+    "delayed": 620,
+    "refills": 56,
+    "cycles": 4057
+  }
+}

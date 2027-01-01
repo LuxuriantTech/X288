@@ -1,0 +1,146 @@
+{
+  "maps": {
+    "low": {
+      "coverage": {
+        "accepted": 33664,
+        "contended_bank_cycles": 8465,
+        "cycles": 12408,
+        "eligible_wait_cycles": [
+          26014,
+          4558,
+          1723,
+          481,
+          888
+        ],
+        "error_replies": 8,
+        "fault_injections": 12,
+        "flushed": 50,
+        "four_accept_cycles": 3682,
+        "per_port": [
+          6711,
+          6942,
+          6628,
+          6714,
+          6669
+        ],
+        "reads": 20933,
+        "resets": 22,
+        "retired": 33614,
+        "same_edge_replacements": 20534,
+        "stalled_reply_port_cycles": 6981,
+        "writes": 12731
+      },
+      "pass_line": "PASS cycles=12408 accepted=33664 retired=33614",
+      "vectors_sha256_lf": "f9908b5c23923548360cff94519c1c1722b51c6e4bf1d5a0e728bba39647fd1c"
+    },
+    "xor": {
+      "coverage": {
+        "accepted": 33653,
+        "contended_bank_cycles": 8631,
+        "cycles": 12407,
+        "eligible_wait_cycles": [
+          25866,
+          4675,
+          1712,
+          519,
+          881
+        ],
+        "error_replies": 8,
+        "fault_injections": 12,
+        "flushed": 46,
+        "four_accept_cycles": 3643,
+        "per_port": [
+          6673,
+          6899,
+          6648,
+          6658,
+          6775
+        ],
+        "reads": 20844,
+        "resets": 22,
+        "retired": 33607,
+        "same_edge_replacements": 20441,
+        "stalled_reply_port_cycles": 6951,
+        "writes": 12809
+      },
+      "pass_line": "PASS cycles=12407 accepted=33653 retired=33607",
+      "vectors_sha256_lf": "6e23b9753507839da814d4b6c6ad1d02b6fc15e713c689f9adea8f721c6a2a22"
+    }
+  },
+  "negative_controls": {
+    "alias_write_rows": {
+      "cycle": 2116,
+      "map": "low",
+      "mismatch": "data"
+    },
+    "bad_store_ack": {
+      "cycle": 5,
+      "map": "low",
+      "mismatch": "data"
+    },
+    "discard_stall_data": {
+      "cycle": 5,
+      "map": "low",
+      "mismatch": "data"
+    },
+    "fixed_priority": {
+      "cycle": 268,
+      "map": "low",
+      "mismatch": "grant"
+    },
+    "ignore_parity": {
+      "cycle": 3141,
+      "map": "low",
+      "mismatch": "error"
+    },
+    "ignore_xor": {
+      "cycle": 263,
+      "map": "xor",
+      "mismatch": "grant"
+    },
+    "no_turnover": {
+      "cycle": 5,
+      "map": "low",
+      "mismatch": "grant"
+    },
+    "overwrite_stall": {
+      "cycle": 5,
+      "map": "low",
+      "mismatch": "grant"
+    },
+    "retain_reply_reset": {
+      "cycle": 3,
+      "map": "low",
+      "mismatch": "valid"
+    }
+  },
+  "policy_max_bypasses": 4,
+  "random_cycles": 8192,
+  "random_seed": 42471940,
+  "source_sha256_lf": {
+    "memory/audit.py": "1e2b016cdf5ee585b932a4d3778ed1a4c2e662cb4d074008f3ed1737fdf35c2b",
+    "memory/oracle.py": "54e312022fedb06eea13899030b10dc7f00ac61872263f78601e54f5c75c78fe",
+    "memory/tb.sv": "5bbec7524c1c5cf546b3cf3aff1412a6d5fc0d99150e16fa7a747e021c4ac168",
+    "rtl/m12_sram.v": "9f7baeedf8f27ab77036d7b489372fca174750a63a2c47ad29652cf2aa2cabb9"
+  },
+  "synthesis_both_maps": {
+    "banks": 4,
+    "mutually_exclusive_enables": true,
+    "per_bank": {
+      "ABITS": 10,
+      "RD_CLK_ENABLE": 1,
+      "RD_CLK_POLARITY": 1,
+      "RD_PORTS": 1,
+      "SIZE": 1024,
+      "WIDTH": 33,
+      "WR_CLK_ENABLE": 1,
+      "WR_CLK_POLARITY": 1,
+      "WR_PORTS": 1
+    },
+    "same_address": true
+  },
+  "tools": {
+    "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)",
+    "yosys": "Yosys 0.72"
+  }
+}

@@ -34,3 +34,6 @@ and notices in hardware/m12-r2/NOTICE. GT2N is an academic kit.
 
 M12 R3 includes original RTL and experimental layout data. See
 hardware/m12-r3/NOTICE for academic GT2N and IBM Plex attribution.
+
+M12 R4 adds original shared-memory RTL, workload programs and routed logic
+studies. See hardware/m12-r4/NOTICE for GT2N and IBM Plex attribution.

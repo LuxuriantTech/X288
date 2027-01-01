@@ -1,0 +1,323 @@
+{
+  "cluster": {
+    "period_ps": 2850,
+    "placement": {
+      "components": 60953,
+      "pins": 1804,
+      "nets": 62400,
+      "width_um": 84.378,
+      "height_um": 84.384,
+      "rows": 560,
+      "sequential": 5198,
+      "single_terminal": 202,
+      "nets_with_geometry": 62198,
+      "occupied_cell_area_um2": 2121.964992
+    },
+    "estimate_ps": {
+      "setup": 806.5,
+      "hold": 12.44
+    },
+    "extracted": {
+      "0": {
+        "setup_ps": 537.641,
+        "setup_tns_ps": 0.0,
+        "setup_failures": 0,
+        "hold_ps": 8.995,
+        "hold_tns_ps": 0.0,
+        "hold_failures": 0
+      },
+      "1": {
+        "setup_ps": 531.45,
+        "setup_tns_ps": 0.0,
+        "hold_ps": 8.258,
+        "hold_tns_ps": 0.0
+      },
+      "3": {
+        "setup_ps": 519.067,
+        "setup_tns_ps": 0.0,
+        "hold_ps": 6.762,
+        "hold_tns_ps": 0.0
+      },
+      "5": {
+        "setup_ps": 506.685,
+        "setup_tns_ps": 0.0,
+        "hold_ps": 5.262,
+        "hold_tns_ps": 0.0
+      }
+    },
+    "marker_history": [
+      3289,
+      139,
+      105,
+      9,
+      0
+    ],
+    "markers": 0,
+    "marker_classes": {},
+    "wire_um": 179568,
+    "vias": 407053,
+    "skipped_layers": [
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "V7",
+      "V8"
+    ],
+    "unloaded_outputs": 202,
+    "clock_dummies": 58,
+    "electrical_report_empty": true,
+    "nominal_screen": true,
+    "gate_replay": {
+      "cycles": 1616,
+      "checked_words": 289,
+      "jobs": 305,
+      "inputs": 340,
+      "events_sha256": "a333305e172d3285f97e28bf372a4f4d3b82e284983def61cd432ef591f8cebe",
+      "stimulus_sha256": "c8b7ba4da7d30f2be1b187434eafe94aa43d07d9ac38f06bd257ca4c64cb6dec"
+    },
+    "input_arrival_ps": [
+      250,
+      500
+    ],
+    "before_repair": {
+      "0": {
+        "setup_ps": 538.537,
+        "setup_tns_ps": 0.0,
+        "setup_failures": 0,
+        "hold_ps": -7.532,
+        "hold_tns_ps": -14.4,
+        "hold_failures": 2
+      },
+      "1": {
+        "setup_ps": 532.348,
+        "setup_tns_ps": 0.0,
+        "hold_ps": -8.413,
+        "hold_tns_ps": -17.17
+      },
+      "3": {
+        "setup_ps": 519.971,
+        "setup_tns_ps": 0.0,
+        "hold_ps": -10.174,
+        "hold_tns_ps": -25.82
+      },
+      "5": {
+        "setup_ps": 507.594,
+        "setup_tns_ps": 0.0,
+        "hold_ps": -11.936,
+        "hold_tns_ps": -41.47
+      }
+    },
+    "periods": [
+      {
+        "period_ps": 2850,
+        "setup_ps": 537.641,
+        "hold_ps": 8.995,
+        "setup_failures": 0,
+        "hold_failures": 0
+      },
+      {
+        "period_ps": 2500,
+        "setup_ps": 187.641,
+        "hold_ps": 8.995,
+        "setup_failures": 0,
+        "hold_failures": 0
+      },
+      {
+        "period_ps": 2400,
+        "setup_ps": 87.641,
+        "hold_ps": 8.995,
+        "setup_failures": 0,
+        "hold_failures": 0
+      },
+      {
+        "period_ps": 2350,
+        "setup_ps": 37.641,
+        "hold_ps": 8.995,
+        "setup_failures": 0,
+        "hold_failures": 0
+      },
+      {
+        "period_ps": 2300,
+        "setup_ps": -12.359,
+        "hold_ps": 8.995,
+        "setup_failures": 2,
+        "hold_failures": 0
+      },
+      {
+        "period_ps": 1000,
+        "setup_ps": -1312.359,
+        "hold_ps": 8.995,
+        "setup_failures": 3536,
+        "hold_failures": 0
+      }
+    ]
+  },
+  "dispatch": {
+    "period_ps": 2850,
+    "placement": {
+      "components": 75687,
+      "pins": 566,
+      "nets": 75950,
+      "width_um": 89.46,
+      "height_um": 89.424,
+      "rows": 595,
+      "sequential": 5401,
+      "single_terminal": 199,
+      "nets_with_geometry": 75751,
+      "occupied_cell_area_um2": 2446.270848
+    },
+    "estimate_ps": {
+      "setup": 494.74,
+      "hold": -10.34
+    },
+    "extracted": {
+      "0": {
+        "setup_ps": 406.812,
+        "setup_tns_ps": 0.0,
+        "setup_failures": 0,
+        "hold_ps": 8.755,
+        "hold_tns_ps": 0.0,
+        "hold_failures": 0
+      },
+      "1": {
+        "setup_ps": 394.061,
+        "setup_tns_ps": 0.0,
+        "hold_ps": 8.365,
+        "hold_tns_ps": 0.0
+      },
+      "3": {
+        "setup_ps": 368.559,
+        "setup_tns_ps": 0.0,
+        "hold_ps": 6.19,
+        "hold_tns_ps": 0.0
+      },
+      "5": {
+        "setup_ps": 343.057,
+        "setup_tns_ps": 0.0,
+        "hold_ps": 3.273,
+        "hold_tns_ps": 0.0
+      }
+    },
+    "marker_history": [
+      6271,
+      516,
+      380,
+      68,
+      10,
+      6,
+      0
+    ],
+    "markers": 0,
+    "marker_classes": {},
+    "wire_um": 176110,
+    "vias": 495959,
+    "skipped_layers": [
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "V7",
+      "V8"
+    ],
+    "unloaded_outputs": 199,
+    "clock_dummies": 91,
+    "electrical_report_empty": true,
+    "nominal_screen": true,
+    "gate_replay": {
+      "cycles": 1637,
+      "checked_words": 289,
+      "jobs": 305,
+      "inputs": 340,
+      "events_sha256": "89212bef5da0f2d7c64e3794d313e103a31fc0aca58a48f696147c37075547e4",
+      "stimulus_sha256": "c8b7ba4da7d30f2be1b187434eafe94aa43d07d9ac38f06bd257ca4c64cb6dec"
+    },
+    "input_arrival_ps": [
+      40,
+      150
+    ],
+    "before_repair": {
+      "0": {
+        "setup_ps": 406.945,
+        "setup_tns_ps": 0.0,
+        "setup_failures": 0,
+        "hold_ps": -28.296,
+        "hold_tns_ps": -180.31,
+        "hold_failures": 10
+      },
+      "1": {
+        "setup_ps": 394.193,
+        "setup_tns_ps": 0.0,
+        "hold_ps": -29.163,
+        "hold_tns_ps": -189.11
+      },
+      "3": {
+        "setup_ps": 368.691,
+        "setup_tns_ps": 0.0,
+        "hold_ps": -30.898,
+        "hold_tns_ps": -206.71
+      },
+      "5": {
+        "setup_ps": 343.188,
+        "setup_tns_ps": 0.0,
+        "hold_ps": -32.633,
+        "hold_tns_ps": -227.85
+      }
+    },
+    "periods": [
+      {
+        "period_ps": 2850,
+        "setup_ps": 406.812,
+        "hold_ps": 8.755,
+        "setup_failures": 0,
+        "hold_failures": 0
+      },
+      {
+        "period_ps": 2600,
+        "setup_ps": 156.812,
+        "hold_ps": 8.755,
+        "setup_failures": 0,
+        "hold_failures": 0
+      },
+      {
+        "period_ps": 2550,
+        "setup_ps": 106.812,
+        "hold_ps": 8.755,
+        "setup_failures": 0,
+        "hold_failures": 0
+      },
+      {
+        "period_ps": 2500,
+        "setup_ps": 56.812,
+        "hold_ps": 8.755,
+        "setup_failures": 0,
+        "hold_failures": 0
+      },
+      {
+        "period_ps": 2450,
+        "setup_ps": 6.812,
+        "hold_ps": 8.755,
+        "setup_failures": 0,
+        "hold_failures": 0
+      },
+      {
+        "period_ps": 2400,
+        "setup_ps": -43.188,
+        "hold_ps": 8.755,
+        "setup_failures": 21,
+        "hold_failures": 0
+      },
+      {
+        "period_ps": 1000,
+        "setup_ps": -1443.188,
+        "hold_ps": 8.755,
+        "setup_failures": 3580,
+        "hold_failures": 0
+      }
+    ]
+  }
+}

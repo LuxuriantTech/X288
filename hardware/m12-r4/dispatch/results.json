@@ -1,0 +1,36 @@
+{
+  "source_sha256_lf": {
+    "rtl/m12_bf16_mac.v": "104598741b0e308bd3920ad65ea32b4b9453cc149ab3cd1483b09636a410ddae",
+    "rtl/m12_core.v": "61e721196635f62a69e0b04b9ab3ba1441d2a5bef027da798898c3ed5804ea59",
+    "rtl/m12_quad.v": "620e7ed8e2e35308cdf0bc0481269143ff519523b03f468af9ec4f24df1fc8c1",
+    "rtl/m12_sram.v": "9f7baeedf8f27ab77036d7b489372fca174750a63a2c47ad29652cf2aa2cabb9",
+    "rtl/m12_cluster.v": "7601cab1b6662905602e4a7fa7e45005b4db1d4e9f5bad5ffcc8f09db490d28f",
+    "dispatch/m12_dispatch.v": "8aa2721eb530c8b65bcdbb97bbb7b9171b36f86e514dc3a5f160acea375badd9",
+    "dispatch/tb_dispatch.sv": "7d7d4f974617ad3c8635646e48b06aabd9fd7c778c9686e82210f98a41630df2",
+    "dispatch/audit.py": "3e296171c9b6e13a39895581965efee9c4a7387200678cab9e7d14b7f33e3a7b"
+  },
+  "coverage": {
+    "accepted": 136,
+    "completed": 118,
+    "flushed": 18,
+    "errors": 2,
+    "train_borrow": 10,
+    "infer_borrow": 35,
+    "ties": 5,
+    "dual": 38,
+    "barrier_stalls": 243,
+    "other_progress": 16,
+    "held_cycles": 345,
+    "cycles": 895
+  },
+  "negative_controls": {
+    "ignore_barrier": "barrier or queue ready",
+    "exclude_buffers": "idle accounting",
+    "lose_fault": "sticky status",
+    "prefer_training_always": "last-slot fairness",
+    "disable_train_borrow": "unused capacity",
+    "disable_infer_borrow": "unused capacity",
+    "skip_core_rotation": "training round robin",
+    "corrupt_payload": "packet lost or reordered"
+  }
+}
