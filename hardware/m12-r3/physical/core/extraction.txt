@@ -1,0 +1,106 @@
+OpenROAD 26Q4-5229-g4460b8d2ae 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+[INFO ODB-0227] LEF file: $GT/techlib/gt2_tech.lef, created 51 layers, 19 vias
+[INFO ODB-0227] LEF file: $GT/lef/gt2_6t_w31_lvt.lef, created 72 library cells
+[WARNING STA-1171] $GT/lib/gt2_6t_w31_lvt_tt_0p7v25c.lib line 58, default_fanout_load is 0.0.
+[INFO ODB-0127] Reading DEF file: rcview.def
+[INFO ODB-0128] Design: m12_core
+[INFO ODB-0130]     Created 84 pins.
+[INFO ODB-0131]     Created 9227 components and 44141 component-terminals.
+[INFO ODB-0132]     Created 2 special nets and 18454 connections.
+[INFO ODB-0133]     Created 9264 nets and 25680 connections.
+[INFO ODB-0134] Finished DEF file: rcview.def
+[INFO RCX-0431] Defined process_corner nominal with ext_model_index 0
+[INFO RCX-0029] Defined extraction corner nominal
+[WARNING RCX-0514] The ext_model_file option is deprecated. Use set_extraction_rules_file command instead.
+[INFO RCX-0435] Reading extraction model file $GT/rcx_patterns.rules ...
+[INFO RCX-0436] RC segment generation m12_core (max_merge_res 50.0) ...
+[INFO RCX-0040] Final 71746 rc segments
+[INFO RCX-0439] Coupling Cap extraction m12_core ...
+[INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded.
+[INFO RCX-0442] 57% of 42567 wires extracted
+[INFO RCX-0442] 100% of 42567 wires extracted
+[INFO RCX-0045] Extract 9264 nets, 80961 rsegs, 80961 caps, 80352 ccs
+[INFO RCX-0443] 9264 nets finished
+Found 56 unannotated drivers.
+ _13236_/Y
+ _13237_/Y
+ _13238_/Y
+ _13239_/Y
+ _13240_/Y
+ _13241_/Y
+ _13242_/Y
+ _13243_/Y
+ _13244_/Y
+ _13245_/Y
+ _13246_/Y
+ _13247_/Y
+ _13248_/Y
+ _13249_/Y
+ _13250_/Y
+ _13251_/Y
+ _13252_/Y
+ _13253_/Y
+ _13254_/Y
+ _13255_/Y
+ _13256_/Y
+ _13257_/Y
+ _13258_/Y
+ _13259_/Y
+ _13260_/Y
+ _13261_/Y
+ _13262_/Y
+ _13263_/Y
+ _13264_/Y
+ _13265_/Y
+ _13266_/Y
+ _13267_/Y
+ _13268_/Y
+ _13269_/Y
+ _13270_/Y
+ _13271_/Y
+ _13272_/Y
+ _13273_/Y
+ _13274_/Y
+ _13275_/Y
+ _13276_/Y
+ _13277_/Y
+ _13278_/Y
+ _13279_/Y
+ _13280_/Y
+ _13281_/Y
+ _13282_/Y
+ _13283_/Y
+ _13284_/Y
+ clkload0/Y
+ clkload1/Y
+ clkload2/Y
+ clkload3/Y
+ clkload4/Y
+ clkload5/Y
+ clkload6/Y
+Found 0 partially unannotated drivers.
+worst slack max 50.629
+worst slack min 4.253
+tns max 0.00
+tns min 0.00
+FAILING max 0
+FAILING min 0
+SENSITIVITY 0.01
+worst slack max 46.353
+worst slack min 3.498
+tns max 0.00
+tns min 0.00
+SENSITIVITY 0.03
+worst slack max 37.801
+worst slack min 1.987
+tns max 0.00
+tns min 0.00
+SENSITIVITY 0.05
+worst slack max 29.248
+worst slack min 0.477
+tns max 0.00
+tns min 0.00

@@ -1,0 +1,473 @@
+{
+  "cores": 64,
+  "groups": 3,
+  "capacity_bytes": 144000000000,
+  "group_bytes": 48000000000,
+  "seed": 2886403,
+  "source_sha256_lf": {
+    "m12_chiplet.v": "faad5839bff8366015c5f77aa2768575f8816542dfcb7eac7dc4ab5ad93aaee5",
+    "tb_chiplet.sv": "b84cf87cdf44edc471443963ef22d9fbfa68fbcc6c60c8fddb3a8848feb4ede9",
+    "oracle.py": "7c2cf65fc798cb0b0958d6b8eba63e9894ddf88188ecdf96c8ebce2861f053e5",
+    "audit.py": "f5b6b01181f6668ee5a7eaaf1d0abad81717c24c2e874b1e3fa8b3ece9c2e964"
+  },
+  "stimulus_sha256": "d15f3b432748cbd0f79b83e0e13cca72233919df0edbf1959cbc310d4732768e",
+  "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)",
+  "cpu": {
+    "reset": {
+      "base": 0,
+      "beats": 4,
+      "status": 0,
+      "failed_mask": "0000000000000000",
+      "cpu_sha256": "089ab7f7c6a3462fea7585d712c5a0c887f578d93e71478ed9f5d0a03e4126de"
+    },
+    "ideal": {
+      "base": 0,
+      "beats": 8,
+      "status": 0,
+      "failed_mask": "0000000000000000",
+      "cpu_sha256": "3fba66ac2feab625006bf64c0df16da3a2bcd39ca5b4a5a5aaee79dcf3ea9c03"
+    },
+    "stall": {
+      "base": 0,
+      "beats": 8,
+      "status": 0,
+      "failed_mask": "0000000000000000",
+      "cpu_sha256": "3fba66ac2feab625006bf64c0df16da3a2bcd39ca5b4a5a5aaee79dcf3ea9c03"
+    },
+    "rotation_1": {
+      "base": 256,
+      "beats": 1,
+      "status": 0,
+      "failed_mask": "0000000000000000",
+      "cpu_sha256": "dce7628c975464c917d88511be29e0bd47262ef685fb287b2cc3b19cd616ed46"
+    },
+    "rotation_2": {
+      "base": 512,
+      "beats": 13,
+      "status": 0,
+      "failed_mask": "0000000000000000",
+      "cpu_sha256": "af6979f670129b856398c4702915df0c40925be2de5a08f5b9bd20299faa2d83"
+    },
+    "last_frame": {
+      "base": 143999983616,
+      "beats": 31,
+      "status": 0,
+      "failed_mask": "0000000000000000",
+      "cpu_sha256": "70ecdf9266530564a24fbe0d9eacecabf333d9a8a8a336cdafbaefb4bab4217b"
+    },
+    "faults": {
+      "base": 143999983616,
+      "beats": 7,
+      "status": 2,
+      "failed_mask": "8000000080000020",
+      "cpu_sha256": "9d0cbd1d245a8dcec02cb08acc6f05cbb4c3afa2fbc264e0b7beeede7d170bbc"
+    },
+    "unaligned": {
+      "base": 8,
+      "beats": 8,
+      "status": 1,
+      "failed_mask": "0000000000000000",
+      "cpu_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "zero": {
+      "base": 0,
+      "beats": 0,
+      "status": 1,
+      "failed_mask": "0000000000000000",
+      "cpu_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "tail_overrun": {
+      "base": 143999983872,
+      "beats": 1,
+      "status": 1,
+      "failed_mask": "0000000000000000",
+      "cpu_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "outside": {
+      "base": 144000000000,
+      "beats": 8,
+      "status": 1,
+      "failed_mask": "0000000000000000",
+      "cpu_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "wrap": {
+      "base": 274877906688,
+      "beats": 31,
+      "status": 1,
+      "failed_mask": "0000000000000000",
+      "cpu_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "reset_divide": {
+      "base": 143999983616,
+      "beats": 1,
+      "status": 0,
+      "failed_mask": "0000000000000000",
+      "cpu_sha256": "817149663e28dfb4672cda07a8af5c9958e3740e1e576b2daa767e790bc71cc6"
+    },
+    "reset_buffered": {
+      "base": 512,
+      "beats": 3,
+      "status": 0,
+      "failed_mask": "0000000000000000",
+      "cpu_sha256": "e269183a850b1bc791a08a624b582f25d943d819decd9d97ffbe452438992152"
+    },
+    "reset_reply": {
+      "base": 256,
+      "beats": 2,
+      "status": 0,
+      "failed_mask": "0000000000000000",
+      "cpu_sha256": "f3a58583f3daf18eda7783d4092905d9703b4e6a9832d1c0e410851821eaf28f"
+    },
+    "all_read_errors": {
+      "base": 67108608,
+      "beats": 3,
+      "status": 2,
+      "failed_mask": "ffffffffffffffff",
+      "cpu_sha256": "ee54c29c07a107d4bb5b215e3ab6852ae003b1a57fed27e46bf01b2e183180e2"
+    },
+    "ack_corruption": {
+      "base": 4294967040,
+      "beats": 2,
+      "status": 2,
+      "failed_mask": "8000000100000001",
+      "cpu_sha256": "25295a9f1019a9e126f375b7b41f08c7b6b241a080fc65ca465f8c595798d63a"
+    },
+    "eager": {
+      "base": 137438953728,
+      "beats": 5,
+      "status": 0,
+      "failed_mask": "0000000000000000",
+      "cpu_sha256": "5cec0f5e63b7e410804df230f3baa594d46c464589f32cdb6923f780ddeb9854"
+    },
+    "reset_completion": {
+      "base": 0,
+      "beats": 1,
+      "status": 0,
+      "failed_mask": "0000000000000000",
+      "cpu_sha256": "d5e549c4791530648306ea53b870b73022eb057ae5850c3863ee9d547d0d8d2d"
+    },
+    "after_reset": {
+      "base": 1048832,
+      "beats": 4,
+      "status": 0,
+      "failed_mask": "0000000000000000",
+      "cpu_sha256": "5251b9903eca54f4aacab1e60b333beaa271acf1ae026be2b899dba941bc9909"
+    }
+  },
+  "simulation": {
+    "reset": {
+      "id": 0,
+      "cycles": 10,
+      "reads": 2,
+      "writes": 0,
+      "peak": 2,
+      "stalls": 1,
+      "waits": 0,
+      "replies": 0,
+      "parity_faults": 0,
+      "bank_faults": 0,
+      "write_hold": 0,
+      "final_delay": 0
+    },
+    "ideal": {
+      "id": 1,
+      "cycles": 407,
+      "reads": 512,
+      "writes": 64,
+      "peak": 3,
+      "stalls": 0,
+      "waits": 0,
+      "replies": 576,
+      "parity_faults": 0,
+      "bank_faults": 0,
+      "write_hold": 0,
+      "final_delay": 0
+    },
+    "stall": {
+      "id": 2,
+      "cycles": 814,
+      "reads": 512,
+      "writes": 64,
+      "peak": 3,
+      "stalls": 265,
+      "waits": 837,
+      "replies": 576,
+      "parity_faults": 0,
+      "bank_faults": 0,
+      "write_hold": 0,
+      "final_delay": 0
+    },
+    "rotation_1": {
+      "id": 3,
+      "cycles": 217,
+      "reads": 64,
+      "writes": 64,
+      "peak": 3,
+      "stalls": 86,
+      "waits": 199,
+      "replies": 128,
+      "parity_faults": 0,
+      "bank_faults": 0,
+      "write_hold": 0,
+      "final_delay": 0
+    },
+    "rotation_2": {
+      "id": 4,
+      "cycles": 1192,
+      "reads": 832,
+      "writes": 64,
+      "peak": 3,
+      "stalls": 331,
+      "waits": 1322,
+      "replies": 896,
+      "parity_faults": 0,
+      "bank_faults": 0,
+      "write_hold": 0,
+      "final_delay": 0
+    },
+    "last_frame": {
+      "id": 5,
+      "cycles": 2672,
+      "reads": 1984,
+      "writes": 64,
+      "peak": 3,
+      "stalls": 702,
+      "waits": 3100,
+      "replies": 2048,
+      "parity_faults": 0,
+      "bank_faults": 0,
+      "write_hold": 0,
+      "final_delay": 0
+    },
+    "faults": {
+      "id": 6,
+      "cycles": 664,
+      "reads": 437,
+      "writes": 62,
+      "peak": 3,
+      "stalls": 144,
+      "waits": 756,
+      "replies": 499,
+      "parity_faults": 1,
+      "bank_faults": 2,
+      "write_hold": 0,
+      "final_delay": 0
+    },
+    "unaligned": {
+      "id": 7,
+      "cycles": 0,
+      "reads": 0,
+      "writes": 0,
+      "peak": 0,
+      "stalls": 0,
+      "waits": 0,
+      "replies": 0,
+      "parity_faults": 0,
+      "bank_faults": 0,
+      "write_hold": 0,
+      "final_delay": 0
+    },
+    "zero": {
+      "id": 8,
+      "cycles": 0,
+      "reads": 0,
+      "writes": 0,
+      "peak": 0,
+      "stalls": 0,
+      "waits": 0,
+      "replies": 0,
+      "parity_faults": 0,
+      "bank_faults": 0,
+      "write_hold": 0,
+      "final_delay": 0
+    },
+    "tail_overrun": {
+      "id": 9,
+      "cycles": 0,
+      "reads": 0,
+      "writes": 0,
+      "peak": 0,
+      "stalls": 0,
+      "waits": 0,
+      "replies": 0,
+      "parity_faults": 0,
+      "bank_faults": 0,
+      "write_hold": 0,
+      "final_delay": 0
+    },
+    "outside": {
+      "id": 10,
+      "cycles": 0,
+      "reads": 0,
+      "writes": 0,
+      "peak": 0,
+      "stalls": 0,
+      "waits": 0,
+      "replies": 0,
+      "parity_faults": 0,
+      "bank_faults": 0,
+      "write_hold": 0,
+      "final_delay": 0
+    },
+    "wrap": {
+      "id": 11,
+      "cycles": 0,
+      "reads": 0,
+      "writes": 0,
+      "peak": 0,
+      "stalls": 0,
+      "waits": 0,
+      "replies": 0,
+      "parity_faults": 0,
+      "bank_faults": 0,
+      "write_hold": 0,
+      "final_delay": 0
+    },
+    "reset_divide": {
+      "id": 12,
+      "cycles": 2,
+      "reads": 0,
+      "writes": 0,
+      "peak": 0,
+      "stalls": 0,
+      "waits": 0,
+      "replies": 0,
+      "parity_faults": 0,
+      "bank_faults": 0,
+      "write_hold": 0,
+      "final_delay": 0
+    },
+    "reset_buffered": {
+      "id": 13,
+      "cycles": 8,
+      "reads": 0,
+      "writes": 0,
+      "peak": 0,
+      "stalls": 0,
+      "waits": 0,
+      "replies": 0,
+      "parity_faults": 0,
+      "bank_faults": 0,
+      "write_hold": 0,
+      "final_delay": 0
+    },
+    "reset_reply": {
+      "id": 14,
+      "cycles": 11,
+      "reads": 3,
+      "writes": 0,
+      "peak": 3,
+      "stalls": 0,
+      "waits": 0,
+      "replies": 3,
+      "parity_faults": 0,
+      "bank_faults": 0,
+      "write_hold": 0,
+      "final_delay": 0
+    },
+    "all_read_errors": {
+      "id": 15,
+      "cycles": 55,
+      "reads": 64,
+      "writes": 0,
+      "peak": 3,
+      "stalls": 0,
+      "waits": 0,
+      "replies": 64,
+      "parity_faults": 0,
+      "bank_faults": 64,
+      "write_hold": 0,
+      "final_delay": 0
+    },
+    "ack_corruption": {
+      "id": 16,
+      "cycles": 377,
+      "reads": 128,
+      "writes": 64,
+      "peak": 3,
+      "stalls": 258,
+      "waits": 327,
+      "replies": 192,
+      "parity_faults": 3,
+      "bank_faults": 0,
+      "write_hold": 219,
+      "final_delay": 41
+    },
+    "eager": {
+      "id": 17,
+      "cycles": 491,
+      "reads": 320,
+      "writes": 64,
+      "peak": 3,
+      "stalls": 131,
+      "waits": 522,
+      "replies": 384,
+      "parity_faults": 0,
+      "bank_faults": 0,
+      "write_hold": 0,
+      "final_delay": 0
+    },
+    "reset_completion": {
+      "id": 18,
+      "cycles": 195,
+      "reads": 64,
+      "writes": 64,
+      "peak": 2,
+      "stalls": 61,
+      "waits": 194,
+      "replies": 128,
+      "parity_faults": 0,
+      "bank_faults": 0,
+      "write_hold": 0,
+      "final_delay": 0
+    },
+    "after_reset": {
+      "id": 19,
+      "cycles": 466,
+      "reads": 256,
+      "writes": 64,
+      "peak": 3,
+      "stalls": 162,
+      "waits": 485,
+      "replies": 320,
+      "parity_faults": 0,
+      "bank_faults": 0,
+      "write_hold": 0,
+      "final_delay": 0
+    }
+  },
+  "pass_log": [
+    "PASS id=0 cycles=10 reads=2 writes=0 peak=2 stalls=1 waits=0 replies=0 parity_faults=0 bank_faults=0 write_hold=0 final_delay=0",
+    "PASS id=1 cycles=407 reads=512 writes=64 peak=3 stalls=0 waits=0 replies=576 parity_faults=0 bank_faults=0 write_hold=0 final_delay=0",
+    "PASS id=2 cycles=814 reads=512 writes=64 peak=3 stalls=265 waits=837 replies=576 parity_faults=0 bank_faults=0 write_hold=0 final_delay=0",
+    "PASS id=3 cycles=217 reads=64 writes=64 peak=3 stalls=86 waits=199 replies=128 parity_faults=0 bank_faults=0 write_hold=0 final_delay=0",
+    "PASS id=4 cycles=1192 reads=832 writes=64 peak=3 stalls=331 waits=1322 replies=896 parity_faults=0 bank_faults=0 write_hold=0 final_delay=0",
+    "PASS id=5 cycles=2672 reads=1984 writes=64 peak=3 stalls=702 waits=3100 replies=2048 parity_faults=0 bank_faults=0 write_hold=0 final_delay=0",
+    "PASS id=6 cycles=664 reads=437 writes=62 peak=3 stalls=144 waits=756 replies=499 parity_faults=1 bank_faults=2 write_hold=0 final_delay=0",
+    "PASS id=7 cycles=0 reads=0 writes=0 peak=0 stalls=0 waits=0 replies=0 parity_faults=0 bank_faults=0 write_hold=0 final_delay=0",
+    "PASS id=8 cycles=0 reads=0 writes=0 peak=0 stalls=0 waits=0 replies=0 parity_faults=0 bank_faults=0 write_hold=0 final_delay=0",
+    "PASS id=9 cycles=0 reads=0 writes=0 peak=0 stalls=0 waits=0 replies=0 parity_faults=0 bank_faults=0 write_hold=0 final_delay=0",
+    "PASS id=10 cycles=0 reads=0 writes=0 peak=0 stalls=0 waits=0 replies=0 parity_faults=0 bank_faults=0 write_hold=0 final_delay=0",
+    "PASS id=11 cycles=0 reads=0 writes=0 peak=0 stalls=0 waits=0 replies=0 parity_faults=0 bank_faults=0 write_hold=0 final_delay=0",
+    "PASS id=12 cycles=2 reads=0 writes=0 peak=0 stalls=0 waits=0 replies=0 parity_faults=0 bank_faults=0 write_hold=0 final_delay=0",
+    "PASS id=13 cycles=8 reads=0 writes=0 peak=0 stalls=0 waits=0 replies=0 parity_faults=0 bank_faults=0 write_hold=0 final_delay=0",
+    "PASS id=14 cycles=11 reads=3 writes=0 peak=3 stalls=0 waits=0 replies=3 parity_faults=0 bank_faults=0 write_hold=0 final_delay=0",
+    "PASS id=15 cycles=55 reads=64 writes=0 peak=3 stalls=0 waits=0 replies=64 parity_faults=0 bank_faults=64 write_hold=0 final_delay=0",
+    "PASS id=16 cycles=377 reads=128 writes=64 peak=3 stalls=258 waits=327 replies=192 parity_faults=3 bank_faults=0 write_hold=219 final_delay=41",
+    "PASS id=17 cycles=491 reads=320 writes=64 peak=3 stalls=131 waits=522 replies=384 parity_faults=0 bank_faults=0 write_hold=0 final_delay=0",
+    "PASS id=18 cycles=195 reads=64 writes=64 peak=2 stalls=61 waits=194 replies=128 parity_faults=0 bank_faults=0 write_hold=0 final_delay=0",
+    "PASS id=19 cycles=466 reads=256 writes=64 peak=3 stalls=162 waits=485 replies=320 parity_faults=0 bank_faults=0 write_hold=0 final_delay=0"
+  ],
+  "mutations_rejected": {
+    "last_product": "CPU mismatch",
+    "request_xor": "request integrity",
+    "dirty_read": "dirty read payload",
+    "overwrite_stall": "offer changed while stalled",
+    "ignore_write_parity": "completion mismatch",
+    "early_reply": "reply ownership",
+    "early_completion": "undrained",
+    "reset_leak": "reset gating",
+    "bad_wrap": "address out of frame",
+    "wrong_owner": "CPU mismatch"
+  }
+}

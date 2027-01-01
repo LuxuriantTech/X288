@@ -1,0 +1,52 @@
+ANCHORS 8337
+worst slack max 571.31
+worst slack min -82.88
+[INFO RSZ-0032] Inserted 2913 hold buffers.
+Design area 4791 um^2 36% utilization.
+worst slack max 141.34
+worst slack min 17.00
+tns max 0.00
+tns min 0.00
+OpenROAD 26Q4-5229-g4460b8d2ae 
+[WARNING STA-1171] $GT/lib/gt2_6t_w31_lvt_tt_0p7v25c.lib line 58, default_fanout_load is 0.0.
+REALIGNED 171, clearing 1792 signal wires
+Total          4210329             0            0.00%             0 /  0 /  0
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V1
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V1
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V2
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V2
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V3
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V3
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V4
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V4
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V5
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V5
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V6
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V6
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V7
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V7
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V8
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V8
+[INFO DRT-0199]   Number of violations = 8017.
+Total wire length = 371218 um.
+Total number of vias = 982953.
+[INFO DRT-0199]   Number of violations = 164.
+Total wire length = 370916 um.
+Total number of vias = 977305.
+[INFO DRT-0199]   Number of violations = 39.
+Total wire length = 370903 um.
+Total number of vias = 977034.
+[INFO DRT-0199]   Number of violations = 0.
+Total wire length = 370900 um.
+Total number of vias = 977005.
+Total wire length = 370900 um.
+Total number of vias = 977005.
+ROUTED 1
+M1      50580.13um    13%
+M2      154010.33um    41%
+M3      123022.79um    33%
+M4      25496.44um     6%
+M5      13471.33um     3%
+M6       2380.04um     0%
+M7        956.08um     0%
+M8         77.90um     0%

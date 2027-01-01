@@ -1,0 +1,350 @@
+OpenROAD 26Q4-5229-g4460b8d2ae 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+[INFO ODB-0227] LEF file: $GT/techlib/gt2_tech.lef, created 51 layers, 19 vias
+[INFO ODB-0227] LEF file: $GT/lef/gt2_6t_w31_lvt.lef, created 72 library cells
+[WARNING STA-1171] $GT/lib/gt2_6t_w31_lvt_tt_0p7v25c.lib line 58, default_fanout_load is 0.0.
+[INFO ODB-0127] Reading DEF file: rcview.def
+[INFO ODB-0128] Design: m12_chiplet
+[INFO ODB-0094] 		Created 100000 Insts
+[INFO ODB-0097] 		Created 100000 Nets
+[INFO ODB-0130]     Created 633 pins.
+[INFO ODB-0131]     Created 129855 components and 640800 component-terminals.
+[INFO ODB-0132]     Created 2 special nets and 259710 connections.
+[INFO ODB-0133]     Created 129915 nets and 380898 connections.
+[INFO ODB-0134] Finished DEF file: rcview.def
+[INFO RCX-0431] Defined process_corner nominal with ext_model_index 0
+[INFO RCX-0029] Defined extraction corner nominal
+[WARNING RCX-0514] The ext_model_file option is deprecated. Use set_extraction_rules_file command instead.
+[INFO RCX-0435] Reading extraction model file $GT/rcx_patterns.rules ...
+[INFO RCX-0436] RC segment generation m12_chiplet (max_merge_res 50.0) ...
+[INFO RCX-0040] Final 1146009 rc segments
+[INFO RCX-0439] Coupling Cap extraction m12_chiplet ...
+[INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded.
+[INFO RCX-0442] 56% of 672274 wires extracted
+[INFO RCX-0442] 100% of 672274 wires extracted
+[INFO RCX-0045] Extract 129915 nets, 1275818 rsegs, 1275818 caps, 1300497 ccs
+[INFO RCX-0042] 100000 nets finished
+[INFO RCX-0443] 129915 nets finished
+Found 297 unannotated drivers.
+ _121045_/Y
+ _121046_/Y
+ _121047_/Y
+ _121048_/Y
+ _121049_/Y
+ _121050_/Y
+ _121051_/Y
+ _121052_/Y
+ _121053_/Y
+ _121054_/Y
+ _121055_/Y
+ _121056_/Y
+ _121057_/Y
+ _121058_/Y
+ _121059_/Y
+ _121060_/Y
+ _121061_/Y
+ _121062_/Y
+ _121063_/Y
+ _121064_/Y
+ _121065_/Y
+ _121066_/Y
+ _121067_/Y
+ _121068_/Y
+ _121069_/Y
+ _121070_/Y
+ _121071_/Y
+ _121072_/Y
+ _121073_/Y
+ _121074_/Y
+ _121075_/Y
+ _121076_/Y
+ _121077_/Y
+ _121078_/Y
+ _121079_/Y
+ _121080_/Y
+ _121081_/Y
+ _121082_/Y
+ _121083_/Y
+ _121084_/Y
+ _121085_/Y
+ _121086_/Y
+ _121087_/Y
+ _121088_/Y
+ _121089_/Y
+ _121090_/Y
+ _121091_/Y
+ _121092_/Y
+ _121093_/Y
+ _121094_/Y
+ _121095_/Y
+ _121096_/Y
+ _121097_/Y
+ _121098_/Y
+ _121099_/Y
+ _121100_/Y
+ _121101_/Y
+ _121102_/Y
+ _121103_/Y
+ _121104_/Y
+ _121105_/Y
+ _121106_/Y
+ _121107_/Y
+ _121108_/Y
+ _121109_/Y
+ _121110_/Y
+ _121111_/Y
+ _121112_/Y
+ _121113_/Y
+ _121114_/Y
+ _121115_/Y
+ _121116_/Y
+ _121117_/Y
+ _121118_/Y
+ _121119_/Y
+ _121120_/Y
+ _121121_/Y
+ _121122_/Y
+ _121123_/Y
+ _121124_/Y
+ _121125_/Y
+ _121126_/Y
+ _121127_/Y
+ _121128_/Y
+ _121129_/Y
+ _121130_/Y
+ _121131_/Y
+ _121132_/Y
+ _121133_/Y
+ _121134_/Y
+ _121135_/Y
+ _121136_/Y
+ _121137_/Y
+ _121138_/Y
+ _121139_/Y
+ _121140_/Y
+ _121141_/Y
+ _121142_/Y
+ _121143_/Y
+ _121144_/Y
+ _121145_/Y
+ _121146_/Y
+ _121147_/Y
+ _121148_/Y
+ _121149_/Y
+ clkload0/Y
+ clkload1/Y
+ clkload10/Y
+ clkload100/Y
+ clkload101/Y
+ clkload102/Y
+ clkload103/Y
+ clkload104/Y
+ clkload105/Y
+ clkload106/Y
+ clkload107/Y
+ clkload108/Y
+ clkload109/Y
+ clkload11/Y
+ clkload110/Y
+ clkload111/Y
+ clkload112/Y
+ clkload113/Y
+ clkload114/Y
+ clkload115/Y
+ clkload116/Y
+ clkload117/Y
+ clkload118/Y
+ clkload119/Y
+ clkload12/Y
+ clkload120/Y
+ clkload121/Y
+ clkload122/Y
+ clkload123/Y
+ clkload124/Y
+ clkload125/Y
+ clkload126/Y
+ clkload127/Y
+ clkload128/Y
+ clkload129/Y
+ clkload13/Y
+ clkload130/Y
+ clkload131/Y
+ clkload132/Y
+ clkload133/Y
+ clkload134/Y
+ clkload135/Y
+ clkload136/Y
+ clkload137/Y
+ clkload138/Y
+ clkload139/Y
+ clkload14/Y
+ clkload140/Y
+ clkload141/Y
+ clkload142/Y
+ clkload143/Y
+ clkload144/Y
+ clkload145/Y
+ clkload146/Y
+ clkload147/Y
+ clkload148/Y
+ clkload149/Y
+ clkload15/Y
+ clkload150/Y
+ clkload151/Y
+ clkload152/Y
+ clkload153/Y
+ clkload154/Y
+ clkload155/Y
+ clkload156/Y
+ clkload157/Y
+ clkload158/Y
+ clkload159/Y
+ clkload16/Y
+ clkload160/Y
+ clkload161/Y
+ clkload162/Y
+ clkload163/Y
+ clkload164/Y
+ clkload165/Y
+ clkload166/Y
+ clkload167/Y
+ clkload168/Y
+ clkload169/Y
+ clkload17/Y
+ clkload170/Y
+ clkload171/Y
+ clkload172/Y
+ clkload173/Y
+ clkload174/Y
+ clkload175/Y
+ clkload176/Y
+ clkload177/Y
+ clkload178/Y
+ clkload179/Y
+ clkload18/Y
+ clkload180/Y
+ clkload181/Y
+ clkload182/Y
+ clkload183/Y
+ clkload184/Y
+ clkload185/Y
+ clkload186/Y
+ clkload187/Y
+ clkload188/Y
+ clkload189/Y
+ clkload19/Y
+ clkload190/Y
+ clkload191/Y
+ clkload2/Y
+ clkload20/Y
+ clkload21/Y
+ clkload22/Y
+ clkload23/Y
+ clkload24/Y
+ clkload25/Y
+ clkload26/Y
+ clkload27/Y
+ clkload28/Y
+ clkload29/Y
+ clkload3/Y
+ clkload30/Y
+ clkload31/Y
+ clkload32/Y
+ clkload33/Y
+ clkload34/Y
+ clkload35/Y
+ clkload36/Y
+ clkload37/Y
+ clkload38/Y
+ clkload39/Y
+ clkload4/Y
+ clkload40/Y
+ clkload41/Y
+ clkload42/Y
+ clkload43/Y
+ clkload44/Y
+ clkload45/Y
+ clkload46/Y
+ clkload47/Y
+ clkload48/Y
+ clkload49/Y
+ clkload5/Y
+ clkload50/Y
+ clkload51/Y
+ clkload52/Y
+ clkload53/Y
+ clkload54/Y
+ clkload55/Y
+ clkload56/Y
+ clkload57/Y
+ clkload58/Y
+ clkload59/Y
+ clkload6/Y
+ clkload60/Y
+ clkload61/Y
+ clkload62/Y
+ clkload63/Y
+ clkload64/Y
+ clkload65/Y
+ clkload66/Y
+ clkload67/Y
+ clkload68/Y
+ clkload69/Y
+ clkload7/Y
+ clkload70/Y
+ clkload71/Y
+ clkload72/Y
+ clkload73/Y
+ clkload74/Y
+ clkload75/Y
+ clkload76/Y
+ clkload77/Y
+ clkload78/Y
+ clkload79/Y
+ clkload8/Y
+ clkload80/Y
+ clkload81/Y
+ clkload82/Y
+ clkload83/Y
+ clkload84/Y
+ clkload85/Y
+ clkload86/Y
+ clkload87/Y
+ clkload88/Y
+ clkload89/Y
+ clkload9/Y
+ clkload90/Y
+ clkload91/Y
+ clkload92/Y
+ clkload93/Y
+ clkload94/Y
+ clkload95/Y
+ clkload96/Y
+ clkload97/Y
+ clkload98/Y
+ clkload99/Y
+Found 0 partially unannotated drivers.
+worst slack max 737.640
+worst slack min 1.409
+tns max 0.00
+tns min 0.00
+FAILING max 0
+FAILING min 0
+SENSITIVITY 0.01
+worst slack max 726.163
+worst slack min 0.961
+tns max 0.00
+tns min 0.00
+SENSITIVITY 0.03
+worst slack max 703.208
+worst slack min -0.936
+tns max 0.00
+tns min -0.94
+SENSITIVITY 0.05
+worst slack max 680.255
+worst slack min -4.708
+tns max 0.00
+tns min -19.55

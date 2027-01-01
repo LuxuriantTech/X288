@@ -1,0 +1,291 @@
+{
+  "core": {
+    "period_ps": 1000,
+    "placement": {
+      "components": 9227,
+      "pins": 84,
+      "nets": 9264,
+      "width_um": 27.384,
+      "height_um": 27.36,
+      "rows": 176,
+      "sequential": 778,
+      "single_terminal": 49,
+      "nets_with_geometry": 9215,
+      "occupied_cell_area_um2": 310.38336
+    },
+    "estimate_ps": {
+      "setup": 54.26,
+      "hold": 12.31
+    },
+    "extracted": {
+      "0": {
+        "setup_ps": 50.629,
+        "setup_tns_ps": 0.0,
+        "setup_failures": 0,
+        "hold_ps": 4.253,
+        "hold_tns_ps": 0.0,
+        "hold_failures": 0
+      },
+      "1": {
+        "setup_ps": 46.353,
+        "setup_tns_ps": 0.0,
+        "hold_ps": 3.498,
+        "hold_tns_ps": 0.0
+      },
+      "3": {
+        "setup_ps": 37.801,
+        "setup_tns_ps": 0.0,
+        "hold_ps": 1.987,
+        "hold_tns_ps": 0.0
+      },
+      "5": {
+        "setup_ps": 29.248,
+        "setup_tns_ps": 0.0,
+        "hold_ps": 0.477,
+        "hold_tns_ps": 0.0
+      }
+    },
+    "marker_history": [
+      4705,
+      497,
+      392,
+      8,
+      1,
+      1,
+      0
+    ],
+    "markers": 0,
+    "marker_classes": {},
+    "wire_um": 12827,
+    "vias": 50167,
+    "skipped_layers": [
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "V7",
+      "V8"
+    ],
+    "unloaded_outputs": 49,
+    "clock_dummies": 7,
+    "electrical_report_empty": true,
+    "nominal_screen": true
+  },
+  "tile": {
+    "period_ps": 1000,
+    "placement": {
+      "components": 9452,
+      "pins": 229,
+      "nets": 9560,
+      "width_um": 29.358,
+      "height_um": 29.376,
+      "rows": 190,
+      "sequential": 807,
+      "single_terminal": 26,
+      "nets_with_geometry": 9534,
+      "occupied_cell_area_um2": 322.684992
+    },
+    "estimate_ps": {
+      "setup": 103.97,
+      "hold": -2.74
+    },
+    "extracted": {
+      "0": {
+        "setup_ps": 126.869,
+        "setup_tns_ps": 0.0,
+        "setup_failures": 0,
+        "hold_ps": 5.641,
+        "hold_tns_ps": 0.0,
+        "hold_failures": 0
+      },
+      "1": {
+        "setup_ps": 119.459,
+        "setup_tns_ps": 0.0,
+        "hold_ps": 4.577,
+        "hold_tns_ps": 0.0
+      },
+      "3": {
+        "setup_ps": 104.639,
+        "setup_tns_ps": 0.0,
+        "hold_ps": 2.449,
+        "hold_tns_ps": 0.0
+      },
+      "5": {
+        "setup_ps": 89.819,
+        "setup_tns_ps": 0.0,
+        "hold_ps": 0.32,
+        "hold_tns_ps": 0.0
+      }
+    },
+    "marker_history": [
+      4196,
+      605,
+      505,
+      32,
+      0
+    ],
+    "markers": 0,
+    "marker_classes": {},
+    "wire_um": 12324,
+    "vias": 51232,
+    "skipped_layers": [
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "V7",
+      "V8"
+    ],
+    "unloaded_outputs": 26,
+    "clock_dummies": 8,
+    "electrical_report_empty": true,
+    "nominal_screen": true
+  },
+  "control": {
+    "period_ps": 3500,
+    "placement": {
+      "components": 155858,
+      "pins": 633,
+      "nets": 155868,
+      "width_um": 119.112,
+      "height_um": 119.088,
+      "rows": 805,
+      "sequential": 7536,
+      "single_terminal": 0,
+      "nets_with_geometry": 155868,
+      "occupied_cell_area_um2": 4791.40704
+    },
+    "estimate_ps": {
+      "setup": 141.34,
+      "hold": 17.0
+    },
+    "extracted": {
+      "0": {
+        "setup_ps": -76.384,
+        "setup_tns_ps": -76.38,
+        "setup_failures": 1,
+        "hold_ps": -0.5,
+        "hold_tns_ps": -0.5,
+        "hold_failures": 1
+      },
+      "1": {
+        "setup_ps": -88.851,
+        "setup_tns_ps": -88.85,
+        "hold_ps": -0.946,
+        "hold_tns_ps": -0.95
+      },
+      "3": {
+        "setup_ps": -113.783,
+        "setup_tns_ps": -686.21,
+        "hold_ps": -6.535,
+        "hold_tns_ps": -17.08
+      },
+      "5": {
+        "setup_ps": -138.714,
+        "setup_tns_ps": -1458.8,
+        "hold_ps": -15.218,
+        "hold_tns_ps": -170.37
+      }
+    },
+    "marker_history": [
+      8017,
+      164,
+      39,
+      0
+    ],
+    "markers": 0,
+    "marker_classes": {},
+    "wire_um": 370900,
+    "vias": 977005,
+    "skipped_layers": [
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "V7",
+      "V8"
+    ],
+    "unloaded_outputs": 0,
+    "clock_dummies": 242,
+    "electrical_report_empty": true,
+    "nominal_screen": false
+  },
+  "engine": {
+    "period_ps": 3500,
+    "placement": {
+      "components": 129979,
+      "pins": 633,
+      "nets": 130039,
+      "width_um": 120.036,
+      "height_um": 120.096,
+      "rows": 812,
+      "sequential": 9196,
+      "single_terminal": 105,
+      "nets_with_geometry": 129934,
+      "occupied_cell_area_um2": 4251.991968
+    },
+    "estimate_ps": {
+      "setup": 992.75,
+      "hold": 15.55
+    },
+    "extracted": {
+      "0": {
+        "setup_ps": 737.311,
+        "setup_tns_ps": 0.0,
+        "setup_failures": 0,
+        "hold_ps": 8.94,
+        "hold_tns_ps": 0.0,
+        "hold_failures": 0
+      },
+      "1": {
+        "setup_ps": 725.831,
+        "setup_tns_ps": 0.0,
+        "hold_ps": 8.563,
+        "hold_tns_ps": 0.0
+      },
+      "3": {
+        "setup_ps": 702.875,
+        "setup_tns_ps": 0.0,
+        "hold_ps": 7.806,
+        "hold_tns_ps": 0.0
+      },
+      "5": {
+        "setup_ps": 679.919,
+        "setup_tns_ps": 0.0,
+        "hold_ps": 5.002,
+        "hold_tns_ps": 0.0
+      }
+    },
+    "marker_history": [
+      7158,
+      292,
+      227,
+      10,
+      0
+    ],
+    "markers": 0,
+    "marker_classes": {},
+    "wire_um": 275579,
+    "vias": 772251,
+    "skipped_layers": [
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "V7",
+      "V8"
+    ],
+    "unloaded_outputs": 105,
+    "clock_dummies": 192,
+    "electrical_report_empty": true,
+    "nominal_screen": true
+  }
+}

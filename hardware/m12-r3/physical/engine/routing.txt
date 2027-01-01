@@ -1,0 +1,91 @@
+   Number of cells:               2321
+   Number of cells:               2414
+   Number of cells:               3136
+   Number of cells:                964
+   Number of cells:              71821
+   Number of cells:             110278
+     gt2_6t_and2_x2_w31_lvt        974
+     gt2_6t_and3_x1_w31_lvt        343
+     gt2_6t_ao211_x1_w31_lvt         1
+     gt2_6t_ao21_x1_w31_lvt       1033
+     gt2_6t_ao22_x1_w31_lvt        192
+     gt2_6t_aoi211_x1_w31_lvt      109
+     gt2_6t_aoi21_x1_w31_lvt     11930
+     gt2_6t_aoi22_x1_w31_lvt      1716
+     gt2_6t_aoi31_x1_w31_lvt       259
+     gt2_6t_aoi32_x1_w31_lvt        11
+     gt2_6t_buf_x1_w31_lvt         105
+     gt2_6t_dffasync_x1_w31_lvt   9196
+     gt2_6t_inv_x1_w31_lvt       13279
+     gt2_6t_nand2_x1_w31_lvt     13654
+     gt2_6t_nand3_x1_w31_lvt      6598
+     gt2_6t_nor2_x1_w31_lvt       5654
+     gt2_6t_nor3_x1_w31_lvt       3187
+     gt2_6t_oa21_x1_w31_lvt        734
+     gt2_6t_oai211_x1_w31_lvt      333
+     gt2_6t_oai21_x1_w31_lvt     10753
+     gt2_6t_oai22_x1_w31_lvt       945
+     gt2_6t_oai31_x1_w31_lvt       467
+     gt2_6t_or2_x2_w31_lvt         645
+     gt2_6t_or3_x1_w31_lvt         259
+     gt2_6t_tiehigh_w31_lvt      18392
+     gt2_6t_tielow_w31_lvt           9
+     gt2_6t_xnor2_x1_w31_lvt      3026
+     gt2_6t_xor2_x1_w31_lvt       6474
+   Chip area for module '\m12_chiplet': 3836.566944
+Yosys 0.33 (git sha1 2584903a060)
+ANCHORS 10031
+worst slack max 1441.18
+worst slack min -23.81
+[INFO RSZ-0032] Inserted 3419 hold buffers.
+Design area 4248 um^2 31% utilization.
+worst slack max 992.75
+worst slack min 15.55
+tns max 0.00
+tns min 0.00
+OpenROAD 26Q4-5229-g4460b8d2ae 
+[WARNING STA-1171] $GT/lib/gt2_6t_w31_lvt_tt_0p7v25c.lib line 58, default_fanout_load is 0.0.
+[INFO RSZ-0032] Inserted 124 hold buffers.
+REALIGNED 12, clearing 1228 signal wires
+Total          4438677           438            0.01%             0 /  0 /  0
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V1
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V1
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V2
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V2
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V3
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V3
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V4
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V4
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V5
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V5
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V6
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V6
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V7
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V7
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V8
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer V8
+[INFO DRT-0199]   Number of violations = 7158.
+Total wire length = 275856 um.
+Total number of vias = 777381.
+[INFO DRT-0199]   Number of violations = 292.
+Total wire length = 275603 um.
+Total number of vias = 772603.
+[INFO DRT-0199]   Number of violations = 227.
+Total wire length = 275589 um.
+Total number of vias = 772380.
+[INFO DRT-0199]   Number of violations = 10.
+Total wire length = 275579 um.
+Total number of vias = 772269.
+[INFO DRT-0199]   Number of violations = 0.
+Total wire length = 275579 um.
+Total number of vias = 772251.
+Total wire length = 275579 um.
+Total number of vias = 772251.
+ROUTED 1
+M1      45121.20um    16%
+M2      130765.59um    47%
+M3      81162.43um    29%
+M4      13933.34um     5%
+M5       2237.57um     0%
+M6       1277.53um     0%
+M7        419.20um     0%

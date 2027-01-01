@@ -1,0 +1,170 @@
+{
+  "file": "X288-M12-R3-HBM.gds",
+  "sha256": "74c054d17a2c4c0aefe0c9022f7ca1417ac80e735c3957906a366eb4ef898d42",
+  "bytes": 29158,
+  "top": "X288_M12_R3_HBM_PLAN",
+  "variant": "minimum_common",
+  "physical_signoff": false,
+  "dbu_um": 0.001,
+  "cells": 5,
+  "arrays": 180,
+  "stored_shapes": 249,
+  "expanded_shapes": 222833,
+  "layers": [
+    {
+      "layer": 201,
+      "datatype": 0,
+      "role": "Interposer",
+      "count": 1
+    },
+    {
+      "layer": 202,
+      "datatype": 0,
+      "role": "Logic die",
+      "count": 4
+    },
+    {
+      "layer": 203,
+      "datatype": 0,
+      "role": "Memory body",
+      "count": 12
+    },
+    {
+      "layer": 204,
+      "datatype": 0,
+      "role": "Logic PHY",
+      "count": 12
+    },
+    {
+      "layer": 205,
+      "datatype": 0,
+      "role": "Controller",
+      "count": 12
+    },
+    {
+      "layer": 206,
+      "datatype": 0,
+      "role": "Memory landing field",
+      "count": 12
+    },
+    {
+      "layer": 207,
+      "datatype": 0,
+      "role": "Route corridor",
+      "count": 12
+    },
+    {
+      "layer": 208,
+      "datatype": 0,
+      "role": "PHY end reserves",
+      "count": 24
+    },
+    {
+      "layer": 209,
+      "datatype": 0,
+      "role": "Controller end reserves",
+      "count": 24
+    },
+    {
+      "layer": 211,
+      "datatype": 0,
+      "role": "Trial signal 1",
+      "count": 7680
+    },
+    {
+      "layer": 212,
+      "datatype": 0,
+      "role": "Trial signal 2",
+      "count": 7680
+    },
+    {
+      "layer": 213,
+      "datatype": 0,
+      "role": "Trial signal 3",
+      "count": 7680
+    },
+    {
+      "layer": 214,
+      "datatype": 0,
+      "role": "Trial signal 4",
+      "count": 7680
+    },
+    {
+      "layer": 221,
+      "datatype": 0,
+      "role": "DQ",
+      "count": 49152
+    },
+    {
+      "layer": 222,
+      "datatype": 0,
+      "role": "AUX",
+      "count": 12288
+    },
+    {
+      "layer": 223,
+      "datatype": 0,
+      "role": "RETURN",
+      "count": 48000
+    },
+    {
+      "layer": 224,
+      "datatype": 0,
+      "role": "POWER",
+      "count": 48000
+    },
+    {
+      "layer": 225,
+      "datatype": 0,
+      "role": "SPARE",
+      "count": 15360
+    },
+    {
+      "layer": 226,
+      "datatype": 0,
+      "role": "EXCLUDED",
+      "count": 19200
+    }
+  ],
+  "path_length_histogram_nm": {
+    "8089000": 15360,
+    "8283000": 15360
+  },
+  "matched_terminals": 61440,
+  "matched_sites": 192000,
+  "matched_paths": 30720,
+  "segments": 92160,
+  "trace_width_um": 3,
+  "site_box_width_um": 24,
+  "signal_regions": [
+    {
+      "layer": 211,
+      "connected_regions": 7680,
+      "width_below_3000_nm": 0,
+      "spacing_below_4000_nm": 0,
+      "spacing_below_4001_nm": 5748
+    },
+    {
+      "layer": 212,
+      "connected_regions": 7680,
+      "width_below_3000_nm": 0,
+      "spacing_below_4000_nm": 0,
+      "spacing_below_4001_nm": 5748
+    },
+    {
+      "layer": 213,
+      "connected_regions": 7680,
+      "width_below_3000_nm": 0,
+      "spacing_below_4000_nm": 0,
+      "spacing_below_4001_nm": 5748
+    },
+    {
+      "layer": 214,
+      "connected_regions": 7680,
+      "width_below_3000_nm": 0,
+      "spacing_below_4000_nm": 0,
+      "spacing_below_4001_nm": 5748
+    }
+  ],
+  "checks": "Recursive GDS boundary, class, coordinate, width, end style, vertex and terminal comparison"
+}

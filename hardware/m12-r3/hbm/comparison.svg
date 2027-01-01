@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="628" viewBox="0 0 1180 628" role="img" aria-labelledby="title description">
+<title id="title">HBM clearance and column assignments</title>
+<desc id="description">Moving H2 by 150 micrometres balances its two ends. Moving H1 by 50 micrometres requires one new pin column step.</desc>
+<rect width="1180" height="628" fill="white"/>
+<g fill="#151515" font-family="Arial, Helvetica, sans-serif">
+<text x="38" y="48" text-anchor="start" font-size="30" font-weight="700">HBM frontage and interposer assignments</text>
+<text x="38" y="81" text-anchor="start" font-size="18" font-weight="400">Q0 local dimensions in µm. The other three dies use the corresponding reflected positions.</text>
+<path d="M38 106 L1142 106" stroke="#151515"/>
+<text x="38" y="145" text-anchor="start" font-size="21" font-weight="700">H2 clearance after the 200 µm reserve at each end</text>
+<text x="38" y="174" text-anchor="start" font-size="17" font-weight="400">Each bar shows the remaining space to BOOT and HOST, with the 9 mm active width omitted.</text>
+<text x="324" y="209" text-anchor="middle" font-size="15" font-weight="700">BOOT</text>
+<text x="786" y="209" text-anchor="middle" font-size="15" font-weight="700">HOST</text>
+<text x="38" y="241" text-anchor="start" font-size="18" font-weight="700">R2 fixed</text>
+<rect x="162" y="226" width="300" height="18" fill="#eee"/>
+<rect x="462" y="226" width="0" height="18" fill="#262626"/>
+<text x="486" y="241" text-anchor="middle" font-size="17" font-weight="700">0</text>
+<rect x="648" y="226" width="300" height="18" fill="#eee"/>
+<rect x="648" y="226" width="300" height="18" fill="#262626"/>
+<text x="624" y="241" text-anchor="middle" font-size="17" font-weight="700">300</text>
+<text x="555" y="241" text-anchor="middle" font-size="16" font-weight="700">H2</text>
+<text x="975" y="241" text-anchor="start" font-size="18" font-weight="700">0 µm wider</text>
+<text x="38" y="287" text-anchor="start" font-size="18" font-weight="700">H2 moved</text>
+<rect x="162" y="272" width="300" height="18" fill="#eee"/>
+<rect x="312" y="272" width="150" height="18" fill="#262626"/>
+<text x="486" y="287" text-anchor="middle" font-size="17" font-weight="700">150</text>
+<rect x="648" y="272" width="300" height="18" fill="#eee"/>
+<rect x="648" y="272" width="150" height="18" fill="#262626"/>
+<text x="624" y="287" text-anchor="middle" font-size="17" font-weight="700">150</text>
+<text x="555" y="287" text-anchor="middle" font-size="16" font-weight="700">H2</text>
+<text x="975" y="287" text-anchor="start" font-size="18" font-weight="700">300 µm wider</text>
+<path d="M38 324 L1142 324" stroke="#151515"/>
+<text x="38" y="360" text-anchor="start" font-size="21" font-weight="700">H1 assignment and common width headroom</text>
+<text x="38" y="398" text-anchor="start" font-size="16" font-weight="700">Variant</text>
+<text x="309" y="398" text-anchor="start" font-size="16" font-weight="700">H1 shift</text>
+<text x="460" y="398" text-anchor="start" font-size="16" font-weight="700">Logic columns</text>
+<text x="657" y="398" text-anchor="start" font-size="16" font-weight="700">Stack rim</text>
+<text x="814" y="398" text-anchor="start" font-size="16" font-weight="700">Corridor gap</text>
+<text x="1014" y="398" text-anchor="start" font-size="16" font-weight="700">Headroom</text>
+<text x="38" y="432" text-anchor="start" font-size="17" font-weight="400">R2 fixed</text>
+<text x="309" y="432" text-anchor="start" font-size="17" font-weight="400">0</text>
+<text x="460" y="432" text-anchor="start" font-size="17" font-weight="400">20–179</text>
+<text x="657" y="432" text-anchor="start" font-size="17" font-weight="400">310</text>
+<text x="814" y="432" text-anchor="start" font-size="17" font-weight="400">2000</text>
+<text x="1014" y="432" text-anchor="start" font-size="17" font-weight="400">0</text>
+<text x="38" y="467" text-anchor="start" font-size="17" font-weight="400">H2 only</text>
+<text x="309" y="467" text-anchor="start" font-size="17" font-weight="400">0</text>
+<text x="460" y="467" text-anchor="start" font-size="17" font-weight="400">20–179</text>
+<text x="657" y="467" text-anchor="start" font-size="17" font-weight="400">310</text>
+<text x="814" y="467" text-anchor="start" font-size="17" font-weight="400">2000</text>
+<text x="1014" y="467" text-anchor="start" font-size="17" font-weight="400">200</text>
+<rect x="30" y="478" width="1112" height="33" fill="#ececec"/>
+<text x="38" y="502" text-anchor="start" font-size="17" font-weight="700">Minimum motion</text>
+<text x="309" y="502" text-anchor="start" font-size="17" font-weight="700">50</text>
+<text x="460" y="502" text-anchor="start" font-size="17" font-weight="700">19–178</text>
+<text x="657" y="502" text-anchor="start" font-size="17" font-weight="700">305</text>
+<text x="814" y="502" text-anchor="start" font-size="17" font-weight="700">1900</text>
+<text x="1014" y="502" text-anchor="start" font-size="17" font-weight="700">300</text>
+<text x="38" y="537" text-anchor="start" font-size="17" font-weight="400">Full recenter</text>
+<text x="309" y="537" text-anchor="start" font-size="17" font-weight="400">200</text>
+<text x="460" y="537" text-anchor="start" font-size="17" font-weight="400">15–174</text>
+<text x="657" y="537" text-anchor="start" font-size="17" font-weight="400">335</text>
+<text x="814" y="537" text-anchor="start" font-size="17" font-weight="400">1600</text>
+<text x="1014" y="537" text-anchor="start" font-size="17" font-weight="400">300</text>
+<path d="M38 560 L1142 560" stroke="#aaa"/>
+<text x="38" y="590" text-anchor="start" font-size="17" font-weight="400">H1 memory columns stay at 38–197. All four variants retain a longest planar path of 8,283 µm.</text>
+<text x="38" y="613" text-anchor="start" font-size="15" font-weight="400">Trial geometry with freely assignable sites. No supplier pinout or electrical qualification.</text>
+</g></svg>

@@ -1,0 +1,17 @@
+Ardoise X288 M12 R3
+Copyright 2027 LuxuriantTech and the X288 contributors.
+
+Original software and Verilog RTL carry the Apache License 2.0. Electrical
+models, package files, layout studies and engineering documents are furnished
+for research. This publication grants no third-party foundry rights, production
+authorization or manufacturing guarantee.
+
+Standard-cell trial data use the GT2N research platform by Dongwon Jang,
+Piyush Kumar, Da Eun Shim, Akshata Ashoka, Meghana Mallikarjuna, Azad Naeemi
+and contributors at Georgia Institute of Technology. See the upstream notices
+in physical/GT2N-LICENSE.txt and physical/GT2N-CELLS.txt. No GT2N library or
+executable is bundled. Product names identify external sources or tools.
+No endorsement from any supplier, university or foundry is implied.
+
+IBM Plex fonts and embedded subsets are subject to the SIL Open Font
+License 1.1 at fonts/IBM-Plex-OFL.txt.

@@ -31,3 +31,6 @@ OpenAI, Qwen or the maintainers of the comparison engines.
 
 M12 R2 includes research implementation data and the corresponding licenses
 and notices in hardware/m12-r2/NOTICE. GT2N is an academic kit.
+
+M12 R3 includes original RTL and experimental layout data. See
+hardware/m12-r3/NOTICE for academic GT2N and IBM Plex attribution.

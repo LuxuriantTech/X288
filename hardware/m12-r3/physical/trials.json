@@ -1,0 +1,829 @@
+{
+  "c1": {
+    "variant": "34% utilization, hold target 10 ps before routing",
+    "settings": [
+      "initialize_floorplan -utilization 34 -aspect_ratio 1 -core_space 1.5 -site gt2_6t",
+      "global_placement -density 0.65 -pad_left 1 -pad_right 1",
+      "repair_timing -setup -setup_margin 80 -max_passes 5 -max_iterations 70",
+      "repair_timing -hold -hold_margin 10 -max_buffer_percent 35",
+      "repair_timing -hold -hold_margin 17 -max_buffer_percent 15"
+    ],
+    "overflow": [
+      0,
+      0
+    ],
+    "route_markers": [
+      4292,
+      364,
+      339,
+      12,
+      0
+    ],
+    "errors": [],
+    "realignment": [],
+    "buffers_added": [
+      592,
+      567
+    ],
+    "routed": true,
+    "slack_ps": {
+      "setup": [
+        12.347,
+        4.681,
+        -10.65,
+        -25.982
+      ],
+      "hold": [
+        -7.352,
+        -8.092,
+        -9.57,
+        -11.049
+      ]
+    },
+    "failed_endpoints": [
+      0,
+      3
+    ]
+  },
+  "c2": {
+    "variant": "42% utilization, hold target 16 ps",
+    "settings": [
+      "initialize_floorplan -utilization 42 -aspect_ratio 1 -core_space 1.0 -site gt2_6t",
+      "global_placement -density 0.65 -pad_left 1 -pad_right 1",
+      "repair_timing -setup -setup_margin 80 -max_passes 7 -max_iterations 200",
+      "repair_timing -hold -hold_margin 16 -max_buffer_percent 35",
+      "repair_timing -hold -hold_margin 22 -max_buffer_percent 18"
+    ],
+    "overflow": [
+      0,
+      0
+    ],
+    "route_markers": [
+      4643,
+      456,
+      416,
+      20,
+      0
+    ],
+    "errors": [],
+    "realignment": [],
+    "buffers_added": [
+      1157,
+      564
+    ],
+    "routed": true,
+    "slack_ps": {
+      "setup": [
+        24.831,
+        16.919,
+        1.096,
+        -14.728
+      ],
+      "hold": [
+        4.506,
+        3.754,
+        2.251,
+        0.747
+      ]
+    },
+    "failed_endpoints": [
+      0,
+      0
+    ]
+  },
+  "c3": {
+    "variant": "Retuned setup and hold budgets",
+    "settings": [
+      "initialize_floorplan -utilization 42 -aspect_ratio 1 -core_space 1.0 -site gt2_6t",
+      "global_placement -density 0.65 -pad_left 1 -pad_right 1",
+      "repair_timing -setup -setup_margin 140 -max_passes 7 -max_iterations 200",
+      "repair_timing -hold -hold_margin 16 -max_buffer_percent 35",
+      "repair_timing -hold -hold_margin 25 -max_buffer_percent 18"
+    ],
+    "overflow": [
+      0,
+      0
+    ],
+    "route_markers": [
+      4705,
+      497,
+      392,
+      8,
+      1,
+      1,
+      0
+    ],
+    "errors": [],
+    "realignment": [],
+    "buffers_added": [
+      1157,
+      846
+    ],
+    "routed": true,
+    "slack_ps": {
+      "setup": [
+        50.629,
+        46.353,
+        37.801,
+        29.248
+      ],
+      "hold": [
+        4.253,
+        3.498,
+        1.987,
+        0.477
+      ]
+    },
+    "failed_endpoints": [
+      0,
+      0
+    ]
+  },
+  "t1": {
+    "variant": "Initial tile floorplan",
+    "settings": [
+      "initialize_floorplan -utilization 42 -aspect_ratio 1 -core_space 1.0 -site gt2_6t",
+      "global_placement -density 0.65 -pad_left 1 -pad_right 1",
+      "repair_timing -setup -setup_margin 140 -max_passes 7 -max_iterations 200",
+      "repair_timing -hold -hold_margin 16 -max_buffer_percent 35",
+      "repair_timing -hold -hold_margin 25 -max_buffer_percent 18"
+    ],
+    "overflow": [
+      0,
+      0
+    ],
+    "route_markers": [
+      5283,
+      556,
+      495,
+      39,
+      6,
+      5,
+      5,
+      0
+    ],
+    "errors": [],
+    "realignment": [],
+    "buffers_added": [
+      2041,
+      671
+    ],
+    "routed": true,
+    "slack_ps": {
+      "setup": [
+        -128.297,
+        -132.015,
+        -139.45,
+        -146.885
+      ],
+      "hold": [
+        13.916,
+        13.042,
+        11.295,
+        9.547
+      ]
+    },
+    "failed_endpoints": [
+      83,
+      0
+    ]
+  },
+  "t2": {
+    "variant": "Tile floorplan and setup retry",
+    "settings": [
+      "initialize_floorplan -utilization 35 -aspect_ratio 1 -core_space 1.5 -site gt2_6t",
+      "global_placement -density 0.65 -pad_left 1 -pad_right 1",
+      "repair_timing -setup -setup_margin 160 -max_passes 7 -max_iterations 200",
+      "repair_timing -hold -hold_margin 10 -max_buffer_percent 35",
+      "repair_timing -hold -hold_margin 16 -max_buffer_percent 18"
+    ],
+    "overflow": [
+      0,
+      0
+    ],
+    "route_markers": [
+      5324,
+      514,
+      454,
+      25,
+      0
+    ],
+    "errors": [],
+    "realignment": [],
+    "buffers_added": [
+      1767,
+      331
+    ],
+    "routed": true,
+    "slack_ps": {
+      "setup": [
+        -47.49,
+        -52.619,
+        -62.876,
+        -73.134
+      ],
+      "hold": [
+        5.946,
+        5.271,
+        3.921,
+        2.57
+      ]
+    },
+    "failed_endpoints": [
+      50,
+      0
+    ]
+  },
+  "t3": {
+    "variant": "Further tile global-route setup repair",
+    "settings": [
+      "initialize_floorplan -utilization 35 -aspect_ratio 1 -core_space 1.5 -site gt2_6t",
+      "global_placement -density 0.65 -pad_left 1 -pad_right 1",
+      "repair_timing -setup -setup_margin 160 -max_passes 7 -max_iterations 200",
+      "repair_timing -hold -hold_margin 10 -max_buffer_percent 35",
+      "repair_timing -setup -setup_margin 90 -max_passes 7 -max_iterations 180",
+      "repair_timing -hold -hold_margin 16 -max_buffer_percent 18"
+    ],
+    "overflow": [
+      0,
+      0
+    ],
+    "route_markers": [
+      5399,
+      499,
+      487,
+      17,
+      0
+    ],
+    "errors": [],
+    "realignment": [],
+    "buffers_added": [
+      1767,
+      331
+    ],
+    "routed": true,
+    "slack_ps": {
+      "setup": [
+        -43.453,
+        -50.027,
+        -63.175,
+        -76.323
+      ],
+      "hold": [
+        6.15,
+        5.47,
+        4.112,
+        2.753
+      ]
+    },
+    "failed_endpoints": [
+      4,
+      0
+    ]
+  },
+  "t4": {
+    "variant": "38% tile with staged setup repair",
+    "settings": [
+      "initialize_floorplan -utilization 38 -aspect_ratio 1 -core_space 1.0 -site gt2_6t",
+      "global_placement -density 0.65 -pad_left 1 -pad_right 1",
+      "repair_timing -setup -setup_margin 145 -max_passes 7 -max_iterations 200",
+      "repair_timing -hold -hold_margin 9 -max_buffer_percent 35",
+      "repair_timing -setup -setup_margin 100 -max_passes 7 -max_iterations 180",
+      "repair_timing -hold -hold_margin 15 -max_buffer_percent 18"
+    ],
+    "overflow": [
+      0,
+      0
+    ],
+    "route_markers": [
+      4196,
+      605,
+      505,
+      32,
+      0
+    ],
+    "errors": [],
+    "realignment": [],
+    "buffers_added": [
+      1640,
+      253
+    ],
+    "routed": true,
+    "slack_ps": {
+      "setup": [
+        126.869,
+        119.459,
+        104.639,
+        89.819
+      ],
+      "hold": [
+        5.641,
+        4.577,
+        2.449,
+        0.32
+      ]
+    },
+    "failed_endpoints": [
+      0,
+      0
+    ]
+  },
+  "t5": {
+    "variant": "Alternative first-pair clearing logic, exploratory only",
+    "settings": [
+      "initialize_floorplan -utilization 35 -aspect_ratio 1 -core_space 1.5 -site gt2_6t",
+      "global_placement -density 0.65 -pad_left 1 -pad_right 1",
+      "repair_timing -setup -setup_margin 160 -max_passes 7 -max_iterations 200",
+      "repair_timing -hold -hold_margin 10 -max_buffer_percent 35",
+      "repair_timing -setup -setup_margin 90 -max_passes 7 -max_iterations 180",
+      "repair_timing -hold -hold_margin 16 -max_buffer_percent 18"
+    ],
+    "overflow": [
+      0,
+      0
+    ],
+    "route_markers": [
+      4955,
+      612,
+      518,
+      25,
+      4,
+      4,
+      0
+    ],
+    "errors": [],
+    "realignment": [],
+    "buffers_added": [
+      1798,
+      335
+    ],
+    "routed": true,
+    "slack_ps": {
+      "setup": [
+        46.038,
+        41.718,
+        33.078,
+        24.438
+      ],
+      "hold": [
+        -9.995,
+        -10.439,
+        -11.329,
+        -12.219
+      ]
+    },
+    "failed_endpoints": [
+      0,
+      1
+    ]
+  },
+  "b1": {
+    "variant": "R2 blanket padding",
+    "settings": [
+      "set_placement_padding -global -left 1 -right 1",
+      "repair_timing -hold -hold_margin 18 -max_buffer_percent 12"
+    ],
+    "overflow": [
+      8679
+    ],
+    "route_markers": [],
+    "errors": [
+      "GRT-0116"
+    ],
+    "realignment": [],
+    "buffers_added": [],
+    "routed": false
+  },
+  "b2": {
+    "variant": "R2 hold-only redistribution",
+    "settings": [
+      "repair_timing -hold -hold_margin 18 -max_buffer_percent 12"
+    ],
+    "overflow": [
+      43200
+    ],
+    "route_markers": [],
+    "errors": [
+      "GRT-0116"
+    ],
+    "realignment": [],
+    "buffers_added": [],
+    "routed": false
+  },
+  "b3": {
+    "variant": "R2 clock and register anchors",
+    "settings": [
+      "global_placement -skip_initial_place -density 0.53 -pad_left 1 -pad_right 1",
+      "repair_timing -hold -hold_margin 17 -max_buffer_percent 22"
+    ],
+    "overflow": [
+      0,
+      0
+    ],
+    "route_markers": [
+      82629,
+      11500,
+      10409,
+      370,
+      4,
+      1,
+      1,
+      0
+    ],
+    "errors": [],
+    "realignment": [],
+    "buffers_added": [
+      2913
+    ],
+    "routed": true,
+    "slack_ps": {
+      "setup": [
+        -75.113,
+        -87.575,
+        -112.498,
+        -137.422
+      ],
+      "hold": [
+        -0.507,
+        -0.953,
+        -6.694,
+        -15.377
+      ]
+    },
+    "failed_endpoints": [
+      1,
+      1
+    ]
+  },
+  "e1": {
+    "variant": "R3 local buffer padding, CTS checkpoint reused",
+    "settings": [
+      "initialize_floorplan -utilization 28 -aspect_ratio 1 -core_space 1.5 -site gt2_6t",
+      "global_placement -density 0.50 -pad_left 1 -pad_right 1",
+      "repair_timing -hold -hold_margin 11 -max_buffer_percent 35",
+      "set_placement_padding -instances [get_cells hold*] -left 1 -right 1",
+      "repair_timing -hold -hold_margin 12 -max_buffer_percent 12",
+      "set_placement_padding -instances [get_cells hold*] -left 1 -right 1"
+    ],
+    "overflow": [
+      2
+    ],
+    "route_markers": [],
+    "errors": [
+      "GRT-0116"
+    ],
+    "realignment": [],
+    "buffers_added": [
+      13192
+    ],
+    "routed": false
+  },
+  "e2": {
+    "variant": "R3 second placement without anchors",
+    "settings": [
+      "initialize_floorplan -utilization 25 -aspect_ratio 1 -core_space 1.5 -site gt2_6t",
+      "global_placement -density 0.50 -pad_left 1 -pad_right 1",
+      "repair_timing -hold -hold_margin 14 -max_buffer_percent 35",
+      "global_placement -skip_initial_place -density 0.51 -pad_left 1 -pad_right 1",
+      "repair_timing -hold -hold_margin 19 -max_buffer_percent 12",
+      "set_placement_padding -global -left 1 -right 1"
+    ],
+    "overflow": [
+      0
+    ],
+    "route_markers": [],
+    "errors": [
+      "RSZ-0060"
+    ],
+    "realignment": [],
+    "buffers_added": [
+      14653,
+      15328
+    ],
+    "routed": false
+  },
+  "e3": {
+    "variant": "R3 hold-only redistribution",
+    "settings": [
+      "repair_timing -hold -hold_margin 18 -max_buffer_percent 12"
+    ],
+    "overflow": [
+      21681
+    ],
+    "route_markers": [],
+    "errors": [
+      "GRT-0116"
+    ],
+    "realignment": [],
+    "buffers_added": [],
+    "routed": false
+  },
+  "e4": {
+    "variant": "R3 clock and register anchors",
+    "settings": [
+      "global_placement -skip_initial_place -density 0.53 -pad_left 1 -pad_right 1",
+      "repair_timing -hold -hold_margin 17 -max_buffer_percent 22"
+    ],
+    "overflow": [
+      0,
+      0
+    ],
+    "route_markers": [
+      66155,
+      7685,
+      6640,
+      160,
+      2,
+      0
+    ],
+    "errors": [],
+    "realignment": [],
+    "buffers_added": [
+      3419
+    ],
+    "routed": true,
+    "slack_ps": {
+      "setup": [
+        744.991,
+        733.529,
+        710.608,
+        687.686
+      ],
+      "hold": [
+        -24.624,
+        -25.165,
+        -26.247,
+        -27.329
+      ]
+    },
+    "failed_endpoints": [
+      0,
+      20
+    ]
+  },
+  "e5": {
+    "variant": "E4 extracted hold repair, incremental guides",
+    "settings": [
+      "repair_timing -hold -hold_margin 5 -max_buffer_percent 22"
+    ],
+    "overflow": [
+      0
+    ],
+    "route_markers": [],
+    "errors": [
+      "DRT-1231"
+    ],
+    "realignment": [],
+    "buffers_added": [
+      78
+    ],
+    "routed": false
+  },
+  "e6": {
+    "variant": "E4 extracted hold repair, full guides",
+    "settings": [
+      "repair_timing -hold -hold_margin 5 -max_buffer_percent 22"
+    ],
+    "overflow": [
+      0
+    ],
+    "route_markers": [],
+    "errors": [
+      "DRT-1231"
+    ],
+    "realignment": [],
+    "buffers_added": [
+      78
+    ],
+    "routed": false
+  },
+  "e7": {
+    "variant": "Keep old cells fixed during repair",
+    "settings": [
+      "repair_timing -hold -hold_margin 5 -max_buffer_percent 22"
+    ],
+    "overflow": [
+      0
+    ],
+    "route_markers": [],
+    "errors": [
+      "DRT-1231"
+    ],
+    "realignment": [],
+    "buffers_added": [
+      78
+    ],
+    "routed": false
+  },
+  "e8": {
+    "variant": "Remove two reported old access wires",
+    "settings": [
+      "repair_timing -hold -hold_margin 5 -max_buffer_percent 22"
+    ],
+    "overflow": [
+      0
+    ],
+    "route_markers": [],
+    "errors": [
+      "DRT-1231"
+    ],
+    "realignment": [],
+    "buffers_added": [
+      78
+    ],
+    "routed": false
+  },
+  "e9": {
+    "variant": "Realign 228 instances and clear directly affected signals",
+    "settings": [
+      "repair_timing -hold -hold_margin 5 -max_buffer_percent 22"
+    ],
+    "overflow": [
+      0
+    ],
+    "route_markers": [],
+    "errors": [
+      "DRT-1231"
+    ],
+    "realignment": [
+      "REALIGNED 228, clearing 455 signal wires"
+    ],
+    "buffers_added": [
+      78
+    ],
+    "routed": false
+  },
+  "e10": {
+    "variant": "Add removal of access stubs on the first problem row",
+    "settings": [
+      "repair_timing -hold -hold_margin 5 -max_buffer_percent 22"
+    ],
+    "overflow": [
+      0
+    ],
+    "route_markers": [],
+    "errors": [
+      "DRT-1231"
+    ],
+    "realignment": [
+      "REALIGNED 228, clearing 872 signal wires"
+    ],
+    "buffers_added": [
+      78
+    ],
+    "routed": false
+  },
+  "e11": {
+    "variant": "Align plus release wires touching all three problem rows, 78 added buffers",
+    "settings": [
+      "repair_timing -hold -hold_margin 5 -max_buffer_percent 22"
+    ],
+    "overflow": [
+      0
+    ],
+    "route_markers": [
+      7113,
+      205,
+      164,
+      12,
+      0
+    ],
+    "errors": [],
+    "realignment": [
+      "REALIGNED 228, clearing 1644 signal wires"
+    ],
+    "buffers_added": [
+      78
+    ],
+    "routed": true,
+    "slack_ps": {
+      "setup": [
+        737.64,
+        726.163,
+        703.208,
+        680.255
+      ],
+      "hold": [
+        1.409,
+        0.961,
+        -0.936,
+        -4.708
+      ]
+    },
+    "failed_endpoints": [
+      0,
+      0
+    ]
+  },
+  "e12": {
+    "variant": "Another 124 buffers guided by 5% shifts, restore nominal SDC for measurement",
+    "settings": [
+      "repair_timing -hold -hold_margin 6 -max_buffer_percent 22"
+    ],
+    "overflow": [
+      0
+    ],
+    "route_markers": [
+      7158,
+      292,
+      227,
+      10,
+      0
+    ],
+    "errors": [],
+    "realignment": [
+      "REALIGNED 12, clearing 1228 signal wires"
+    ],
+    "buffers_added": [
+      124
+    ],
+    "routed": true,
+    "slack_ps": {
+      "setup": [
+        737.311,
+        725.831,
+        702.875,
+        679.919
+      ],
+      "hold": [
+        8.94,
+        8.563,
+        7.806,
+        5.002
+      ]
+    },
+    "failed_endpoints": [
+      0,
+      0
+    ]
+  },
+  "b4": {
+    "variant": "Realign 171 instances, no logical changes",
+    "settings": [],
+    "overflow": [
+      0
+    ],
+    "route_markers": [],
+    "errors": [
+      "DRT-1231"
+    ],
+    "realignment": [
+      "REALIGNED 171, clearing 342 signal wires"
+    ],
+    "buffers_added": [],
+    "routed": false
+  },
+  "b5": {
+    "variant": "Also clear one row of access wires",
+    "settings": [],
+    "overflow": [
+      0
+    ],
+    "route_markers": [],
+    "errors": [
+      "DRT-1231"
+    ],
+    "realignment": [
+      "REALIGNED 171, clearing 835 signal wires"
+    ],
+    "buffers_added": [],
+    "routed": false
+  },
+  "b6": {
+    "variant": "Release wires touching all three rows, no logical changes",
+    "settings": [],
+    "overflow": [
+      0
+    ],
+    "route_markers": [
+      8017,
+      164,
+      39,
+      0
+    ],
+    "errors": [],
+    "realignment": [
+      "REALIGNED 171, clearing 1792 signal wires"
+    ],
+    "buffers_added": [],
+    "routed": true,
+    "slack_ps": {
+      "setup": [
+        -76.384,
+        -88.851,
+        -113.783,
+        -138.714
+      ],
+      "hold": [
+        -0.5,
+        -0.946,
+        -6.535,
+        -15.218
+      ]
+    },
+    "failed_endpoints": [
+      1,
+      1
+    ]
+  }
+}

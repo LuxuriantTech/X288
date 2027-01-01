@@ -2,6 +2,16 @@
 
 X288 studies efficient language model inference and full training. The hardware project and CUDA experiments have separate evidence and version histories.
 
+## M12 R3 | Registered memory requests and mixed-precision compute
+
+[12-page design review](hardware/m12-r3/X288-M12-R3-EN.pdf) · [Hardware files and reproduction](hardware/m12-r3/README.md) · [Download R3](https://github.com/LuxuriantTech/X288/releases/tag/m12-r3) · [Timing and failed trials](hardware/m12-r3/physical/README.md)
+
+The 64-engine INT8 test circuit passes a 2.85 ns static timing test with a 5% shift in early and late cell delays. It fails the shifted test at 2.80 ns. The rerouted R2 control has zero supported router markers but still fails setup and hold at 3.5 ns. The ideal workload takes 407 cycles in R3 versus 397 in R2. These results come from one academic GT2N library. They establish no system speed or power advantage.
+
+A separate mixed BF16/INT8 core and a memory-fed tile pass a 1 ns design screen. Moving the proposed HBM interfaces frees 300 µm of common width after two 200 µm end reserves, with just 5 µm to spare at the tightest stack rim. The proposed 576 GB package remains a geometric model. **No production N2 implementation or X288 silicon exists.**
+
+[![HBM placement options and pin assignment costs](hardware/m12-r3/hbm/comparison.svg)](hardware/m12-r3/hbm/README.md)
+
 ## M12 R2 | Chiplet engineering preview
 
 [14-page design review](hardware/m12-r2/X288-M12-R2-EN.pdf) · [Design files and reproduction](hardware/m12-r2/README.md) · [Download R2](https://github.com/LuxuriantTech/X288/releases/tag/m12-r2) · [Timing evidence](hardware/m12-r2/physical/README.md)

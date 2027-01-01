@@ -1,0 +1,78 @@
+{
+  "cases_sha256_lf": "7ff131d354b2557672dcd67d3b5ec23f6234d5b7d2126b2d8795592eec468517",
+  "completed_by_status": {
+    "0": 77,
+    "1": 4,
+    "2": 4,
+    "3": 3
+  },
+  "coverage": {
+    "completed": 88,
+    "jobs": 92,
+    "reads": 1080,
+    "reset": 4,
+    "stores": 80
+  },
+  "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)",
+  "jobs_sha256": "3c7ea572415ece582a7f10048d86e8e41b21496fc7e38fba07efe44f1ac92660",
+  "negative_controls": {
+    "allow_empty": {
+      "failure": "unexpected traffic",
+      "job": 9
+    },
+    "allow_misaligned": {
+      "failure": "unexpected traffic",
+      "job": 8
+    },
+    "cross_int8_pairs": {
+      "failure": "offer mismatch",
+      "job": 6
+    },
+    "drop_inexact": {
+      "failure": "completion mismatch",
+      "job": 3
+    },
+    "drop_response_parity": {
+      "failure": "unexpected traffic",
+      "job": 15
+    },
+    "ignore_response_error": {
+      "failure": "unexpected traffic",
+      "job": 17
+    },
+    "ignore_stall": {
+      "failure": "offer mismatch",
+      "job": 3
+    },
+    "ignore_upper_limit": {
+      "failure": "unexpected traffic",
+      "job": 10
+    },
+    "omit_write_bit": {
+      "failure": "request parity",
+      "job": 1
+    },
+    "repeat_low_half": {
+      "failure": "offer mismatch",
+      "job": 1
+    },
+    "reverse_bf16_pairs": {
+      "failure": "offer mismatch",
+      "job": 3
+    },
+    "wrong_store_word": {
+      "failure": "offer mismatch",
+      "job": 1
+    }
+  },
+  "simulator_pass_line": "PASS jobs=92 completed=88 reset=4 reads=1080 stores=80 cycles=24223 req_stall=2776 done_stall=578",
+  "sources_sha256_lf": {
+    "../core/m12_bf16_mac.v": "104598741b0e308bd3920ad65ea32b4b9453cc149ab3cd1483b09636a410ddae",
+    "../core/m12_core.v": "61e721196635f62a69e0b04b9ab3ba1441d2a5bef027da798898c3ed5804ea59",
+    "../core/oracle.py": "0aa0ce3854376e47821b823e257648b1b6f4bb786b733cbdfce97ee9f6fb5939",
+    "audit.py": "bfb623c5216ba9fe22b13284a3f7efa8ba8d0013a31cbf02d928fba4755e6b6f",
+    "jobs.py": "a906c1b353216f08123989c87a83208e4b7be920abea5a92289aa2bd4d05877f",
+    "m12_tile.v": "9990b7bb12ab9054e31f450462e37c86ed5190bcb861f5d851729b27877f1dac",
+    "tb_tile.sv": "3296c2e2282dba9225a46a04916cb6e30a611a4234589e8058cd395a1d83c628"
+  }
+}

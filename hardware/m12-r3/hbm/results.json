@@ -1,0 +1,4376 @@
+{
+  "study": "X288 M12 R3 HBM planar geometry",
+  "units": "um",
+  "physical_signoff": false,
+  "reference": "M12 R2",
+  "primary": "minimum_common",
+  "blockers": [
+    "Supplier pin mapping and lane permutations",
+    "Production PHY, controller and IO halos",
+    "Pad, via and interposer process rules",
+    "Power, ground and return planes",
+    "Signal integrity, timing and coupled package analysis",
+    "Qualified layout and manufacturing checks"
+  ],
+  "assumptions": {
+    "extra_end_um": 200,
+    "phy_width_um": 9000,
+    "controller_depth_um": 600,
+    "stack_rim_um": 300,
+    "spare_columns_per_end": 2,
+    "grid": [
+      200,
+      40
+    ],
+    "pitch_um": 45,
+    "trace_um": 3,
+    "via_um": 10,
+    "pad_um": 24,
+    "required_space_um": 3,
+    "offsets_um": [
+      -12,
+      -19,
+      12,
+      19
+    ],
+    "signal_layers": 4
+  },
+  "variants": {
+    "r2": {
+      "q0_shift_um": [
+        0,
+        0,
+        0
+      ],
+      "margin_after_end_reserve_um": {
+        "H1_outer": 100,
+        "H0_outer": 100,
+        "pair_half_gap": 500.0,
+        "H2_boot": 0,
+        "H2_host": 300
+      },
+      "common_residual_um": 0,
+      "H2_residual_um": 0,
+      "sum_abs_phy_moves_um": 0,
+      "moved_phy_controller_pairs": 0,
+      "reservations_checked": 4680,
+      "guarded_reservations_checked": 4680,
+      "overlaps": 0,
+      "package_pairs": 120,
+      "minimum_package_gap_um": 1000.0,
+      "interposer_rim_um": 1000,
+      "reserved_ports": 24,
+      "active_ports": 21,
+      "die_links": [
+        [
+          "Q0",
+          "Q1"
+        ],
+        [
+          "Q0",
+          "Q2"
+        ],
+        [
+          "Q1",
+          "Q3"
+        ],
+        [
+          "Q2",
+          "Q3"
+        ]
+      ],
+      "host": "Q2",
+      "matched_controllers": 12,
+      "stacks": [
+        {
+          "die": "Q0",
+          "port": "H0",
+          "stack": "H00",
+          "phy_um": [
+            -11000,
+            18900,
+            -2000,
+            20700
+          ],
+          "controller_um": [
+            -11000,
+            18300,
+            -2000,
+            18900
+          ],
+          "stack_um": [
+            -12500,
+            22000,
+            -500,
+            34000
+          ],
+          "logic_first": 20,
+          "memory_first": 20,
+          "relative_columns": 0,
+          "new_column_steps": 0,
+          "allowed_run_pairs": 1259,
+          "axis": [
+            1,
+            0
+          ],
+          "normal": [
+            0,
+            1
+          ],
+          "logic_um": [
+            -6500,
+            19800
+          ],
+          "memory_um": [
+            -6500,
+            28000
+          ],
+          "stack_offset_um": 0,
+          "stack_centre_L1_um": 8200,
+          "memory_field_move_um": 0,
+          "memory_rim_um": 1500,
+          "corridor_um": [
+            -11000,
+            18900,
+            -2000,
+            28900
+          ],
+          "metrics": {
+            "sites_per_end": {
+              "EXCLUDED": 800,
+              "RETURN": 2000,
+              "POWER": 2000,
+              "SPARE": 640,
+              "DQ": 2048,
+              "AUX": 512
+            },
+            "nets": 2560,
+            "layers": {
+              "1": 640,
+              "2": 640,
+              "3": 640,
+              "4": 640
+            },
+            "local_pairs": 3840,
+            "length_histogram_um": {
+              "8089": 1280,
+              "8283": 1280
+            },
+            "max_length_um": 8283.0,
+            "intra_column_centres_um": 7.0,
+            "adjacent_column_bound_um": 7.0,
+            "min_trace_gap_um": 4.0,
+            "min_trace_via_bound_um": 5.5,
+            "pad_gap_um": 21
+          }
+        },
+        {
+          "die": "Q0",
+          "port": "H1",
+          "stack": "H01",
+          "phy_um": [
+            -22000,
+            18900,
+            -13000,
+            20700
+          ],
+          "controller_um": [
+            -22000,
+            18300,
+            -13000,
+            18900
+          ],
+          "stack_um": [
+            -25500,
+            22000,
+            -13500,
+            34000
+          ],
+          "logic_first": 20,
+          "memory_first": 38,
+          "relative_columns": 18,
+          "new_column_steps": 0,
+          "allowed_run_pairs": 190,
+          "axis": [
+            1,
+            0
+          ],
+          "normal": [
+            0,
+            1
+          ],
+          "logic_um": [
+            -17500,
+            19800
+          ],
+          "memory_um": [
+            -18310,
+            28000
+          ],
+          "stack_offset_um": 2000,
+          "stack_centre_L1_um": 10200,
+          "memory_field_move_um": 0,
+          "memory_rim_um": 310,
+          "corridor_um": [
+            -22810,
+            18900,
+            -13000,
+            28900
+          ],
+          "metrics": {
+            "sites_per_end": {
+              "EXCLUDED": 800,
+              "RETURN": 2000,
+              "POWER": 2000,
+              "SPARE": 640,
+              "DQ": 2048,
+              "AUX": 512
+            },
+            "nets": 2560,
+            "layers": {
+              "1": 640,
+              "2": 640,
+              "3": 640,
+              "4": 640
+            },
+            "local_pairs": 3840,
+            "length_histogram_um": {
+              "8089": 1280,
+              "8283": 1280
+            },
+            "max_length_um": 8283.0,
+            "intra_column_centres_um": 7.0,
+            "adjacent_column_bound_um": 7.0,
+            "min_trace_gap_um": 4.0,
+            "min_trace_via_bound_um": 5.5,
+            "pad_gap_um": 21
+          }
+        },
+        {
+          "die": "Q0",
+          "port": "H2",
+          "stack": "H02",
+          "phy_um": [
+            -22700,
+            3500,
+            -20900,
+            12500
+          ],
+          "controller_um": [
+            -20900,
+            3500,
+            -20300,
+            12500
+          ],
+          "stack_um": [
+            -36000,
+            2000,
+            -24000,
+            14000
+          ],
+          "logic_first": 20,
+          "memory_first": 20,
+          "relative_columns": 0,
+          "new_column_steps": 0,
+          "allowed_run_pairs": 1259,
+          "axis": [
+            0,
+            1
+          ],
+          "normal": [
+            -1,
+            0
+          ],
+          "logic_um": [
+            -21800,
+            8000
+          ],
+          "memory_um": [
+            -30000,
+            8000
+          ],
+          "stack_offset_um": 0,
+          "stack_centre_L1_um": 8200,
+          "memory_field_move_um": 0,
+          "memory_rim_um": 1500,
+          "corridor_um": [
+            -30900,
+            3500,
+            -20900,
+            12500
+          ],
+          "metrics": {
+            "sites_per_end": {
+              "EXCLUDED": 800,
+              "RETURN": 2000,
+              "POWER": 2000,
+              "SPARE": 640,
+              "DQ": 2048,
+              "AUX": 512
+            },
+            "nets": 2560,
+            "layers": {
+              "1": 640,
+              "2": 640,
+              "3": 640,
+              "4": 640
+            },
+            "local_pairs": 3840,
+            "length_histogram_um": {
+              "8089": 1280,
+              "8283": 1280
+            },
+            "max_length_um": 8283.0,
+            "intra_column_centres_um": 7.0,
+            "adjacent_column_bound_um": 7.0,
+            "min_trace_gap_um": 4.0,
+            "min_trace_via_bound_um": 5.5,
+            "pad_gap_um": 21
+          }
+        },
+        {
+          "die": "Q1",
+          "port": "H0",
+          "stack": "H03",
+          "phy_um": [
+            2000,
+            18900,
+            11000,
+            20700
+          ],
+          "controller_um": [
+            2000,
+            18300,
+            11000,
+            18900
+          ],
+          "stack_um": [
+            500,
+            22000,
+            12500,
+            34000
+          ],
+          "logic_first": 20,
+          "memory_first": 20,
+          "relative_columns": 0,
+          "new_column_steps": 0,
+          "allowed_run_pairs": 1259,
+          "axis": [
+            -1,
+            0
+          ],
+          "normal": [
+            0,
+            1
+          ],
+          "logic_um": [
+            6500,
+            19800
+          ],
+          "memory_um": [
+            6500,
+            28000
+          ],
+          "stack_offset_um": 0,
+          "stack_centre_L1_um": 8200,
+          "memory_field_move_um": 0,
+          "memory_rim_um": 1500,
+          "corridor_um": [
+            2000,
+            18900,
+            11000,
+            28900
+          ],
+          "metrics": {
+            "sites_per_end": {
+              "EXCLUDED": 800,
+              "RETURN": 2000,
+              "POWER": 2000,
+              "SPARE": 640,
+              "DQ": 2048,
+              "AUX": 512
+            },
+            "nets": 2560,
+            "layers": {
+              "1": 640,
+              "2": 640,
+              "3": 640,
+              "4": 640
+            },
+            "local_pairs": 3840,
+            "length_histogram_um": {
+              "8089": 1280,
+              "8283": 1280
+            },
+            "max_length_um": 8283.0,
+            "intra_column_centres_um": 7.0,
+            "adjacent_column_bound_um": 7.0,
+            "min_trace_gap_um": 4.0,
+            "min_trace_via_bound_um": 5.5,
+            "pad_gap_um": 21
+          }
+        },
+        {
+          "die": "Q1",
+          "port": "H1",
+          "stack": "H04",
+          "phy_um": [
+            13000,
+            18900,
+            22000,
+            20700
+          ],
+          "controller_um": [
+            13000,
+            18300,
+            22000,
+            18900
+          ],
+          "stack_um": [
+            13500,
+            22000,
+            25500,
+            34000
+          ],
+          "logic_first": 20,
+          "memory_first": 38,
+          "relative_columns": 18,
+          "new_column_steps": 0,
+          "allowed_run_pairs": 190,
+          "axis": [
+            -1,
+            0
+          ],
+          "normal": [
+            0,
+            1
+          ],
+          "logic_um": [
+            17500,
+            19800
+          ],
+          "memory_um": [
+            18310,
+            28000
+          ],
+          "stack_offset_um": 2000,
+          "stack_centre_L1_um": 10200,
+          "memory_field_move_um": 0,
+          "memory_rim_um": 310,
+          "corridor_um": [
+            13000,
+            18900,
+            22810,
+            28900
+          ],
+          "metrics": {
+            "sites_per_end": {
+              "EXCLUDED": 800,
+              "RETURN": 2000,
+              "POWER": 2000,
+              "SPARE": 640,
+              "DQ": 2048,
+              "AUX": 512
+            },
+            "nets": 2560,
+            "layers": {
+              "1": 640,
+              "2": 640,
+              "3": 640,
+              "4": 640
+            },
+            "local_pairs": 3840,
+            "length_histogram_um": {
+              "8089": 1280,
+              "8283": 1280
+            },
+            "max_length_um": 8283.0,
+            "intra_column_centres_um": 7.0,
+            "adjacent_column_bound_um": 7.0,
+            "min_trace_gap_um": 4.0,
+            "min_trace_via_bound_um": 5.5,
+            "pad_gap_um": 21
+          }
+        },
+        {
+          "die": "Q1",
+          "port": "H2",
+          "stack": "H05",
+          "phy_um": [
+            20900,
+            3500,
+            22700,
+            12500
+          ],
+          "controller_um": [
+            20300,
+            3500,
+            20900,
+            12500
+          ],
+          "stack_um": [
+            24000,
+            2000,
+            36000,
+            14000
+          ],
+          "logic_first": 20,
+          "memory_first": 20,
+          "relative_columns": 0,
+          "new_column_steps": 0,
+          "allowed_run_pairs": 1259,
+          "axis": [
+            0,
+            1
+          ],
+          "normal": [
+            1,
+            0
+          ],
+          "logic_um": [
+            21800,
+            8000
+          ],
+          "memory_um": [
+            30000,
+            8000
+          ],
+          "stack_offset_um": 0,
+          "stack_centre_L1_um": 8200,
+          "memory_field_move_um": 0,
+          "memory_rim_um": 1500,
+          "corridor_um": [
+            20900,
+            3500,
+            30900,
+            12500
+          ],
+          "metrics": {
+            "sites_per_end": {
+              "EXCLUDED": 800,
+              "RETURN": 2000,
+              "POWER": 2000,
+              "SPARE": 640,
+              "DQ": 2048,
+              "AUX": 512
+            },
+            "nets": 2560,
+            "layers": {
+              "1": 640,
+              "2": 640,
+              "3": 640,
+              "4": 640
+            },
+            "local_pairs": 3840,
+            "length_histogram_um": {
+              "8089": 1280,
+              "8283": 1280
+            },
+            "max_length_um": 8283.0,
+            "intra_column_centres_um": 7.0,
+            "adjacent_column_bound_um": 7.0,
+            "min_trace_gap_um": 4.0,
+            "min_trace_via_bound_um": 5.5,
+            "pad_gap_um": 21
+          }
+        },
+        {
+          "die": "Q2",
+          "port": "H0",
+          "stack": "H06",
+          "phy_um": [
+            -11000,
+            -20700,
+            -2000,
+            -18900
+          ],
+          "controller_um": [
+            -11000,
+            -18900,
+            -2000,
+            -18300
+          ],
+          "stack_um": [
+            -12500,
+            -34000,
+            -500,
+            -22000
+          ],
+          "logic_first": 20,
+          "memory_first": 20,
+          "relative_columns": 0,
+          "new_column_steps": 0,
+          "allowed_run_pairs": 1259,
+          "axis": [
+            1,
+            0
+          ],
+          "normal": [
+            0,
+            -1
+          ],
+          "logic_um": [
+            -6500,
+            -19800
+          ],
+          "memory_um": [
+            -6500,
+            -28000
+          ],
+          "stack_offset_um": 0,
+          "stack_centre_L1_um": 8200,
+          "memory_field_move_um": 0,
+          "memory_rim_um": 1500,
+          "corridor_um": [
+            -11000,
+            -28900,
+            -2000,
+            -18900
+          ],
+          "metrics": {
+            "sites_per_end": {
+              "EXCLUDED": 800,
+              "RETURN": 2000,
+              "POWER": 2000,
+              "SPARE": 640,
+              "DQ": 2048,
+              "AUX": 512
+            },
+            "nets": 2560,
+            "layers": {
+              "1": 640,
+              "2": 640,
+              "3": 640,
+              "4": 640
+            },
+            "local_pairs": 3840,
+            "length_histogram_um": {
+              "8089": 1280,
+              "8283": 1280
+            },
+            "max_length_um": 8283.0,
+            "intra_column_centres_um": 7.0,
+            "adjacent_column_bound_um": 7.0,
+            "min_trace_gap_um": 4.0,
+            "min_trace_via_bound_um": 5.5,
+            "pad_gap_um": 21
+          }
+        },
+        {
+          "die": "Q2",
+          "port": "H1",
+          "stack": "H07",
+          "phy_um": [
+            -22000,
+            -20700,
+            -13000,
+            -18900
+          ],
+          "controller_um": [
+            -22000,
+            -18900,
+            -13000,
+            -18300
+          ],
+          "stack_um": [
+            -25500,
+            -34000,
+            -13500,
+            -22000
+          ],
+          "logic_first": 20,
+          "memory_first": 38,
+          "relative_columns": 18,
+          "new_column_steps": 0,
+          "allowed_run_pairs": 190,
+          "axis": [
+            1,
+            0
+          ],
+          "normal": [
+            0,
+            -1
+          ],
+          "logic_um": [
+            -17500,
+            -19800
+          ],
+          "memory_um": [
+            -18310,
+            -28000
+          ],
+          "stack_offset_um": 2000,
+          "stack_centre_L1_um": 10200,
+          "memory_field_move_um": 0,
+          "memory_rim_um": 310,
+          "corridor_um": [
+            -22810,
+            -28900,
+            -13000,
+            -18900
+          ],
+          "metrics": {
+            "sites_per_end": {
+              "EXCLUDED": 800,
+              "RETURN": 2000,
+              "POWER": 2000,
+              "SPARE": 640,
+              "DQ": 2048,
+              "AUX": 512
+            },
+            "nets": 2560,
+            "layers": {
+              "1": 640,
+              "2": 640,
+              "3": 640,
+              "4": 640
+            },
+            "local_pairs": 3840,
+            "length_histogram_um": {
+              "8089": 1280,
+              "8283": 1280
+            },
+            "max_length_um": 8283.0,
+            "intra_column_centres_um": 7.0,
+            "adjacent_column_bound_um": 7.0,
+            "min_trace_gap_um": 4.0,
+            "min_trace_via_bound_um": 5.5,
+            "pad_gap_um": 21
+          }
+        },
+        {
+          "die": "Q2",
+          "port": "H2",
+          "stack": "H08",
+          "phy_um": [
+            -22700,
+            -12500,
+            -20900,
+            -3500
+          ],
+          "controller_um": [
+            -20900,
+            -12500,
+            -20300,
+            -3500
+          ],
+          "stack_um": [
+            -36000,
+            -14000,
+            -24000,
+            -2000
+          ],
+          "logic_first": 20,
+          "memory_first": 20,
+          "relative_columns": 0,
+          "new_column_steps": 0,
+          "allowed_run_pairs": 1259,
+          "axis": [
+            0,
+            -1
+          ],
+          "normal": [
+            -1,
+            0
+          ],
+          "logic_um": [
+            -21800,
+            -8000
+          ],
+          "memory_um": [
+            -30000,
+            -8000
+          ],
+          "stack_offset_um": 0,
+          "stack_centre_L1_um": 8200,
+          "memory_field_move_um": 0,
+          "memory_rim_um": 1500,
+          "corridor_um": [
+            -30900,
+            -12500,
+            -20900,
+            -3500
+          ],
+          "metrics": {
+            "sites_per_end": {
+              "EXCLUDED": 800,
+              "RETURN": 2000,
+              "POWER": 2000,
+              "SPARE": 640,
+              "DQ": 2048,
+              "AUX": 512
+            },
+            "nets": 2560,
+            "layers": {
+              "1": 640,
+              "2": 640,
+              "3": 640,
+              "4": 640
+            },
+            "local_pairs": 3840,
+            "length_histogram_um": {
+              "8089": 1280,
+              "8283": 1280
+            },
+            "max_length_um": 8283.0,
+            "intra_column_centres_um": 7.0,
+            "adjacent_column_bound_um": 7.0,
+            "min_trace_gap_um": 4.0,
+            "min_trace_via_bound_um": 5.5,
+            "pad_gap_um": 21
+          }
+        },
+        {
+          "die": "Q3",
+          "port": "H0",
+          "stack": "H09",
+          "phy_um": [
+            2000,
+            -20700,
+            11000,
+            -18900
+          ],
+          "controller_um": [
+            2000,
+            -18900,
+            11000,
+            -18300
+          ],
+          "stack_um": [
+            500,
+            -34000,
+            12500,
+            -22000
+          ],
+          "logic_first": 20,
+          "memory_first": 20,
+          "relative_columns": 0,
+          "new_column_steps": 0,
+          "allowed_run_pairs": 1259,
+          "axis": [
+            -1,
+            0
+          ],
+          "normal": [
+            0,
+            -1
+          ],
+          "logic_um": [
+            6500,
+            -19800
+          ],
+          "memory_um": [
+            6500,
+            -28000
+          ],
+          "stack_offset_um": 0,
+          "stack_centre_L1_um": 8200,
+          "memory_field_move_um": 0,
+          "memory_rim_um": 1500,
+          "corridor_um": [
+            2000,
+            -28900,
+            11000,
+            -18900
+          ],
+          "metrics": {
+            "sites_per_end": {
+              "EXCLUDED": 800,
+              "RETURN": 2000,
+              "POWER": 2000,
+              "SPARE": 640,
+              "DQ": 2048,
+              "AUX": 512
+            },
+            "nets": 2560,
+            "layers": {
+              "1": 640,
+              "2": 640,
+              "3": 640,
+              "4": 640
+            },
+            "local_pairs": 3840,
+            "length_histogram_um": {
+              "8089": 1280,
+              "8283": 1280
+            },
+            "max_length_um": 8283.0,
+            "intra_column_centres_um": 7.0,
+            "adjacent_column_bound_um": 7.0,
+            "min_trace_gap_um": 4.0,
+            "min_trace_via_bound_um": 5.5,
+            "pad_gap_um": 21
+          }
+        },
+        {
+          "die": "Q3",
+          "port": "H1",
+          "stack": "H10",
+          "phy_um": [
+            13000,
+            -20700,
+            22000,
+            -18900
+          ],
+          "controller_um": [
+            13000,
+            -18900,
+            22000,
+            -18300
+          ],
+          "stack_um": [
+            13500,
+            -34000,
+            25500,
+            -22000
+          ],
+          "logic_first": 20,
+          "memory_first": 38,
+          "relative_columns": 18,
+          "new_column_steps": 0,
+          "allowed_run_pairs": 190,
+          "axis": [
+            -1,
+            0
+          ],
+          "normal": [
+            0,
+            -1
+          ],
+          "logic_um": [
+            17500,
+            -19800
+          ],
+          "memory_um": [
+            18310,
+            -28000
+          ],
+          "stack_offset_um": 2000,
+          "stack_centre_L1_um": 10200,
+          "memory_field_move_um": 0,
+          "memory_rim_um": 310,
+          "corridor_um": [
+            13000,
+            -28900,
+            22810,
+            -18900
+          ],
+          "metrics": {
+            "sites_per_end": {
+              "EXCLUDED": 800,
+              "RETURN": 2000,
+              "POWER": 2000,
+              "SPARE": 640,
+              "DQ": 2048,
+              "AUX": 512
+            },
+            "nets": 2560,
+            "layers": {
+              "1": 640,
+              "2": 640,
+              "3": 640,
+              "4": 640
+            },
+            "local_pairs": 3840,
+            "length_histogram_um": {
+              "8089": 1280,
+              "8283": 1280
+            },
+            "max_length_um": 8283.0,
+            "intra_column_centres_um": 7.0,
+            "adjacent_column_bound_um": 7.0,
+            "min_trace_gap_um": 4.0,
+            "min_trace_via_bound_um": 5.5,
+            "pad_gap_um": 21
+          }
+        },
+        {
+          "die": "Q3",
+          "port": "H2",
+          "stack": "H11",
+          "phy_um": [
+            20900,
+            -12500,
+            22700,
+            -3500
+          ],
+          "controller_um": [
+            20300,
+            -12500,
+            20900,
+            -3500
+          ],
+          "stack_um": [
+            24000,
+            -14000,
+            36000,
+            -2000
+          ],
+          "logic_first": 20,
+          "memory_first": 20,
+          "relative_columns": 0,
+          "new_column_steps": 0,
+          "allowed_run_pairs": 1259,
+          "axis": [
+            0,
+            -1
+          ],
+          "normal": [
+            1,
+            0
+          ],
+          "logic_um": [
+            21800,
+            -8000
+          ],
+          "memory_um": [
+            30000,
+            -8000
+          ],
+          "stack_offset_um": 0,
+          "stack_centre_L1_um": 8200,
+          "memory_field_move_um": 0,
+          "memory_rim_um": 1500,
+          "corridor_um": [
+            20900,
+            -12500,
+            30900,
+            -3500
+          ],
+          "metrics": {
+            "sites_per_end": {
+              "EXCLUDED": 800,
+              "RETURN": 2000,
+              "POWER": 2000,
+              "SPARE": 640,
+              "DQ": 2048,
+              "AUX": 512
+            },
+            "nets": 2560,
+            "layers": {
+              "1": 640,
+              "2": 640,
+              "3": 640,
+              "4": 640
+            },
+            "local_pairs": 3840,
+            "length_histogram_um": {
+              "8089": 1280,
+              "8283": 1280
+            },
+            "max_length_um": 8283.0,
+            "intra_column_centres_um": 7.0,
+            "adjacent_column_bound_um": 7.0,
+            "min_trace_gap_um": 4.0,
+            "min_trace_via_bound_um": 5.5,
+            "pad_gap_um": 21
+          }
+        }
+      ],
+      "corridor_to_interposer_rim_um": 6100,
+      "foreign_body_checks": 168,
+      "min_foreign_body_gap_um": 500.0,
+      "corridor_pairs": 66,
+      "corridor_collisions": 0,
+      "minimum_corridor_gap_um": 2000.0,
+      "min_memory_rim_um": 310,
+      "max_centre_L1_um": 10200,
+      "peak_memory_field_move_um": 0,
+      "sum_memory_field_moves_um": 0,
+      "changed_signal_pin_indices": 0,
+      "changed_signal_column_steps": 0,
+      "planar_signals": 30720,
+      "segments": 92160,
+      "signal_endpoints": 61440,
+      "sites": 192000,
+      "tracks": {
+        "1": 7680,
+        "2": 7680,
+        "3": 7680,
+        "4": 7680
+      },
+      "signal_breakdown_per_side": {
+        "EXCLUDED": 9600,
+        "RETURN": 24000,
+        "POWER": 24000,
+        "SPARE": 7680,
+        "DQ": 24576,
+        "AUX": 6144
+      },
+      "length_histogram_um": {
+        "8089": 15360,
+        "8283": 15360
+      },
+      "max_route_um": 8283,
+      "spread_um": 194,
+      "local_pairs": 46080,
+      "min_trace_gap_um": 4.0,
+      "min_trace_via_bound_um": 5.5,
+      "delta_from_r2_um": {
+        "max_route_um": 0,
+        "max_centre_L1_um": 0,
+        "minimum_corridor_gap_um": 0.0,
+        "min_memory_rim_um": 0,
+        "H2_residual_um": 0,
+        "common_residual_um": 0
+      },
+      "H1_options": {
+        "rim_with_original_assignment_um": 310,
+        "best_rim_fixed_logic_no_spare_um": 400,
+        "minimum_relative_columns": 18
+      }
+    },
+    "side_only": {
+      "q0_shift_um": [
+        0,
+        0,
+        150
+      ],
+      "margin_after_end_reserve_um": {
+        "H1_outer": 100,
+        "H0_outer": 100,
+        "pair_half_gap": 500.0,
+        "H2_boot": 150,
+        "H2_host": 150
+      },
+      "common_residual_um": 200,
+      "H2_residual_um": 300,
+      "sum_abs_phy_moves_um": 600,
+      "moved_phy_controller_pairs": 4,
+      "reservations_checked": 4680,
+      "guarded_reservations_checked": 4680,
+      "overlaps": 0,
+      "package_pairs": 120,
+      "minimum_package_gap_um": 1000.0,
+      "interposer_rim_um": 1000,
+      "reserved_ports": 24,
+      "active_ports": 21,
+      "die_links": [
+        [
+          "Q0",
+          "Q1"
+        ],
+        [
+          "Q0",
+          "Q2"
+        ],
+        [
+          "Q1",
+          "Q3"
+        ],
+        [
+          "Q2",
+          "Q3"
+        ]
+      ],
+      "host": "Q2",
+      "matched_controllers": 12,
+      "stacks": [
+        {
+          "die": "Q0",
+          "port": "H0",
+          "stack": "H00",
+          "phy_um": [
+            -11000,
+            18900,
+            -2000,
+            20700
+          ],
+          "controller_um": [
+            -11000,
+            18300,
+            -2000,
+            18900
+          ],
+          "stack_um": [
+            -12500,
+            22000,
+            -500,
+            34000
+          ],
+          "logic_first": 20,
+          "memory_first": 20,
+          "relative_columns": 0,
+          "new_column_steps": 0,
+          "allowed_run_pairs": 1259,
+          "axis": [
+            1,
+            0
+          ],
+          "normal": [
+            0,
+            1
+          ],
+          "logic_um": [
+            -6500,
+            19800
+          ],
+          "memory_um": [
+            -6500,
+            28000
+          ],
+          "stack_offset_um": 0,
+          "stack_centre_L1_um": 8200,
+          "memory_field_move_um": 0,
+          "memory_rim_um": 1500,
+          "corridor_um": [
+            -11000,
+            18900,
+            -2000,
+            28900
+          ],
+          "metrics": {
+            "sites_per_end": {
+              "EXCLUDED": 800,
+              "RETURN": 2000,
+              "POWER": 2000,
+              "SPARE": 640,
+              "DQ": 2048,
+              "AUX": 512
+            },
+            "nets": 2560,
+            "layers": {
+              "1": 640,
+              "2": 640,
+              "3": 640,
+              "4": 640
+            },
+            "local_pairs": 3840,
+            "length_histogram_um": {
+              "8089": 1280,
+              "8283": 1280
+            },
+            "max_length_um": 8283.0,
+            "intra_column_centres_um": 7.0,
+            "adjacent_column_bound_um": 7.0,
+            "min_trace_gap_um": 4.0,
+            "min_trace_via_bound_um": 5.5,
+            "pad_gap_um": 21
+          }
+        },
+        {
+          "die": "Q0",
+          "port": "H1",
+          "stack": "H01",
+          "phy_um": [
+            -22000,
+            18900,
+            -13000,
+            20700
+          ],
+          "controller_um": [
+            -22000,
+            18300,
+            -13000,
+            18900
+          ],
+          "stack_um": [
+            -25500,
+            22000,
+            -13500,
+            34000
+          ],
+          "logic_first": 20,
+          "memory_first": 38,
+          "relative_columns": 18,
+          "new_column_steps": 0,
+          "allowed_run_pairs": 190,
+          "axis": [
+            1,
+            0
+          ],
+          "normal": [
+            0,
+            1
+          ],
+          "logic_um": [
+            -17500,
+            19800
+          ],
+          "memory_um": [
+            -18310,
+            28000
+          ],
+          "stack_offset_um": 2000,
+          "stack_centre_L1_um": 10200,
+          "memory_field_move_um": 0,
+          "memory_rim_um": 310,
+          "corridor_um": [
+            -22810,
+            18900,
+            -13000,
+            28900
+          ],
+          "metrics": {
+            "sites_per_end": {
+              "EXCLUDED": 800,
+              "RETURN": 2000,
+              "POWER": 2000,
+              "SPARE": 640,
+              "DQ": 2048,
+              "AUX": 512
+            },
+            "nets": 2560,
+            "layers": {
+              "1": 640,
+              "2": 640,
+              "3": 640,
+              "4": 640
+            },
+            "local_pairs": 3840,
+            "length_histogram_um": {
+              "8089": 1280,
+              "8283": 1280
+            },
+            "max_length_um": 8283.0,
+            "intra_column_centres_um": 7.0,
+            "adjacent_column_bound_um": 7.0,
+            "min_trace_gap_um": 4.0,
+            "min_trace_via_bound_um": 5.5,
+            "pad_gap_um": 21
+          }
+        },
+        {
+          "die": "Q0",
+          "port": "H2",
+          "stack": "H02",
+          "phy_um": [
+            -22700,
+            3650,
+            -20900,
+            12650
+          ],
+          "controller_um": [
+            -20900,
+            3650,
+            -20300,
+            12650
+          ],
+          "stack_um": [
+            -36000,
+            2000,
+            -24000,
+            14000
+          ],
+          "logic_first": 20,
+          "memory_first": 20,
+          "relative_columns": 0,
+          "new_column_steps": 0,
+          "allowed_run_pairs": 1257,
+          "axis": [
+            0,
+            1
+          ],
+          "normal": [
+            -1,
+            0
+          ],
+          "logic_um": [
+            -21800,
+            8150
+          ],
+          "memory_um": [
+            -30000,
+            8150
+          ],
+          "stack_offset_um": 150,
+          "stack_centre_L1_um": 8350,
+          "memory_field_move_um": 150,
+          "memory_rim_um": 1350,
+          "corridor_um": [
+            -30900,
+            3650,
+            -20900,
+            12650
+          ],
+          "metrics": {
+            "sites_per_end": {
+              "EXCLUDED": 800,
+              "RETURN": 2000,
+              "POWER": 2000,
+              "SPARE": 640,
+              "DQ": 2048,
+              "AUX": 512
+            },
+            "nets": 2560,
+            "layers": {
+              "1": 640,
+              "2": 640,
+              "3": 640,
+              "4": 640
+            },
+            "local_pairs": 3840,
+            "length_histogram_um": {
+              "8089": 1280,
+              "8283": 1280
+            },
+            "max_length_um": 8283.0,
+            "intra_column_centres_um": 7.0,
+            "adjacent_column_bound_um": 7.0,
+            "min_trace_gap_um": 4.0,
+            "min_trace_via_bound_um": 5.5,
+            "pad_gap_um": 21
+          }
+        },
+        {
+          "die": "Q1",
+          "port": "H0",
+          "stack": "H03",
+          "phy_um": [
+            2000,
+            18900,
+            11000,
+            20700
+          ],
+          "controller_um": [
+            2000,
+            18300,
+            11000,
+            18900
+          ],
+          "stack_um": [
+            500,
+            22000,
+            12500,
+            34000
+          ],
+          "logic_first": 20,
+          "memory_first": 20,
+          "relative_columns": 0,
+          "new_column_steps": 0,
+          "allowed_run_pairs": 1259,
+          "axis": [
+            -1,
+            0
+          ],
+          "normal": [
+            0,
+            1
+          ],
+          "logic_um": [
+            6500,
+            19800
+          ],
+          "memory_um": [
+            6500,
+            28000
+          ],
+          "stack_offset_um": 0,
+          "stack_centre_L1_um": 8200,
+          "memory_field_move_um": 0,
+          "memory_rim_um": 1500,
+          "corridor_um": [
+            2000,
+            18900,
+            11000,
+            28900
+          ],
+          "metrics": {
+            "sites_per_end": {
+              "EXCLUDED": 800,
+              "RETURN": 2000,
+              "POWER": 2000,
+              "SPARE": 640,
+              "DQ": 2048,
+              "AUX": 512
+            },
+            "nets": 2560,
+            "layers": {
+              "1": 640,
+              "2": 640,
+              "3": 640,
+              "4": 640
+            },
+            "local_pairs": 3840,
+            "length_histogram_um": {
+              "8089": 1280,
+              "8283": 1280
+            },
+            "max_length_um": 8283.0,
+            "intra_column_centres_um": 7.0,
+            "adjacent_column_bound_um": 7.0,
+            "min_trace_gap_um": 4.0,
+            "min_trace_via_bound_um": 5.5,
+            "pad_gap_um": 21
+          }
+        },
+        {
+          "die": "Q1",
+          "port": "H1",
+          "stack": "H04",
+          "phy_um": [
+            13000,
+            18900,
+            22000,
+            20700
+          ],
+          "controller_um": [
+            13000,
+            18300,
+            22000,
+            18900
+          ],
+          "stack_um": [
+            13500,
+            22000,
+            25500,
+            34000
+          ],
+          "logic_first": 20,
+          "memory_first": 38,
+          "relative_columns": 18,
+          "new_column_steps": 0,
+          "allowed_run_pairs": 190,
+          "axis": [
+            -1,
+            0
+          ],
+          "normal": [
+            0,
+            1
+          ],
+          "logic_um": [
+            17500,
+            19800
+          ],
+          "memory_um": [
+            18310,
+            28000
+          ],
+          "stack_offset_um": 2000,
+          "stack_centre_L1_um": 10200,
+          "memory_field_move_um": 0,
+          "memory_rim_um": 310,
+          "corridor_um": [
+            13000,
+            18900,
+            22810,
+            28900
+          ],
+          "metrics": {
+            "sites_per_end": {
+              "EXCLUDED": 800,
+              "RETURN": 2000,
+              "POWER": 2000,
+              "SPARE": 640,
+              "DQ": 2048,
+              "AUX": 512
+            },
+            "nets": 2560,
+            "layers": {
+              "1": 640,
+              "2": 640,
+              "3": 640,
+              "4": 640
+            },
+            "local_pairs": 3840,
+            "length_histogram_um": {
+              "8089": 1280,
+              "8283": 1280
+            },
+            "max_length_um": 8283.0,
+            "intra_column_centres_um": 7.0,
+            "adjacent_column_bound_um": 7.0,
+            "min_trace_gap_um": 4.0,
+            "min_trace_via_bound_um": 5.5,
+            "pad_gap_um": 21
+          }
+        },
+        {
+          "die": "Q1",
+          "port": "H2",
+          "stack": "H05",
+          "phy_um": [
+            20900,
+            3650,
+            22700,
+            12650
+          ],
+          "controller_um": [
+            20300,
+            3650,
+            20900,
+            12650
+          ],
+          "stack_um": [
+            24000,
+            2000,
+            36000,
+            14000
+          ],
+          "logic_first": 20,
+          "memory_first": 20,
+          "relative_columns": 0,
+          "new_column_steps": 0,
+          "allowed_run_pairs": 1257,
+          "axis": [
+            0,
+            1
+          ],
+          "normal": [
+            1,
+            0
+          ],
+          "logic_um": [
+            21800,
+            8150
+          ],
+          "memory_um": [
+            30000,
+            8150
+          ],
+          "stack_offset_um": 150,
+          "stack_centre_L1_um": 8350,
+          "memory_field_move_um": 150,
+          "memory_rim_um": 1350,
+          "corridor_um": [
+            20900,
+            3650,
+            30900,
+            12650
+          ],
+          "metrics": {
+            "sites_per_end": {
+              "EXCLUDED": 800,
+              "RETURN": 2000,
+              "POWER": 2000,
+              "SPARE": 640,
+              "DQ": 2048,
+              "AUX": 512
+            },
+            "nets": 2560,
+            "layers": {
+              "1": 640,
+              "2": 640,
+              "3": 640,
+              "4": 640
+            },
+            "local_pairs": 3840,
+            "length_histogram_um": {
+              "8089": 1280,
+              "8283": 1280
+            },
+            "max_length_um": 8283.0,
+            "intra_column_centres_um": 7.0,
+            "adjacent_column_bound_um": 7.0,
+            "min_trace_gap_um": 4.0,
+            "min_trace_via_bound_um": 5.5,
+            "pad_gap_um": 21
+          }
+        },
+        {
+          "die": "Q2",
+          "port": "H0",
+          "stack": "H06",
+          "phy_um": [
+            -11000,
+            -20700,
+            -2000,
+            -18900
+          ],
+          "controller_um": [
+            -11000,
+            -18900,
+            -2000,
+            -18300
+          ],
+          "stack_um": [
+            -12500,
+            -34000,
+            -500,
+            -22000
+          ],
+          "logic_first": 20,
+          "memory_first": 20,
+          "relative_columns": 0,
+          "new_column_steps": 0,
+          "allowed_run_pairs": 1259,
+          "axis": [
+            1,
+            0
+          ],
+          "normal": [
+            0,
+            -1
+          ],
+          "logic_um": [
+            -6500,
+            -19800
+          ],
+          "memory_um": [
+            -6500,
+            -28000
+          ],
+          "stack_offset_um": 0,
+          "stack_centre_L1_um": 8200,
+          "memory_field_move_um": 0,
+          "memory_rim_um": 1500,
+          "corridor_um": [
+            -11000,
+            -28900,
+            -2000,
+            -18900
+          ],
+          "metrics": {
+            "sites_per_end": {
+              "EXCLUDED": 800,
+              "RETURN": 2000,
+              "POWER": 2000,
+              "SPARE": 640,
+              "DQ": 2048,
+              "AUX": 512
+            },
+            "nets": 2560,
+            "layers": {
+              "1": 640,
+              "2": 640,
+              "3": 640,
+              "4": 640
+            },
+            "local_pairs": 3840,
+            "length_histogram_um": {
+              "8089": 1280,
+              "8283": 1280
+            },
+            "max_length_um": 8283.0,
+            "intra_column_centres_um": 7.0,
+            "adjacent_column_bound_um": 7.0,
+            "min_trace_gap_um": 4.0,
+            "min_trace_via_bound_um": 5.5,
+            "pad_gap_um": 21
+          }
+        },
+        {
+          "die": "Q2",
+          "port": "H1",
+          "stack": "H07",
+          "phy_um": [
+            -22000,
+            -20700,
+            -13000,
+            -18900
+          ],
+          "controller_um": [
+            -22000,
+            -18900,
+            -13000,
+            -18300
+          ],
+          "stack_um": [
+            -25500,
+            -34000,
+            -13500,
+            -22000
+          ],
+          "logic_first": 20,
+          "memory_first": 38,
+          "relative_columns": 18,
+          "new_column_steps": 0,
+          "allowed_run_pairs": 190,
+          "axis": [
+            1,
+            0
+          ],
+          "normal": [
+            0,
+            -1
+          ],
+          "logic_um": [
+            -17500,
+            -19800
+          ],
+          "memory_um": [
+            -18310,
+            -28000
+          ],
+          "stack_offset_um": 2000,
+          "stack_centre_L1_um": 10200,
+          "memory_field_move_um": 0,
+          "memory_rim_um": 310,
+          "corridor_um": [
+            -22810,
+            -28900,
+            -13000,
+            -18900
+          ],
+          "metrics": {
+            "sites_per_end": {
+              "EXCLUDED": 800,
+              "RETURN": 2000,
+              "POWER": 2000,
+              "SPARE": 640,
+              "DQ": 2048,
+              "AUX": 512
+            },
+            "nets": 2560,
+            "layers": {
+              "1": 640,
+              "2": 640,
+              "3": 640,
+              "4": 640
+            },
+            "local_pairs": 3840,
+            "length_histogram_um": {
+              "8089": 1280,
+              "8283": 1280
+            },
+            "max_length_um": 8283.0,
+            "intra_column_centres_um": 7.0,
+            "adjacent_column_bound_um": 7.0,
+            "min_trace_gap_um": 4.0,
+            "min_trace_via_bound_um": 5.5,
+            "pad_gap_um": 21
+          }
+        },
+        {
+          "die": "Q2",
+          "port": "H2",
+          "stack": "H08",
+          "phy_um": [
+            -22700,
+            -12650,
+            -20900,
+            -3650
+          ],
+          "controller_um": [
+            -20900,
+            -12650,
+            -20300,
+            -3650
+          ],
+          "stack_um": [
+            -36000,
+            -14000,
+            -24000,
+            -2000
+          ],
+          "logic_first": 20,
+          "memory_first": 20,
+          "relative_columns": 0,
+          "new_column_steps": 0,
+          "allowed_run_pairs": 1257,
+          "axis": [
+            0,
+            -1
+          ],
+          "normal": [
+            -1,
+            0
+          ],
+          "logic_um": [
+            -21800,
+            -8150
+          ],
+          "memory_um": [
+            -30000,
+            -8150
+          ],
+          "stack_offset_um": 150,
+          "stack_centre_L1_um": 8350,
+          "memory_field_move_um": 150,
+          "memory_rim_um": 1350,
+          "corridor_um": [
+            -30900,
+            -12650,
+            -20900,
+            -3650
+          ],
+          "metrics": {
+            "sites_per_end": {
+              "EXCLUDED": 800,
+              "RETURN": 2000,
+              "POWER": 2000,
+              "SPARE": 640,
+              "DQ": 2048,
+              "AUX": 512
+            },
+            "nets": 2560,
+            "layers": {
+              "1": 640,
+              "2": 640,
+              "3": 640,
+              "4": 640
+            },
+            "local_pairs": 3840,
+            "length_histogram_um": {
+              "8089": 1280,
+              "8283": 1280
+            },
+            "max_length_um": 8283.0,
+            "intra_column_centres_um": 7.0,
+            "adjacent_column_bound_um": 7.0,
+            "min_trace_gap_um": 4.0,
+            "min_trace_via_bound_um": 5.5,
+            "pad_gap_um": 21
+          }
+        },
+        {
+          "die": "Q3",
+          "port": "H0",
+          "stack": "H09",
+          "phy_um": [
+            2000,
+            -20700,
+            11000,
+            -18900
+          ],
+          "controller_um": [
+            2000,
+            -18900,
+            11000,
+            -18300
+          ],
+          "stack_um": [
+            500,
+            -34000,
+            12500,
+            -22000
+          ],
+          "logic_first": 20,
+          "memory_first": 20,
+          "relative_columns": 0,
+          "new_column_steps": 0,
+          "allowed_run_pairs": 1259,
+          "axis": [
+            -1,
+            0
+          ],
+          "normal": [
+            0,
+            -1
+          ],
+          "logic_um": [
+            6500,
+            -19800
+          ],
+          "memory_um": [
+            6500,
+            -28000
+          ],
+          "stack_offset_um": 0,
+          "stack_centre_L1_um": 8200,
+          "memory_field_move_um": 0,
+          "memory_rim_um": 1500,
+          "corridor_um": [
+            2000,
+            -28900,
+            11000,
+            -18900
+          ],
+          "metrics": {
+            "sites_per_end": {
+              "EXCLUDED": 800,
+              "RETURN": 2000,
+              "POWER": 2000,
+              "SPARE": 640,
+              "DQ": 2048,
+              "AUX": 512
+            },
+            "nets": 2560,
+            "layers": {
+              "1": 640,
+              "2": 640,
+              "3": 640,
+              "4": 640
+            },
+            "local_pairs": 3840,
+            "length_histogram_um": {
+              "8089": 1280,
+              "8283": 1280
+            },
+            "max_length_um": 8283.0,
+            "intra_column_centres_um": 7.0,
+            "adjacent_column_bound_um": 7.0,
+            "min_trace_gap_um": 4.0,
+            "min_trace_via_bound_um": 5.5,
+            "pad_gap_um": 21
+          }
+        },
+        {
+          "die": "Q3",
+          "port": "H1",
+          "stack": "H10",
+          "phy_um": [
+            13000,
+            -20700,
+            22000,
+            -18900
+          ],
+          "controller_um": [
+            13000,
+            -18900,
+            22000,
+            -18300
+          ],
+          "stack_um": [
+            13500,
+            -34000,
+            25500,
+            -22000
+          ],
+          "logic_first": 20,
+          "memory_first": 38,
+          "relative_columns": 18,
+          "new_column_steps": 0,
+          "allowed_run_pairs": 190,
+          "axis": [
+            -1,
+            0
+          ],
+          "normal": [
+            0,
+            -1
+          ],
+          "logic_um": [
+            17500,
+            -19800
+          ],
+          "memory_um": [
+            18310,
+            -28000
+          ],
+          "stack_offset_um": 2000,
+          "stack_centre_L1_um": 10200,
+          "memory_field_move_um": 0,
+          "memory_rim_um": 310,
+          "corridor_um": [
+            13000,
+            -28900,
+            22810,
+            -18900
+          ],
+          "metrics": {
+            "sites_per_end": {
+              "EXCLUDED": 800,
+              "RETURN": 2000,
+              "POWER": 2000,
+              "SPARE": 640,
+              "DQ": 2048,
+              "AUX": 512
+            },
+            "nets": 2560,
+            "layers": {
+              "1": 640,
+              "2": 640,
+              "3": 640,
+              "4": 640
+            },
+            "local_pairs": 3840,
+            "length_histogram_um": {
+              "8089": 1280,
+              "8283": 1280
+            },
+            "max_length_um": 8283.0,
+            "intra_column_centres_um": 7.0,
+            "adjacent_column_bound_um": 7.0,
+            "min_trace_gap_um": 4.0,
+            "min_trace_via_bound_um": 5.5,
+            "pad_gap_um": 21
+          }
+        },
+        {
+          "die": "Q3",
+          "port": "H2",
+          "stack": "H11",
+          "phy_um": [
+            20900,
+            -12650,
+            22700,
+            -3650
+          ],
+          "controller_um": [
+            20300,
+            -12650,
+            20900,
+            -3650
+          ],
+          "stack_um": [
+            24000,
+            -14000,
+            36000,
+            -2000
+          ],
+          "logic_first": 20,
+          "memory_first": 20,
+          "relative_columns": 0,
+          "new_column_steps": 0,
+          "allowed_run_pairs": 1257,
+          "axis": [
+            0,
+            -1
+          ],
+          "normal": [
+            1,
+            0
+          ],
+          "logic_um": [
+            21800,
+            -8150
+          ],
+          "memory_um": [
+            30000,
+            -8150
+          ],
+          "stack_offset_um": 150,
+          "stack_centre_L1_um": 8350,
+          "memory_field_move_um": 150,
+          "memory_rim_um": 1350,
+          "corridor_um": [
+            20900,
+            -12650,
+            30900,
+            -3650
+          ],
+          "metrics": {
+            "sites_per_end": {
+              "EXCLUDED": 800,
+              "RETURN": 2000,
+              "POWER": 2000,
+              "SPARE": 640,
+              "DQ": 2048,
+              "AUX": 512
+            },
+            "nets": 2560,
+            "layers": {
+              "1": 640,
+              "2": 640,
+              "3": 640,
+              "4": 640
+            },
+            "local_pairs": 3840,
+            "length_histogram_um": {
+              "8089": 1280,
+              "8283": 1280
+            },
+            "max_length_um": 8283.0,
+            "intra_column_centres_um": 7.0,
+            "adjacent_column_bound_um": 7.0,
+            "min_trace_gap_um": 4.0,
+            "min_trace_via_bound_um": 5.5,
+            "pad_gap_um": 21
+          }
+        }
+      ],
+      "corridor_to_interposer_rim_um": 6100,
+      "foreign_body_checks": 168,
+      "min_foreign_body_gap_um": 500.0,
+      "corridor_pairs": 66,
+      "corridor_collisions": 0,
+      "minimum_corridor_gap_um": 2000.0,
+      "min_memory_rim_um": 310,
+      "max_centre_L1_um": 10200,
+      "peak_memory_field_move_um": 150,
+      "sum_memory_field_moves_um": 600,
+      "changed_signal_pin_indices": 0,
+      "changed_signal_column_steps": 0,
+      "planar_signals": 30720,
+      "segments": 92160,
+      "signal_endpoints": 61440,
+      "sites": 192000,
+      "tracks": {
+        "1": 7680,
+        "2": 7680,
+        "3": 7680,
+        "4": 7680
+      },
+      "signal_breakdown_per_side": {
+        "EXCLUDED": 9600,
+        "RETURN": 24000,
+        "POWER": 24000,
+        "SPARE": 7680,
+        "DQ": 24576,
+        "AUX": 6144
+      },
+      "length_histogram_um": {
+        "8089": 15360,
+        "8283": 15360
+      },
+      "max_route_um": 8283,
+      "spread_um": 194,
+      "local_pairs": 46080,
+      "min_trace_gap_um": 4.0,
+      "min_trace_via_bound_um": 5.5,
+      "delta_from_r2_um": {
+        "max_route_um": 0,
+        "max_centre_L1_um": 0,
+        "minimum_corridor_gap_um": 0.0,
+        "min_memory_rim_um": 0,
+        "H2_residual_um": 300,
+        "common_residual_um": 200
+      },
+      "H1_options": {
+        "rim_with_original_assignment_um": 310,
+        "best_rim_fixed_logic_no_spare_um": 400,
+        "minimum_relative_columns": 18
+      }
+    },
+    "minimum_common": {
+      "q0_shift_um": [
+        -50,
+        50,
+        150
+      ],
+      "margin_after_end_reserve_um": {
+        "H1_outer": 150,
+        "H0_outer": 150,
+        "pair_half_gap": 450.0,
+        "H2_boot": 150,
+        "H2_host": 150
+      },
+      "common_residual_um": 300,
+      "H2_residual_um": 300,
+      "sum_abs_phy_moves_um": 1000,
+      "moved_phy_controller_pairs": 12,
+      "reservations_checked": 4680,
+      "guarded_reservations_checked": 4680,
+      "overlaps": 0,
+      "package_pairs": 120,
+      "minimum_package_gap_um": 1000.0,
+      "interposer_rim_um": 1000,
+      "reserved_ports": 24,
+      "active_ports": 21,
+      "die_links": [
+        [
+          "Q0",
+          "Q1"
+        ],
+        [
+          "Q0",
+          "Q2"
+        ],
+        [
+          "Q1",
+          "Q3"
+        ],
+        [
+          "Q2",
+          "Q3"
+        ]
+      ],
+      "host": "Q2",
+      "matched_controllers": 12,
+      "stacks": [
+        {
+          "die": "Q0",
+          "port": "H0",
+          "stack": "H00",
+          "phy_um": [
+            -11050,
+            18900,
+            -2050,
+            20700
+          ],
+          "controller_um": [
+            -11050,
+            18300,
+            -2050,
+            18900
+          ],
+          "stack_um": [
+            -12500,
+            22000,
+            -500,
+            34000
+          ],
+          "logic_first": 20,
+          "memory_first": 20,
+          "relative_columns": 0,
+          "new_column_steps": 0,
+          "allowed_run_pairs": 1258,
+          "axis": [
+            1,
+            0
+          ],
+          "normal": [
+            0,
+            1
+          ],
+          "logic_um": [
+            -6550,
+            19800
+          ],
+          "memory_um": [
+            -6550,
+            28000
+          ],
+          "stack_offset_um": -50,
+          "stack_centre_L1_um": 8250,
+          "memory_field_move_um": 50,
+          "memory_rim_um": 1450,
+          "corridor_um": [
+            -11050,
+            18900,
+            -2050,
+            28900
+          ],
+          "metrics": {
+            "sites_per_end": {
+              "EXCLUDED": 800,
+              "RETURN": 2000,
+              "POWER": 2000,
+              "SPARE": 640,
+              "DQ": 2048,
+              "AUX": 512
+            },
+            "nets": 2560,
+            "layers": {
+              "1": 640,
+              "2": 640,
+              "3": 640,
+              "4": 640
+            },
+            "local_pairs": 3840,
+            "length_histogram_um": {
+              "8089": 1280,
+              "8283": 1280
+            },
+            "max_length_um": 8283.0,
+            "intra_column_centres_um": 7.0,
+            "adjacent_column_bound_um": 7.0,
+            "min_trace_gap_um": 4.0,
+            "min_trace_via_bound_um": 5.5,
+            "pad_gap_um": 21
+          }
+        },
+        {
+          "die": "Q0",
+          "port": "H1",
+          "stack": "H01",
+          "phy_um": [
+            -21950,
+            18900,
+            -12950,
+            20700
+          ],
+          "controller_um": [
+            -21950,
+            18300,
+            -12950,
+            18900
+          ],
+          "stack_um": [
+            -25500,
+            22000,
+            -13500,
+            34000
+          ],
+          "logic_first": 19,
+          "memory_first": 38,
+          "relative_columns": 19,
+          "new_column_steps": 1,
+          "allowed_run_pairs": 171,
+          "axis": [
+            1,
+            0
+          ],
+          "normal": [
+            0,
+            1
+          ],
+          "logic_um": [
+            -17450,
+            19800
+          ],
+          "memory_um": [
+            -18305,
+            28000
+          ],
+          "stack_offset_um": 2050,
+          "stack_centre_L1_um": 10250,
+          "memory_field_move_um": 5,
+          "memory_rim_um": 305,
+          "corridor_um": [
+            -22805,
+            18900,
+            -12950,
+            28900
+          ],
+          "metrics": {
+            "sites_per_end": {
+              "EXCLUDED": 800,
+              "RETURN": 2000,
+              "POWER": 2000,
+              "SPARE": 640,
+              "DQ": 2048,
+              "AUX": 512
+            },
+            "nets": 2560,
+            "layers": {
+              "1": 640,
+              "2": 640,
+              "3": 640,
+              "4": 640
+            },
+            "local_pairs": 3840,
+            "length_histogram_um": {
+              "8089": 1280,
+              "8283": 1280
+            },
+            "max_length_um": 8283.0,
+            "intra_column_centres_um": 7.0,
+            "adjacent_column_bound_um": 7.0,
+            "min_trace_gap_um": 4.0,
+            "min_trace_via_bound_um": 5.5,
+            "pad_gap_um": 21
+          }
+        },
+        {
+          "die": "Q0",
+          "port": "H2",
+          "stack": "H02",
+          "phy_um": [
+            -22700,
+            3650,
+            -20900,
+            12650
+          ],
+          "controller_um": [
+            -20900,
+            3650,
+            -20300,
+            12650
+          ],
+          "stack_um": [
+            -36000,
+            2000,
+            -24000,
+            14000
+          ],
+          "logic_first": 20,
+          "memory_first": 20,
+          "relative_columns": 0,
+          "new_column_steps": 0,
+          "allowed_run_pairs": 1257,
+          "axis": [
+            0,
+            1
+          ],
+          "normal": [
+            -1,
+            0
+          ],
+          "logic_um": [
+            -21800,
+            8150
+          ],
+          "memory_um": [
+            -30000,
+            8150
+          ],
+          "stack_offset_um": 150,
+          "stack_centre_L1_um": 8350,
+          "memory_field_move_um": 150,
+          "memory_rim_um": 1350,
+          "corridor_um": [
+            -30900,
+            3650,
+            -20900,
+            12650
+          ],
+          "metrics": {
+            "sites_per_end": {
+              "EXCLUDED": 800,
+              "RETURN": 2000,
+              "POWER": 2000,
+              "SPARE": 640,
+              "DQ": 2048,
+              "AUX": 512
+            },
+            "nets": 2560,
+            "layers": {
+              "1": 640,
+              "2": 640,
+              "3": 640,
+              "4": 640
+            },
+            "local_pairs": 3840,
+            "length_histogram_um": {
+              "8089": 1280,
+              "8283": 1280
+            },
+            "max_length_um": 8283.0,
+            "intra_column_centres_um": 7.0,
+            "adjacent_column_bound_um": 7.0,
+            "min_trace_gap_um": 4.0,
+            "min_trace_via_bound_um": 5.5,
+            "pad_gap_um": 21
+          }
+        },
+        {
+          "die": "Q1",
+          "port": "H0",
+          "stack": "H03",
+          "phy_um": [
+            2050,
+            18900,
+            11050,
+            20700
+          ],
+          "controller_um": [
+            2050,
+            18300,
+            11050,
+            18900
+          ],
+          "stack_um": [
+            500,
+            22000,
+            12500,
+            34000
+          ],
+          "logic_first": 20,
+          "memory_first": 20,
+          "relative_columns": 0,
+          "new_column_steps": 0,
+          "allowed_run_pairs": 1258,
+          "axis": [
+            -1,
+            0
+          ],
+          "normal": [
+            0,
+            1
+          ],
+          "logic_um": [
+            6550,
+            19800
+          ],
+          "memory_um": [
+            6550,
+            28000
+          ],
+          "stack_offset_um": -50,
+          "stack_centre_L1_um": 8250,
+          "memory_field_move_um": 50,
+          "memory_rim_um": 1450,
+          "corridor_um": [
+            2050,
+            18900,
+            11050,
+            28900
+          ],
+          "metrics": {
+            "sites_per_end": {
+              "EXCLUDED": 800,
+              "RETURN": 2000,
+              "POWER": 2000,
+              "SPARE": 640,
+              "DQ": 2048,
+              "AUX": 512
+            },
+            "nets": 2560,
+            "layers": {
+              "1": 640,
+              "2": 640,
+              "3": 640,
+              "4": 640
+            },
+            "local_pairs": 3840,
+            "length_histogram_um": {
+              "8089": 1280,
+              "8283": 1280
+            },
+            "max_length_um": 8283.0,
+            "intra_column_centres_um": 7.0,
+            "adjacent_column_bound_um": 7.0,
+            "min_trace_gap_um": 4.0,
+            "min_trace_via_bound_um": 5.5,
+            "pad_gap_um": 21
+          }
+        },
+        {
+          "die": "Q1",
+          "port": "H1",
+          "stack": "H04",
+          "phy_um": [
+            12950,
+            18900,
+            21950,
+            20700
+          ],
+          "controller_um": [
+            12950,
+            18300,
+            21950,
+            18900
+          ],
+          "stack_um": [
+            13500,
+            22000,
+            25500,
+            34000
+          ],
+          "logic_first": 19,
+          "memory_first": 38,
+          "relative_columns": 19,
+          "new_column_steps": 1,
+          "allowed_run_pairs": 171,
+          "axis": [
+            -1,
+            0
+          ],
+          "normal": [
+            0,
+            1
+          ],
+          "logic_um": [
+            17450,
+            19800
+          ],
+          "memory_um": [
+            18305,
+            28000
+          ],
+          "stack_offset_um": 2050,
+          "stack_centre_L1_um": 10250,
+          "memory_field_move_um": 5,
+          "memory_rim_um": 305,
+          "corridor_um": [
+            12950,
+            18900,
+            22805,
+            28900
+          ],
+          "metrics": {
+            "sites_per_end": {
+              "EXCLUDED": 800,
+              "RETURN": 2000,
+              "POWER": 2000,
+              "SPARE": 640,
+              "DQ": 2048,
+              "AUX": 512
+            },
+            "nets": 2560,
+            "layers": {
+              "1": 640,
+              "2": 640,
+              "3": 640,
+              "4": 640
+            },
+            "local_pairs": 3840,
+            "length_histogram_um": {
+              "8089": 1280,
+              "8283": 1280
+            },
+            "max_length_um": 8283.0,
+            "intra_column_centres_um": 7.0,
+            "adjacent_column_bound_um": 7.0,
+            "min_trace_gap_um": 4.0,
+            "min_trace_via_bound_um": 5.5,
+            "pad_gap_um": 21
+          }
+        },
+        {
+          "die": "Q1",
+          "port": "H2",
+          "stack": "H05",
+          "phy_um": [
+            20900,
+            3650,
+            22700,
+            12650
+          ],
+          "controller_um": [
+            20300,
+            3650,
+            20900,
+            12650
+          ],
+          "stack_um": [
+            24000,
+            2000,
+            36000,
+            14000
+          ],
+          "logic_first": 20,
+          "memory_first": 20,
+          "relative_columns": 0,
+          "new_column_steps": 0,
+          "allowed_run_pairs": 1257,
+          "axis": [
+            0,
+            1
+          ],
+          "normal": [
+            1,
+            0
+          ],
+          "logic_um": [
+            21800,
+            8150
+          ],
+          "memory_um": [
+            30000,
+            8150
+          ],
+          "stack_offset_um": 150,
+          "stack_centre_L1_um": 8350,
+          "memory_field_move_um": 150,
+          "memory_rim_um": 1350,
+          "corridor_um": [
+            20900,
+            3650,
+            30900,
+            12650
+          ],
+          "metrics": {
+            "sites_per_end": {
+              "EXCLUDED": 800,
+              "RETURN": 2000,
+              "POWER": 2000,
+              "SPARE": 640,
+              "DQ": 2048,
+              "AUX": 512
+            },
+            "nets": 2560,
+            "layers": {
+              "1": 640,
+              "2": 640,
+              "3": 640,
+              "4": 640
+            },
+            "local_pairs": 3840,
+            "length_histogram_um": {
+              "8089": 1280,
+              "8283": 1280
+            },
+            "max_length_um": 8283.0,
+            "intra_column_centres_um": 7.0,
+            "adjacent_column_bound_um": 7.0,
+            "min_trace_gap_um": 4.0,
+            "min_trace_via_bound_um": 5.5,
+            "pad_gap_um": 21
+          }
+        },
+        {
+          "die": "Q2",
+          "port": "H0",
+          "stack": "H06",
+          "phy_um": [
+            -11050,
+            -20700,
+            -2050,
+            -18900
+          ],
+          "controller_um": [
+            -11050,
+            -18900,
+            -2050,
+            -18300
+          ],
+          "stack_um": [
+            -12500,
+            -34000,
+            -500,
+            -22000
+          ],
+          "logic_first": 20,
+          "memory_first": 20,
+          "relative_columns": 0,
+          "new_column_steps": 0,
+          "allowed_run_pairs": 1258,
+          "axis": [
+            1,
+            0
+          ],
+          "normal": [
+            0,
+            -1
+          ],
+          "logic_um": [
+            -6550,
+            -19800
+          ],
+          "memory_um": [
+            -6550,
+            -28000
+          ],
+          "stack_offset_um": -50,
+          "stack_centre_L1_um": 8250,
+          "memory_field_move_um": 50,
+          "memory_rim_um": 1450,
+          "corridor_um": [
+            -11050,
+            -28900,
+            -2050,
+            -18900
+          ],
+          "metrics": {
+            "sites_per_end": {
+              "EXCLUDED": 800,
+              "RETURN": 2000,
+              "POWER": 2000,
+              "SPARE": 640,
+              "DQ": 2048,
+              "AUX": 512
+            },
+            "nets": 2560,
+            "layers": {
+              "1": 640,
+              "2": 640,
+              "3": 640,
+              "4": 640
+            },
+            "local_pairs": 3840,
+            "length_histogram_um": {
+              "8089": 1280,
+              "8283": 1280
+            },
+            "max_length_um": 8283.0,
+            "intra_column_centres_um": 7.0,
+            "adjacent_column_bound_um": 7.0,
+            "min_trace_gap_um": 4.0,
+            "min_trace_via_bound_um": 5.5,
+            "pad_gap_um": 21
+          }
+        },
+        {
+          "die": "Q2",
+          "port": "H1",
+          "stack": "H07",
+          "phy_um": [
+            -21950,
+            -20700,
+            -12950,
+            -18900
+          ],
+          "controller_um": [
+            -21950,
+            -18900,
+            -12950,
+            -18300
+          ],
+          "stack_um": [
+            -25500,
+            -34000,
+            -13500,
+            -22000
+          ],
+          "logic_first": 19,
+          "memory_first": 38,
+          "relative_columns": 19,
+          "new_column_steps": 1,
+          "allowed_run_pairs": 171,
+          "axis": [
+            1,
+            0
+          ],
+          "normal": [
+            0,
+            -1
+          ],
+          "logic_um": [
+            -17450,
+            -19800
+          ],
+          "memory_um": [
+            -18305,
+            -28000
+          ],
+          "stack_offset_um": 2050,
+          "stack_centre_L1_um": 10250,
+          "memory_field_move_um": 5,
+          "memory_rim_um": 305,
+          "corridor_um": [
+            -22805,
+            -28900,
+            -12950,
+            -18900
+          ],
+          "metrics": {
+            "sites_per_end": {
+              "EXCLUDED": 800,
+              "RETURN": 2000,
+              "POWER": 2000,
+              "SPARE": 640,
+              "DQ": 2048,
+              "AUX": 512
+            },
+            "nets": 2560,
+            "layers": {
+              "1": 640,
+              "2": 640,
+              "3": 640,
+              "4": 640
+            },
+            "local_pairs": 3840,
+            "length_histogram_um": {
+              "8089": 1280,
+              "8283": 1280
+            },
+            "max_length_um": 8283.0,
+            "intra_column_centres_um": 7.0,
+            "adjacent_column_bound_um": 7.0,
+            "min_trace_gap_um": 4.0,
+            "min_trace_via_bound_um": 5.5,
+            "pad_gap_um": 21
+          }
+        },
+        {
+          "die": "Q2",
+          "port": "H2",
+          "stack": "H08",
+          "phy_um": [
+            -22700,
+            -12650,
+            -20900,
+            -3650
+          ],
+          "controller_um": [
+            -20900,
+            -12650,
+            -20300,
+            -3650
+          ],
+          "stack_um": [
+            -36000,
+            -14000,
+            -24000,
+            -2000
+          ],
+          "logic_first": 20,
+          "memory_first": 20,
+          "relative_columns": 0,
+          "new_column_steps": 0,
+          "allowed_run_pairs": 1257,
+          "axis": [
+            0,
+            -1
+          ],
+          "normal": [
+            -1,
+            0
+          ],
+          "logic_um": [
+            -21800,
+            -8150
+          ],
+          "memory_um": [
+            -30000,
+            -8150
+          ],
+          "stack_offset_um": 150,
+          "stack_centre_L1_um": 8350,
+          "memory_field_move_um": 150,
+          "memory_rim_um": 1350,
+          "corridor_um": [
+            -30900,
+            -12650,
+            -20900,
+            -3650
+          ],
+          "metrics": {
+            "sites_per_end": {
+              "EXCLUDED": 800,
+              "RETURN": 2000,
+              "POWER": 2000,
+              "SPARE": 640,
+              "DQ": 2048,
+              "AUX": 512
+            },
+            "nets": 2560,
+            "layers": {
+              "1": 640,
+              "2": 640,
+              "3": 640,
+              "4": 640
+            },
+            "local_pairs": 3840,
+            "length_histogram_um": {
+              "8089": 1280,
+              "8283": 1280
+            },
+            "max_length_um": 8283.0,
+            "intra_column_centres_um": 7.0,
+            "adjacent_column_bound_um": 7.0,
+            "min_trace_gap_um": 4.0,
+            "min_trace_via_bound_um": 5.5,
+            "pad_gap_um": 21
+          }
+        },
+        {
+          "die": "Q3",
+          "port": "H0",
+          "stack": "H09",
+          "phy_um": [
+            2050,
+            -20700,
+            11050,
+            -18900
+          ],
+          "controller_um": [
+            2050,
+            -18900,
+            11050,
+            -18300
+          ],
+          "stack_um": [
+            500,
+            -34000,
+            12500,
+            -22000
+          ],
+          "logic_first": 20,
+          "memory_first": 20,
+          "relative_columns": 0,
+          "new_column_steps": 0,
+          "allowed_run_pairs": 1258,
+          "axis": [
+            -1,
+            0
+          ],
+          "normal": [
+            0,
+            -1
+          ],
+          "logic_um": [
+            6550,
+            -19800
+          ],
+          "memory_um": [
+            6550,
+            -28000
+          ],
+          "stack_offset_um": -50,
+          "stack_centre_L1_um": 8250,
+          "memory_field_move_um": 50,
+          "memory_rim_um": 1450,
+          "corridor_um": [
+            2050,
+            -28900,
+            11050,
+            -18900
+          ],
+          "metrics": {
+            "sites_per_end": {
+              "EXCLUDED": 800,
+              "RETURN": 2000,
+              "POWER": 2000,
+              "SPARE": 640,
+              "DQ": 2048,
+              "AUX": 512
+            },
+            "nets": 2560,
+            "layers": {
+              "1": 640,
+              "2": 640,
+              "3": 640,
+              "4": 640
+            },
+            "local_pairs": 3840,
+            "length_histogram_um": {
+              "8089": 1280,
+              "8283": 1280
+            },
+            "max_length_um": 8283.0,
+            "intra_column_centres_um": 7.0,
+            "adjacent_column_bound_um": 7.0,
+            "min_trace_gap_um": 4.0,
+            "min_trace_via_bound_um": 5.5,
+            "pad_gap_um": 21
+          }
+        },
+        {
+          "die": "Q3",
+          "port": "H1",
+          "stack": "H10",
+          "phy_um": [
+            12950,
+            -20700,
+            21950,
+            -18900
+          ],
+          "controller_um": [
+            12950,
+            -18900,
+            21950,
+            -18300
+          ],
+          "stack_um": [
+            13500,
+            -34000,
+            25500,
+            -22000
+          ],
+          "logic_first": 19,
+          "memory_first": 38,
+          "relative_columns": 19,
+          "new_column_steps": 1,
+          "allowed_run_pairs": 171,
+          "axis": [
+            -1,
+            0
+          ],
+          "normal": [
+            0,
+            -1
+          ],
+          "logic_um": [
+            17450,
+            -19800
+          ],
+          "memory_um": [
+            18305,
+            -28000
+          ],
+          "stack_offset_um": 2050,
+          "stack_centre_L1_um": 10250,
+          "memory_field_move_um": 5,
+          "memory_rim_um": 305,
+          "corridor_um": [
+            12950,
+            -28900,
+            22805,
+            -18900
+          ],
+          "metrics": {
+            "sites_per_end": {
+              "EXCLUDED": 800,
+              "RETURN": 2000,
+              "POWER": 2000,
+              "SPARE": 640,
+              "DQ": 2048,
+              "AUX": 512
+            },
+            "nets": 2560,
+            "layers": {
+              "1": 640,
+              "2": 640,
+              "3": 640,
+              "4": 640
+            },
+            "local_pairs": 3840,
+            "length_histogram_um": {
+              "8089": 1280,
+              "8283": 1280
+            },
+            "max_length_um": 8283.0,
+            "intra_column_centres_um": 7.0,
+            "adjacent_column_bound_um": 7.0,
+            "min_trace_gap_um": 4.0,
+            "min_trace_via_bound_um": 5.5,
+            "pad_gap_um": 21
+          }
+        },
+        {
+          "die": "Q3",
+          "port": "H2",
+          "stack": "H11",
+          "phy_um": [
+            20900,
+            -12650,
+            22700,
+            -3650
+          ],
+          "controller_um": [
+            20300,
+            -12650,
+            20900,
+            -3650
+          ],
+          "stack_um": [
+            24000,
+            -14000,
+            36000,
+            -2000
+          ],
+          "logic_first": 20,
+          "memory_first": 20,
+          "relative_columns": 0,
+          "new_column_steps": 0,
+          "allowed_run_pairs": 1257,
+          "axis": [
+            0,
+            -1
+          ],
+          "normal": [
+            1,
+            0
+          ],
+          "logic_um": [
+            21800,
+            -8150
+          ],
+          "memory_um": [
+            30000,
+            -8150
+          ],
+          "stack_offset_um": 150,
+          "stack_centre_L1_um": 8350,
+          "memory_field_move_um": 150,
+          "memory_rim_um": 1350,
+          "corridor_um": [
+            20900,
+            -12650,
+            30900,
+            -3650
+          ],
+          "metrics": {
+            "sites_per_end": {
+              "EXCLUDED": 800,
+              "RETURN": 2000,
+              "POWER": 2000,
+              "SPARE": 640,
+              "DQ": 2048,
+              "AUX": 512
+            },
+            "nets": 2560,
+            "layers": {
+              "1": 640,
+              "2": 640,
+              "3": 640,
+              "4": 640
+            },
+            "local_pairs": 3840,
+            "length_histogram_um": {
+              "8089": 1280,
+              "8283": 1280
+            },
+            "max_length_um": 8283.0,
+            "intra_column_centres_um": 7.0,
+            "adjacent_column_bound_um": 7.0,
+            "min_trace_gap_um": 4.0,
+            "min_trace_via_bound_um": 5.5,
+            "pad_gap_um": 21
+          }
+        }
+      ],
+      "corridor_to_interposer_rim_um": 6100,
+      "foreign_body_checks": 168,
+      "min_foreign_body_gap_um": 450.0,
+      "corridor_pairs": 66,
+      "corridor_collisions": 0,
+      "minimum_corridor_gap_um": 1900.0,
+      "min_memory_rim_um": 305,
+      "max_centre_L1_um": 10250,
+      "peak_memory_field_move_um": 150,
+      "sum_memory_field_moves_um": 820,
+      "changed_signal_pin_indices": 10240,
+      "changed_signal_column_steps": 10240,
+      "planar_signals": 30720,
+      "segments": 92160,
+      "signal_endpoints": 61440,
+      "sites": 192000,
+      "tracks": {
+        "1": 7680,
+        "2": 7680,
+        "3": 7680,
+        "4": 7680
+      },
+      "signal_breakdown_per_side": {
+        "EXCLUDED": 9600,
+        "RETURN": 24000,
+        "POWER": 24000,
+        "SPARE": 7680,
+        "DQ": 24576,
+        "AUX": 6144
+      },
+      "length_histogram_um": {
+        "8089": 15360,
+        "8283": 15360
+      },
+      "max_route_um": 8283,
+      "spread_um": 194,
+      "local_pairs": 46080,
+      "min_trace_gap_um": 4.0,
+      "min_trace_via_bound_um": 5.5,
+      "delta_from_r2_um": {
+        "max_route_um": 0,
+        "max_centre_L1_um": 50,
+        "minimum_corridor_gap_um": -100.0,
+        "min_memory_rim_um": -5,
+        "H2_residual_um": 300,
+        "common_residual_um": 300
+      },
+      "H1_options": {
+        "rim_with_original_assignment_um": 260,
+        "best_rim_fixed_logic_no_spare_um": 350,
+        "minimum_relative_columns": 19
+      }
+    },
+    "recentered": {
+      "q0_shift_um": [
+        -200,
+        200,
+        150
+      ],
+      "margin_after_end_reserve_um": {
+        "H1_outer": 300,
+        "H0_outer": 300,
+        "pair_half_gap": 300.0,
+        "H2_boot": 150,
+        "H2_host": 150
+      },
+      "common_residual_um": 300,
+      "H2_residual_um": 300,
+      "sum_abs_phy_moves_um": 2200,
+      "moved_phy_controller_pairs": 12,
+      "reservations_checked": 4680,
+      "guarded_reservations_checked": 4680,
+      "overlaps": 0,
+      "package_pairs": 120,
+      "minimum_package_gap_um": 1000.0,
+      "interposer_rim_um": 1000,
+      "reserved_ports": 24,
+      "active_ports": 21,
+      "die_links": [
+        [
+          "Q0",
+          "Q1"
+        ],
+        [
+          "Q0",
+          "Q2"
+        ],
+        [
+          "Q1",
+          "Q3"
+        ],
+        [
+          "Q2",
+          "Q3"
+        ]
+      ],
+      "host": "Q2",
+      "matched_controllers": 12,
+      "stacks": [
+        {
+          "die": "Q0",
+          "port": "H0",
+          "stack": "H00",
+          "phy_um": [
+            -11200,
+            18900,
+            -2200,
+            20700
+          ],
+          "controller_um": [
+            -11200,
+            18300,
+            -2200,
+            18900
+          ],
+          "stack_um": [
+            -12500,
+            22000,
+            -500,
+            34000
+          ],
+          "logic_first": 20,
+          "memory_first": 20,
+          "relative_columns": 0,
+          "new_column_steps": 0,
+          "allowed_run_pairs": 1249,
+          "axis": [
+            1,
+            0
+          ],
+          "normal": [
+            0,
+            1
+          ],
+          "logic_um": [
+            -6700,
+            19800
+          ],
+          "memory_um": [
+            -6700,
+            28000
+          ],
+          "stack_offset_um": -200,
+          "stack_centre_L1_um": 8400,
+          "memory_field_move_um": 200,
+          "memory_rim_um": 1300,
+          "corridor_um": [
+            -11200,
+            18900,
+            -2200,
+            28900
+          ],
+          "metrics": {
+            "sites_per_end": {
+              "EXCLUDED": 800,
+              "RETURN": 2000,
+              "POWER": 2000,
+              "SPARE": 640,
+              "DQ": 2048,
+              "AUX": 512
+            },
+            "nets": 2560,
+            "layers": {
+              "1": 640,
+              "2": 640,
+              "3": 640,
+              "4": 640
+            },
+            "local_pairs": 3840,
+            "length_histogram_um": {
+              "8089": 1280,
+              "8283": 1280
+            },
+            "max_length_um": 8283.0,
+            "intra_column_centres_um": 7.0,
+            "adjacent_column_bound_um": 7.0,
+            "min_trace_gap_um": 4.0,
+            "min_trace_via_bound_um": 5.5,
+            "pad_gap_um": 21
+          }
+        },
+        {
+          "die": "Q0",
+          "port": "H1",
+          "stack": "H01",
+          "phy_um": [
+            -21800,
+            18900,
+            -12800,
+            20700
+          ],
+          "controller_um": [
+            -21800,
+            18300,
+            -12800,
+            18900
+          ],
+          "stack_um": [
+            -25500,
+            22000,
+            -13500,
+            34000
+          ],
+          "logic_first": 15,
+          "memory_first": 38,
+          "relative_columns": 23,
+          "new_column_steps": 5,
+          "allowed_run_pairs": 105,
+          "axis": [
+            1,
+            0
+          ],
+          "normal": [
+            0,
+            1
+          ],
+          "logic_um": [
+            -17300,
+            19800
+          ],
+          "memory_um": [
+            -18335,
+            28000
+          ],
+          "stack_offset_um": 2200,
+          "stack_centre_L1_um": 10400,
+          "memory_field_move_um": 25,
+          "memory_rim_um": 335,
+          "corridor_um": [
+            -22835,
+            18900,
+            -12800,
+            28900
+          ],
+          "metrics": {
+            "sites_per_end": {
+              "EXCLUDED": 800,
+              "RETURN": 2000,
+              "POWER": 2000,
+              "SPARE": 640,
+              "DQ": 2048,
+              "AUX": 512
+            },
+            "nets": 2560,
+            "layers": {
+              "1": 640,
+              "2": 640,
+              "3": 640,
+              "4": 640
+            },
+            "local_pairs": 3840,
+            "length_histogram_um": {
+              "8089": 1280,
+              "8283": 1280
+            },
+            "max_length_um": 8283.0,
+            "intra_column_centres_um": 7.0,
+            "adjacent_column_bound_um": 7.0,
+            "min_trace_gap_um": 4.0,
+            "min_trace_via_bound_um": 5.5,
+            "pad_gap_um": 21
+          }
+        },
+        {
+          "die": "Q0",
+          "port": "H2",
+          "stack": "H02",
+          "phy_um": [
+            -22700,
+            3650,
+            -20900,
+            12650
+          ],
+          "controller_um": [
+            -20900,
+            3650,
+            -20300,
+            12650
+          ],
+          "stack_um": [
+            -36000,
+            2000,
+            -24000,
+            14000
+          ],
+          "logic_first": 20,
+          "memory_first": 20,
+          "relative_columns": 0,
+          "new_column_steps": 0,
+          "allowed_run_pairs": 1257,
+          "axis": [
+            0,
+            1
+          ],
+          "normal": [
+            -1,
+            0
+          ],
+          "logic_um": [
+            -21800,
+            8150
+          ],
+          "memory_um": [
+            -30000,
+            8150
+          ],
+          "stack_offset_um": 150,
+          "stack_centre_L1_um": 8350,
+          "memory_field_move_um": 150,
+          "memory_rim_um": 1350,
+          "corridor_um": [
+            -30900,
+            3650,
+            -20900,
+            12650
+          ],
+          "metrics": {
+            "sites_per_end": {
+              "EXCLUDED": 800,
+              "RETURN": 2000,
+              "POWER": 2000,
+              "SPARE": 640,
+              "DQ": 2048,
+              "AUX": 512
+            },
+            "nets": 2560,
+            "layers": {
+              "1": 640,
+              "2": 640,
+              "3": 640,
+              "4": 640
+            },
+            "local_pairs": 3840,
+            "length_histogram_um": {
+              "8089": 1280,
+              "8283": 1280
+            },
+            "max_length_um": 8283.0,
+            "intra_column_centres_um": 7.0,
+            "adjacent_column_bound_um": 7.0,
+            "min_trace_gap_um": 4.0,
+            "min_trace_via_bound_um": 5.5,
+            "pad_gap_um": 21
+          }
+        },
+        {
+          "die": "Q1",
+          "port": "H0",
+          "stack": "H03",
+          "phy_um": [
+            2200,
+            18900,
+            11200,
+            20700
+          ],
+          "controller_um": [
+            2200,
+            18300,
+            11200,
+            18900
+          ],
+          "stack_um": [
+            500,
+            22000,
+            12500,
+            34000
+          ],
+          "logic_first": 20,
+          "memory_first": 20,
+          "relative_columns": 0,
+          "new_column_steps": 0,
+          "allowed_run_pairs": 1249,
+          "axis": [
+            -1,
+            0
+          ],
+          "normal": [
+            0,
+            1
+          ],
+          "logic_um": [
+            6700,
+            19800
+          ],
+          "memory_um": [
+            6700,
+            28000
+          ],
+          "stack_offset_um": -200,
+          "stack_centre_L1_um": 8400,
+          "memory_field_move_um": 200,
+          "memory_rim_um": 1300,
+          "corridor_um": [
+            2200,
+            18900,
+            11200,
+            28900
+          ],
+          "metrics": {
+            "sites_per_end": {
+              "EXCLUDED": 800,
+              "RETURN": 2000,
+              "POWER": 2000,
+              "SPARE": 640,
+              "DQ": 2048,
+              "AUX": 512
+            },
+            "nets": 2560,
+            "layers": {
+              "1": 640,
+              "2": 640,
+              "3": 640,
+              "4": 640
+            },
+            "local_pairs": 3840,
+            "length_histogram_um": {
+              "8089": 1280,
+              "8283": 1280
+            },
+            "max_length_um": 8283.0,
+            "intra_column_centres_um": 7.0,
+            "adjacent_column_bound_um": 7.0,
+            "min_trace_gap_um": 4.0,
+            "min_trace_via_bound_um": 5.5,
+            "pad_gap_um": 21
+          }
+        },
+        {
+          "die": "Q1",
+          "port": "H1",
+          "stack": "H04",
+          "phy_um": [
+            12800,
+            18900,
+            21800,
+            20700
+          ],
+          "controller_um": [
+            12800,
+            18300,
+            21800,
+            18900
+          ],
+          "stack_um": [
+            13500,
+            22000,
+            25500,
+            34000
+          ],
+          "logic_first": 15,
+          "memory_first": 38,
+          "relative_columns": 23,
+          "new_column_steps": 5,
+          "allowed_run_pairs": 105,
+          "axis": [
+            -1,
+            0
+          ],
+          "normal": [
+            0,
+            1
+          ],
+          "logic_um": [
+            17300,
+            19800
+          ],
+          "memory_um": [
+            18335,
+            28000
+          ],
+          "stack_offset_um": 2200,
+          "stack_centre_L1_um": 10400,
+          "memory_field_move_um": 25,
+          "memory_rim_um": 335,
+          "corridor_um": [
+            12800,
+            18900,
+            22835,
+            28900
+          ],
+          "metrics": {
+            "sites_per_end": {
+              "EXCLUDED": 800,
+              "RETURN": 2000,
+              "POWER": 2000,
+              "SPARE": 640,
+              "DQ": 2048,
+              "AUX": 512
+            },
+            "nets": 2560,
+            "layers": {
+              "1": 640,
+              "2": 640,
+              "3": 640,
+              "4": 640
+            },
+            "local_pairs": 3840,
+            "length_histogram_um": {
+              "8089": 1280,
+              "8283": 1280
+            },
+            "max_length_um": 8283.0,
+            "intra_column_centres_um": 7.0,
+            "adjacent_column_bound_um": 7.0,
+            "min_trace_gap_um": 4.0,
+            "min_trace_via_bound_um": 5.5,
+            "pad_gap_um": 21
+          }
+        },
+        {
+          "die": "Q1",
+          "port": "H2",
+          "stack": "H05",
+          "phy_um": [
+            20900,
+            3650,
+            22700,
+            12650
+          ],
+          "controller_um": [
+            20300,
+            3650,
+            20900,
+            12650
+          ],
+          "stack_um": [
+            24000,
+            2000,
+            36000,
+            14000
+          ],
+          "logic_first": 20,
+          "memory_first": 20,
+          "relative_columns": 0,
+          "new_column_steps": 0,
+          "allowed_run_pairs": 1257,
+          "axis": [
+            0,
+            1
+          ],
+          "normal": [
+            1,
+            0
+          ],
+          "logic_um": [
+            21800,
+            8150
+          ],
+          "memory_um": [
+            30000,
+            8150
+          ],
+          "stack_offset_um": 150,
+          "stack_centre_L1_um": 8350,
+          "memory_field_move_um": 150,
+          "memory_rim_um": 1350,
+          "corridor_um": [
+            20900,
+            3650,
+            30900,
+            12650
+          ],
+          "metrics": {
+            "sites_per_end": {
+              "EXCLUDED": 800,
+              "RETURN": 2000,
+              "POWER": 2000,
+              "SPARE": 640,
+              "DQ": 2048,
+              "AUX": 512
+            },
+            "nets": 2560,
+            "layers": {
+              "1": 640,
+              "2": 640,
+              "3": 640,
+              "4": 640
+            },
+            "local_pairs": 3840,
+            "length_histogram_um": {
+              "8089": 1280,
+              "8283": 1280
+            },
+            "max_length_um": 8283.0,
+            "intra_column_centres_um": 7.0,
+            "adjacent_column_bound_um": 7.0,
+            "min_trace_gap_um": 4.0,
+            "min_trace_via_bound_um": 5.5,
+            "pad_gap_um": 21
+          }
+        },
+        {
+          "die": "Q2",
+          "port": "H0",
+          "stack": "H06",
+          "phy_um": [
+            -11200,
+            -20700,
+            -2200,
+            -18900
+          ],
+          "controller_um": [
+            -11200,
+            -18900,
+            -2200,
+            -18300
+          ],
+          "stack_um": [
+            -12500,
+            -34000,
+            -500,
+            -22000
+          ],
+          "logic_first": 20,
+          "memory_first": 20,
+          "relative_columns": 0,
+          "new_column_steps": 0,
+          "allowed_run_pairs": 1249,
+          "axis": [
+            1,
+            0
+          ],
+          "normal": [
+            0,
+            -1
+          ],
+          "logic_um": [
+            -6700,
+            -19800
+          ],
+          "memory_um": [
+            -6700,
+            -28000
+          ],
+          "stack_offset_um": -200,
+          "stack_centre_L1_um": 8400,
+          "memory_field_move_um": 200,
+          "memory_rim_um": 1300,
+          "corridor_um": [
+            -11200,
+            -28900,
+            -2200,
+            -18900
+          ],
+          "metrics": {
+            "sites_per_end": {
+              "EXCLUDED": 800,
+              "RETURN": 2000,
+              "POWER": 2000,
+              "SPARE": 640,
+              "DQ": 2048,
+              "AUX": 512
+            },
+            "nets": 2560,
+            "layers": {
+              "1": 640,
+              "2": 640,
+              "3": 640,
+              "4": 640
+            },
+            "local_pairs": 3840,
+            "length_histogram_um": {
+              "8089": 1280,
+              "8283": 1280
+            },
+            "max_length_um": 8283.0,
+            "intra_column_centres_um": 7.0,
+            "adjacent_column_bound_um": 7.0,
+            "min_trace_gap_um": 4.0,
+            "min_trace_via_bound_um": 5.5,
+            "pad_gap_um": 21
+          }
+        },
+        {
+          "die": "Q2",
+          "port": "H1",
+          "stack": "H07",
+          "phy_um": [
+            -21800,
+            -20700,
+            -12800,
+            -18900
+          ],
+          "controller_um": [
+            -21800,
+            -18900,
+            -12800,
+            -18300
+          ],
+          "stack_um": [
+            -25500,
+            -34000,
+            -13500,
+            -22000
+          ],
+          "logic_first": 15,
+          "memory_first": 38,
+          "relative_columns": 23,
+          "new_column_steps": 5,
+          "allowed_run_pairs": 105,
+          "axis": [
+            1,
+            0
+          ],
+          "normal": [
+            0,
+            -1
+          ],
+          "logic_um": [
+            -17300,
+            -19800
+          ],
+          "memory_um": [
+            -18335,
+            -28000
+          ],
+          "stack_offset_um": 2200,
+          "stack_centre_L1_um": 10400,
+          "memory_field_move_um": 25,
+          "memory_rim_um": 335,
+          "corridor_um": [
+            -22835,
+            -28900,
+            -12800,
+            -18900
+          ],
+          "metrics": {
+            "sites_per_end": {
+              "EXCLUDED": 800,
+              "RETURN": 2000,
+              "POWER": 2000,
+              "SPARE": 640,
+              "DQ": 2048,
+              "AUX": 512
+            },
+            "nets": 2560,
+            "layers": {
+              "1": 640,
+              "2": 640,
+              "3": 640,
+              "4": 640
+            },
+            "local_pairs": 3840,
+            "length_histogram_um": {
+              "8089": 1280,
+              "8283": 1280
+            },
+            "max_length_um": 8283.0,
+            "intra_column_centres_um": 7.0,
+            "adjacent_column_bound_um": 7.0,
+            "min_trace_gap_um": 4.0,
+            "min_trace_via_bound_um": 5.5,
+            "pad_gap_um": 21
+          }
+        },
+        {
+          "die": "Q2",
+          "port": "H2",
+          "stack": "H08",
+          "phy_um": [
+            -22700,
+            -12650,
+            -20900,
+            -3650
+          ],
+          "controller_um": [
+            -20900,
+            -12650,
+            -20300,
+            -3650
+          ],
+          "stack_um": [
+            -36000,
+            -14000,
+            -24000,
+            -2000
+          ],
+          "logic_first": 20,
+          "memory_first": 20,
+          "relative_columns": 0,
+          "new_column_steps": 0,
+          "allowed_run_pairs": 1257,
+          "axis": [
+            0,
+            -1
+          ],
+          "normal": [
+            -1,
+            0
+          ],
+          "logic_um": [
+            -21800,
+            -8150
+          ],
+          "memory_um": [
+            -30000,
+            -8150
+          ],
+          "stack_offset_um": 150,
+          "stack_centre_L1_um": 8350,
+          "memory_field_move_um": 150,
+          "memory_rim_um": 1350,
+          "corridor_um": [
+            -30900,
+            -12650,
+            -20900,
+            -3650
+          ],
+          "metrics": {
+            "sites_per_end": {
+              "EXCLUDED": 800,
+              "RETURN": 2000,
+              "POWER": 2000,
+              "SPARE": 640,
+              "DQ": 2048,
+              "AUX": 512
+            },
+            "nets": 2560,
+            "layers": {
+              "1": 640,
+              "2": 640,
+              "3": 640,
+              "4": 640
+            },
+            "local_pairs": 3840,
+            "length_histogram_um": {
+              "8089": 1280,
+              "8283": 1280
+            },
+            "max_length_um": 8283.0,
+            "intra_column_centres_um": 7.0,
+            "adjacent_column_bound_um": 7.0,
+            "min_trace_gap_um": 4.0,
+            "min_trace_via_bound_um": 5.5,
+            "pad_gap_um": 21
+          }
+        },
+        {
+          "die": "Q3",
+          "port": "H0",
+          "stack": "H09",
+          "phy_um": [
+            2200,
+            -20700,
+            11200,
+            -18900
+          ],
+          "controller_um": [
+            2200,
+            -18900,
+            11200,
+            -18300
+          ],
+          "stack_um": [
+            500,
+            -34000,
+            12500,
+            -22000
+          ],
+          "logic_first": 20,
+          "memory_first": 20,
+          "relative_columns": 0,
+          "new_column_steps": 0,
+          "allowed_run_pairs": 1249,
+          "axis": [
+            -1,
+            0
+          ],
+          "normal": [
+            0,
+            -1
+          ],
+          "logic_um": [
+            6700,
+            -19800
+          ],
+          "memory_um": [
+            6700,
+            -28000
+          ],
+          "stack_offset_um": -200,
+          "stack_centre_L1_um": 8400,
+          "memory_field_move_um": 200,
+          "memory_rim_um": 1300,
+          "corridor_um": [
+            2200,
+            -28900,
+            11200,
+            -18900
+          ],
+          "metrics": {
+            "sites_per_end": {
+              "EXCLUDED": 800,
+              "RETURN": 2000,
+              "POWER": 2000,
+              "SPARE": 640,
+              "DQ": 2048,
+              "AUX": 512
+            },
+            "nets": 2560,
+            "layers": {
+              "1": 640,
+              "2": 640,
+              "3": 640,
+              "4": 640
+            },
+            "local_pairs": 3840,
+            "length_histogram_um": {
+              "8089": 1280,
+              "8283": 1280
+            },
+            "max_length_um": 8283.0,
+            "intra_column_centres_um": 7.0,
+            "adjacent_column_bound_um": 7.0,
+            "min_trace_gap_um": 4.0,
+            "min_trace_via_bound_um": 5.5,
+            "pad_gap_um": 21
+          }
+        },
+        {
+          "die": "Q3",
+          "port": "H1",
+          "stack": "H10",
+          "phy_um": [
+            12800,
+            -20700,
+            21800,
+            -18900
+          ],
+          "controller_um": [
+            12800,
+            -18900,
+            21800,
+            -18300
+          ],
+          "stack_um": [
+            13500,
+            -34000,
+            25500,
+            -22000
+          ],
+          "logic_first": 15,
+          "memory_first": 38,
+          "relative_columns": 23,
+          "new_column_steps": 5,
+          "allowed_run_pairs": 105,
+          "axis": [
+            -1,
+            0
+          ],
+          "normal": [
+            0,
+            -1
+          ],
+          "logic_um": [
+            17300,
+            -19800
+          ],
+          "memory_um": [
+            18335,
+            -28000
+          ],
+          "stack_offset_um": 2200,
+          "stack_centre_L1_um": 10400,
+          "memory_field_move_um": 25,
+          "memory_rim_um": 335,
+          "corridor_um": [
+            12800,
+            -28900,
+            22835,
+            -18900
+          ],
+          "metrics": {
+            "sites_per_end": {
+              "EXCLUDED": 800,
+              "RETURN": 2000,
+              "POWER": 2000,
+              "SPARE": 640,
+              "DQ": 2048,
+              "AUX": 512
+            },
+            "nets": 2560,
+            "layers": {
+              "1": 640,
+              "2": 640,
+              "3": 640,
+              "4": 640
+            },
+            "local_pairs": 3840,
+            "length_histogram_um": {
+              "8089": 1280,
+              "8283": 1280
+            },
+            "max_length_um": 8283.0,
+            "intra_column_centres_um": 7.0,
+            "adjacent_column_bound_um": 7.0,
+            "min_trace_gap_um": 4.0,
+            "min_trace_via_bound_um": 5.5,
+            "pad_gap_um": 21
+          }
+        },
+        {
+          "die": "Q3",
+          "port": "H2",
+          "stack": "H11",
+          "phy_um": [
+            20900,
+            -12650,
+            22700,
+            -3650
+          ],
+          "controller_um": [
+            20300,
+            -12650,
+            20900,
+            -3650
+          ],
+          "stack_um": [
+            24000,
+            -14000,
+            36000,
+            -2000
+          ],
+          "logic_first": 20,
+          "memory_first": 20,
+          "relative_columns": 0,
+          "new_column_steps": 0,
+          "allowed_run_pairs": 1257,
+          "axis": [
+            0,
+            -1
+          ],
+          "normal": [
+            1,
+            0
+          ],
+          "logic_um": [
+            21800,
+            -8150
+          ],
+          "memory_um": [
+            30000,
+            -8150
+          ],
+          "stack_offset_um": 150,
+          "stack_centre_L1_um": 8350,
+          "memory_field_move_um": 150,
+          "memory_rim_um": 1350,
+          "corridor_um": [
+            20900,
+            -12650,
+            30900,
+            -3650
+          ],
+          "metrics": {
+            "sites_per_end": {
+              "EXCLUDED": 800,
+              "RETURN": 2000,
+              "POWER": 2000,
+              "SPARE": 640,
+              "DQ": 2048,
+              "AUX": 512
+            },
+            "nets": 2560,
+            "layers": {
+              "1": 640,
+              "2": 640,
+              "3": 640,
+              "4": 640
+            },
+            "local_pairs": 3840,
+            "length_histogram_um": {
+              "8089": 1280,
+              "8283": 1280
+            },
+            "max_length_um": 8283.0,
+            "intra_column_centres_um": 7.0,
+            "adjacent_column_bound_um": 7.0,
+            "min_trace_gap_um": 4.0,
+            "min_trace_via_bound_um": 5.5,
+            "pad_gap_um": 21
+          }
+        }
+      ],
+      "corridor_to_interposer_rim_um": 6100,
+      "foreign_body_checks": 168,
+      "min_foreign_body_gap_um": 300.0,
+      "corridor_pairs": 66,
+      "corridor_collisions": 0,
+      "minimum_corridor_gap_um": 1600.0,
+      "min_memory_rim_um": 335,
+      "max_centre_L1_um": 10400,
+      "peak_memory_field_move_um": 200,
+      "sum_memory_field_moves_um": 1500,
+      "changed_signal_pin_indices": 10240,
+      "changed_signal_column_steps": 51200,
+      "planar_signals": 30720,
+      "segments": 92160,
+      "signal_endpoints": 61440,
+      "sites": 192000,
+      "tracks": {
+        "1": 7680,
+        "2": 7680,
+        "3": 7680,
+        "4": 7680
+      },
+      "signal_breakdown_per_side": {
+        "EXCLUDED": 9600,
+        "RETURN": 24000,
+        "POWER": 24000,
+        "SPARE": 7680,
+        "DQ": 24576,
+        "AUX": 6144
+      },
+      "length_histogram_um": {
+        "8089": 15360,
+        "8283": 15360
+      },
+      "max_route_um": 8283,
+      "spread_um": 194,
+      "local_pairs": 46080,
+      "min_trace_gap_um": 4.0,
+      "min_trace_via_bound_um": 5.5,
+      "delta_from_r2_um": {
+        "max_route_um": 0,
+        "max_centre_L1_um": 200,
+        "minimum_corridor_gap_um": -400.0,
+        "min_memory_rim_um": 25,
+        "H2_residual_um": 300,
+        "common_residual_um": 300
+      },
+      "H1_options": {
+        "rim_with_original_assignment_um": 110,
+        "best_rim_fixed_logic_no_spare_um": 200,
+        "minimum_relative_columns": 23
+      }
+    }
+  }
+}

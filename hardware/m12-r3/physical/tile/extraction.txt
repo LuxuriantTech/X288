@@ -1,0 +1,84 @@
+OpenROAD 26Q4-5229-g4460b8d2ae 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+[INFO ODB-0227] LEF file: $GT/techlib/gt2_tech.lef, created 51 layers, 19 vias
+[INFO ODB-0227] LEF file: $GT/lef/gt2_6t_w31_lvt.lef, created 72 library cells
+[WARNING STA-1171] $GT/lib/gt2_6t_w31_lvt_tt_0p7v25c.lib line 58, default_fanout_load is 0.0.
+[INFO ODB-0127] Reading DEF file: rcview.def
+[INFO ODB-0128] Design: m12_tile
+[INFO ODB-0130]     Created 229 pins.
+[INFO ODB-0131]     Created 9452 components and 45058 component-terminals.
+[INFO ODB-0132]     Created 2 special nets and 18904 connections.
+[INFO ODB-0133]     Created 9560 nets and 26146 connections.
+[INFO ODB-0134] Finished DEF file: rcview.def
+[INFO RCX-0431] Defined process_corner nominal with ext_model_index 0
+[INFO RCX-0029] Defined extraction corner nominal
+[WARNING RCX-0514] The ext_model_file option is deprecated. Use set_extraction_rules_file command instead.
+[INFO RCX-0435] Reading extraction model file $GT/rcx_patterns.rules ...
+[INFO RCX-0436] RC segment generation m12_tile (max_merge_res 50.0) ...
+[INFO RCX-0040] Final 72315 rc segments
+[INFO RCX-0439] Coupling Cap extraction m12_tile ...
+[INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded.
+[INFO RCX-0442] 57% of 42966 wires extracted
+[INFO RCX-0442] 100% of 42966 wires extracted
+[INFO RCX-0045] Extract 9560 nets, 81849 rsegs, 81849 caps, 78551 ccs
+[INFO RCX-0443] 9560 nets finished
+Found 34 unannotated drivers.
+ _13942_/Y
+ _13943_/Y
+ _13944_/Y
+ _13945_/Y
+ _13946_/Y
+ _13947_/Y
+ _13948_/Y
+ _13949_/Y
+ _13950_/Y
+ _13951_/Y
+ _13952_/Y
+ _13953_/Y
+ _13954_/Y
+ _13955_/Y
+ _13956_/Y
+ _13957_/Y
+ _13958_/Y
+ _13959_/Y
+ _13960_/Y
+ _13961_/Y
+ _13962_/Y
+ _13963_/Y
+ _13964_/Y
+ _13965_/Y
+ _13966_/Y
+ _13967_/Y
+ clkload0/Y
+ clkload1/Y
+ clkload2/Y
+ clkload3/Y
+ clkload4/Y
+ clkload5/Y
+ clkload6/Y
+ clkload7/Y
+Found 0 partially unannotated drivers.
+worst slack max 126.869
+worst slack min 5.641
+tns max 0.00
+tns min 0.00
+FAILING max 0
+FAILING min 0
+SENSITIVITY 0.01
+worst slack max 119.459
+worst slack min 4.577
+tns max 0.00
+tns min 0.00
+SENSITIVITY 0.03
+worst slack max 104.639
+worst slack min 2.449
+tns max 0.00
+tns min 0.00
+SENSITIVITY 0.05
+worst slack max 89.819
+worst slack min 0.320
+tns max 0.00
+tns min 0.00

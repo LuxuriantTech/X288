@@ -1,0 +1,1 @@
+GATE PASS jobs=92 completed=88 reset=4 reads=1080 stores=80 cycles=24223 req_stall=2776 done_stall=578

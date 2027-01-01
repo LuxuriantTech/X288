@@ -1,0 +1,82 @@
+{
+  "coverage": {
+    "accepted": 7816,
+    "anchors": 14,
+    "credit_cycles": 1102,
+    "cycles": 17867,
+    "distance_four": 4156,
+    "flags_00": 4723,
+    "flags_01": 2389,
+    "flags_03": 8,
+    "flags_05": 367,
+    "flags_08": 86,
+    "flags_10": 178,
+    "flushed": 65,
+    "hazard_cycles": 8065,
+    "held": 4266,
+    "max_held_run": 1025,
+    "max_issue_run": 256,
+    "max_outstanding": 6,
+    "parity_bit_positions": 37,
+    "resets": 23,
+    "retired": 7751,
+    "retired_bf16": 3098,
+    "retired_dot2": 1696,
+    "retired_load": 1465,
+    "retired_read": 1492
+  },
+  "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)",
+  "negative_controls": {
+    "disable_forwarding": {
+      "cycle": 18,
+      "mismatch": "payload"
+    },
+    "disable_hazard": {
+      "cycle": 6,
+      "mismatch": "control"
+    },
+    "ignore_credit_limit": {
+      "cycle": 729,
+      "mismatch": "control"
+    },
+    "ignore_parity": {
+      "cycle": 178,
+      "mismatch": "payload"
+    },
+    "pop_while_blocked": {
+      "cycle": 728,
+      "mismatch": "payload"
+    },
+    "retain_acc_on_reset": {
+      "cycle": 6,
+      "mismatch": "payload"
+    },
+    "round_half_up": {
+      "cycle": 38,
+      "mismatch": "payload"
+    },
+    "unsigned_dot_low": {
+      "cycle": 158,
+      "mismatch": "payload"
+    },
+    "write_fault_sentinel": {
+      "cycle": 90,
+      "mismatch": "payload"
+    }
+  },
+  "scheduler": {
+    "max_drain_cycles": 6,
+    "nonreset_edges": 55140,
+    "reachable_states": 5514
+  },
+  "simulator_pass_line": "PASS cycles=17867 accepted=7816 retired=7751 held=4266",
+  "source_sha256_lf": {
+    "audit.py": "d6b66d2861d139df751d97e146d3970409b38e48f95e878f9588644c469bcef2",
+    "m12_bf16_mac.v": "104598741b0e308bd3920ad65ea32b4b9453cc149ab3cd1483b09636a410ddae",
+    "m12_core.v": "61e721196635f62a69e0b04b9ab3ba1441d2a5bef027da798898c3ed5804ea59",
+    "oracle.py": "0aa0ce3854376e47821b823e257648b1b6f4bb786b733cbdfce97ee9f6fb5939",
+    "scheduler.py": "b96413742f3017fd8973bfa4ef0d62c7e89dfaac3e8ad5aec1031084f1208f3f",
+    "tb.sv": "c9b46004eab932008315ff03d834b4ec345befb419c1c94ad3f4266827a999d4"
+  },
+  "vectors_sha256_lf": "9b09bb742ebf515d9f2ed439a37b40ebf55b23878a604fc01228273a4ef395bd"
+}
